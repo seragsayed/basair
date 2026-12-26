@@ -405,3 +405,12 @@ html[data-dark] .vf-tp .tj-wq{color:#e0c07a}
 .vf-tp.scroll::-webkit-scrollbar{width:3px}
 .vf-tp.scroll::-webkit-scrollbar-thumb{background:rgba(194,173,120,.55);border-radius:3px}
 .vf-note .tj{font-weight:700}
+
+/* v234: تباين أسماء القرّاء وخانة البحث في شيت القرّاء */
+.vf-sheet .it span,.vf-sheet .it .nm,.vf-sheet .it b{color:#17383b!important;opacity:1}
+.vf-sheet .it .tick{color:transparent!important}
+.vf-sheet .it.on .tick{color:#0e797f!important}
+.vf-sheet .sr input{color:#0b3f42}
+.vf-sheet .sr input::placeholder{color:#5d7a78;opacity:1}
+html[data-dark] .vf-sheet .it span,html[data-dark] .vf-sheet .it .nm,html[data-dark] .vf-sheet .it b{color:#e9e2d2!important}
+html[data-dark] .vf-sheet .sr input{color:#e9e2d2}
