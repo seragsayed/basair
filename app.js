@@ -1524,6 +1524,7 @@ window.addEventListener("keydown", function(e){
 });
 
 var CUR_MARK = "";                      /* آخر آية اتعلّمت — بتفضل معاها لو قلبت ورجعت */
+var userMarked = false;                 /* v228: true بس لما المستخدم يدوس على آية بنفسه */
 function markCur(key){
   var host = $("qtext");
   if(!host || !key) return null;
@@ -1541,6 +1542,7 @@ function markCur(key){
 /* v219: شيل التظليل خالص (دوسة على نفس الآية أو على مساحة فاضية) */
 function markClear(){
   CUR_MARK = "";
+  userMarked = false;
   var host = $("qtext");
   if(host){
     var olds = host.querySelectorAll(".cur");
@@ -2091,7 +2093,8 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "226";
+var APPVER = "228";
+window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
 /* قرار المستخدم (v174): كل رقم في واجهة التطبيق عربي-هندي — التاريخ، الشارات،
@@ -3453,6 +3456,7 @@ function renderPage(n, markAyah, markSurah){
   n = Math.max(1, Math.min(604, Math.round(n)||1));
   pageNo = n; S.quran.page = n; save(); markPage(n); statsPage(n);
   if(typeof selClear === "function"){ selClear(); playSingle = false; }
+  markClear();                 /* v228: أي صفحة تفتح نضيفة من غير أي تظليل */
   var st = PAGE_STARTS[n-1], nx = PAGE_STARTS[n] || null;
   var fromG = gIdx(st[0], st[1]);
   var toG = nx ? gIdx(nx[0], nx[1]) - 1 : 6236;
@@ -3497,7 +3501,7 @@ function renderPage(n, markAyah, markSurah){
       var i = -1;
       for(var k=0;k<out.length;k++) if(out[k].surah === ms && out[k].numberInSurah === markAyah){ i = k; break; }
       if(i > -1 && userMark){ highlight(i); }   /* v213: مفيش تظليل تلقائي */
-      if(userMark) markCur(ms + ":" + userMark);   /* v213: بس بتظليل مقصود */
+      if(userMark){ userMarked = true; markCur(ms + ":" + userMark); }   /* v228: دوسة/رابط مقصود بس */
     }
   }).catch(function(){
     host.innerHTML = '<div class="empty">تعذّر تحميل نص المصحف من نسخة التطبيق.<br>حدّث الصفحة وحاول تاني.</div>';
@@ -3876,8 +3880,8 @@ function paintQcf(d, n){
   if(PAGE_IS_NEW){ PAGE_IS_NEW = false; statsAyahAdd(cnt); }
   var subEl = $("readerSub");
   if(subEl) subEl.textContent = "صفحة " + pno + (cnt ? " · " + cnt + " آية" : "");
-  /* العلامة بتفضل على الآية لو المستخدم قلب ورجع في نفس الجلسة */
-  if(CUR_MARK && host.querySelector('[data-ayah="' + CUR_MARK + '"]')) markCur(CUR_MARK);
+  /* v228: العلامة تترسم تاني بس لو المستخدم هو اللي علّم الآية بدوسة */
+  if(userMarked && CUR_MARK && host.querySelector('[data-ayah="' + CUR_MARK + '"]')) markCur(CUR_MARK);
   /* اسم البطاقة من بيانات الصفحة نفسها — مش من قائمة السور اللي بتوصل متأخر */
   var hdrName = "";
   (d.surahs || []).forEach(function(s){ if(Number(s.id) === Number(sNo)) hdrName = s.name_arabic || s.name || ""; });
@@ -4191,8 +4195,7 @@ function edgeAfter(page, d, play){
       var a = curAyahs[idx];
       if(!a) return;
       if(play){ playAyah(idx); return; }
-      highlight(idx);
-      markCur(a.surah + ":" + a.numberInSurah);
+      /* v228: ممنوع أي تظليل تلقائي عند تقليب الصفحة — التظليل بدوسة المستخدم بس */
       S.quran.surah = a.surah; S.quran.ayah = a.numberInSurah; S.quran.page = pageNo; save();
     }
     if(tries > 60) clearInterval(iv);
@@ -4224,6 +4227,7 @@ function selSetByKey(key){
   selPaint();
   var clr = $("qSelClear"), lbl = $("qSelLbl");
   if(selIdx > -1){
+    userMarked = true;
     try{ markCur(key); }catch(e){}          /* v213: الدوسة على آية هي اللي بتظللها */
     var a = curAyahs[selIdx];
     if(lbl) lbl.textContent = "الآية " + a.numberInSurah;
