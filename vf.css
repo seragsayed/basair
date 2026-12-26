@@ -414,3 +414,15 @@ html[data-dark] .vf-tp .tj-wq{color:#e0c07a}
 .vf-sheet .sr input::placeholder{color:#5d7a78;opacity:1}
 html[data-dark] .vf-sheet .it span,html[data-dark] .vf-sheet .it .nm,html[data-dark] .vf-sheet .it b{color:#e9e2d2!important}
 html[data-dark] .vf-sheet .sr input{color:#e9e2d2}
+
+/* v235: زر الرجوع لفوق بالذهبي + زر رجوع في شاشة القبلة */
+#toTop{background:#FCB215!important;border:1px solid rgba(26,58,92,.18)!important;color:#1A3A5C!important;
+  box-shadow:0 10px 24px -12px rgba(26,58,92,.45)!important;backdrop-filter:none!important}
+#toTop svg{stroke:#1A3A5C!important;stroke-width:2.2}
+html[data-dark] #toTop,html[data-theme="navy"] #toTop{background:#E0A312!important;border-color:rgba(0,0,0,.25)!important;color:#12222E!important}
+html[data-dark] #toTop svg,html[data-theme="navy"] #toTop svg{stroke:#12222E!important}
+.vhback{position:absolute;top:14px;inset-inline-start:14px;z-index:5;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(246,241,231,.35);background:rgba(11,63,66,.55);
+  color:#F6F1E7;backdrop-filter:blur(6px);cursor:pointer}
+.vhback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vhback:active{transform:scale(.96)}

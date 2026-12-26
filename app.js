@@ -347,8 +347,28 @@ function currentView(){
   var v = document.querySelector(".view.active");
   return v ? v.id.replace("view-","") : "home";
 }
+
+/* v235: زر رجوع موحّد لأي شاشة بتتفتح من الرئيسية أو «المزيد» ومفيهاش رجوع */
+var _prevView = "home";
+function vhBackInject(){
+  ["qibla","settings","radio"].forEach(function(name){
+    var v = document.getElementById("view-" + name);
+    if(!v || v.querySelector(".vhback")) return;
+    var host = v.querySelector(".viewhead") || v;
+    var b = document.createElement("button");
+    b.className = "vhback"; b.type = "button"; b.setAttribute("aria-label","رجوع");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    b.addEventListener("click", function(){
+      var back = (_prevView && _prevView !== name) ? _prevView : "home";
+      if(window.showViewSafe) window.showViewSafe(back); else showView(back);
+    });
+    if(host === v) v.insertBefore(b, v.firstChild); else host.appendChild(b);
+  });
+}
+
 function showView(name, navKey){
   if(name !== "tilawa" && window.TILAWA && window.TILAWA.pause) { try{ window.TILAWA.pause(); }catch(e){} }
+  if(name !== "home"){ var _cur = currentView(); if(_cur && _cur !== name) _prevView = _cur; }
   $$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+name); });
   document.body.classList.toggle("paper", name === "adhkar");
   var key = navKey || name;
@@ -360,6 +380,7 @@ function showView(name, navKey){
     mini.classList.toggle("show", on);
   }
   markView(name);
+  try{ vhBackInject(); }catch(e){}
   if(name === "quran") ensureSurahList();
   if(name === "search") setTimeout(function(){ try{ loadAyahIndex(function(){}); }catch(e){} }, 250);
   if(name === "adhkar") ensureAdhkar();
@@ -2170,7 +2191,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "234";
+var APPVER = "235";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
