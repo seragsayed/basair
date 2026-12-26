@@ -11,7 +11,7 @@
 (function () {
   'use strict';
 
-  var RATIO = 1.89;                 /* نسبة صفحة تنزيل: ٣٧٥ عرض × ٧١٠ ارتفاع */
+  var RATIO = 1.62;                 /* ارتفاع صفحة المصحف ÷ عرضها */
   var GOLD = '#c2ad78';
   var GOLD2 = '#e3d3a6';
   var TEAL = '#0e797f';
@@ -110,49 +110,7 @@
     return h;
   }
 
-  /* v202: قفل سكرول المستند في وضع المصحف — كلاس «vf-noscroll» (مش vf-lock، ده اسم شاشة القفل) */
-  /* v202: رقم الصفحة يطلع بره #qtext — كان بيتقصّ جوه حاوية السطور */
-  function liftPageNo() {
-    var qt = document.getElementById('qtext');
-    if (!qt) return;
-    var card = qt.parentNode;
-    if (!card) return;
-    var pn = qt.querySelector('.mpageno') || card.querySelector('.mpageno');
-    if (!pn) return;
-    if (pn.parentNode !== card) card.appendChild(pn);
-    if (card.style.display !== 'flex') { card.style.display = 'flex'; card.style.flexDirection = 'column'; }
-    qt.style.flex = '1 1 auto';
-    qt.style.minHeight = '0';
-    pn.style.flex = '0 0 auto';
-    pn.style.padding = '0';
-    pn.style.marginTop = '8px';
-    pn.style.lineHeight = '1.2';
-  }
-
-  function lockView() {
-    liftPageNo();
-    var de = document.documentElement, bd = document.body;
-    var on = document.querySelector('#view-quran.reading');
-    var qv = document.getElementById('view-quran');
-    if (on) {
-      de.classList.add('vf-noscroll'); bd.classList.add('vf-noscroll');
-      if (qv) {
-        var qtop = Math.round(qv.getBoundingClientRect().top) || 0;
-        qv.style.height = Math.max(200, window.innerHeight - qtop) + 'px';   /* v202: العرض ياخد باقي الشاشة — رقم الصفحة كان بيتقصّ تحته */
-      }
-    } else {
-      de.classList.remove('vf-noscroll'); bd.classList.remove('vf-noscroll');
-      if (qv) qv.style.height = '';
-    }
-  }
-
   function fit() {
-    if (window.__mfxOn) {   /* v210: التخطيط الثابت (mfx.js) هو المسؤول عن مقاس صفحة المصحف */
-      /* زرار «أدوات» كان بيتزرع من هنا في كل تخطيط — لازم يفضل يتزرع */
-      try { toolsBtn(); } catch (e) { }
-      return;
-    }
-    lockView();
     var o = pageParts();
     if (!o) return;
     var host = o.host, pg = o.pg;
@@ -165,47 +123,25 @@
       var rail = window.matchMedia('(orientation:landscape) and (max-height:620px)').matches;
       var limit = rail ? (window.innerHeight - 6) : window.innerHeight;
       /* أقرب شريط سفلي (المشغّل الصغير أو شريط الأدوات) هو حد الصفحة — عشان رقم الصفحة ميتغطاش */
-      /* v199: لوحة الأدوات بقت شيت فوق الشريط، مش صف دايم — مش بتدخل في حساب المساحة */
       [bar, mini].forEach(function (el) {
         if (!el) return;
         var r = el.getBoundingClientRect();
         if (r.height > 4 && r.top > 60 && r.top < limit) limit = r.top;
       });
       var hostTop = host.getBoundingClientRect().top;
-      /* v202: حد الصفحة هو نهاية البطاقة نفسها (رقم الصفحة بقى جواها تحت السطور) */
-      var rvEl = document.getElementById('readerView');
-      if (rvEl && rvEl.getBoundingClientRect) {
-        var rb2 = Math.round(rvEl.getBoundingClientRect().bottom);
-        if (rb2 > 100 && rb2 < limit) limit = rb2;
-      }
-      /* v202: المساحة الحقيقية = الشريط السفلي − أول الصفحة − رقم الصفحة − هامش ٨px */
-      var pnEl = document.querySelector('#view-quran .mpageno');
-      var pnH = pnEl ? Math.round(pnEl.getBoundingClientRect().height) : 0;
-      var avail = limit - hostTop - pnH - 16;   /* ٨ فوق رقم الصفحة + ٨ تحته */
-      if (avail < 200) avail = 200;
+      var avail = limit - hostTop - (rail ? 26 : 40);   /* ٤٠ = رقم الصفحة + هامشه */
+      if (avail < 240) avail = 240;
       var availW = host.clientWidth || 340;
-      /* v190 (طلب سراج): الصفحة تاخد عرض الشاشة كامل — النص ميملاش نص الشاشة.
-         الارتفاع يتبع نسبة المصحف، فالصفحة بتبقى أطول من الشاشة وبتتسكرول. */
-      var W = availW;
+      var W = Math.min(availW, Math.floor(avail / RATIO));
       if (W < 180) W = 180;
       var H = Math.round(W * RATIO);
-      /* v197: الصفحة تاخد المساحة المتاحة كلها — مفيش سكرول جوه الصفحة ولا قصّ
-         لآخر سطر. العرض يفضل كامل، والخط بيتظبط على الارتفاع المتاح. */
-      if (avail > 200 && H > avail) H = avail;   /* v202: الصفحة تاخد المساحة الحقيقية */
-      /* v198: على الشاشات القصيرة (٣٢٠) المساحة مش بتكفي ١٥ سطر بخط مقروء — بنحافظ على
-         أقل خط مقروء والصفحة تتسكرول بدل ما النص يبقى ٧px. */
-      /* v202: الحد الثابت (٥١٠) اتشال */
-      if (avail > 200 && H > avail) H = avail;
 
-      var padX = Math.max(2, Math.round(W * 0.006));   /* v191: حشو جانبي أدنى — النص ياخد عرض الشاشة */
+      var padX = Math.max(8, Math.round(W * 0.048));
       var padT = Math.max(5, Math.round(H * 0.016));
       var bandH = Math.max(20, Math.round(H * 0.052));
       var padB = Math.max(6, Math.round(H * 0.024));
 
-      /* v195: العرض بنسبة من الحاوية (١٠٠٪) مش رقم ثابت — لو التخطيط اشتغل والحاوية
-         لسه بمقاس قديم، الصفحة مكانت بتطلع أوسع من الشاشة وبتتقصّ من الشمال في RTL. */
-      pg.style.width = '100%';
-      pg.style.maxWidth = '100%';
+      pg.style.width = W + 'px';
       pg.style.height = H + 'px';
       pg.style.setProperty('--vf-pt', px(padT + bandH));
       pg.style.setProperty('--vf-px', px(padX));
@@ -214,25 +150,29 @@
       pg.style.marginLeft = 'auto';
       pg.style.marginRight = 'auto';
 
-      var st0 = host.scrollTop;              /* v193: نحافظ على مكان السكرول بعد التخطيط */
       var cw = W - padX * 2;
       var ch = H - (padT + bandH) - padB;
+      /* هامش تنفّس جوه السطر: وردة رقم الآية مرسومة أوسع من صندوقها،
+         فبنحجز ٤px على كل طرف عشان الوردة متتقصّش على حد الصفحة */
+      var LPAD = 4, lw = cw - LPAD * 2;
       var lines0 = pg.querySelectorAll('.mline').length || 15;
       var rows = Math.min(15, Math.max(1, lines0));
+      var pitch = ch / 15;                              /* إيقاع السطر الأساسي */
+      if (rows < 15) pitch = Math.min(ch / rows, pitch * 2);   /* صفحة قصيرة: السطور تتوزّع على الصفحة */
+      pg.style.gridTemplateRows = 'repeat(' + rows + ',' + px(pitch) + ')';
+      pg.style.setProperty('--mpitch', px(pitch));
+      pg.style.alignContent = 'start';
 
-      /* مقاسات تنزيل: ارتفاع السطر = ٢٫٣٢ × حجم الخط، ثابت في كل الصفحات.
-         ممنوع أي تمديد للسطور — الصفحة القصيرة تفضل بنفس كثافة المطبوع. */
-      var LH = 2.32;
-
+      /* حجم الخط: أكبر سطر يملأ عرض الصفحة بالظبط */
       var lines = [].slice.call(pg.querySelectorAll('.mline'));
-      /* بسملة الفاتحة (آية ١:١) بتتوسّط السطر زي المطبوع، ومش بتتمدّد */
-      lines.forEach(function (l) {
-        if ((l.getAttribute('data-ayah') || '') === '1:1' || l.querySelector('[data-ayah="1:1"]')) l.classList.add('mcenter');
-      });
       lines.forEach(function (l) {
         l.style.letterSpacing = '0px'; l.style.wordSpacing = '0px';
         l.style.boxSizing = 'border-box';
-        l.style.paddingLeft = '0px'; l.style.paddingRight = '0px';
+        if (l.classList.contains('hdr') || l.classList.contains('band')) {
+          l.style.paddingLeft = '0px'; l.style.paddingRight = '0px';
+        } else {
+          l.style.paddingLeft = px(LPAD); l.style.paddingRight = px(LPAD);
+        }
       });
       void pg.offsetWidth;
       host.style.setProperty('--qsize', '24px');
@@ -243,121 +183,59 @@
         var w = lineW(l);
         if (w > maxNat) maxNat = w;
       });
-
-      /* حجم الخط: أكبر سطر يملأ عرض الصفحة، بشرط إن ١٥ سطر × ٢٫٣٢ يفضلوا جوّه الصفحة */
-      var fsW = maxNat > 0 ? 24 * (cw - 2) / maxNat : 24;   /* أكبر خط يملأ عرض الصفحة */
-      var fsH = ch / (rows * LH);                            /* وأكبر خط يدخّل سطور الصفحة دي في ارتفاعها */
-      var fs = Math.min(fsW, fsH);                           /* زي تنزيل: الخط بيتحسب لكل صفحة */
-      /* لو الارتفاع هو القيد بناخد الرقم بالظبط، عشان النسبة تطلع ٢٫٣٢ مش ٢٫٣٤ */
-      fs = (fsW <= fsH) ? Math.floor(fsW * 4) / 4 : Math.floor(fsH * 100) / 100;
-      if (fs < 10) fs = 10;   /* v202: الأرضية ١٠px */
-      /* v202: على الخط الصغير إطار اسم السورة بيتشال — كان البسملة بتتداخل معاه */
-      /* v202: على الخط الصغير (٣٢٠) إطار اسم السورة بيتحوّل لنص عادي — كان البسملة بتتداخل معاه */
-      var tiny = fs < 12;
-      pg.classList.toggle('vf-tiny', tiny);
-      var mh = pg.querySelector('.mhead');
-      if (mh) {
-        if (tiny) { mh.style.background = 'none'; mh.style.border = '0'; mh.style.boxShadow = 'none'; mh.style.height = 'auto'; }
-        else { mh.style.background = ''; mh.style.border = ''; mh.style.boxShadow = ''; mh.style.height = ''; }
+      var vfFs = 24;
+      if (maxNat > 0) {
+        vfFs = 24 * (cw - 2) / maxNat;   /* ٢px أمان: أوسع سطر ميتعدّاش عرض الصفحة */
+        var byPitch = pitch * 0.96 / 1.35;             /* ارتفاع السطر جوّه خانته */
+        if (vfFs > byPitch) vfFs = byPitch;
+        vfFs = Math.floor(vfFs * 4) / 4;
+        if (vfFs < 9) vfFs = 9;
+        host.style.setProperty('--qsize', vfFs + 'px');
       }
-      host.style.setProperty('--qsize', fs + 'px');
 
-      var pitch = ch / rows;
-      /* v197: وردة رقم الآية بتتقاس من الصف نفسه — كانت أطول من صفها فبتداخل السطر اللي تحته */
-      var ns = Math.round(pitch * 0.74);
-      lines.forEach(function (l) {
-        [].forEach.call(l.querySelectorAll('.num, .qcfnum'), function (n) {
-          n.style.setProperty('height', ns + 'px', 'important');
-          n.style.setProperty('width', ns + 'px', 'important');
-          n.style.setProperty('font-size', Math.round(pitch * 0.40) + 'px', 'important');
-          n.style.setProperty('vertical-align', (-Math.round(pitch * 0.10)) + 'px', 'important');
+      /* تبرير كل سطر: بنقيس ونعدّل لحد ما السطر يلمس الحدين.
+         ls بيوصل لسالب بحد أقصى -0.4px عشان السطر اللي عرضه الطبيعي
+         أكبر من الصندوق بشويّة يدخل بدل ما يتجاوز. */
+      function vfJustify() {
+        lines.forEach(function (l) {
+          if (l.classList.contains('hdr') || l.classList.contains('band')) {
+            l.style.letterSpacing = '';
+            l.style.wordSpacing = '';
+            return;
+          }
+          var n = (l.textContent || '').length;
+          l.style.letterSpacing = '0px';
+          l.style.wordSpacing = '0px';
+          void l.offsetWidth;
+          if (n < 2) return;
+          var ls = 0, LSMAX = 2.6, LSMIN = -0.4;
+          for (var k = 0; k < 8; k++) {
+            var w = lineW(l), d = (cw - 1) - w;
+            if (Math.abs(d) < 0.4) break;
+            ls = Math.max(LSMIN, Math.min(LSMAX, ls + d / n));
+            l.style.letterSpacing = ls.toFixed(3) + 'px';
+            void l.offsetWidth;
+            if (ls === LSMIN || ls === LSMAX) break;
+          }
         });
-      });                     /* الصفوف متوزّعة على ارتفاع الصفحة؛ ولو ده أقل من ٢٫٣٢×الخط الخط بيصغر فوق */
-      var pageH = H;                             /* مقاس صفحة موحّد ١٫٨٩ × العرض */
-      pg.style.height = px(pageH);
-      pg.style.gridTemplateRows = 'repeat(' + rows + ',' + px(pitch) + ')';
-      pg.style.setProperty('--mpitch', px(pitch));
-      pg.style.alignContent = 'start';
-      H = pageH;
-
-      /* كل سطر بياخد عرض محتوى الصفحة كامل، والتمديد بيملاه من الحد للحد */
-      var padLine = 2;
-      lines.forEach(function (l) {
-        if (l.classList.contains('hdr') || l.classList.contains('band')) return;
-        l.style.paddingLeft = px(padLine); l.style.paddingRight = px(padLine);
-      });
-
-      /* تبرير كل سطر: بنقيس ونعدّل لحد ما السطر يلمس الحدين (٣ محاولات كفاية) */
-      lines.forEach(function (l) {
-        if (l.classList.contains('hdr') || l.classList.contains('band') || l.classList.contains('mcenter')) {
-          l.style.letterSpacing = '';
-          l.style.wordSpacing = '';
-          return;
+      }
+      function vfOver() {
+        for (var i = 0; i < lines.length; i++) {
+          var l = lines[i];
+          if (l.classList.contains('hdr') || l.classList.contains('band')) continue;
+          if (l.scrollWidth > l.clientWidth + 1) return true;
         }
-        var n = (l.textContent || '').length;
-        l.style.letterSpacing = '0px';
-        l.style.wordSpacing = '0px';
-        void l.offsetWidth;
-        if (n < 2) return;
-        /* v202: التمديد لحد الحدين. السطر القصير جدًا (أقل من ٦٠٪ من العرض) بيتوسّط
-           بدل ما يتفجّر — زي آخر سطر في السورة. */
-        if (lineW(l) < cw * 0.60) {
-          l.style.textAlign = 'center'; l.style.textAlignLast = 'center';
-          l.style.letterSpacing = '0px'; l.style.wordSpacing = '0px';
-          return;
-        }
-        l.style.textAlign = 'justify'; l.style.textAlignLast = 'justify';
-        var ls = 0, LSMAX = 14;
-        for (var k = 0; k < 8; k++) {
-          var w = lineW(l), d = (cw - 1) - w;      /* ١px أمان ضد تقريب المتصفح */
-          if (Math.abs(d) < 0.25) break;
-          ls = Math.max(-1.2, ls + d / n);
-          if (ls > LSMAX) { ls = LSMAX; l.style.letterSpacing = ls.toFixed(3) + 'px'; break; }
-          l.style.letterSpacing = ls.toFixed(3) + 'px';
-          void l.offsetWidth;
-        }
-        /* البسملة المتوسّطة: بنزحزحها بنص الفراغ لأن سطور QCF بتترسم من اليمين */
-        if (l.classList.contains('mcenter')) {
-          var free = cw - lineW(l);
-          if (free > 0) { l.style.paddingRight = px(Math.round(free / 2)); l.style.paddingLeft = '0px'; }
-          return;
-        }
-        /* لو التمديد بالحروف وقف عند السقف، نكمّل الفرق بمسافة الكلمات */
-        var w2 = lineW(l), d2 = (cw - 1) - w2;
-        if (d2 > 0.5) {
-          var sp = (l.textContent.match(/\s/g) || []).length || 1;
-          l.style.wordSpacing = Math.min(40, d2 / sp).toFixed(3) + 'px';
-        }
-      });
-
-      /* v192: البسملة — لو جليفها طلع أوسع أو أطول من سطرها (فرق فونت بين الأجهزة،
-         زي آيفون)، بنصغّر حجم خطها لحد ما تدخل السطر. مفيش أي قصّ للنص. */
-      lines.forEach(function (l) {
-        if (!/(^|\s)hdr(\s|$)/.test(l.className) || l.querySelector('.mband2')) return;
-        var run = l.querySelector('.qrun') || l.querySelector('.mbasm');
-        if (!run) return;
-        run.style.transform = '';
-        run.style.display = '';
-        run.style.removeProperty('font-size');
-        void l.offsetWidth;
-        var maxW = cw - 4, maxH = pitch * 1.25;
-        for (var it = 0; it < 3; it++) {
-          var rr = run.getBoundingClientRect();
-          if (!rr.width || !rr.height) break;
-          var k = Math.min(1, maxW / rr.width, maxH / rr.height);
-          if (k > 0.985) break;
-          var fs = parseFloat(getComputedStyle(run).fontSize) || 16;
-          run.style.setProperty('font-size', (Math.floor(fs * k * 0.97 * 100) / 100) + 'px', 'important');
-          void l.offsetWidth;
-        }
-      });
-
-      /* آخر سطر نص في الصفحة: لو مش مالي العرض يتمركز زي المطبوع */
-      var textLines = lines.filter(function (l) { return !/hdr|band/.test(l.className); });
-      var lastL = textLines[textLines.length - 1];
-      if (lastL && !lastL.classList.contains('mcenter')) {
-        var freeL = cw - lineW(lastL);
-        if (freeL > 2) { lastL.style.paddingRight = px(Math.round(freeL / 2)); lastL.style.paddingLeft = '0px'; }
+        return false;
+      }
+      vfJustify();
+      /* لو لسه فيه سطر مش داخل: ننزّل مقاس الخط ربع درجة للصفحة دي بس */
+      var vfGuard = 0;
+      while (vfOver() && vfFs > 9 && vfGuard < 12) {
+        vfFs = Math.max(9, Math.round((vfFs - 0.25) * 4) / 4);
+        host.style.setProperty('--qsize', vfFs + 'px');
+        void pg.offsetWidth;
+        vfJustify();
+        vfGuard++;
       }
 
       /* الإطار + الترويسة */
@@ -374,17 +252,6 @@
       }
       fixPageNo(pg);
       fixSub(pg);
-      if (Math.abs(host.scrollTop - st0) > 1) host.scrollTop = st0;
-      try { bleed(); } catch (e) { }   /* v196: حالة القصّة الناعمة تتحدّث مع كل تخطيط */
-      try { toolsBtn(); } catch (e) { } /* v199: زرار الأدوات يتزرع أول ما الصفحة تترسم */
-      /* v191: ارتفاع الحاوية يقف فوق الشريط السفلي — عشان رقم الصفحة والزخرفة
-         مايتغطوش، والصفحة الأطول من الشاشة تتسكرول جوّاها. */
-      try {
-        var hostTop2 = host.getBoundingClientRect().top;
-        var hh = Math.round(limit - hostTop2 - 30);   /* v194: ٣٠px فراغ تحت الصفحة عشان رقم الصفحة والزخرفة مايتقصوش تحت الشريط */
-        if (hh < 200) hh = 200;
-        host.style.setProperty('--vf-hosth', hh + 'px');   /* b10.css بيفرض height:auto!important فبنمرّر المقاس كمتغير */
-      } catch (e) { }
     } finally {
       pg.removeAttribute('data-vf');
     }
@@ -442,178 +309,18 @@
 
   /* شبكة أمان: الصفحة ممكن تترسم في لحظة تكون فيها الحاوية لسه مش مقاسة،
      فبنعيد الضبط لحد ما تاخد مقاساتها (من غير ما نلمس أي حاجة في app.js). */
-  /* v191: full-bleed — الشاشة كلها للصفحة وقت القراءة، والقصّة تحت بتخفّ نعومة */
-  function bleed() {
-    var o = pageParts();
-    var on = !!(o && o.pg.getClientRects().length);
-    document.body.classList.toggle('vf-bleed', on);
-    var host = $('qtext');
-    if (!host) return;
-    /* v199: التدرّج بس لما يفضل كلام تحت بجد — كان بيعتّم رقم الصفحة على فرق ٥px */
-    if (host.scrollHeight - host.clientHeight - host.scrollTop > 10) host.setAttribute('data-vf-more', '1');
-    else host.removeAttribute('data-vf-more');
-  }
-
   function ensure() {
     var o = pageParts();
-    bleed();
     if (!o) return;
     if (!o.pg.style.getPropertyValue('--vf-pt')) { fit(); return; }
-    /* لو الشرائط السفلية ظهرت بعد ما الصفحة اترسمت، الصفحة بتبقى أطول من المساحة
-       (بتغطي رقم الصفحة) — بنعيد الضبط بمقاس المساحة الحقيقي */
-    var lim = window.innerHeight, hs = o.host.getBoundingClientRect().top;
-    [document.querySelector('.qbar.fixedbar'), document.querySelector('.mini.show')].forEach(function (el) {
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      if (r.height > 4 && r.top > 60 && r.top < lim) lim = r.top;
-    });
-    /* v193: الصفحة بقت أطول من الشاشة عن قصد (full-bleed)، فشرط «الصفحة أطول
-       من المساحة» كان بيتحقق دايمًا وبيعيد التخطيط كل ٤٠٠ms — وده اللي كان
-       بيرجّع السكرول لأعلى ويمنع الوصول لآخر الصفحة. اتشال. */
     fixPageNo(o.pg);
     fixSub(o.pg);
   }
 
-  /* v199: لوحة الأدوات — شيت مستقل من الصفر، والأزرار القديمة بتتنادى مش بتتنقل */
-  function buildSheet() {
-    if (document.getElementById('vfSheet')) return;
-    var src = document.getElementById('fFabs');
-    if (!src) return;
-    var sheet = document.createElement('div');
-    sheet.id = 'vfSheet';
-    var inner = document.createElement('div');
-    inner.className = 'vf-sheet-in';
-    [].forEach.call(src.querySelectorAll('.f-fab'), function (o) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'vf-sbtn';
-      var icon = o.querySelector('svg');
-      var tx = (o.textContent || '').trim().replace(/\s+/g, ' ');
-      tx = tx.replace(/(\S+)\1$/, '$1');          /* «أعمقأعمق» ← «أعمق» */
-      var short = tx.length > 8 ? tx.split(' ').pop() : tx;
-      b.textContent = '';
-      if (icon) b.appendChild(icon.cloneNode(true));
-      var lab = document.createElement('span');
-      lab.textContent = short;
-      b.appendChild(lab);
-      b.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        try { o.click(); } catch (err) { }
-        sheet.classList.remove('on');
-      });
-      inner.appendChild(b);
-    });
-    if (!inner.children.length) return;
-    /* v201: «الصوت» — التكرار ومقارنة القرّاء في شيت، والشريط العلوي يفضل نضيف */
-    var ab = document.createElement('button');
-    ab.type = 'button';
-    ab.className = 'vf-sbtn';
-    ab.textContent = 'الصوت';
-    ab.addEventListener('click', function (e) {
-      e.preventDefault(); e.stopPropagation();
-      buildAudioSheet();
-      sheet.classList.remove('on');
-      var a2 = document.getElementById('vfAudio');
-      if (a2) a2.classList.add('on');
-    });
-    inner.appendChild(ab);
-    /* v202: أيقونتا «مشاركة» و«وضع السيارة» انتقلوا من الشريط العلوي للشيت */
-    [['مشاركة', 'shareAyah'], ['قراءة متحركة', 'vfCarBtn']].forEach(function (pair) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'vf-sbtn';
-      b.setAttribute('data-moved', pair[1]);
-      b.textContent = pair[0];
-      b.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        var o = document.getElementById(pair[1]);
-        try { if (o) o.click(); } catch (err) { }
-        sheet.classList.remove('on');
-      });
-      inner.appendChild(b);
-    });
-    sheet.appendChild(inner);
-    document.body.appendChild(sheet);
-    document.addEventListener('click', function (e) {
-      if (!sheet.classList.contains('on')) return;
-      var t = e.target;
-      if (t && t.closest && (t.closest('#vfSheet') || t.closest('#qbarTools'))) return;
-      sheet.classList.remove('on');
-    }, true);
-  }
-
-  /* v201: شيت الصوت — التكرار (مرة/٣/٥/آية/السورة) + مقارنة القرّاء */
-  function buildAudioSheet() {
-    if (document.getElementById('vfAudio')) return;
-    var row = document.getElementById('repRow');
-    if (!row) return;
-    var sh = document.createElement('div');
-    sh.id = 'vfAudio';
-    sh.className = 'vf-sheet2';
-    var inner = document.createElement('div');
-    inner.className = 'vf-sheet-in';
-    [].forEach.call(row.querySelectorAll('button'), function (o) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'vf-sbtn';
-      var tx = (o.textContent || '').trim();
-      b.textContent = (o.id === 'abFromBar') ? 'مقارنة القرّاء' : tx;
-      b.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        try { o.click(); } catch (err) { }
-        sh.classList.remove('on');
-      });
-      inner.appendChild(b);
-    });
-    if (!inner.children.length) return;
-    sh.appendChild(inner);
-    document.body.appendChild(sh);
-    document.addEventListener('click', function (e) {
-      if (!sh.classList.contains('on')) return;
-      var t = e.target;
-      if (t && t.closest && t.closest('#vfAudio')) return;
-      sh.classList.remove('on');
-    }, true);
-  }
-
-  function toolsBtn() {
-    buildSheet();
-    var bar = document.querySelector('#view-quran.reading .qbar.fixedbar');
-    if (!bar || document.getElementById('qbarTools')) return;
-    var b = document.createElement('button');
-    b.id = 'qbarTools';
-    b.type = 'button';
-    b.textContent = 'أدوات';
-    b.addEventListener('click', function (e) {
-      e.preventDefault();
-      /* لو الأدوات زادت بعد أول بناء (ملفات تانية بتضيف صفوف)، بنعيد البناء */
-      var src = document.getElementById('fFabs');
-      var sh = document.getElementById('vfSheet');
-      var want = src ? src.querySelectorAll('.f-fab').length : 0;
-      var have = sh ? sh.querySelectorAll('.vf-sbtn').length : 0;
-      if (want > have) { if (sh) sh.remove(); buildSheet(); sh = document.getElementById('vfSheet'); }
-      if (sh) sh.classList.toggle('on');
-    });
-    bar.insertBefore(b, bar.firstChild);
-  }
-
   function boot() {
-    toolsBtn();
-    setTimeout(toolsBtn, 1200);
-    var h0 = $('qtext');
-    /* v195: لو عرض الحاوية اتغيّر بعد الرسم (شريط تمرير، تدوير، شريط أدوات)، نعيد التخطيط */
-    if (h0 && window.ResizeObserver) {
-      var ro = new ResizeObserver(function () {
-        clearTimeout(ro._t);
-        ro._t = setTimeout(function () { fit(); }, 120);
-      });
-      try { ro.observe(h0); } catch (e) { }
-    }
-    if (h0) h0.addEventListener('scroll', function () { bleed(); }, { passive: true });
     wrap('sizePage');
     wrap('fitPage');
     fit();
-    bleed();
     watchSub();
     ensure();
     setInterval(ensure, 400);
@@ -647,7 +354,7 @@
     setInterval(sync, 1500);
   }
 
-  window.addEventListener('resize', function () { setTimeout(function () { lockView(); fit(); }, 120); });
+  window.addEventListener('resize', function () { setTimeout(fit, 120); });
   if (document.fonts && document.fonts.addEventListener) {
     document.fonts.addEventListener('loadingdone', function () {
       [80, 260, 700].forEach(function (t) { setTimeout(function () { fit(); }, t); });
@@ -904,7 +611,7 @@
   function setPref(k, v) { var p = prefs(); p[k] = v; try { localStorage.setItem(VFK, JSON.stringify(p)); } catch (e) { } }
 
   var TINTS = [
-    { id: 'ramadan', name: 'رمضان', base: 'navy', dark: 1, sw: 'linear-gradient(135deg,#221741 55%,#2E9A90 55%)' },
+    { id: 'ramadan', name: 'رمضان', base: 'navy', dark: 1, sw: 'linear-gradient(135deg,#221741 55%,#e9c96b 55%)' },
     { id: 'night', name: 'ليل', base: 'navy', dark: 1, sw: 'linear-gradient(135deg,#04060b 55%,#9fb4c7 55%)' },
     { id: 'day', name: 'نهاري', base: 'teal', dark: 0, sw: 'linear-gradient(135deg,#fbf7ee 55%,#0e797f 55%)' }
   ];
@@ -983,7 +690,7 @@
   }
 
   var ARD = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  function ar(n) { return String(n); }   /* v133: أرقام الواجهة لاتينية */
+  function ar(n) { return String(n).replace(/\d/g, function (x) { return ARD[+x]; }); }
 
   var statsRange = 7;
 
@@ -1008,8 +715,20 @@
     });
     chart.innerHTML = html;
 
-    /* الشارات اتنقلت لشاشة «الشارات» (badges.js) — نظام واحد بس في التطبيق.
-       هنا فضل رسم القراءة على مدار الأيام لوحده. */
+    var tot = totals(d), st = streak(d);
+    var badges = [
+      { t: 'أول صفحة', ok: tot.pages >= 1 },
+      { t: '٧ أيام متتابعة', ok: st >= 7 },
+      { t: '٣٠ يوم متتابع', ok: st >= 30 },
+      { t: '١٠٠ صفحة', ok: tot.pages >= 100 },
+      { t: '٣٠٠ صفحة', ok: tot.pages >= 300 },
+      { t: 'ختمة كاملة', ok: tot.pages >= 604 },
+      { t: '١٠٠٠ آية', ok: tot.ayahs >= 1000 }
+    ];
+    var bd = $('vfBadges');
+    if (bd) bd.innerHTML = badges.map(function (b) {
+      return '<span class="vf-badge' + (b.ok ? ' on' : '') + '">' + (b.ok ? '✓ ' : '') + b.t + '</span>';
+    }).join('');
   }
 
   function buildDesign() {
@@ -1041,10 +760,10 @@
       fbox.className = 'card';
       fbox.innerHTML = '<div class="shead"><div class="stitle">خط المصحف</div><div class="smeta" id="vfFontName">عثماني</div></div>' +
         '<div class="vf-row" id="vfFontRow"></div>' +
-        '<div class="vf-note">«عثماني» هو خط صفحة المصحف المطبوعة (الحروف مرسومة صفحة صفحة). «أميري» بيغيّر خط الترويسة والتفسير والأذكار والنصوص — صفحة المصحف نفسها بتبقى بالخط العثماني لأن حروفها مرسومة مش مكتوبة.</div>';
+        '<div class="vf-note">«عثماني» هو خط صفحة المصحف المطبوعة (الحروف مرسومة صفحة صفحة). «أميري» و«نيروز» بيغيّروا خط الترويسة والتفسير والأذكار والنصوص — صفحة المصحف نفسها بتبقى بالخط العثماني لأن حروفها مرسومة مش مكتوبة.</div>';
       box.parentNode.insertBefore(fbox, box.nextSibling);
       var frow = fbox.querySelector('#vfFontRow');
-      [['uthmani', 'عثماني'], ['amiri', 'أميري']].forEach(function (f) {
+      [['uthmani', 'عثماني'], ['amiri', 'أميري'], ['nirooz', 'نيروز']].forEach(function (f) {
         var b = document.createElement('button');
         b.type = 'button'; b.setAttribute('data-f', f[0]); b.textContent = f[1];
         b.addEventListener('click', function () {
@@ -1122,7 +841,7 @@
       st.id = 'vfStats';
       st.innerHTML = '<div class="hd"><b>القراءة على مدار الأيام</b>' +
         '<div class="seg"><button type="button" data-r="7" class="on">أسبوع</button><button type="button" data-r="30">شهر</button></div></div>' +
-        '<div class="vf-chart" id="vfChart"></div>';
+        '<div class="vf-chart" id="vfChart"></div><div class="vf-badges" id="vfBadges"></div>';
       foot.parentNode.appendChild(st);
       st.querySelector('.seg').addEventListener('click', function (e) {
         var b = e.target.closest('[data-r]');
@@ -1158,8 +877,7 @@
   function restoreDesign() {
     var p = prefs();
     if (p.tint) applyTint(p.tint);
-    if (p.font && (p.font === 'amiri')) applyFont(p.font);
-    else if (p.font && p.font !== 'uthmani') { try { setPref('font', 'uthmani'); } catch (e) {} }
+    if (p.font && p.font !== 'uthmani') applyFont(p.font);
     if (p.bg === 'on') applyBg(true);
   }
 
