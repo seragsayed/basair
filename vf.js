@@ -417,7 +417,12 @@
     var m = /(\d+)/.exec(sub.textContent || '');
     if (!m) return;
     var c = ayahCount(pg);
-    var want = 'صفحة ' + m[1] + (c ? ' · ' + c + ' آية' : '');
+    var tail = '';
+    if (c === 1) tail = ' · آية واحدة';
+    else if (c === 2) tail = ' · آيتان';
+    else if (c >= 3 && c <= 10) tail = ' · ' + c + ' آيات';
+    else if (c > 10) tail = ' · ' + c + ' آية';
+    var want = 'صفحة ' + m[1] + tail;
     if (sub.textContent !== want) sub.textContent = want;
   }
 
@@ -1062,6 +1067,52 @@
         b.addEventListener('click', function () { applyBg(x[0] === 'on'); });
         brow.appendChild(b);
       });
+
+      /* ---- إعدادات المصحف النصي: الحجم · التجويد · علامات الوقف ---- */
+      var tbox = document.createElement('div');
+      tbox.className = 'card';
+      tbox.id = 'vfTpCard';
+      tbox.innerHTML = '<div class="shead"><div class="stitle">المصحف النصي</div><div class="smeta" id="vfTpSizeLbl">١٠٠٪</div></div>' +
+        '<div class="vf-row" id="vfTpSizeRow"></div>' +
+        '<div class="vf-row" id="vfTajRow"></div>' +
+        '<div class="vf-row" id="vfWaqfRow"></div>' +
+        '<div class="vf-note">دي إعدادات وضع «نصي» في صفحة المصحف. الحجم بيزيد/يقل عن مقاس الصفحة، ولو النص كبر أكتر من الصفحة بتتمرّر بدل ما تتقص. ' +
+        'التلوين <b>تقريبي</b> على ٤ قواعد: <b class="tj tj-md">مدّ</b> · <b class="tj tj-gn">غنّة</b> · <b class="tj tj-ql">قلقلة</b> · <b class="tj tj-wq">وقف</b> — مش بدقة مصحف تجويد مطبوع، وبيتلوّن موضع واحد في الكلمة كحد أقصى.</div>';
+      bbox.parentNode.insertBefore(tbox, bbox.nextSibling);
+
+      var srow = tbox.querySelector('#vfTpSizeRow');
+      [['−', -0.1, 'أصغر'], ['+', 0.1, 'أكبر'], ['', 0, 'مقاس الصفحة']].forEach(function (x) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-s', String(x[1]));
+        b.textContent = x[1] === 0 ? x[2] : (x[2] + ' ' + x[0]);
+        b.addEventListener('click', function () {
+          if (x[1] === 0) setPref('tpsize', 1);
+          else {
+            var v = tpScale() + x[1];
+            v = Math.min(1.5, Math.max(0.75, Math.round(v * 100) / 100));
+            setPref('tpsize', v);
+          }
+          paintTpRows(); tpRender();
+        });
+        srow.appendChild(b);
+      });
+
+      var jrow = tbox.querySelector('#vfTajRow');
+      [['off', 'تجويد مقفول'], ['on', 'تجويد مفعّل']].forEach(function (x) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('data-j', x[0]); b.textContent = x[1];
+        b.addEventListener('click', function () { setPref('tajweed', x[0]); paintTpRows(); tpRender(); });
+        jrow.appendChild(b);
+      });
+
+      var wrow = tbox.querySelector('#vfWaqfRow');
+      [['on', 'علامات الوقف ظاهرة'], ['off', 'مخفية']].forEach(function (x) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('data-w', x[0]); b.textContent = x[1];
+        b.addEventListener('click', function () { setPref('waqf', x[0]); paintTpRows(); tpRender(); });
+        wrow.appendChild(b);
+      });
     }
 
     var foot = $('statFoot');
@@ -1083,7 +1134,25 @@
       paintStats();
     }
 
-    paintTintRow(); paintFontRow(); paintBgRow();
+    paintTintRow(); paintFontRow(); paintBgRow(); paintTpRows();
+  }
+
+  function paintTpRows() {
+    var p = prefs();
+    var lbl = $('vfTpSizeLbl');
+    if (lbl) lbl.textContent = ar(Math.round(tpScale() * 100)) + '٪';
+    var srow = $('vfTpSizeRow');
+    if (srow) [].slice.call(srow.querySelectorAll('button')).forEach(function (b) {
+      b.classList.toggle('on', Number(b.getAttribute('data-s')) === 0 && tpScale() === 1);
+    });
+    var jrow = $('vfTajRow');
+    if (jrow) [].slice.call(jrow.querySelectorAll('button')).forEach(function (b) {
+      b.classList.toggle('on', (b.getAttribute('data-j') === 'on') === (p.tajweed === 'on'));
+    });
+    var wrow = $('vfWaqfRow');
+    if (wrow) [].slice.call(wrow.querySelectorAll('button')).forEach(function (b) {
+      b.classList.toggle('on', (b.getAttribute('data-w') === 'on') === (p.waqf !== 'off'));
+    });
   }
 
   function restoreDesign() {
@@ -1615,11 +1684,72 @@
     if (i0 == null || i1 == null || i1 < i0) return [];
     return flat.slice(i0, i1 + 1);
   }
+  /* --- علامات الوقف والتجويد ---
+     التجويد هنا قائم على قواعد محلية من نص المصحف نفسه (مش بيانات تجويد لكل حرف):
+     مدّ (آ / ـٓ / الألف الخنجرية ۥ ۦ)، غنّة (نّ / مّ)، قلقلة (قطبجد + سكون)،
+     وعلامات الوقف (ۖ ۗ ۘ ۙ ۚ ۛ ۜ). */
+  var TP_WAQF = '\u06D6\u06D7\u06D8\u06D9\u06DA\u06DB\u06DC';
+  var TP_COMB = '\u064B\u064C\u064D\u064E\u064F\u0650\u0651\u0652\u0653\u0654\u0655\u0656\u0657\u0658\u0659\u065A\u065B\u0670\u06E5\u06E6\u06E7\u06E2\u06E0\u06EA\u06EB\u06EC\u06ED';
+  function tpTokens(txt) {
+    var toks = [], cur = '';
+    for (var i = 0; i < txt.length; i++) {
+      var ch = txt.charAt(i);
+      if (cur && TP_COMB.indexOf(ch) > -1) { cur += ch; continue; }
+      if (cur) toks.push(cur);
+      cur = ch;
+    }
+    if (cur) toks.push(cur);
+    return toks;
+  }
+  function tpClass(tok, prev) {
+    var base = tok.charAt(0), marks = tok.slice(1);
+    if (TP_WAQF.indexOf(base) > -1) return 'wq';
+    /* مدّ: ألف بمدّة، أو حرف مدّ ساكن (ا / و / ي) بعد حركة من جنسه */
+    if (base === '\u0622' || marks.indexOf('\u0653') > -1) return 'md';
+    if (!marks && prev) {
+      var pm = prev.slice(1), last = pm.charAt(pm.length - 1);
+      if ((base === '\u0627' && last === '\u064E') ||
+          (base === '\u0648' && last === '\u064F') ||
+          (base === '\u064A' && last === '\u0650')) return 'md';
+    }
+    if ((base === '\u0646' || base === '\u0645') && marks.indexOf('\u0651') > -1) return 'gn';
+    if ('\u0642\u0637\u0628\u062C\u062F'.indexOf(base) > -1 && marks.indexOf('\u0652') > -1) return 'ql';
+    return '';
+  }
+  function tpFmt(txt) {
+    var p = prefs(), taj = p.tajweed === 'on', showW = p.waqf !== 'off';
+    if (!taj && showW) return txt;
+    /* اللون على الحرف وحركاته كوحدة واحدة، وموضع واحد ملوّن في الكلمة كحد أقصى —
+       عشان الكلمة ما تتقسّمش بصريًا. */
+    var words = txt.split(' '), out = [];
+    for (var w = 0; w < words.length; w++) {
+      var toks = tpTokens(words[w]), html = '', hit = -1, i;
+      if (!showW) {
+        var keep = [];
+        for (i = 0; i < toks.length; i++) if (TP_WAQF.indexOf(toks[i].charAt(0)) === -1) keep.push(toks[i]);
+        toks = keep;
+      }
+      if (taj) for (i = 0; i < toks.length; i++) {
+        if (tpClass(toks[i], toks[i - 1])) { hit = i; break; }
+      }
+      for (i = 0; i < toks.length; i++) {
+        if (i === hit) html += '<span class="tj tj-' + tpClass(toks[i], toks[i - 1]) + '">' + toks[i] + '</span>';
+        else html += toks[i];
+      }
+      out.push(html);
+    }
+    return out.join(' ');
+  }
+
+  function tpScale() {
+    var v = Number(prefs().tpsize);
+    return (v >= 0.7 && v <= 1.6) ? v : 1;
+  }
   function tpFit(box) {
     var avail = box.clientHeight;
     if (avail < 80) return;
     /* الصندوق مثبت بـ top/bottom، فـ scrollHeight بيقفل عند clientHeight لما المحتوى يبقى جوه.
-       بنبدأ من كبير وبننزل نص درجة لحد ما يدخل. */
+       بنبدأ من كبير وبننزل نص درجة لحد ما يدخل — ده «مقاس الصفحة». */
     var fs = 23;
     box.style.fontSize = fs + 'px';
     for (var k = 0; k < 26 && fs > 10.5; k++) {
@@ -1627,18 +1757,17 @@
       fs -= 0.5;
       box.style.fontSize = fs + 'px';
     }
-    box.style.fontSize = fs + 'px';
+    box.__vfbase = fs;
+    /* مقاس المستخدم فوق مقاس الصفحة — لو كبر أكتر من الصفحة بنسمح بالتمرير بدل القص */
+    var f = Math.round(fs * tpScale() * 4) / 4;
+    box.style.fontSize = f + 'px';
+    box.classList.toggle('scroll', box.scrollHeight > avail + 1);
     /* لو ارتفع الصندوق بعد كده (شريط علوي أطول مثلًا) نعيد الضبط */
-    if (window.ResizeObserver) {
-      if (box.__vfro) box.__vfro.disconnect();
+    if (window.ResizeObserver && !box.__vfro) {
       var ro = new ResizeObserver(function () {
-        if (!TP.on || !box.isConnected) return;
-        var a = box.clientHeight;
-        if (a < 80) return;
-        if (box.scrollHeight > a + 1) {
-          var f = parseFloat(box.style.fontSize) || 17;
-          while (box.scrollHeight > a + 1 && f > 10.5) { f -= 0.5; box.style.fontSize = f + 'px'; }
-        }
+        if (!TP.on || !box.isConnected || box.__vfrq) return;
+        box.__vfrq = 1;
+        setTimeout(function () { box.__vfrq = 0; tpFit(box); }, 60);
       });
       box.__vfro = ro;
       ro.observe(box);
@@ -1666,7 +1795,7 @@
           html += '<div class="vf-tp-sura">سُورَةُ ' + tpName(it.s) + '</div>';
           if (it.s !== 1 && it.s !== 9) html += '<div class="vf-tp-bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
         }
-        html += '<span class="vf-tp-aya">' + it.t + ' <span class="vf-tp-num">﴿' + tpAr(it.a) + '﴾</span></span> ';
+        html += '<span class="vf-tp-aya">' + tpFmt(it.t) + ' <span class="vf-tp-num">﴿' + tpAr(it.a) + '﴾</span></span> ';
       }
       box.innerHTML = html;
       tpFit(box, pg);

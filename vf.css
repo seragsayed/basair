@@ -390,3 +390,18 @@ html[data-dark] #qtext .mpage.mlines.qcf{box-shadow:inset 0 0 0 1px rgba(194,173
   text-align:center!important;text-align-last:center!important;
   padding-left:0!important;padding-right:0!important;
 }
+
+/* ===== ألوان التجويد في الوضع النصي + تمرير لو النص أكبر من الصفحة ===== */
+.vf-tp .tj-md{color:#b0342b}
+.vf-tp .tj-gn{color:#1e7a45}
+.vf-tp .tj-ql{color:#1d64a8}
+.vf-tp .tj-wq{color:#a9761a}
+html[data-dark] .vf-tp .tj-md{color:#f08a80}
+html[data-dark] .vf-tp .tj-gn{color:#7fd6a2}
+html[data-dark] .vf-tp .tj-ql{color:#8fc2f0}
+html[data-dark] .vf-tp .tj-wq{color:#e0c07a}
+.vf-tp.scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-left:2px}
+.vf-tp.scroll{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 96%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(180deg,#000 0,#000 96%,rgba(0,0,0,.55) 100%)}
+.vf-tp.scroll::-webkit-scrollbar{width:3px}
+.vf-tp.scroll::-webkit-scrollbar-thumb{background:rgba(194,173,120,.55);border-radius:3px}
+.vf-note .tj{font-weight:700}
