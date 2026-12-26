@@ -468,6 +468,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
     <div class="seg">
       <button class="on" data-period="morning">أذكار الصباح</button>
       <button data-period="evening">أذكار المساء</button>
+      <button data-period="sleep">أذكار النوم</button>
     </div>
     <div class="card">
       <div class="shead"><div class="stitle">خلصت <span id="adhkarProgress">0 من 0</span></div><button class="chip" id="adhkarReset">تصفير</button></div>
@@ -475,6 +476,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
         <div id="adhkarBar" style="height:100%;width:0;background:var(--gold);transition:width .3s"></div>
       </div>
     </div>
+    <div id="adhkarSrc" class="adhksrc" style="display:none"></div>
     <div id="adhkarList"></div>
   </div>
 
@@ -648,7 +650,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 <audio id="qAudio" preload="none" playsinline></audio>
 <script src="./stories.js?v=3"></script>
 <script src="./tech-extra.js?v=1"></script>
-<script src="./app.js?v=225"></script>
+<script src="./app.js?v=226"></script>
 <script src="./features.js?v=6"></script>
 <script src="./vf.js?v=17"></script>
 <script src="./social-extra.js?v=2"></script>
@@ -669,6 +671,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 <script src="./playlists.js?v=1"></script>
 <script src="./player-extra.js?v=1"></script>
 <script src="./aqsa-theme.js?v=1"></script>
+<script defer src="./adhkar-sleep-data.js?v=1"></script>
 <script defer src="./worship-extra.js?v=1"></script>
 <script defer src="./deep-extra.js?v=2"></script>
 <script src="./p28-qibla-ar.js?v=1"></script>

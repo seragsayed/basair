@@ -1686,12 +1686,18 @@ var ADHKAR = {
     {id:"e10", n:10, t:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ."}
   ]
 };
+/* v226: أذكار النوم من «حصن المسلم» — نص منقول حرفيًا في ملف بيانات منفصل */
+if(window.ADHKAR_SLEEP && window.ADHKAR_SLEEP.items){
+  ADHKAR.sleep = window.ADHKAR_SLEEP.items.map(function(x){ return {id: x.id, n: x.n, t: x.t}; });
+}
 var adhPeriod = "morning";
 
 function adhkarToday(){
   var today = todayKey();
   if(S.adhkar.date !== today){ S.adhkar = {date:today, morning:{}, evening:{}}; save(); }
   if(!S.adhkar.morning) S.adhkar.morning = {};
+  if(!S.adhkar.evening) S.adhkar.evening = {};
+  if(!S.adhkar.sleep) S.adhkar.sleep = {};
   if(!S.adhkar.evening) S.adhkar.evening = {};
   return S.adhkar;
 }
@@ -1736,11 +1742,22 @@ function adhMore(){
   if(adhAt < adhCache.length) setTimeout(adhMore, 0);
 }
 function renderAdhkar(){
+  /* v226: التسجيل كسول — ملف أذكار النوم ممكن يوصل بعد app.js */
+  if(!ADHKAR.sleep && window.ADHKAR_SLEEP && window.ADHKAR_SLEEP.items){
+    ADHKAR.sleep = window.ADHKAR_SLEEP.items.map(function(x){ return {id: x.id, n: x.n, t: x.t}; });
+  }
   var st = adhkarToday();
   var list = ADHKAR[adhPeriod];
   var host = $("adhkarList");
   if(!host) return;
   adhCache = list; adhCounts = st[adhPeriod] || {}; adhAt = 0;
+  var srcEl = $("adhkarSrc");
+  if(srcEl){
+    if(adhPeriod === "sleep" && window.ADHKAR_SLEEP){
+      srcEl.textContent = "المصدر: " + window.ADHKAR_SLEEP.source;
+      srcEl.style.display = "block";
+    } else { srcEl.style.display = "none"; srcEl.textContent = ""; }
+  }
   host.innerHTML = "";
   adhProgress();
   adhMore();
@@ -1756,7 +1773,7 @@ $$(".seg button").forEach(function(b){
 });
 $("adhkarReset").addEventListener("click", function(){
   adhkarToday()[adhPeriod] = {};
-  save(); adhReady = true; renderAdhkar(); toast("تم تصفير عدّاد "+ (adhPeriod==="morning"?"الصباح":"المساء"));
+  save(); adhReady = true; renderAdhkar(); toast("تم تصفير عدّاد "+ (adhPeriod==="morning"?"الصباح":adhPeriod==="evening"?"المساء":"النوم"));
 });
 
 /* ---------------- qibla ---------------- */
@@ -2074,7 +2091,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "225";
+var APPVER = "226";
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
 /* قرار المستخدم (v174): كل رقم في واجهة التطبيق عربي-هندي — التاريخ، الشارات،
