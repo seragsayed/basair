@@ -1402,7 +1402,8 @@ function wirdAdd(delta){
         box.classList.add("wird-nudge");
         setTimeout(function(){ box.classList.remove("wird-nudge"); }, 2800);
       }
-      toast("وردك النهاردة: " + toAr(n) + " من " + toAr(target));
+      /* v236: التنبيه بيمشي على الكارت نفسه (wird-nudge) — مفيش توست فوق المحتوى */
+      if(currentView() !== "home") toast("وردك النهاردة: " + toAr(n) + " من " + toAr(target));
     }catch(e){}
   }
   setTimeout(run, 2400);
@@ -2191,7 +2192,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "235";
+var APPVER = "236";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */

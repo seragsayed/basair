@@ -426,3 +426,7 @@ html[data-dark] #toTop svg,html[data-theme="navy"] #toTop svg{stroke:#12222E!imp
   color:#F6F1E7;backdrop-filter:blur(6px);cursor:pointer}
 .vhback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .vhback:active{transform:scale(.96)}
+
+/* v236: كارت ورد اليوم بينوّر بدل التوست — مساحة آمنة تحت المحتوى */
+.view#view-home{padding-bottom:8px}
+#wirdStreakBox.wird-nudge{box-shadow:0 0 0 2px #FCB215, 0 10px 26px -16px rgba(26,58,92,.5)!important}
