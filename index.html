@@ -65,6 +65,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 <link rel="stylesheet" href="./playlists.css?v=1">
 <link rel="stylesheet" href="./path11.css?v=3">
 <link rel="stylesheet" href="./mfx.css?v=1">
+  <link rel="stylesheet" href="./tilawa.css?v=1">
 <link rel="stylesheet" href="./v177.css?v=14">
 <link rel="stylesheet" href="./lock.css?v=1">
 </head>
@@ -219,6 +220,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
       <button id="moreDates">تواريخ المحتوى<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
       <button id="moreFatwas">فتاوى<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
       <button id="moreHadith">أحاديث مختارة<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
+      <button id="moreTilawa">تلاوة بكلمة مظللة<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
       <button id="moreBusyListen">اسمع وأنت مشغول<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
       <button id="moreDateConv">تحويل التاريخ<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
       <button data-view="settings">الإعدادات<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span></button>
@@ -482,6 +484,29 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
     <div id="adhkarList"></div>
   </div>
 
+  <!-- ============ TILAWA (كلمة مظللة) ============ -->
+  <div class="view" id="view-tilawa">
+    <div class="v2-phead">
+      <button class="v2-back" data-view="more" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <b>تلاوة بكلمة مظللة</b>
+      <span class="v2-cnt" id="tlChip">الفاتحة</span>
+    </div>
+    <div class="tlbar">
+      <div class="tllbl">القارئ</div>
+      <div class="tlrow" id="tlRecs"></div>
+      <div class="tllbl">السورة</div>
+      <div class="tlrow" id="tlSurahs"></div>
+    </div>
+    <div class="card tlplay">
+      <button id="tlPlay" type="button">تشغيل</button>
+      <div class="tlprog" id="tlProg"><div id="tlBar"></div></div>
+      <span id="tlTime">٠:٠٠ / —</span>
+    </div>
+    <div id="tlStatus"></div>
+    <div id="tlText" class="tltext"></div>
+    <div class="tlfoot" id="tlSrc"></div>
+  </div>
+
   <!-- ============ QIBLA ============ -->
   <div class="view" id="view-qibla">
     <div class="viewhead">
@@ -652,7 +677,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 <audio id="qAudio" preload="none" playsinline></audio>
 <script src="./stories.js?v=3"></script>
 <script src="./tech-extra.js?v=1"></script>
-<script src="./app.js?v=229"></script>
+<script src="./app.js?v=230"></script>
 <script src="./features.js?v=6"></script>
 <script src="./vf.js?v=17"></script>
 <script src="./social-extra.js?v=2"></script>
@@ -676,6 +701,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 <script defer src="./adhkar-hisn-data.js?v=1"></script>
 <script defer src="./fatwas-data.js?v=1"></script>
 <script defer src="./hadith-data.js?v=1"></script>
+<script defer src="./tilawa.js?v=1"></script>
 <script defer src="./worship-extra.js?v=1"></script>
 <script defer src="./deep-extra.js?v=2"></script>
 <script src="./p28-qibla-ar.js?v=1"></script>

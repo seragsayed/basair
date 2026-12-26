@@ -348,6 +348,7 @@ function currentView(){
   return v ? v.id.replace("view-","") : "home";
 }
 function showView(name, navKey){
+  if(name !== "tilawa" && window.TILAWA && window.TILAWA.pause) { try{ window.TILAWA.pause(); }catch(e){} }
   $$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+name); });
   document.body.classList.toggle("paper", name === "adhkar");
   var key = navKey || name;
@@ -363,6 +364,9 @@ function showView(name, navKey){
   if(name === "search") setTimeout(function(){ try{ loadAyahIndex(function(){}); }catch(e){} }, 250);
   if(name === "adhkar") ensureAdhkar();
   if(name === "favorites"){ try{ renderFavorites(); }catch(e){} }
+  if(name === "tilawa" && window.TILAWA) window.TILAWA.init();
+  var _tlb = $("moreTilawa");
+  if(_tlb && !_tlb.__w){ _tlb.__w = 1; _tlb.addEventListener("click", function(){ showView("tilawa"); }); }
   QRLazy.refresh();
 }
 $$(".nav button").forEach(function(b){
@@ -1000,7 +1004,9 @@ function wirdAdd(delta){
         list.appendChild(c);
       });
       body.appendChild(list);
-      body.appendChild(el("div","dcsrc","المصدر: الموقع الرسمي لسماحة الشيخ عبد العزيز بن باز رحمه الله — binbaz.org.sa"));
+      var fsrc = el("div","dcsrc","المصدر: الموقع الرسمي لسماحة الشيخ عبد العزيز بن باز رحمه الله — ");
+      var flink = el("a","","binbaz.org.sa"); flink.href = "https://binbaz.org.sa"; flink.target = "_blank"; flink.rel = "noopener";
+      fsrc.appendChild(flink); body.appendChild(fsrc);
     });
   });
 
@@ -1028,7 +1034,9 @@ function wirdAdd(delta){
         list.appendChild(det);
       });
       body.appendChild(list);
-      body.appendChild(el("div","dcsrc","المصدر: صحيح البخاري — الأرقام مطابقة لترقيم sunnah.com"));
+      var hsrc = el("div","dcsrc","المصدر: صحيح البخاري — الأرقام مطابقة لترقيم ");
+      var hlink = el("a","","sunnah.com"); hlink.href = "https://sunnah.com/bukhari"; hlink.target = "_blank"; hlink.rel = "noopener";
+      hsrc.appendChild(hlink); body.appendChild(hsrc);
     });
   });
 })();
@@ -1783,7 +1791,7 @@ function adhCard(item, counts){
   card.className = "dhikr" + (c >= item.n ? " done":"");
   card.setAttribute("data-dh", item.id);
   card.innerHTML = '<p>'+item.t+'</p>' + (item.k ? '<div class="dtakh">' + item.k + '</div>' : '') + '<div class="dfoot"><div class="cnt">'+
-    (c >= item.n ? "تم ✓" : c+" من "+item.n)+'</div><button class="tap">'+
+    (c >= item.n ? "تم ✓" : "التكرار: "+c+" من "+item.n)+'</div><button class="tap">'+
     (c >= item.n ? "تم" : "اذكر")+'</button></div>';
   card.querySelector(".tap").addEventListener("click", function(){
     var st2 = adhkarToday();
@@ -1791,7 +1799,7 @@ function adhCard(item, counts){
     if(cc > item.n) cc = item.n;
     st2[adhPeriod][item.id] = cc; save();
     card.classList.toggle("done", cc >= item.n);
-    card.querySelector(".cnt").textContent = cc >= item.n ? "تم ✓" : cc+" من "+item.n;
+    card.querySelector(".cnt").textContent = cc >= item.n ? "تم ✓" : "التكرار: "+cc+" من "+item.n;
     card.querySelector(".tap").textContent = cc >= item.n ? "تم" : "اذكر";
     adhProgress();
     if(cc >= item.n) toast("تم ✓");
@@ -2162,7 +2170,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "229";
+var APPVER = "230";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */

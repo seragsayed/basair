@@ -1,5 +1,5 @@
 /* إذاعة القرآن الكريم — service worker v3 */
-const CACHE = "quran-radio-v229";
+const CACHE = "quran-radio-v230";
 const AUDIO = "quran-radio-audio-v1";
 const SHELL = [
   "./",
@@ -64,6 +64,8 @@ const SHELL = [
   "./adhkar-hisn-data.js",
   "./fatwas-data.js",
   "./hadith-data.js",
+  "./tilawa.js",
+  "./tilawa.css",
   "./deep-extra.css",
   "./deep-extra.js",
   "./p27.css",

@@ -284,3 +284,13 @@ details.fwcard summary{cursor:pointer;list-style:none}
 details.fwcard summary::-webkit-details-marker{display:none}
 .fwitem{border-top:1px solid rgba(20,112,106,.14);margin-top:8px;padding-top:8px}
 .dcsrc{font-size:12.5px;opacity:.7;padding:10px 2px 2px;text-align:center;border-top:1px solid rgba(20,112,106,.14);margin-top:12px}
+
+/* v230: مفيش نص ديني بيتقطع، والشريط السفلي مش بيغطي الكروت */
+.dcov{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px}
+.dccard{margin:0 auto;max-height:none}
+.dcbody{overflow:visible;max-height:none}
+.fwlist{max-height:none;overflow:visible}
+.fwcard{max-height:none;overflow:visible}
+#view-adhkar{padding-bottom:132px}
+.fwcat,.dcsrc,.cnt{font-family:"SF Arabic","Geeza Pro",'Cairo',sans-serif;font-variant-numeric:normal}
+.dcsrc a{color:inherit}
