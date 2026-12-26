@@ -266,3 +266,21 @@ html body #qtext .mpageno::after{
 
 /* v226: سطر مصدر الأذكار */
 .adhksrc{font-size:12.5px;opacity:.72;padding:8px 12px 2px;text-align:center}
+
+/* v227: تخريج الذكر تحت النص */
+.dtakh{font-size:12px;opacity:.62;margin-top:6px;line-height:1.6}
+.fwlist{display:grid;gap:10px;max-height:62vh;overflow:auto;padding:4px 2px}
+.fwcard{border:1px solid rgba(20,112,106,.18);border-radius:12px;padding:10px 12px;background:rgba(20,112,106,.05)}
+.fwcat{font-size:12px;opacity:.6}
+.fwt{font-size:15px;font-weight:700;margin:2px 0 6px}
+.fwq,.fwa{font-size:14px;line-height:1.75}
+.fwq{opacity:.85}
+.fwa{margin-top:6px}
+.fwlink{display:inline-block;margin-top:8px;font-size:13px;color:#14706a;word-break:break-all}
+html[data-dark] .fwcard,html[data-theme="navy"] .fwcard{background:rgba(143,216,207,.07);border-color:rgba(143,216,207,.2)}
+
+/* v227: فتاوى وأحاديث */
+details.fwcard summary{cursor:pointer;list-style:none}
+details.fwcard summary::-webkit-details-marker{display:none}
+.fwitem{border-top:1px solid rgba(20,112,106,.14);margin-top:8px;padding-top:8px}
+.dcsrc{font-size:12.5px;opacity:.7;padding:10px 2px 2px;text-align:center;border-top:1px solid rgba(20,112,106,.14);margin-top:12px}

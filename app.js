@@ -968,6 +968,71 @@ function wirdAdd(delta){
   if(sn && delta > 0){ sn.classList.add("pulse"); setTimeout(function(){ sn.classList.remove("pulse"); }, 160); }
   if(!was && n >= w.target) toast("تم ورد اليوم، تقبّل الله");
 }
+/* ===== v227: فتاوى + أحاديث مختارة (نص حرفي بمصدره) ===== */
+(function deenContent(){
+  function sheet(title, buildBody){
+    var ov = document.createElement("div");
+    ov.className = "dcov";
+    ov.innerHTML = '<div class="dccard" role="dialog" aria-modal="true"><div class="dchd"><b></b><button class="dcx" aria-label="إغلاق">✕</button></div><div class="dcbody"></div></div>';
+    ov.querySelector(".dchd b").textContent = title;
+    var body = ov.querySelector(".dcbody");
+    buildBody(body);
+    document.body.appendChild(ov);
+    ov.querySelector(".dcx").addEventListener("click", function(){ ov.remove(); });
+    ov.addEventListener("click", function(e){ if(e.target === ov) ov.remove(); });
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+  var fbtn = $("moreFatwas");
+  if(fbtn) fbtn.addEventListener("click", function(){
+    sheet("فتاوى", function(body){
+      if(!window.FATWAS){ body.appendChild(el("div","qmkempty","الفتاوى لسه بتتحمّل")); return; }
+      var list = el("div","fwlist");
+      window.FATWAS.items.forEach(function(f){
+        var c = el("div","fwcard");
+        c.appendChild(el("div","fwcat", f.cat || ""));
+        c.appendChild(el("div","fwt", f.t));
+        c.appendChild(el("div","fwq", "السؤال: " + f.q));
+        c.appendChild(el("div","fwa", "الجواب: " + f.a));
+        var a = el("a","fwlink", "المصدر على binbaz.org.sa");
+        a.href = f.u; a.target = "_blank"; a.rel = "noopener";
+        c.appendChild(a);
+        list.appendChild(c);
+      });
+      body.appendChild(list);
+      body.appendChild(el("div","dcsrc","المصدر: الموقع الرسمي لسماحة الشيخ عبد العزيز بن باز رحمه الله — binbaz.org.sa"));
+    });
+  });
+
+  var hbtn = $("moreHadith");
+  if(hbtn) hbtn.addEventListener("click", function(){
+    sheet("أحاديث مختارة", function(body){
+      if(!window.HADITHS){ body.appendChild(el("div","qmkempty","الأحاديث لسه بتتحمّل")); return; }
+      var list = el("div","fwlist");
+      window.HADITHS.topics.forEach(function(tp){
+        var det = document.createElement("details");
+        det.className = "fwcard";
+        var sum = document.createElement("summary");
+        sum.className = "fwt";
+        sum.textContent = tp.title + " (" + arNum(tp.items.length) + ")";
+        det.appendChild(sum);
+        tp.items.forEach(function(it){
+          var c = el("div","fwitem");
+          c.appendChild(el("div","fwq", it.t));
+          c.appendChild(el("div","fwcat", "صحيح البخاري — " + it.k + " — حديث " + arNum(it.n)));
+          var a = el("a","fwlink", "المصدر على sunnah.com");
+          a.href = it.u; a.target = "_blank"; a.rel = "noopener";
+          c.appendChild(a);
+          det.appendChild(c);
+        });
+        list.appendChild(det);
+      });
+      body.appendChild(list);
+      body.appendChild(el("div","dcsrc","المصدر: صحيح البخاري — الأرقام مطابقة لترقيم sunnah.com"));
+    });
+  });
+})();
+
 /* ===== v223: تواريخ آخر تحديث لكل نوع محتوى ===== */
 (function contentDates(){
   var btn = $("moreDates");
@@ -1523,8 +1588,8 @@ window.addEventListener("keydown", function(e){
   if(e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "PageDown" || e.key === "PageUp" || e.key === " ") userTookOver();
 });
 
-var CUR_MARK = "";                      /* آخر آية اتعلّمت — بتفضل معاها لو قلبت ورجعت */
-var userMarked = false;                 /* v228: true بس لما المستخدم يدوس على آية بنفسه */
+var CUR_MARK = "";
+var userMarked = false;                 /* v228: true بس لما المستخدم يدوس على آية بنفسه */                      /* آخر آية اتعلّمت — بتفضل معاها لو قلبت ورجعت */
 function markCur(key){
   var host = $("qtext");
   if(!host || !key) return null;
@@ -1717,7 +1782,7 @@ function adhCard(item, counts){
   var card = document.createElement("div");
   card.className = "dhikr" + (c >= item.n ? " done":"");
   card.setAttribute("data-dh", item.id);
-  card.innerHTML = '<p>'+item.t+'</p><div class="dfoot"><div class="cnt">'+
+  card.innerHTML = '<p>'+item.t+'</p>' + (item.k ? '<div class="dtakh">' + item.k + '</div>' : '') + '<div class="dfoot"><div class="cnt">'+
     (c >= item.n ? "تم ✓" : c+" من "+item.n)+'</div><button class="tap">'+
     (c >= item.n ? "تم" : "اذكر")+'</button></div>';
   card.querySelector(".tap").addEventListener("click", function(){
@@ -1744,9 +1809,13 @@ function adhMore(){
   if(adhAt < adhCache.length) setTimeout(adhMore, 0);
 }
 function renderAdhkar(){
-  /* v226: التسجيل كسول — ملف أذكار النوم ممكن يوصل بعد app.js */
-  if(!ADHKAR.sleep && window.ADHKAR_SLEEP && window.ADHKAR_SLEEP.items){
-    ADHKAR.sleep = window.ADHKAR_SLEEP.items.map(function(x){ return {id: x.id, n: x.n, t: x.t}; });
+  /* v227: الأذكار كلها من «حصن المسلم» — نص حرفي مع تخريج كل ذكر */
+  if(!ADHKAR.__hisn && window.ADHKAR_HISN){
+    var H = window.ADHKAR_HISN;
+    ADHKAR.morning = (H.morning || []).map(function(x){ return {id: x.id, n: x.n || 1, t: x.t, k: x.k || ""}; });
+    ADHKAR.evening = (H.evening || []).map(function(x){ return {id: x.id, n: x.n || 1, t: x.t, k: x.k || ""}; });
+    ADHKAR.sleep = (H.sleep || []).map(function(x){ return {id: x.id, n: x.n || 1, t: x.t, k: x.k || ""}; });
+    ADHKAR.__hisn = 1;
   }
   var st = adhkarToday();
   var list = ADHKAR[adhPeriod];
@@ -1755,8 +1824,8 @@ function renderAdhkar(){
   adhCache = list; adhCounts = st[adhPeriod] || {}; adhAt = 0;
   var srcEl = $("adhkarSrc");
   if(srcEl){
-    if(adhPeriod === "sleep" && window.ADHKAR_SLEEP){
-      srcEl.textContent = "المصدر: " + window.ADHKAR_SLEEP.source;
+    if(window.ADHKAR_HISN){
+      srcEl.textContent = "المصدر: " + window.ADHKAR_HISN.book + " — " + window.ADHKAR_HISN.author;
       srcEl.style.display = "block";
     } else { srcEl.style.display = "none"; srcEl.textContent = ""; }
   }
@@ -2093,7 +2162,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "228";
+var APPVER = "229";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -3880,8 +3949,8 @@ function paintQcf(d, n){
   if(PAGE_IS_NEW){ PAGE_IS_NEW = false; statsAyahAdd(cnt); }
   var subEl = $("readerSub");
   if(subEl) subEl.textContent = "صفحة " + pno + (cnt ? " · " + cnt + " آية" : "");
-  /* v228: العلامة تترسم تاني بس لو المستخدم هو اللي علّم الآية بدوسة */
-  if(userMarked && CUR_MARK && host.querySelector('[data-ayah="' + CUR_MARK + '"]')) markCur(CUR_MARK);
+  /* العلامة بتفضل على الآية لو المستخدم قلب ورجع في نفس الجلسة */
+  if(CUR_MARK && host.querySelector('[data-ayah="' + CUR_MARK + '"]')) markCur(CUR_MARK);
   /* اسم البطاقة من بيانات الصفحة نفسها — مش من قائمة السور اللي بتوصل متأخر */
   var hdrName = "";
   (d.surahs || []).forEach(function(s){ if(Number(s.id) === Number(sNo)) hdrName = s.name_arabic || s.name || ""; });
@@ -4174,7 +4243,7 @@ function stepAyah(delta){
   if(t > curAyahs.length - 1){ flipPage(1, !qAudio.paused); return; }
   userLetGo();
   if(playIdx > -1){ playAyah(t); return; }
-  highlight(t);
+  /* v229: «التالي/السابق» بيحرّك الموضع بس — مفيش تظليل من غير دوسة على الآية نفسها */
   S.quran.surah = curAyahs[t].surah;
   S.quran.ayah = curAyahs[t].numberInSurah;
   S.quran.page = pageNo;
