@@ -430,3 +430,8 @@ html[data-dark] #toTop svg,html[data-theme="navy"] #toTop svg{stroke:#12222E!imp
 /* v236: كارت ورد اليوم بينوّر بدل التوست — مساحة آمنة تحت المحتوى */
 .view#view-home{padding-bottom:8px}
 #wirdStreakBox.wird-nudge{box-shadow:0 0 0 2px #FCB215, 0 10px 26px -16px rgba(26,58,92,.5)!important}
+
+/* v239: شريط اسم السورة نص حقيقي بخط المصحف — مفيش جليف PUA يتلخبط لو الخط مش متحمّل */
+#qtext .mpage.mlines.qcf .mband2 .bnm .bw{font-family:'Amiri Quran','Cairo',serif!important;font-size:calc(var(--qsize,17px) * .74)!important;letter-spacing:0!important;word-spacing:0!important;white-space:nowrap}
+/* ترويسة القارئ: السطر الفرعي ما يتقصّش */
+#view-quran.reading .readerbar .ttl span{font-size:9.5px!important;letter-spacing:-.1px!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;max-width:none!important}

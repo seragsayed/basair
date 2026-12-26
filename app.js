@@ -2192,7 +2192,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "238";
+var APPVER = "239";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -3941,7 +3941,7 @@ function paintQcf(d, n){
       var bw = ln.words[0];
       html += '<span class="mband2">'
             + '<i class="bmed" style="background-image:' + floralTile() + '">' + floralMedallionSVG() + '</i>'
-            + '<b class="bnm"><span class="bw" style="font-family:\'' + (bw.font || "QCF4_QBSML") + '\'">' + escHtml(bw.char || "") + '</span></b>'
+            + '<b class="bnm"><span class="bw" style="font-family:\'Amiri Quran\',\'Cairo\',serif">سُورَةُ ' + escHtml(bm.name || "") + '</span></b>'
             + '<i class="bmed" style="background-image:' + floralTile() + '">' + floralMedallionSVG() + '</i></span></div>';
       return;
     }
