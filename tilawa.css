@@ -1,0 +1,34 @@
+/* v227: تلاوة بكلمة مظللة */
+.tlbar{padding:2px 14px 6px}
+.tlrow{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}
+.tlrow::-webkit-scrollbar{display:none}
+.tlchip{flex:0 0 auto;border:1px solid rgba(20,112,106,.22);background:#fff;color:#14332a;
+  font-family:'Cairo',sans-serif;font-size:12.5px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tlchip.on{background:#14706a;border-color:#14706a;color:#fff}
+.tllbl{font-family:'Cairo',sans-serif;font-size:11.5px;color:#6b7f7a;padding:6px 2px 0}
+.tlplay{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:8px 14px}
+.tlplay #tlPlay{flex:0 0 auto;border:0;background:#14706a;color:#fff;font-family:'Cairo',sans-serif;
+  font-size:13px;padding:9px 16px;border-radius:999px}
+.tlplay #tlPlay.on{background:#8c2f2f}
+.tlprog{flex:1 1 auto;height:8px;border-radius:99px;background:rgba(20,112,106,.14);overflow:hidden}
+.tlprog #tlBar{height:100%;width:0;background:#c9a24a;transition:width .2s linear}
+.tlplay #tlTime{flex:0 0 auto;font-family:'Cairo',sans-serif;font-size:11.5px;color:#4a625d;direction:ltr}
+.tltext{direction:rtl;font-family:'Amiri Quran','Cairo',serif;font-size:20px;line-height:2.35;
+  color:#14332a;padding:6px 18px 26px;text-align:justify;text-align-last:right}
+.tlFlow{display:inline}
+.tlW{display:inline-block;padding:0 2px;border-radius:7px;transition:background .12s,color .12s}
+.tlW.cur{background:#f3e0a8;color:#0d2a24}
+.tlMark{color:#a08b52;padding:0 1px}
+.tlNum{display:inline-block;font-family:'Cairo',sans-serif;font-size:11.5px;color:#8a6f2e;
+  border:1px solid rgba(201,162,74,.55);border-radius:99px;padding:0 6px;margin:0 4px;line-height:1.9;vertical-align:middle}
+.tlBasmala{text-align:center;color:#7d6a3a;font-size:19px;margin:6px 0 10px;border-radius:8px;padding:2px 6px}
+.tlBasmala.cur{background:#f3e0a8;color:#0d2a24}
+.tlfoot{font-family:'Cairo',sans-serif;font-size:11.5px;line-height:1.9;color:#6b7f7a;padding:0 18px 22px}
+#tlStatus{font-family:'Cairo',sans-serif;font-size:12px;color:#8c2f2f;padding:0 14px 8px;min-height:16px}
+body[data-dark] .tlchip{background:#12201d;border-color:rgba(255,255,255,.14);color:#dfe9e6}
+body[data-dark] .tlchip.on{background:#1d8f86;border-color:#1d8f86;color:#fff}
+body[data-dark] .tltext{color:#e6efec}
+body[data-dark] .tlW.cur,body[data-dark] .tlBasmala.cur{background:#6b5a1f;color:#fff8e1}
+body[data-dark] .tlplay{background:#12201d}
+body[data-dark] .tlprog{background:rgba(255,255,255,.12)}
+body[data-dark] .tlfoot,body[data-dark] .tllbl{color:#9fb3ae}

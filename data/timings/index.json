@@ -1,0 +1,30 @@
+{
+ "version": 2,
+ "note": "app reciter id -> timing bundle; all 114 surahs; times in ms",
+ "map": {
+  "afasy": {
+   "file": "data/timings/mishary-alafasy-r1.json.gz",
+   "surahCount": 114
+  },
+  "basit": {
+   "file": "data/timings/abdulbasit-abdulsamad-r3.json.gz",
+   "surahCount": 114
+  },
+  "husary": {
+   "file": "data/timings/mahmoud-husary-r1.json.gz",
+   "surahCount": 114
+  },
+  "minshawi": {
+   "file": "data/timings/muhammad-minshawi-r1.json.gz",
+   "surahCount": 114
+  },
+  "maher": {
+   "file": "data/timings/maher-muaiqly-r1.json.gz",
+   "surahCount": 114
+  },
+  "sudais": {
+   "file": "data/timings/abdulrahman-sudais-r1.json.gz",
+   "surahCount": 114
+  }
+ }
+}
