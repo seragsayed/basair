@@ -1253,7 +1253,8 @@ function wirdAdd(delta){
     if(!m.length){ list.innerHTML = '<div class="qmkempty">لسه مفيش علامات. سمّي علامة واحفظها.</div>'; return; }
     list.innerHTML = m.map(function(x, i){
       return '<div class="qmkrow" data-i="' + i + '">' +
-        '<button class="qmkgo" data-i="' + i + '">' + (x.name || "علامة") +
+        '<button class="qmkgo" data-i="' + i + '">' +
+        '<span class="qmk-t"><b class="qmknum">' + toAr(i + 1) + '</b>' + (x.name || "علامة") + '</span>' +
         '<span>' + (x.surahName ? x.surahName + " · " : "") + "صفحة " + toAr(x.page) + '</span></button>' +
         '<button class="qmkdel" data-del="' + i + '" aria-label="امسح العلامة">✕</button>' +
       '</div>';
@@ -2192,7 +2193,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "244";
+var APPVER = "245";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */

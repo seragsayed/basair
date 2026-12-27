@@ -230,6 +230,10 @@ html[data-dark] .onbnext,html[data-theme="navy"] .onbnext{background:#1c8f86;col
 .qmkgo{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(20,112,106,.22);background:rgba(20,112,106,.06);
   color:inherit;font:inherit;font-size:15px;text-align:right;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
 .qmkgo span{font-size:12px;opacity:.65}
+.qmkgo .qmk-t{font-size:15px;opacity:1;display:flex;align-items:center;gap:7px}
+.qmknum{flex:0 0 auto;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  background:rgba(20,112,106,.14);color:#0f6b64;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+html[data-dark] .qmknum,html[data-theme="navy"] .qmknum{background:rgba(143,216,207,.16);color:#8fd8cf}
 .qmkdel{min-width:44px;min-height:46px;border-radius:12px;border:1px solid rgba(20,112,106,.18);background:none;color:inherit;font-size:16px}
 .qmkempty{font-size:14px;opacity:.65;padding:8px 2px}
 html[data-dark] .qmkgo,html[data-theme="navy"] .qmkgo{background:rgba(143,216,207,.08);border-color:rgba(143,216,207,.22)}
