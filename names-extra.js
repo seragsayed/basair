@@ -128,7 +128,6 @@ function css(){
   var s = el("style"); s.id = "pxNamesCss";
   s.textContent = [
     "#view-names{padding-bottom:24px}",
-    "@media(max-width:520px){.px-nm-m{font-size:14px;line-height:1.95}.px-nm-h b{font-size:22px}}",
     ".px-nsearch{display:flex;align-items:center;gap:8px;background:var(--fieldbg);border:1px solid var(--line);",
     "  border-radius:14px;padding:0 12px;height:46px;margin:0 0 12px}",
     ".px-nsearch svg{width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:1.7;flex:0 0 auto}",
@@ -146,8 +145,8 @@ function css(){
     ".px-note{font-size:11.5px;line-height:1.9;color:var(--muted2);margin:16px 2px 0}",
     ".px-empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 0}",
     ".v2-t .i6{background:linear-gradient(160deg,#5fb6cf,#2f8ea8)}",
-    ".v2-t .px99{font-size:14px;font-weight:700;color:#fff;letter-spacing:.5px;font-variant-numeric:tabular-nums}"
-  ].join("\n");
+    ".v2-t .px99{font-size:14px;font-weight:700;color:#fff;letter-spacing:.5px;font-variant-numeric:tabular-nums}",
+    "@media(max-width:520px){.px-nm-m{font-size:14px;line-height:1.95}.px-nm-h b{font-size:22px}}"  ].join("\n");
   document.head.appendChild(s);
 }
 
