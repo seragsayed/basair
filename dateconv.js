@@ -89,7 +89,12 @@
       });
     });
     ["dcD","dcY"].forEach(function(id){
-      ov.querySelector("#"+id).addEventListener("input", calc);
+      var el = ov.querySelector("#"+id);
+      el.addEventListener("input", function(){
+        var v = ar(lat(el.value));
+        if (el.value !== v){ el.value = v; }
+        calc();
+      });
     });
     ov.querySelector("#dcM").addEventListener("change", calc);
   }
