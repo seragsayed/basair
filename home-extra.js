@@ -310,6 +310,332 @@
   function renderMost() {
     var home = $("view-home");
     var duo = home ? home.querySelector(".duo") : null;
+   home-extra.js — مسار ٢: الرئيسية والتنقل (وظيفة ومنطق فقط)
+
+   مفيش أي ستايل جديد في الملف ده. كل عنصر بيستخدم أصناف موجودة في التطبيق:
+     .v2-strip / .hero / .hsearch / .contcard + .crow / .duo + .dcard + .ditem
+     .s-home-verse (كارت آية اليوم) / .nav + .lbl / .morelist
+
+   اللي بيعمله:
+     1) ترتيب الرئيسية: المواقيت → الصلاة الجاية → «استكمل آخر حاجة» → البث المباشر → الباقي
+     2) «استكمل آخر حاجة»: بيعيد استخدام كارت #contCard بتاع التطبيق (صفحة/سورة/إذاعة)
+        وبيضيف عليه صف «قصة» من localStorage — والكارت بيختفي لو مفيش حاجة.
+     3) «الأكثر استماعاً»: عدّاد تشغيل محلي (localStorage) تحت «مؤخرًا».
+     4) «ذكر اليوم»: بيقرا نص الذكر من ملف الأذكار اللي جوه app.js نفسه (مفيش نص مكتوب هنا).
+     5) التنقل السفلي: البث · المصحف · الأذكار · المواقيت · المزيد
+     6) «المزيد» مرتب حسب الاستخدام المحلي، والإعدادات آخر حاجة دايماً.
+     7) مدخل بحث فوق كل الشاشات الرئيسية (بصفحة البحث الموحّد الموجودة).
+
+   الربط: window.QR (حالة/تنقّل/فتح سورة) و window.QRA (عناصر الصوت) — قراءة وتسجيل عدّاد بس.
+   ============================================================================ */
+(function () {
+  "use strict";
+  if (window.__hn) return;
+  window.__hn = 1;
+
+  var W = window;
+  var QR = W.QR || {};
+  var QRA = W.QRA || {};
+
+  function $(id) { return document.getElementById(id); }
+  function all(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+  function mk(tag, cls, html) {
+    var d = document.createElement(tag);
+    if (cls) d.className = cls;
+    if (html != null) d.innerHTML = html;
+    return d;
+  }
+  function on(el, ev, fn, opt) { if (el) el.addEventListener(ev, fn, opt); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function n2(x) { return String(x == null ? "" : x).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }); }
+
+  /* ---------------- جسور app.js ---------------- */
+  function stateObj() { try { return QR.state ? QR.state() : null; } catch (e) { return null; } }
+  function S() { var s = stateObj(); return s && s.S ? s.S : null; }
+  function saveS() { try { if (QR.save) QR.save(); } catch (e) { } }
+  function showView(v, k) { try { return QR.showView ? QR.showView(v, k) : null; } catch (e) { } }
+  function surahNo(v) {
+    if (v && typeof v === "object") return v.number || v.num || v.n || v.id || v.surah || 1;
+    var k = parseInt(v, 10);
+    return isFinite(k) && k > 0 ? k : 1;
+  }
+  function surahName(n) {
+    var k = surahNo(n);
+    try { var v = QR.surahName ? QR.surahName(k) : String(k); return String(v == null ? k : v); } catch (e) { return String(k); }
+  }
+  function openSurah(n, a) { try { if (QR.openSurah) return QR.openSurah(n, a); } catch (e) { } }
+  function stations() { try { return (QRA.stations && QRA.stations()) || []; } catch (e) { return []; } }
+  function stationById(id) {
+    var arr = stations();
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+  function activeView() {
+    var v = document.querySelector(".view.active");
+    return v ? v.id.replace("view-", "") : "home";
+  }
+
+  /* ---------------- تخزين محلي ---------------- */
+  var KEY = "qr_hn_v1";
+  var D = (function () {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { }
+    if (!d || typeof d !== "object") d = {};
+    if (!d.plays || typeof d.plays !== "object") d.plays = {};
+    if (!d.more || typeof d.more !== "object") d.more = {};
+    var bad = [];
+    for (var k in d.plays) {
+      var p = d.plays[k];
+      if (!p || k.indexOf("[object") > -1 || String(p.name || "").indexOf("[object") > -1) bad.push(k);
+    }
+    for (var i = 0; i < bad.length; i++) delete d.plays[bad[i]];
+    return d;
+  })();
+  function saveD() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { } }
+
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+  function times(n) {
+    if (n === 1) return "مرة واحدة";
+    if (n === 2) return "مرتين";
+    if (n >= 3 && n <= 10) return n + " مرات";
+    return n + " مرة";
+  }
+  function relTime(ts) {
+    if (!ts) return "";
+    var m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return " · دلوقتي";
+    if (m < 60) return " · من " + m + " دقيقة";
+    var h = Math.floor(m / 60);
+    if (h < 24) return " · من " + h + " ساعة";
+    var d = Math.floor(h / 24);
+    if (d === 1) return " · امبارح";
+    if (d < 30) return " · من " + d + " يوم";
+    return "";
+  }
+
+  var IC = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5.6v12.8L19 12z"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><path d="M4 5.6c3-1 6-1 8 .8 2-1.8 5-1.8 8-.8V19c-3-1-6-1-8 .8-2-1.8-5-1.8-8-.8z"/><path d="M12 6.4v13.4"/></svg>',
+    radio: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>',
+    story: '<svg viewBox="0 0 24 24"><path d="M4 6.4h16v9.2H13l-4 3.4v-3.4H4z"/></svg>'
+  };
+
+  /* ==========================================================================
+     ١) ترتيب الرئيسية
+     ========================================================================== */
+  function isBefore(a, b) {
+    var n = a.nextSibling;
+    while (n) { if (n === b) return true; n = n.nextSibling; }
+    return false;
+  }
+  function orderHome() {
+    var home = $("view-home");
+    if (!home) return;
+    var strip = home.querySelector(".v2-strip");
+    var cont = $("contCard");
+    var hero = home.querySelector("section.hero");
+    var search = $("homeSearchBtn");
+    var verse = $("sHomeVerse");
+    var dhikr = $("hnDhikr");
+    var duo = home.querySelector(".duo");
+    var most = $("hnMost");
+    var tiles = home.querySelector(".v2-tiles");
+    var secttl = home.querySelector(".secttl");
+    var stlist = home.querySelector(".stlist");
+
+    /* لو حاجة منهم مش موجودة (عنصر مقفول/متشال) بنكمل بالباقي من غير فراغ */
+    var seq = [strip, cont, hero, search, verse, dhikr, duo, most, tiles, secttl, stlist].filter(function (x) {
+      return !!x;
+    });
+    for (var i = 0; i < seq.length - 1; i++) {
+      var a = seq[i], b = seq[i + 1];
+      if (!a || !b || a === b || a.parentNode !== home) continue;
+      if (!isBefore(a, b)) home.insertBefore(a, b);
+    }
+    /* أي حاجة معروفة اتشالت من الصفحة (زي آية اليوم لو النص مش موجود) */
+    [verse, dhikr].forEach(function (el) {
+      if (el && !el.parentNode) el.style.display = "none";
+    });
+  }
+
+  /* ==========================================================================
+     ٢) «استكمل آخر حاجة» — بيعيد استخدام #contCard + صف القصة
+     ========================================================================== */
+  var syncing = false;
+  function storyRow() {
+    var box = $("contCard"), host = $("contRows");
+    if (!box || !host) return;
+    var wrap = $("hnStoryRow");
+    if (!wrap) {
+      wrap = mk("div");
+      wrap.id = "hnStoryRow";
+      if (host.nextSibling) host.parentNode.insertBefore(wrap, host.nextSibling);
+      else host.parentNode.appendChild(wrap);
+    }
+    var s = S(), l = (s && s.last) || {};
+    if (!l.story || !l.storyTs) { wrap.innerHTML = ""; syncResume(); return; }
+    wrap.innerHTML =
+      '<button class="crow" id="hnStoryBtn" type="button">' +
+      '<span class="cic">' + IC.story + '</span>' +
+      '<span class="ctxt"><b>' + esc(l.storyName || "قصة") + '</b>' +
+      '<span>قصة' + relTime(l.storyTs) + '</span></span>' +
+      '<span class="cgo">كمّل</span>' +
+      '</button>';
+    on($("hnStoryBtn"), "click", function () { openStoryById(l.story, l.storySeries); });
+    syncResume();
+  }
+  function syncResume() {
+    if (syncing) return;
+    var box = $("contCard"), host = $("contRows"), wrap = $("hnStoryRow");
+    if (!box) return;
+    var appRows = host ? host.children.length : 0;
+    var myRows = wrap ? wrap.children.length : 0;
+    var want = (appRows + myRows) ? "block" : "none";
+    if (box.style.display !== want) {
+      syncing = true;
+      box.style.display = want;
+      syncing = false;
+    }
+  }
+  function bindResumeWatch() {
+    var box = $("contCard"), host = $("contRows");
+    if (!box) return;
+    if (window.MutationObserver) {
+      new MutationObserver(syncResume).observe(box, { attributes: true, attributeFilter: ["style"] });
+      if (host) new MutationObserver(function () { storyRow(); labelContinue(); }).observe(host, { childList: true });
+    }
+    var head = box.querySelector(".conthd span");
+    if (head) head.textContent = "استكمل آخر حاجة";
+    storyRow();
+    labelContinue();
+  }
+  /* صفوف التطبيق (صفحة/سورة/إذاعة) تاخد نفس زرار «كمّل» بتاع صف القصة */
+  function labelContinue() {
+    var host = $("contRows");
+    if (!host) return;
+    all(".crow .cgo", host).forEach(function (c) {
+      if (c.textContent !== "كمّل") c.textContent = "كمّل";
+    });
+  }
+
+  function openStoryById(id, series) {
+    if (!id) return;
+    showView("stories");
+    setTimeout(function () {
+      var key = series || String(id).replace(/-\d+$/, "");
+      /* القصص بترسم على دفعات (بند ١٣٣): نرسم لحد الصف المطلوب قبل ما ندوس عليه */
+      if (window.QRLazy) QRLazy.ensureKey($("storyList"), key);
+      var el = document.querySelector('#storyList [data-story="' + key + '"]');
+      if (el) { el.click(); return; }
+      if (window.QRLazy) QRLazy.ensureKey($("storyList"), id);
+      el = document.querySelector('#storyList [data-story="' + id + '"]');
+      if (el) el.click();
+    }, 140);
+  }
+
+  /* ==========================================================================
+     ٣) «الأكثر استماعاً» — عدّاد تشغيل محلي
+     ========================================================================== */
+  function playKey(p) { return p.kind + ":" + p.id + (p.sub ? ":" + p.sub : ""); }
+  function countPlay(info) {
+    if (!info || !info.id) return;
+    var k = playKey(info);
+    var p = D.plays[k];
+    if (!p) p = D.plays[k] = { n: 0 };
+    p.n = (p.n || 0) + 1;
+    p.ts = Date.now();
+    p.name = info.name;
+    p.kind = info.kind;
+    p.id = info.id;
+    if (info.sub) p.sub = info.sub;
+    if (info.series) p.series = info.series;
+    saveD();
+    renderMost();
+  }
+  var lastPlayed = {};
+  function hookAudio(audioEl, slot, resolve) {
+    if (!audioEl || audioEl.__hnHooked) return;
+    audioEl.__hnHooked = 1;
+    on(audioEl, "play", function () {
+      var info = null;
+      try { info = resolve(); } catch (e) { info = null; }
+      if (!info) return;
+      var k = playKey(info);
+      if (lastPlayed[slot] === k) return;   /* نفس العنصر شغال بالفعل — مش تشغيل جديد */
+      lastPlayed[slot] = k;
+      countPlay(info);
+    });
+  }
+  function radioInfo() {
+    var s = S();
+    if (!s || !s.station) return null;
+    var st = stationById(s.station);
+    if (!st) return null;
+    if (st.type === "reciter") {
+      var stt = stateObj();
+      var sn = surahNo(stt && stt.surah);
+      return { kind: "reciter", id: st.id, sub: String(sn), name: st.name + " — سورة " + surahName(sn) };
+    }
+    return { kind: "radio", id: st.id, name: st.name };
+  }
+  function quranInfo() {
+    var stt = stateObj();
+    if (!stt || !stt.surah) return null;
+    var sn = surahNo(stt.surah);
+    return { kind: "quran", id: String(sn), name: "سورة " + surahName(sn) };
+  }
+  function storyInfo() {
+    var box = $("storyText");
+    var id = box ? box.getAttribute("data-story") : "";
+    if (!id) return null;
+    var t = box.querySelector(".stitle");
+    var name = t ? t.textContent.replace(/\s+/g, " ").trim() : "";
+    return { kind: "story", id: id, series: String(id).replace(/-\d+$/, ""), name: name || "قصة" };
+  }
+  function hookPlays() {
+    try { hookAudio(QRA.audio, "radio", radioInfo); } catch (e) { }
+    try { hookAudio(QRA.qAudio, "quran", quranInfo); } catch (e) { }
+    try { hookAudio(QRA.storyAudio && QRA.storyAudio(), "story", storyInfo); } catch (e) { }
+
+    /* «آخر قصة» لكارت استكمل آخر حاجة */
+    var sa = null;
+    try { sa = QRA.storyAudio && QRA.storyAudio(); } catch (e) { }
+    if (sa && !sa.__hnStoryLast) {
+      sa.__hnStoryLast = 1;
+      on(sa, "play", function () {
+        var info = storyInfo();
+        var s = S();
+        if (!info || !s) return;
+        if (!s.last) s.last = {};
+        s.last.story = info.id;
+        s.last.storySeries = info.series;
+        s.last.storyName = info.name;
+        s.last.storyTs = Date.now();
+        saveS();
+        storyRow();
+      });
+    }
+  }
+
+  function kindWord(p) {
+    if (p.kind === "radio") return "إذاعة";
+    if (p.kind === "reciter") return "تلاوة";
+    if (p.kind === "quran") return "مصحف";
+    if (p.kind === "story") return "قصة";
+    return "تشغيل";
+  }
+  function renderMost() {
+    var home = $("view-home");
+    var duo = home ? home.querySelector(".duo") : null;
     if (!home || !duo) return;
     var host = $("hnMost");
     if (!host) {
@@ -326,7 +652,14 @@
       if (p && p.n > 0 && p.name) arr.push(p);
     }
     arr.sort(function (a, b) { return (b.n - a.n) || ((b.ts || 0) - (a.ts || 0)); });
-    arr = arr.slice(0, 4);
+    var seen = {}, uniq = [];
+    arr.forEach(function (p) {
+      var id = p.kind === "story" ? "story:" + (p.series || p.name) : p.kind + ":" + p.name;
+      if (seen[id]) return;
+      seen[id] = 1;
+      uniq.push(p);
+    });
+    arr = uniq.slice(0, 4);
     if (!arr.length) {
       host.style.display = "none";
       rows.innerHTML = "";
