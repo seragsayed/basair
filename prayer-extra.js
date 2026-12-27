@@ -411,7 +411,7 @@ function css(){
     ".px-cal-nav button:disabled{opacity:.35}",
     ".px-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}",
     ".px-cal-w{text-align:center;font-size:10px;color:var(--muted2);padding-bottom:2px}",
-    ".px-cal-c{position:relative;height:36px;display:grid;place-items:center;border-radius:10px;",
+    ".px-cal-c{position:relative;height:44px;display:grid;place-items:center;border-radius:10px;",
     "  font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}",
     ".px-cal-c.today{background:linear-gradient(160deg,#e8cd94,var(--gold));color:#0b1524;font-weight:700}",
     ".px-cal-c.ev i{position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--gold)}",

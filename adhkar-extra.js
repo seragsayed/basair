@@ -205,6 +205,14 @@ function remSettings(){
   if(!s.fired) s.fired = {};
   return s;
 }
+function arTime(v){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(v||"").trim());
+  if(!m) return "";
+  var h = Number(m[1]), mi = m[2], suf = h < 12 ? "ص" : "م";
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return String(h12).replace(/[0-9]/g, function(c){ return AR[Number(c)]; }) + ":" +
+         mi.replace(/[0-9]/g, function(c){ return AR[Number(c)]; }) + " " + suf;
+}
 function buildReminder(){
   var view = $("view-adhkar");
   if(!view || $("pxRemCard")) return;
@@ -213,8 +221,10 @@ function buildReminder(){
   box.id = "pxRemCard";
   box.innerHTML =
     '<div class="shead"><div class="stitle">تذكير أذكار الصباح والمساء</div><div class="smeta" id="pxRemState">—</div></div>' +
-    '<div class="srow2"><label for="pxRemM">وقت أذكار الصباح</label><input type="time" id="pxRemM" value="' + s.morning + '"></div>' +
-    '<div class="srow2"><label for="pxRemE">وقت أذكار المساء</label><input type="time" id="pxRemE" value="' + s.evening + '"></div>' +
+    '<div class="srow2"><label for="pxRemM">وقت أذكار الصباح</label>' +
+      '<span class="px-rem-t"><input type="time" id="pxRemM" value="' + s.morning + '"><b id="pxRemMT"></b></span></div>' +
+    '<div class="srow2"><label for="pxRemE">وقت أذكار المساء</label>' +
+      '<span class="px-rem-t"><input type="time" id="pxRemE" value="' + s.evening + '"><b id="pxRemET"></b></span></div>' +
     '<div class="srow2"><label for="pxRemSw">تنبيه في الوقت ده</label><button class="sw" id="pxRemSw" aria-label="تشغيل التنبيه"><i></i></button></div>' +
     '<div class="px-rem-note">التنبيه بيشتغل والتطبيق مفتوح. لو قفلته مش هيوصلك.</div>';
   view.appendChild(box);
@@ -225,6 +235,9 @@ function buildReminder(){
     sw.classList.toggle("on", !!st.on);
     var s2 = $("pxRemState");
     if(s2) s2.textContent = st.on ? "شغال" : "مقفول";
+    var mt = $("pxRemMT"), et = $("pxRemET");
+    if(mt) mt.textContent = arTime(st.morning);
+    if(et) et.textContent = arTime(st.evening);
   }
   paint();
   sw.addEventListener("click", function(){
@@ -233,11 +246,11 @@ function buildReminder(){
   });
   $("pxRemM").addEventListener("change", function(){
     var st = remSettings(); st.morning = this.value || "06:30"; store(RK, st);
-    toast("وقت الصباح: " + this.value);
+    paint(); toast("وقت الصباح: " + arTime(st.morning));
   });
   $("pxRemE").addEventListener("change", function(){
     var st = remSettings(); st.evening = this.value || "18:00"; store(RK, st);
-    toast("وقت المساء: " + this.value);
+    paint(); toast("وقت المساء: " + arTime(st.evening));
   });
 }
 function checkReminder(){

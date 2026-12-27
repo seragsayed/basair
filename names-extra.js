@@ -128,6 +128,9 @@ function css(){
   var s = el("style"); s.id = "pxNamesCss";
   s.textContent = [
     "#view-names{padding-bottom:24px}",
+    ".px-rem-t{display:inline-flex;align-items:center;gap:6px}",
+    ".px-rem-t b{font-size:12.5px;color:var(--gold-soft);font-weight:600;white-space:nowrap}",
+    "@media(max-width:520px){.px-nm-m{font-size:14px;line-height:1.95}.px-nm-h b{font-size:22px}}",
     ".px-nsearch{display:flex;align-items:center;gap:8px;background:var(--fieldbg);border:1px solid var(--line);",
     "  border-radius:14px;padding:0 12px;height:46px;margin:0 0 12px}",
     ".px-nsearch svg{width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:1.7;flex:0 0 auto}",
