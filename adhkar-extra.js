@@ -151,9 +151,24 @@ if (!window.__pxSegBound) {
   }, false);
 }
 
+var postHid = [];
+function hideStrayCards(on){
+  var v = $("view-adhkar"); if(!v) return;
+  if(on){
+    postHid = [];
+    var cards = v.querySelectorAll(".card.p26-hide");
+    for(var i=0;i<cards.length;i++){
+      if(cards[i].style.display !== "none"){ cards[i].style.display = "none"; postHid.push(cards[i]); }
+    }
+  } else {
+    for(var j=0;j<postHid.length;j++) postHid[j].style.display = "";
+    postHid = [];
+  }
+}
 function setPost(on){
   postOn = !!on;
   var list = $("adhkarList"), pc = appProgressCard(), mine = $("pxPostWrap");
+  hideStrayCards(on);
   if(list) list.style.display = on ? "none" : "";
   if(pc) pc.style.display = on ? "none" : "";
   if(mine) mine.style.display = on ? "" : "none";
