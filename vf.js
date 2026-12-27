@@ -783,7 +783,10 @@
     });
     chart.innerHTML = html;
 
-    var tot = totals(d), st = streak(d);
+    var _dm = (function(){ try{ var s=JSON.parse(localStorage.getItem('qr_v2')||'{}'); return (s.stats && s.stats.days) || {}; }catch(e){ return {}; } })();
+    var _tp = 0, _ta = 0; for (var _k in _dm){ var _v = _dm[_k] || {}; _tp += (_v.pages||[]).length; _ta += (_v.ayahs||0); }
+    var _st = (function(){ var t=new Date(), n=0; function u(dt){ var v=_dm[dayKey(dt)]; return !!(v && (((v.pages||[]).length) || (v.ayahs||0))); } if(!u(t)) t.setDate(t.getDate()-1); for(var i=0;i<400;i++){ if(!u(t)) break; n++; t.setDate(t.getDate()-1); } return n; })();
+    var tot = { pages: _tp, ayahs: _ta }, st = _st;
     var badges = [
       { t: 'أول صفحة', ok: tot.pages >= 1 },
       { t: '٧ أيام متتابعة', ok: st >= 7 },
