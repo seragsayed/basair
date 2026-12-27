@@ -513,3 +513,60 @@
     fail: fail
   };
 })();
+
+/* =========================================================================
+   v323 — بافر مقصود للبث المباشر
+   -------------------------------------------------------------------------
+   القياس على اللايف (٢٧ ديسمبر ٢٠٢٦): الصوت بيتقدّم ٢٠ ثانية في ٢٠ ثانية،
+   بس أقصى مخزون قدام = ٢٫٣ ثانية. يعني أي نزلة شبكة على الموبايل بتسمعها
+   فورًا كتقطيع. الحل: ما نبدأش التشغيل غير لما يتخزّن ٦ ثواني قدام، ولو
+   حصل توقف نعمل إعادة تعبئة قصيرة (٤ ثواني) بدل ما الصوت يقطع.
+   البث المباشر بس — التلاوات المسجّلة (mp3) ليها حجم معروف ومش محتاجة ده.
+   ========================================================================= */
+(function () {
+  var a = document.getElementById("audio");
+  if (!a) return;
+
+  var MIN_START = 6, MIN_RESUME = 4, MAX_WAIT = 15000;
+  var holding = false, heldFor = "";
+
+  function lead() {
+    try {
+      if (!a.buffered || !a.buffered.length) return 0;
+      return a.buffered.end(a.buffered.length - 1) - a.currentTime;
+    } catch (e) { return 0; }
+  }
+  function isLive() {
+    var s = a.currentSrc || a.getAttribute("src") || "";
+    return /radiojar|itworkscdn|osina|qurango\.net\/radio|icecast|:7987/i.test(s);
+  }
+  function hold(need) {
+    if (holding) return;
+    holding = true;
+    try { a.pause(); } catch (e) {}
+    var t0 = Date.now();
+    var iv = setInterval(function () {
+      var done = lead() >= need || (Date.now() - t0) > MAX_WAIT;
+      if (!done) return;
+      clearInterval(iv);
+      holding = false;
+      try { var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }, 250);
+  }
+
+  a.addEventListener("play", function () {
+    if (holding || !isLive()) return;
+    var s = a.currentSrc || "";
+    if (heldFor === s) return;
+    if (lead() >= MIN_START) { heldFor = s; return; }
+    heldFor = s;
+    hold(MIN_START);
+  });
+
+  a.addEventListener("waiting", function () {
+    if (holding || a.paused || !isLive()) return;
+    hold(MIN_RESUME);
+  });
+
+  a.addEventListener("emptied", function () { heldFor = ""; });
+})();
