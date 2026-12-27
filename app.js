@@ -2207,7 +2207,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "267";
+var APPVER = "268";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -4052,7 +4052,14 @@ function spreadFit(box){
     box.style.marginBottom = "";
     var availW = (box.parentNode ? box.parentNode.clientWidth : window.innerWidth) - 32;
     var availH = window.innerHeight - 190;
-    var needW = box.scrollWidth || 900, needH = box.scrollHeight || 600;
+    /* مقاس المحتوى نفسه (الصفحتين) مش عرض الحاوية */
+    var pgs = box.querySelectorAll(".spread-pg");
+    var needW = 0, needH = 0;
+    for(var i=0;i<pgs.length;i++){
+      needW += pgs[i].offsetWidth || 0;
+      needH = Math.max(needH, pgs[i].offsetHeight || 0);
+    }
+    if(pgs.length > 1) needW += 16 * (pgs.length - 1);
     if(!(needW > 100) || !(needH > 100)) return;
     var k = Math.min(availW / needW, availH / needH, 1.6);
     if(!isFinite(k) || k < 1.02) return;
