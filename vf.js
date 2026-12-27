@@ -1591,6 +1591,7 @@
     b.addEventListener('click', function () {
       TP.on = !TP.on;
       setPref('textmode', TP.on ? 'on' : 'off');
+      tpTextPage(TP.on);
       paintTpBtn();
       tpRender();
     });
@@ -1601,7 +1602,22 @@
   setTimeout(buildTpBtn, 1600);
   setInterval(function () { if (!$('vfTpBtn')) buildTpBtn(); }, 3000);
 
-  if (prefs().textmode === 'on') TP.on = true;
+  /* v332: «نصي» بيحوّل صفحة المصحف من الصورة لصفحة النص الحقيقية (الافتراضي صورة) */
+  function tpTextPage(on) {
+    window.__mfxTextPage = !!on;
+    try { document.body.classList.toggle('mfx-text-page', !!on); } catch (e) { }
+    try {
+      var st = (window.QR && QR.state) ? QR.state() : null;
+      var sn = st && (st.surah || (st.S && st.S.quran && st.S.quran.surah));
+      if (sn) QR.openSurah(sn);
+    } catch (e) { }
+  }
+  window.__vfTextPage = tpTextPage;
+
+  if (prefs().textmode === 'on') {
+    TP.on = true; window.__mfxTextPage = true;
+    setTimeout(function () { try { document.body.classList.add('mfx-text-page'); } catch (e) { } }, 0);
+  }
   var tpLast = 0;
   setInterval(function () {
     if (!TP.on) { tpLast = 0; return; }

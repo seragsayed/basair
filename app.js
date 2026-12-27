@@ -4013,6 +4013,7 @@ function pageImgStyle(){
   + '#view-quran.reading .readerbar{height:34px!important;min-height:0!important;padding:0 10px!important;margin:0!important;font-size:12px!important}'
   + '#view-quran.reading .card{padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:100%!important;max-width:100%!important;overflow:visible!important}'
   + 'body:not(:has(#view-quran.reading)) #qrPageImg{display:none!important}'
+  + 'body.mfx-text-page #qrPageImg{display:none!important}'
   + '#qrPageImg{box-sizing:border-box!important}'
   + '#view-quran.reading #qtext{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}'
   + '#qtext .mpage.mpimg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}'
@@ -4110,7 +4111,9 @@ function paintPageImage(host, d, n){
 }
 function paintQcf(d, n){
   var host = $("qtext");
-  paintPageImage(host, d, n); return;
+  /* v332: الصورة هي الافتراضي. لو المستخدم شغّل «نصي» (زر في شريط المصحف)
+     بنرسم صفحة النص الحقيقية بدلها — والتظليل مع التلاوة بيشتغل عليها. */
+  if(!window.__mfxTextPage){ paintPageImage(host, d, n); return; }
   var P = qcfPageHtml(d, n);
   var pno = P.pno, sNo = P.sNo, usedNames = P.usedNames, html = P.html;
   host.innerHTML = html;
