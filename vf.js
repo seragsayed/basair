@@ -1568,7 +1568,7 @@
           html += '<div class="vf-tp-sura">سُورَةُ ' + tpName(it.s) + '</div>';
           if (it.s !== 1 && it.s !== 9) html += '<div class="vf-tp-bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
         }
-        html += '<span class="vf-tp-aya">' + tpFmt(it.t) + ' <span class="vf-tp-num">﴿' + tpAr(it.a) + '﴾</span></span> ';
+        html += '<span class="vf-tp-aya" data-ayah="' + it.s + ':' + it.a + '">' + tpFmt(it.t) + ' <span class="vf-tp-num">﴿' + tpAr(it.a) + '﴾</span></span> ';
       }
       box.innerHTML = html;
       tpFit(box, pg);
