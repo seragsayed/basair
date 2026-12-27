@@ -54,11 +54,13 @@
     if (!host) { clear(); return; }
     var spans = host.querySelectorAll('[data-ayah="' + key + '"].qrun');
     if (!spans.length) { clear(); return; }
-    var idx = wi - 1, sp = null, off = 0, acc = 0;
+    /* حروف QCF متخزّنة بالترتيب البصري (يسار→يمين)، فالكلمة رقم wi
+       جوه السطر اللي طوله L وبيبدأ عند الكلمة a+1 = الحرف رقم L-(wi-a) */
+    var sp = null, off = 0, a = 0;
     for (var i = 0; i < spans.length; i++){
-      var t = spans[i].textContent || "";
-      if (idx < acc + t.length) { sp = spans[i]; off = idx - acc; break; }
-      acc += t.length;
+      var L = (spans[i].textContent || "").length;
+      if (wi <= a + L) { sp = spans[i]; off = L - (wi - a); break; }
+      a += L;
     }
     if (!sp) { clear(); return; }
     split(sp);
