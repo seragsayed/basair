@@ -1112,6 +1112,8 @@ function wirdAdd(delta){
   btn.addEventListener("click", build);
 })();
 
+function stSec(d){ var s = String(d || "").replace(/[\u0660-\u0669]/g, function(c){ return String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(c)); }); var p = s.split(":"); if(p.length < 2) return 99999; return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0); }
+function stChips(list){ var id = "stFilterChips", box = document.getElementById(id); if(!box){ box = document.createElement("div"); box.id = id; box.className = "steps"; list.parentNode.insertBefore(box, list); } var mk = function(txt, on, val){ return "<button type=\"button\" class=\"stepchip" + (on ? " on" : "") + "\" data-stshort=\"" + val + "\">" + txt + "</button>"; }; box.innerHTML = mk("الكل", !window.__stShort, "0") + mk("قصص قصيرة", !!window.__stShort, "1"); Array.prototype.forEach.call(box.querySelectorAll("[data-stshort]"), function(b){ b.onclick = function(){ window.__stShort = b.getAttribute("data-stshort") === "1"; renderStories(); }; }); }
 /* ===== v223: اسمع وأنت مشغول — طابور قصص قصيرة ورا بعض ===== */
 (function busyListen(){
   var btn = $("moreBusyListen");
@@ -1119,7 +1121,10 @@ function wirdAdd(delta){
   var queue = [], qi = 0, on = false, expect = "";
   function build(){
     var arr = (window.STORIES_SERIES || []).filter(function(s){ return s && s.state === "live"; });
-    arr.sort(function(a, b){ return (Number(a.duration) || 9999) - (Number(b.duration) || 9999); });
+    arr.forEach(function(s){ var o = (window.STORIES || {})[s.id] || {}; if(!s.duration) s.duration = o.duration; });
+    arr.sort(function(a, b){ return stSec(a.duration) - stSec(b.duration); });
+    var shortArr = arr.filter(function(s){ return stSec(s.duration) <= 240; });
+    return shortArr.length >= 3 ? shortArr : arr.slice(0, 5);
     return arr;
   }
   function playOne(){
@@ -2217,7 +2222,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "296";
+var APPVER = "297";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -3193,7 +3198,7 @@ function renderStories(){
   if(!feat || !list) return;
   stHeroRender();
   /* بند ١٣٣: القصص بتترسم على دفعات (٢٠ + الباقي مع السكرول) */
-  QRLazy.render(list, STORY_LIST, function(p, i){
+  stChips(list); QRLazy.render(list, window.__stShort ? STORY_LIST.filter(function(p){ return stSec(p.duration || (storyById(p.first) || {}).duration) <= 240; }) : STORY_LIST, function(p, i){
     var curBase = String(stCur).replace(/-\d+$/, "");   /* وقت الرسم، مش وقت الإنشاء */
     var dur = toEn(p.duration || (storyById(p.first) || {}).duration || "");
     var sub = p.live
