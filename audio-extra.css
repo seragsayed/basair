@@ -106,7 +106,7 @@
 .ax-now .ax-nctl .ax-mb svg{width:16px;height:16px;fill:currentColor}
 .ax-now .ax-nctl .ax-mb.play{width:52px;height:52px;background:linear-gradient(160deg,#e8cd94,var(--gold));border-color:transparent;color:#0b1524}
 .ax-now .ax-nctl .ax-mb.play svg{width:18px;height:18px;margin-right:-2px}
-.ax-now .ax-times{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ax-now .ax-times{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
 .ax-bar{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
 .ax-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:linear-gradient(90deg,#e8cd94,var(--gold))}
 .ax-bar.live{background:rgba(var(--accent-rgb),.16)}
