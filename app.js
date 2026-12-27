@@ -2217,7 +2217,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "279";
+var APPVER = "280";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -4913,7 +4913,7 @@ function runSearch(){
   var tmr = null;
   function kick(){
     clearTimeout(tmr);
-    tmr = setTimeout(runSearch, 180);
+    tmr = setTimeout(runSearch, 90);
   }
   inp.addEventListener("input", function(){
     uniQ = inp.value || "";
@@ -4921,6 +4921,9 @@ function runSearch(){
     kick();
   });
   inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ clearTimeout(tmr); runSearch(); } });
+  /* بند ٦٠: تسخين فهرس الآيات أول ما المستخدم يلمس خانة البحث،
+     عشان أول بحث في آية ما يستناش تحميل نص المصحف وبناء الفهرس. */
+  inp.addEventListener("focus", function(){ try{ loadAyahIndex(function(){}); }catch(e){} }, {once:true});
   if(clr) clr.addEventListener("click", function(){
     inp.value = ""; uniQ = ""; clr.classList.remove("on"); inp.focus(); runSearch();
   });
