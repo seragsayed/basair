@@ -387,6 +387,7 @@ var MINI_HTML =
     '<button class="ax-mb play" id="axMiniPlay" aria-label="تشغيل/إيقاف">' + IC_PLAY + '</button>' +
     '<button class="ax-mb" id="axMiniNext" aria-label="اللي بعده">' + IC_NEXT + '</button>' +
     '<div class="ax-mt" id="axMiniOpen"><b id="axMiniTitle">—</b><span id="axMiniSub">—</span></div>' +
+    '<button class="ax-mb ax-x" id="axMiniClose" aria-label="إيقاف وإخفاء المشغّل">✕</button>' +
     '<div class="ax-prog"><i id="axMiniProg"></i></div>' +
   '</div>';
 
@@ -688,7 +689,9 @@ function renderNavBadges(){
 function paintMini(){
   var m = $("axMini");
   if(!m) return;
-  var show = axPlaying() && !(document.querySelector("#view-queue") || {}).classList.contains("active");
+  /* v250: الشريط بيفضل ظاهر طول ما فيه حاجة متحمّلة — قبل كده كان بيختفي
+     أول ما المستخدم يعمل إيقاف مؤقت، فمكانش يلاقي زرار يكمّل بيه. */
+  var show = !!Q.now && !(document.querySelector("#view-queue") || {}).classList.contains("active");
   if(show && document.querySelector(".view.active") && document.querySelector(".view.active").id === "view-queue") show = false;
   m.classList.toggle("show", !!show);
   var t = $("axMiniTitle"), s = $("axMiniSub"), p = $("axMiniPlay");
@@ -956,6 +959,8 @@ function scheduleDecorate(){
 /* ---------------- الربط ---------------- */
 function wire(){
   var qp = $("axQPlay"), qc = $("axQClear");
+  var mx = $("axMiniClose");
+  if(mx) mx.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); axStop(); });
   /* «شغّل القائمة» = ابدأ من أول عنصر في القائمة (مش تبديل تشغيل/إيقاف).
      لو القائمة فاضية وفيه حاجة شغالة، بنكمّلها بدل ما نعمل حاجة غريبة. */
   if(qp) qp.addEventListener("click", function(){

@@ -89,6 +89,7 @@
 .ax-mini .ax-mb svg{width:14px;height:14px;fill:currentColor}
 .ax-mini .ax-mb.play{background:linear-gradient(160deg,#e8cd94,var(--gold));border-color:transparent;color:#0b1524}
 .ax-mini .ax-mb.play svg{margin-right:-2px}
+.ax-mini .ax-mb.ax-x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
 .ax-mini .ax-prog{position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--line2)}
 .ax-mini .ax-prog i{display:block;height:100%;width:0;background:var(--gold)}
 
