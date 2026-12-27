@@ -720,6 +720,9 @@
     if (!host) return;
     var mode = F.prefs.mode;
     if (mode === "off") {
+      /* لازم نشيل f-wordmode كمان: قاعدة #qtext.f-wordmode .qrun.sel بتلغي
+         تظليل الآية المختارة، فلو سايبينها التظليل يفضل ميّت بعد ما الوضع يقفل. */
+      host.classList.remove("f-wordmode");
       all(".f-hidden", host).forEach(function (e) { e.classList.remove("f-hidden"); });
       return;
     }
