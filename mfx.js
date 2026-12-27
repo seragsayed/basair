@@ -160,6 +160,12 @@
     }
     var qbar = document.querySelector('#view-quran .qbar');
     var barTop = qbar ? qbar.getBoundingClientRect().top : window.innerHeight;
+    /* v333: المشغّل الصغير بيقعد فوق شريط التنقل — لازم يتحسب في المساحة المتاحة */
+    var miniBar = document.getElementById('mini');
+    if (miniBar && miniBar.classList.contains('show')) {
+      var miniRect = miniBar.getBoundingClientRect();
+      if (miniRect.height > 20 && miniRect.top > 100 && miniRect.top < barTop) barTop = miniRect.top;
+    }
     var rv = document.getElementById('readerView');
     var rb = document.querySelector('#readerView .readerbar');
     var rvTop = rv ? rv.getBoundingClientRect().top : o.card.getBoundingClientRect().top;
