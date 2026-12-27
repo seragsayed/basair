@@ -172,7 +172,7 @@
     if (mpBox) {
       var mpBottom = miniRect ? Math.round(window.innerHeight - miniRect.top) : 52;
       var mpWant = mpBottom + 'px';
-      if (mpBox.style.bottom !== mpWant) mpBox.style.bottom = mpWant;
+      try { mpBox.style.setProperty('bottom', mpWant, 'important'); } catch (e) { mpBox.style.bottom = mpWant; }
     }
     var rv = document.getElementById('readerView');
     var rb = document.querySelector('#readerView .readerbar');
