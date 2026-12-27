@@ -97,6 +97,7 @@
     var pg = document.getElementById("mfxPage");
     var st = document.getElementById("mfxStage");
     if (!pg || !st) { MFX_ORIG = null; return; }
+    var card = st.parentElement;
     var mini = document.getElementById("mini");
     var miniOn = !!(mini && getComputedStyle(mini).display !== "none" && mini.getBoundingClientRect().height > 20);
     if (!miniOn) {
@@ -104,6 +105,7 @@
         pg.style.transform = MFX_ORIG.t;
         pg.style.transformOrigin = MFX_ORIG.o;
         st.style.height = MFX_ORIG.h;
+        if (card && MFX_ORIG.c != null) card.style.height = MFX_ORIG.c;
         pg.setAttribute("data-mfxfit", "0");
       }
       return;
@@ -112,9 +114,10 @@
     var avail = Math.floor(mini.getBoundingClientRect().top - stR.top - 6);
     if (avail < 140) return;
     if (pg.getAttribute("data-mfxfit") !== "1") {
-      MFX_ORIG = { t: pg.style.transform, o: pg.style.transformOrigin, h: st.style.height };
+      MFX_ORIG = { t: pg.style.transform, o: pg.style.transformOrigin, h: st.style.height, c: card ? card.style.height : null };
       pg.setAttribute("data-mfxfit", "1");
     }
+    if (card && card.style.height !== avail + "px") card.style.height = avail + "px";
     var baseH = parseFloat(pg.style.height) || 802;
     var k = avail / baseH;
     if (!(k > 0.2 && k < 1.6)) return;
