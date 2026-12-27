@@ -196,6 +196,7 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 .msprd{display:flex;flex-direction:row-reverse;gap:18px;justify-content:center;align-items:flex-start;width:100%;min-width:0}
 #qtext > .msprd{flex:1 1 100%;width:100%;max-width:none}
 #view-quran.reading #qtext:has(> .msprd){width:100%;flex:1 1 auto;max-width:none;justify-content:center}
+#view-quran.reading #readerView:has(.msprd),#view-quran.reading .card:has(#qtext > .msprd){width:100%;max-width:none}
 .msprd > .msprd-pg{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:0}
 @media (max-width:999px){
   .msprd{display:block}
