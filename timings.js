@@ -27,8 +27,8 @@
   function css() {
     if ($("qtCss")) return;
     var a = accent();
-    document.documentElement.style.setProperty("--qtbg", rgba(a, 0.16));
-    document.documentElement.style.setProperty("--qtbd", rgba(a, 0.34));
+    document.documentElement.style.setProperty("--qtbg", rgba(a, 0.30));
+    document.documentElement.style.setProperty("--qtbd", rgba(a, 0.62));
     var st = document.createElement("style");
     st.id = "qtCss";
     st.textContent = "#view-quran [data-ayah].qtn{border-radius:8px;background:var(--qtbg);" +
