@@ -218,7 +218,7 @@ var RECITER_INFO = {
 };
 
 var CITIES = [
-  {id:"benisuef",name:"بني سويف",lat:29.0661,lon:31.0994},
+  {id:"benisuef",name:"بني سويف",lat:29.1192,lon:30.9968},
   {id:"cairo",name:"القاهرة",lat:30.0444,lon:31.2357},
   {id:"giza",name:"الجيزة",lat:30.0131,lon:31.2089},
   {id:"alex",name:"الإسكندرية",lat:31.2001,lon:29.9187},
@@ -2221,7 +2221,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "306";
+var APPVER = "307";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
