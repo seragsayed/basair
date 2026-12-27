@@ -649,8 +649,7 @@ function renderQueue(){
         var row = document.createElement("div");
         row.className = "ax-qrow";
         row.innerHTML =
-          '<div class="ax-qi">' + (i+1) + '</div>' +
-          '<div class="ax-qt"><b>' + esc(itemTitle(it)) + '</b><span>' + esc(itemSub(it)) + '</span></div>' +
+          '<div class="ax-qt"><div class="ax-qh"><span class="ax-qi">' + (i+1) + '</span><b>' + esc(itemTitle(it)) + '</b></div><span>' + esc(itemSub(it)) + '</span></div>' +
           '<button class="ax-mv" data-mv="-1" aria-label="اطلع فوق">▲</button>' +
           '<button class="ax-mv" data-mv="1" aria-label="انزل تحت">▼</button>' +
           '<button class="ax-x" aria-label="شيل من القائمة">✕</button>';

@@ -116,9 +116,10 @@
 /* ---- صفوف قائمة الانتظار ---- */
 .ax-qrow{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line2)}
 .ax-qrow:last-child{border-bottom:none}
-.ax-qrow .ax-qi{width:22px;text-align:center;font-size:10.5px;color:var(--muted2);font-variant-numeric:tabular-nums}
+.ax-qrow .ax-qh{display:flex;align-items:center;gap:7px;min-width:0}
+.ax-qrow .ax-qi{flex:0 0 auto;min-width:16px;text-align:center;font-size:10.5px;color:var(--muted2);font-variant-numeric:tabular-nums}
 .ax-qrow .ax-qt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;cursor:pointer}
-.ax-qrow .ax-qt b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax-qrow .ax-qt b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ax-qrow .ax-qt span{font-size:9.5px;color:var(--muted2)}
 .ax-qrow.cur .ax-qt b{color:var(--gold-soft)}
 .ax-qrow .ax-x{background:none;border:0;color:var(--muted2);font-size:16px;cursor:pointer;padding:6px 4px;line-height:1}
