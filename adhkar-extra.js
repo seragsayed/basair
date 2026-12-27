@@ -213,7 +213,20 @@ function arTime(v){
   return String(h12).replace(/[0-9]/g, function(c){ return AR[Number(c)]; }) + ":" +
          mi.replace(/[0-9]/g, function(c){ return AR[Number(c)]; }) + " " + suf;
 }
+function remCss(){
+  if($("pxRemCss")) return;
+  var st = el("style"); st.id = "pxRemCss";
+  st.textContent = [
+    ".px-rem-t{position:relative;display:inline-flex;align-items:center;justify-content:center;",
+    "  min-width:96px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:12px;",
+    "  background:var(--fieldbg);cursor:pointer}",
+    ".px-rem-t b{font-size:13px;color:var(--gold-soft);font-weight:600;white-space:nowrap;pointer-events:none}",
+    ".px-rem-t input[type=time]{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer}"
+  ].join("\n");
+  document.head.appendChild(st);
+}
 function buildReminder(){
+  remCss();
   var view = $("view-adhkar");
   if(!view || $("pxRemCard")) return;
   var s = remSettings();
@@ -222,9 +235,9 @@ function buildReminder(){
   box.innerHTML =
     '<div class="shead"><div class="stitle">تذكير أذكار الصباح والمساء</div><div class="smeta" id="pxRemState">—</div></div>' +
     '<div class="srow2"><label for="pxRemM">وقت أذكار الصباح</label>' +
-      '<span class="px-rem-t"><input type="time" id="pxRemM" value="' + s.morning + '"><b id="pxRemMT"></b></span></div>' +
+      '<span class="px-rem-t"><b id="pxRemMT"></b><input type="time" id="pxRemM" value="' + s.morning + '"></span></div>' +
     '<div class="srow2"><label for="pxRemE">وقت أذكار المساء</label>' +
-      '<span class="px-rem-t"><input type="time" id="pxRemE" value="' + s.evening + '"><b id="pxRemET"></b></span></div>' +
+      '<span class="px-rem-t"><b id="pxRemET"></b><input type="time" id="pxRemE" value="' + s.evening + '"></span></div>' +
     '<div class="srow2"><label for="pxRemSw">تنبيه في الوقت ده</label><button class="sw" id="pxRemSw" aria-label="تشغيل التنبيه"><i></i></button></div>' +
     '<div class="px-rem-note">التنبيه بيشتغل والتطبيق مفتوح. لو قفلته مش هيوصلك.</div>';
   view.appendChild(box);
