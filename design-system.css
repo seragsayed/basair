@@ -72,6 +72,26 @@ html[data-theme="navy"],html[data-theme="green"]{
   --ds-shadow-2:0 2px 6px rgba(0,0,0,.4),0 14px 28px -20px rgba(0,0,0,.9);
   --ds-accent-soft:rgba(46,154,144,.14);
 }
+/* المظاهر الجديدة (عنبري/حِبري/نبيتي/رملي): توكنز التصميم ما كانتش معرّفة ليها
+   فكانت --ds-line فاضية = من غير حدود خالص. نفس القيم للغامق والفاتح بدرجة المظهر. */
+html[data-theme="amber"],html[data-theme="ink"],html[data-theme="wine"]{
+  --ds-line:rgba(var(--accent-rgb),.30);
+  --ds-line-2:rgba(255,255,255,.07);
+  --ds-line-strong:rgba(var(--accent-rgb),.50);
+  --ds-surface:var(--card);
+  --ds-shadow:0 1px 1px rgba(0,0,0,.35),0 8px 20px -18px rgba(0,0,0,.85);
+  --ds-shadow-2:0 2px 6px rgba(0,0,0,.4),0 14px 28px -20px rgba(0,0,0,.9);
+  --ds-accent-soft:rgba(var(--accent-rgb),.12);
+}
+html[data-theme="sand"]{
+  --ds-line:rgba(90,70,45,.22);
+  --ds-line-2:rgba(90,70,45,.10);
+  --ds-line-strong:rgba(90,70,45,.40);
+  --ds-surface:var(--card);
+  --ds-shadow:0 1px 1px rgba(90,70,45,.05),0 8px 20px -18px rgba(90,70,45,.55);
+  --ds-shadow-2:0 2px 4px rgba(90,70,45,.08),0 14px 28px -20px rgba(90,70,45,.6);
+  --ds-accent-soft:rgba(var(--accent-rgb),.12);
+}
 
 /* ===== ٢) العناوين ===== */
 /* H1 — عنوان صفحة جوّه بانر الصورة */
