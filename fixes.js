@@ -2,7 +2,7 @@
    fixes.js — تصحيحات صغيرة على الواجهة (تُحمَّل بعد كل الملفات)
    ١) «10 ث» بأرقام عربية-هندية على أزرار مشغّل القصص.
    ٢) عدّاد المسبحة وهو صفر يعرض «ابدأ» بدل «٠» (النقطة اللي بتبان كأنها فراغ).
-   ٣) كارت «صلاة الجمعة» ياخد نفس وقت الظهر المعروض على الشاشة بالظبط.
+   ٣) (اتشال) كارت صلاة الجمعة بقى بيتحسب في p26.js من محرك المواقيت المحلي.
    ========================================================================= */
 (function () {
   function arNum(v) {
@@ -19,14 +19,17 @@
   }
 
 
-  /* ---------- ٤) رقم النسخة الظاهر = ٣٢٨ ---------- */
-  /* whatsnew.js بيحط window.QR_VERSION وبيتحمّل بعد الملف ده، فبنعيد التثبيت بعد التحميل. */
+  /* ---------- ٤) رقم النسخة الظاهر: من version.json بس ---------- */
+  /* v336: مفيش رقم مكتوب بالإيد هنا. whatsnew.js بيقرا version.json وبيحط
+     window.QR_VERSION، وإحنا بنستبدل أي رقم قديم (237) بالرقم الحقيقي. */
   function pinVersion() {
-    try { window.QR_VERSION = "328"; } catch (e) {}
+    var v = window.QR_VERSION;
+    if (!v) return;
+    v = String(v);
     try {
       var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
       while ((n = w.nextNode())) {
-        if (n.nodeValue && /^\s*v?237\s*$/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace("237", "328");
+        if (n.nodeValue && /^\s*v?237\s*$/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace("237", v);
       }
     } catch (e) {}
   }
@@ -67,34 +70,14 @@
     }
   }
 
-  /* ---------- ٣) وقت الجمعة = وقت الظهر ---------- */
-  function dhuhrText() {
-    var list = document.getElementById("plist");
-    if (!list) return null;
-    var rows = list.querySelectorAll(".pitem, .prayer, li, .prow");
-    for (var i = 0; i < rows.length; i++) {
-      var t = (rows[i].textContent || "");
-      if (/الظهر|الظهر/.test(t)) {
-        var m = t.match(/(\d{1,2}:\d{2})/);
-        if (m) return m[1];
-      }
-    }
-    return null;
-  }
-  function fixJumu() {
-    var el = document.getElementById("p26JumuTime");
-    if (!el) return;
-    var d = dhuhrText();
-    if (!d) return;
-    var cur = (el.textContent || "").trim();
-    var norm = function (s) { var m = s.match(/(\d{1,2}):(\d{2})/); return m ? (+m[1]) + ":" + m[2] : ""; };
-    if (norm(cur) !== norm(d)) el.textContent = d;
-  }
+  /* ---------- ٣) وقت الجمعة: اتشال ---------- */
+  /* v336: كان بيجبر وقت الجمعة = وقت الظهر المعروض، وده غلط لأنهم يومين مختلفين
+     (وقت الظهر بيتحرك دقيقتين بين الأيام). وقت الجمعة بقى بيتحسب من محرك المواقيت
+     المحلي في p26.js نفسه. */
 
   function run() {
     try { fixDigits(); } catch (e) {}
     try { fixTasbih(); } catch (e) {}
-    try { fixJumu(); } catch (e) {}
   }
 
   function boot() {

@@ -433,7 +433,33 @@
     notify("صلاة الجمعة", left > 0 ? (msg + " — " + clock12(jumuStr)) : (clock12(jumuStr) + " — " + msg));
   }
 
+
+  /* v336: ستايل كارت «صلاة الجمعة» — الكلاسات دي ماكانش لها أي CSS فالكارت كان مبعوج */
+  function injectJumuCss() {
+    if (document.getElementById("p26JumuCss")) return;
+    var st = document.createElement("style");
+    st.id = "p26JumuCss";
+    st.textContent =
+      "#p26Jumu .p26-j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;" +
+        "padding:8px 2px 12px;border-bottom:1px solid rgba(128,128,128,.18)}" +
+      "#p26Jumu .p26-j-time{display:flex;flex-direction:column;gap:2px;min-width:0}" +
+      "#p26Jumu .p26-j-time b{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:.5px;" +
+        "font-variant-numeric:tabular-nums;white-space:nowrap}" +
+      "#p26Jumu .p26-j-cd{font-size:13px;line-height:1.6;opacity:.72;text-align:start;max-width:58%}" +
+      "#p26Jumu .p26-j-row{display:flex;align-items:center;justify-content:space-between;gap:10px;" +
+        "padding:10px 2px;border-bottom:1px solid rgba(128,128,128,.12)}" +
+      "#p26Jumu .p26-j-row2{border-bottom:0;padding-bottom:4px}" +
+      "#p26Jumu .p26-j-row label{font-size:14px;opacity:.85;white-space:nowrap}" +
+      "#p26Jumu .p26-sel{min-width:112px;padding:6px 10px;border-radius:10px;background:transparent;" +
+        "color:inherit;border:1px solid rgba(128,128,128,.35);font:inherit;font-size:14px}" +
+      "#p26Jumu .p26-j-state{font-size:13px;opacity:.8;line-height:1.6;padding-inline-end:8px}" +
+      "#p26Jumu .p26-j-note{font-size:12px;opacity:.6;padding:10px 2px 0;line-height:1.7}" +
+      "#p26Jumu .p26-j-src{font-size:11px;opacity:.5;padding:6px 2px 2px;line-height:1.6}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+
   function mountJumu() {
+    injectJumuCss();
     if ($("p26Jumu")) return;
     var plist = $("plist");
     var card = plist && plist.closest ? plist.closest(".card") : null;
@@ -446,18 +472,19 @@
       '<div class="shead"><div class="stitle">صلاة الجمعة</div>' +
         '<div class="smeta" id="p26JumuCity">—</div></div>' +
       '<div class="p26-j-top">' +
-        '<div class="p26-j-time"><b id="p26JumuTime">—</b>' +
-          '' +
         '<div class="p26-j-cd" id="p26JumuCd">—</div>' +
+        '<div class="p26-j-time"><b id="p26JumuTime">—</b></div>' +
       "</div>" +
       '<div class="p26-j-row">' +
         '<label for="p26JumuMin">تنبيه قبلها</label>' +
         '<select id="p26JumuMin" class="p26-sel">' +
           [10, 15, 30, 60].map(function (v) { return '<option value="' + v + '">' + v + " دقيقة</option>"; }).join("") +
         "</select>" +
+      "</div>" +
+      '<div class="p26-j-row p26-j-row2">' +
+        '<div class="p26-j-state" id="p26JumuState">—</div>' +
         '<button type="button" class="sw" id="p26JumuSw" aria-label="تنبيه الجمعة"><i></i></button>' +
       "</div>" +
-      '<div class="p26-j-state" id="p26JumuState">—</div>' +
       '<div class="p26-j-note">التنبيه بيشتغل والتطبيق مفتوح. لو قفلته مش هيوصلك.</div>' +
       '<div class="p26-j-src" id="p26JumuSrc">—</div>';
 
