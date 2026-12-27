@@ -1615,9 +1615,11 @@
     try { document.body.classList.toggle('mfx-text-page', !!on); } catch (e) { }
     try {
       var st = (window.QR && QR.state) ? QR.state() : null;
-      var sn = st && (st.surah || (st.S && st.S.quran && st.S.quran.surah));
+      var sn = st && st.surah;
       if (sn && typeof sn === 'object') sn = sn.number;
-      if (sn) QR.openSurah(Number(sn));
+      if (!sn || isNaN(sn)) sn = st && st.S && st.S.quran && st.S.quran.surah;
+      if (!sn || isNaN(sn)) sn = 1;
+      setTimeout(function () { try { QR.openSurah(Number(sn)); } catch (e) { } }, 60);
     } catch (e) { }
   }
   window.__vfTextPage = tpTextPage;
