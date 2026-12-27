@@ -168,7 +168,7 @@
       if (miniRect.height > 20 && miniRect.top > 100 && miniRect.top < barTop) barTop = miniRect.top;
     }
     /* v334: الصندوق الثابت بتاع صورة الصفحة لازم يقف فوق المشغّل الصغير كمان، مش فوق شريط التنقل بس */
-    var mpBox = document.querySelector('#qtext .mpage.mpimg');
+    var mpBox = document.querySelector('.mpage.mpimg') || document.querySelector('#qtext .mpage.mpimg');
     if (mpBox) {
       var mpBottom = miniRect ? Math.round(window.innerHeight - miniRect.top) : 52;
       var mpWant = mpBottom + 'px';
