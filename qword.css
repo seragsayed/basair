@@ -1,0 +1,9 @@
+/* qword.css — مستطيل تظليل الكلمة في صفحة المصحف */
+#qword-box{
+  position:fixed; z-index:2147480000; pointer-events:none; display:none;
+  border-radius:7px;
+  background:rgba(212,175,55,.30);
+  box-shadow:0 0 0 1px rgba(212,175,55,.45) inset;
+  transition:left .07s linear, top .07s linear, width .07s linear, height .07s linear;
+}
+[data-dark] #qword-box, body[data-dark] #qword-box{ background:rgba(45,212,191,.26); box-shadow:0 0 0 1px rgba(45,212,191,.45) inset; }
