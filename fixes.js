@@ -6,6 +6,13 @@
    ========================================================================= */
 (function () {
   function arNum(v) {
+   fixes.js — تصحيحات صغيرة على الواجهة (تُحمَّل بعد كل الملفات)
+   ١) «10 ث» بأرقام عربية-هندية على أزرار مشغّل القصص.
+   ٢) عدّاد المسبحة وهو صفر يعرض «ابدأ» بدل «٠» (النقطة اللي بتبان كأنها فراغ).
+   ٣) كارت «صلاة الجمعة» ياخد نفس وقت الظهر المعروض على الشاشة بالظبط.
+   ========================================================================= */
+(function () {
+  function arNum(v) {
     return String(v == null ? "" : v).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; });
   }
 
@@ -35,6 +42,21 @@
   setTimeout(pinVersion, 800);
   setTimeout(pinVersion, 2500);
   document.addEventListener("click", function () { setTimeout(pinVersion, 60); }, true);
+
+
+  /* ---------- ٥) «مشاركة التطبيق» متبقى في «حول التطبيق» (مكانها «المزيد» بس) ---------- */
+  function dropAboutShare() {
+    var v = document.getElementById("view-about");
+    if (!v) return;
+    Array.prototype.forEach.call(v.querySelectorAll("button,a"), function (b) {
+      var t = (b.textContent || "").replace(/\s+/g, " ").trim();
+      if (t === "مشاركة التطبيق" && b.parentNode) b.parentNode.removeChild(b);
+    });
+  }
+  dropAboutShare();
+  setTimeout(dropAboutShare, 700);
+  setTimeout(dropAboutShare, 2200);
+  document.addEventListener("click", function () { setTimeout(dropAboutShare, 120); }, true);
 
   /* ---------- ٢) المسبحة: «ابدأ» مكان الصفر ---------- */
   function fixTasbih() {
