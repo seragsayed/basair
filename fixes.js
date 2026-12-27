@@ -18,6 +18,24 @@
     }
   }
 
+
+  /* ---------- ٤) رقم النسخة الظاهر = ٣٢٨ ---------- */
+  /* whatsnew.js بيحط window.QR_VERSION وبيتحمّل بعد الملف ده، فبنعيد التثبيت بعد التحميل. */
+  function pinVersion() {
+    try { window.QR_VERSION = "328"; } catch (e) {}
+    try {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) {
+        if (n.nodeValue && /^\s*v?237\s*$/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace("237", "328");
+      }
+    } catch (e) {}
+  }
+  pinVersion();
+  setTimeout(pinVersion, 0);
+  setTimeout(pinVersion, 800);
+  setTimeout(pinVersion, 2500);
+  document.addEventListener("click", function () { setTimeout(pinVersion, 60); }, true);
+
   /* ---------- ٢) المسبحة: «ابدأ» مكان الصفر ---------- */
   function fixTasbih() {
     var c = document.getElementById("sxCount");
