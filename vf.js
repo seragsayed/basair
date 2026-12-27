@@ -1639,7 +1639,8 @@
     var qb = document.querySelector('#view-quran .qbar.fixedbar');
     if (!qb || $('vfNightBtn')) return;
     var b = document.createElement('button');
-    b.id = 'vfNightBtn'; b.type = 'button'; b.textContent = 'ليلي';
+    b.id = 'vfNightBtn'; b.type = 'button';
+    b.textContent = nightIsOn() ? 'نهاري' : 'ليلي';
     b.setAttribute('aria-label', 'وضع قراءة الليل');
     b.addEventListener('click', function () { applyNight(!nightIsOn()); });
     var tp = $('vfTpBtn');
