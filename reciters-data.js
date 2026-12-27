@@ -12,14 +12,14 @@ window.AX_RECITERS = [
  {id:"sudais", name:"عبد الرحمن السديس", server:"https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/", img:"img/reciters/sudais.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"shuraim", name:"سعود الشريم", server:"https://cdn.mp3quran.net/audio/saud-shuraim/r1/", img:"img/reciters/shuraim.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"alijaber", name:"علي جابر", server:"https://cdn.mp3quran.net/audio/ali-jaber/r1/", img:"img/reciters/alijaber.jpg", riwaya:"حفص عن عاصم", surahs:114},
- {id:"ayyub", name:"محمد أيوب", server:"https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/", riwaya:"حفص عن عاصم", surahs:114},
+ {id:"ayyub", name:"محمد أيوب", server:"https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/", img:"img/reciters/ayyub.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"saadghamdi", name:"سعد الغامدي", server:"https://cdn.mp3quran.net/audio/saad-ghamdi/r1/", img:"img/reciters/saadghamdi.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"ajmi", name:"أحمد بن علي العجمي", server:"https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/", img:"img/reciters/ajmi.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"yaserdosari", name:"ياسر الدوسري", server:"https://cdn.mp3quran.net/audio/yasser-dosari/r1/", img:"img/reciters/yaserdosari.jpg", riwaya:"حفص عن عاصم", surahs:114},
- {id:"shatri", name:"أبو بكر الشاطري", server:"https://cdn.mp3quran.net/audio/abubakr-shatri/r1/", riwaya:"حفص عن عاصم", surahs:114},
+ {id:"shatri", name:"أبو بكر الشاطري", server:"https://cdn.mp3quran.net/audio/abubakr-shatri/r1/", img:"img/reciters/shatri.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"banna", name:"محمود علي البنا", server:"https://cdn.mp3quran.net/audio/mahmoud-banna/r1/", img:"img/reciters/banna.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"mustafaisamil", name:"مصطفى إسماعيل", server:"https://cdn.mp3quran.net/audio/mustafa-ismail/r1/", img:"img/reciters/mustafaisamil.jpg", riwaya:"حفص عن عاصم", surahs:114},
- {id:"tablawi", name:"محمد الطبلاوي", server:"https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/", riwaya:"حفص عن عاصم", surahs:114},
+ {id:"tablawi", name:"محمد الطبلاوي", server:"https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/", img:"img/reciters/tablawi.jpg", riwaya:"حفص عن عاصم", surahs:114},
 ];
 
 /* قرّاء آية بآية للمقارنة — نفس مصدر التطبيق في المصحف */
