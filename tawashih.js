@@ -51,6 +51,23 @@
     { k: "ibtehalat", t: "ابتهالات" },
     { k: "adhkar_anasheed", t: "أذكار وأناشيد" }
   ];
+   tawashih.js — قسم «تواشيح وابتهالات»
+   -------------------------------------------------------------------------
+   بيبني شاشة مستقلة (#view-tawashih) وبيضيف سطر في «المزيد».
+   المحتوى في tawashih-data.js (٢٤ مادة + ٥ احتياطي، كلها متحقَّق من لينكاتها).
+   التشغيل بيستخدم عنصر الصوت الرئيسي بتاع التطبيق (window.QRA.audio) عشان
+   زرار الإيقاف والعدادات الموجودة تشتغل معاه، وبيوقف أي حاجة شغالة قبله.
+   ========================================================================= */
+(function () {
+  var D = window.AX_TAWASHIH;
+  if (!D || !D.tracks || !D.tracks.length) return;
+
+  var CATS = [
+    { k: "all", t: "الكل" },
+    { k: "tawashih", t: "تواشيح" },
+    { k: "ibtehalat", t: "ابتهالات" },
+    { k: "adhkar_anasheed", t: "أذكار وأناشيد" }
+  ];
   var cur = "all";
 
   function el(tag, cls, txt) {
@@ -183,6 +200,13 @@
     addMoreRow();
     setTimeout(addMoreRow, 1500);
     setTimeout(addMoreRow, 3500);
+    /* «المزيد» بيتبني أول ما تفتحه، فبنحاول تاني مع أي ضغطة على التنقل */
+    document.addEventListener("click", function () {
+      setTimeout(addMoreRow, 300);
+      setTimeout(addMoreRow, 1200);
+      setTimeout(addMoreRow, 2500);
+    }, true);
+    setInterval(addMoreRow, 4000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
