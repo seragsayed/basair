@@ -249,10 +249,18 @@ var METHODS = [
 ];
 
 var THEMES = [
-  {id:"teal", name:"تيل",  bg:"#F5F0E6", accent:"#14706A", meta:"#F5F0E6"},
-  {id:"navy", name:"تيل غامق", bg:"#0B3D3A", accent:"#2E9A90", meta:"#07211F"},
-  {id:"green", name:"أخضر وتيل", bg:"#05170f", accent:"#2E9A90", meta:"#05170f"}
+  {id:"teal",  name:"تيل",        base:"light", bg:"#F5F0E6", accent:"#14706A", meta:"#F5F0E6"},
+  {id:"sand",  name:"رملي",       base:"light", bg:"#f3ece0", accent:"#4e6b52", meta:"#f3ece0"},
+  {id:"navy",  name:"تيل غامق",   base:"dark",  bg:"#0B3D3A", accent:"#2E9A90", meta:"#07211F"},
+  {id:"green", name:"أخضر وتيل",  base:"dark",  bg:"#05170f", accent:"#2E9A90", meta:"#05170f"},
+  {id:"amber", name:"عنبري",      base:"dark",  bg:"#0e1822", accent:"#e9a64a", meta:"#0e1822"},
+  {id:"ink",   name:"حِبري",      base:"dark",  bg:"#0a0a0b", accent:"#c07a4a", meta:"#0a0a0b"},
+  {id:"wine",  name:"نبيتي",      base:"dark",  bg:"#1a0710", accent:"#d0a95e", meta:"#1a0710"}
 ];
+function themeExists(id){
+  for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===id) return true;
+  return false;
+}
 
 var PRAYERS = [
   {key:"Fajr",name:"الفجر"},{key:"Dhuhr",name:"الظهر"},{key:"Asr",name:"العصر"},
@@ -303,7 +311,7 @@ function load(){
   if(!s.wird) s.wird = d.wird;
   if(!s.adhkar) s.adhkar = d.adhkar;
   if(!s.notified) s.notified = d.notified;
-  if(s.theme !== "teal" && s.theme !== "navy" && s.theme !== "green") s.theme = "teal";
+  if(!themeExists(s.theme)) s.theme = "teal";
   if(!s.last || typeof s.last !== "object") s.last = {};
   return s;
 }
@@ -1957,13 +1965,14 @@ function themeInfo(id){
 function sysDark(){ return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
 function darkPalette(){
   var want = (S.dark === "on") ? true : (S.dark === "off") ? false : sysDark();
-  if(!want) return "teal";
-  return (S.theme === "green") ? "green" : "navy";
+  var t = themeInfo(S.theme);
+  if(want === (t.base !== "light")) return t.id;
+  return want ? "navy" : "teal";
 }
 function applyDark(){
   var t = themeInfo(darkPalette());
   document.documentElement.setAttribute("data-theme", t.id);
-  if(t.id === "teal") document.documentElement.removeAttribute("data-dark");
+  if(t.base === "light") document.documentElement.removeAttribute("data-dark");
   else document.documentElement.setAttribute("data-dark", "");
   var m = document.querySelector('meta[name="theme-color"]');
   if(m) m.setAttribute("content", t.meta);
@@ -1986,8 +1995,9 @@ function renderDarkRow(){
   }
 }
 function applyTheme(id){
-  S.theme = (id === "green" || id === "navy") ? id : "teal";
-  S.dark = (S.theme === "teal") ? "off" : "on";
+  var t = themeInfo(id);
+  S.theme = t.id;
+  S.dark = (t.base === "light") ? "off" : "on";
   applyDark();
 }
 if(window.matchMedia){
@@ -2207,7 +2217,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "272";
+var APPVER = "273";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
