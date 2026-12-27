@@ -603,7 +603,7 @@
     btn.addEventListener('click', openCar);
     /* v254: مدخل تاني لوضع السيارة من كارت المشغّل (تلاوة/قصة/إذاعة) مش بس من المصحف */
     (function carBtn2(tries) {
-      var nctl = document.querySelector('.ax-nctl');
+      var nctl = document.querySelector('#axMini .ax-mctl') || document.querySelector('#axMini') || document.querySelector('.ax-nctl');
       if (nctl) {
         if (!$('vfCarBtn2')) {
           var b2 = btn.cloneNode(true);
@@ -634,7 +634,11 @@
     CAR.classList.remove('on');
   }
 
-  setTimeout(buildCar, 900);
+  (function tryBuild(n) {
+    var rb = document.querySelector('.readerbar');
+    if (rb) { buildCar(); return; }
+    if (n > 0) setTimeout(function () { tryBuild(n - 1); }, 1200);
+  })(12);
 
 
   /* ================= مسار ٤: ثيمات · خطوط · إحصائيات · خلفيات ================= */
