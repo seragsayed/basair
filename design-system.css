@@ -661,5 +661,6 @@ html #scrub::-moz-range-thumb{background:var(--gold)}
 /* موبايل ضيق: فلاتر البحث تقسم الصف بالتساوي بدل ما آخر زر يقعد لوحده في سطر */
 @media (max-width:420px){
   .ufilters{gap:4px}
-  .ufilters button{flex:1 1 0;min-width:0;padding:0 3px;font-size:11px;letter-spacing:0}
+  /* ٤ أزرار في السطر الأول و٣ في التاني — عرض متساوي ومفيش زر ممتد لوحده */
+  .ufilters button{flex:1 1 0;min-width:0;max-width:calc(25% - 5px);padding:0 3px;font-size:11px;letter-spacing:0}
 }
