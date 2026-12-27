@@ -202,3 +202,5 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
   .msprd{display:block}
   .msprd > .msprd-pg{margin-inline:auto}
 }
+/* v261: إيقاف مؤقت للصفحتين — العرض لسه مضبوطش، بنرجع صفحة واحدة لحد ما يتصلح */
+.msprd > .msprd-pg + .msprd-pg{display:none!important}
