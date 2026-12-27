@@ -742,20 +742,118 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
     <div class="iosinst-t">ثبّت بصائر على شاشتك</div>
     <div class="iosinst-s">اضغط <b>مشاركة</b> ← <b>إضافة إلى الشاشة الرئيسية</b></div>
   </div>
+  <span class="iosinst-ch" aria-hidden="true">‹</span>
   <button id="iosInstallX" class="iosinst-x" aria-label="إغلاق">✕</button>
+</div>
+<div id="iosGuide" class="iosg" role="dialog" aria-modal="true" aria-label="دليل التثبيت">
+  <div class="iosg-bd" data-iosg-close="1"></div>
+  <div class="iosg-sh">
+    <div class="iosg-hd">
+      <b>تثبيت بصائر على الآيفون</b>
+      <button class="iosg-x" data-iosg-close="1" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="iosg-dots"><i class="on"></i><i></i><i></i></div>
+
+    <div class="iosg-st on" data-st="1">
+      <div class="iosg-n">الخطوة ١</div>
+      <div class="iosg-t">دوس على أيقونة <b>المشاركة</b> في شريط سفاري اللي تحت</div>
+      <div class="iosg-mock">
+        <div class="iosg-bar"><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></span><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></span><span class="iosg-ic iosg-sharewrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 6.5L12 3l4 3.5"/><path d="M5.5 12v6.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V12"/></svg><i class="iosg-ring"></i></span><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/></svg></span><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span></div>
+      </div>
+      <div class="iosg-ft"><span class="iosg-c" data-iosg-count="1"></span><button class="iosg-b2" data-iosg-back="1">رجوع</button><button class="iosg-b" data-iosg-next="1">اللي بعدها</button></div>
+    </div>
+
+    <div class="iosg-st" data-st="2">
+      <div class="iosg-n">الخطوة ٢</div>
+      <div class="iosg-t">اختار <b>إضافة إلى الشاشة الرئيسية</b> من القايمة</div>
+      <div class="iosg-mock">
+        <div class="iosg-menu">
+          <div class="iosg-row">نسخ</div>
+          <div class="iosg-row hl">إضافة إلى الشاشة الرئيسية</div>
+          <div class="iosg-row">إضافة إلى المفضلة</div>
+          <div class="iosg-row">مشاركة…</div>
+        </div>
+      </div>
+      <div class="iosg-ft"><span class="iosg-c" data-iosg-count="2"></span><button class="iosg-b2" data-iosg-back="1">رجوع</button><button class="iosg-b" data-iosg-next="1">اللي بعدها</button></div>
+    </div>
+
+    <div class="iosg-st" data-st="3">
+      <div class="iosg-n">الخطوة ٣</div>
+      <div class="iosg-t">دوس <b>إضافة</b> فوق على الشمال</div>
+      <div class="iosg-mock">
+        <div class="iosg-top"><span class="iosg-cancel">إلغاء</span><span>إضافة إلى الشاشة الرئيسية</span><span class="iosg-add hl">إضافة</span></div>
+      </div>
+      <div class="iosg-ft"><span class="iosg-c" data-iosg-count="3"></span><button class="iosg-b2" data-iosg-back="1">رجوع</button><button class="iosg-b" data-iosg-done="1">خلصت</button></div>
+    </div>
+    <div class="iosg-st" data-st="4">
+      <div class="iosg-ok">✓</div>
+      <div class="iosg-t2">تم التثبيت — افتح بصائر من الأيقونة</div>
+      <div class="iosg-s2">هتلاقي الأيقونة على شاشتك الرئيسية، وهتفتح من غير شريط سفاري.</div>
+      <button class="iosg-b" data-iosg-done="1">تم</button>
+    </div>
+  </div>
 </div>
 <style>
 .iosinst{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:9000;
-  display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;
+  display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;cursor:pointer;
   background:var(--card,#12212e);border:1px solid var(--line,rgba(255,255,255,.14));
   box-shadow:0 8px 22px rgba(0,0,0,.32);direction:rtl;text-align:right}
 .iosinst.on{display:flex}
 .iosinst-i{width:26px;height:26px;border-radius:7px;flex:0 0 auto;display:block}
-.iosinst-tx{flex:1;min-width:0;padding-inline-start:22px}
+.iosinst-tx{flex:1;min-width:0;padding-inline-start:6px}
 .iosinst-t{font-size:12.5px;font-weight:700;color:var(--gold-soft,#e8cd94);margin-bottom:2px}
 .iosinst-s{font-size:10.5px;color:var(--muted,#9fb0bf);line-height:1.5}
-.iosinst-x{position:absolute;top:50%;transform:translateY(-50%);left:2px;width:22px;height:22px;padding:0;border:0;
+.iosinst-ch{flex:0 0 auto;color:var(--gold-soft,#e8cd94);font-size:16px;opacity:.8;transform:scaleX(-1)}
+.iosinst-x{position:absolute;top:4px;left:4px;width:22px;height:22px;padding:0;border:0;
   background:transparent;color:var(--muted2,#8b98a5);font-size:11px;line-height:22px;text-align:center;opacity:.7}
+.iosg{position:fixed;inset:0;z-index:9500;display:none;direction:rtl}
+.iosg.on{display:block}
+.iosg-bd{position:absolute;inset:0;background:rgba(4,10,16,.62)}
+.iosg-sh{position:absolute;left:0;right:0;bottom:0;background:var(--card,#12212e);
+  border-top:1px solid var(--line,rgba(255,255,255,.14));border-radius:18px 18px 0 0;
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));color:var(--text,#f2ece0);
+  box-shadow:0 -10px 30px rgba(0,0,0,.45);max-height:86vh;overflow:auto}
+.iosg-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.iosg-hd b{font-size:13.5px;color:var(--gold-soft,#e8cd94)}
+.iosg-x{width:26px;height:26px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.14));
+  background:transparent;color:var(--muted,#9fb0bf);font-size:12px;line-height:1}
+.iosg-dots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}
+.iosg-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2)}
+.iosg-dots i.on{background:var(--gold,#e8cd94);width:16px;border-radius:3px}
+.iosg-st{display:none}
+.iosg-st.on{display:block}
+.iosg-n{font-size:10.5px;color:var(--gold,#e8cd94);margin-bottom:4px}
+.iosg-t{font-size:13px;line-height:1.7;margin-bottom:12px}
+.iosg-t b{color:var(--gold-soft,#e8cd94)}
+.iosg-mock{position:relative;background:rgba(255,255,255,.04);border:1px solid var(--line,rgba(255,255,255,.12));
+  border-radius:12px;padding:14px 10px;margin-bottom:14px}
+.iosg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.25);color:var(--muted,#9fb0bf);font-size:13px}
+.iosg-ic{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:rgba(255,255,255,.05);color:var(--gold-soft,#e8cd94)}
+.iosg-sharewrap{position:relative}
+.iosg-ring{position:absolute;inset:-9px;border:2px solid var(--gold,#e8cd94);border-radius:14px;pointer-events:none}
+.iosg-menu{border-radius:10px;overflow:hidden;background:rgba(0,0,0,.25)}
+.iosg-row{padding:10px 12px;font-size:12px;color:var(--text,#f2ece0);border-bottom:1px solid rgba(255,255,255,.07)}
+.iosg-row:last-child{border-bottom:0}
+.iosg-row.hl{background:rgba(232,205,148,.16);color:var(--gold-soft,#e8cd94);font-weight:700}
+.iosg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;
+  padding:10px;border-radius:10px;background:rgba(0,0,0,.25);color:var(--muted,#9fb0bf)}
+.iosg-add{padding:5px 10px;border-radius:8px}
+.iosg-add.hl{background:rgba(232,205,148,.18);color:var(--gold-soft,#e8cd94);font-weight:700}
+@keyframes iosgPulse{0%{box-shadow:0 0 0 0 rgba(232,205,148,.55)}70%{box-shadow:0 0 0 14px rgba(232,205,148,0)}100%{box-shadow:0 0 0 0 rgba(232,205,148,0)}}
+.iosg-ring{animation:iosgPulse 1.6s ease-out infinite}
+.iosg-ft{display:flex;align-items:center;gap:8px}
+.iosg-c{font-size:10.5px;color:var(--muted,#9fb0bf);margin-inline-end:auto}
+.iosg-b2{padding:11px 14px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.16));
+  background:transparent;color:var(--muted,#9fb0bf);font-size:12.5px}
+.iosg-ok{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:6px auto 12px;
+  background:rgba(232,205,148,.16);color:var(--gold,#e8cd94);font-size:24px}
+.iosg-t2{text-align:center;font-size:14px;font-weight:700;color:var(--gold-soft,#e8cd94);margin-bottom:6px}
+.iosg-s2{text-align:center;font-size:11.5px;color:var(--muted,#9fb0bf);line-height:1.7;margin-bottom:14px}
+.iosg-b{flex:1;width:auto;padding:12px;border-radius:12px;border:1px solid var(--gold,#e8cd94);
+  background:linear-gradient(180deg,rgba(232,205,148,.18),rgba(232,205,148,.06));
+  color:var(--gold-soft,#e8cd94);font-size:13px;font-weight:700}
 </style>
 <script>
 (function(){
@@ -766,7 +864,6 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
     if(localStorage.getItem("qr_ios_install_off")==="1") return;
     var b=document.getElementById("iosInstall"); if(!b) return;
     b.classList.add("on");
-    /* احجز مكان الشريط في أسفل الصفحة عشان مفيش عنصر يتغطى */
     function reserve(){
       try{
         var h=b.offsetHeight||60;
@@ -776,14 +873,39 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
         document.body.style.paddingBottom=(base+h+10)+"px";
       }catch(e){}
     }
-    reserve();
-    setTimeout(reserve,300);
+    reserve(); setTimeout(reserve,300);
     window.addEventListener("resize",reserve);
+
+    var g=document.getElementById("iosGuide");
+    var cur=1;
+    function step(n){
+      cur=n;
+      var sts=g.querySelectorAll(".iosg-st"), dots=g.querySelectorAll(".iosg-dots i");
+      for(var i=0;i<sts.length;i++) sts[i].classList.toggle("on", sts[i].getAttribute("data-st")===String(n));
+      for(var j=0;j<dots.length;j++) dots[j].classList.toggle("on", j===Math.min(n,3)-1);
+      var cs=g.querySelectorAll("[data-iosg-count]");
+      for(var k=0;k<cs.length;k++) cs[k].textContent="الخطوة "+cs[k].getAttribute("data-iosg-count")+" من ٣";
+    }
+    function openGuide(){ if(!g) return; g.classList.add("on"); step(1); }
+    function closeGuide(){ if(g) g.classList.remove("on"); }
+    b.addEventListener("click", function(e){ if(e.target && e.target.id==="iosInstallX") return; openGuide(); });
+    g.addEventListener("click", function(e){
+      var t=e.target;
+      if(t.getAttribute && t.getAttribute("data-iosg-close")){ closeGuide(); return; }
+      if(t.getAttribute && t.getAttribute("data-iosg-next")){ step(cur+1); return; }
+      if(t.getAttribute && t.getAttribute("data-iosg-back")){ if(cur>1) step(cur-1); return; }
+      if(t.getAttribute && t.getAttribute("data-iosg-done")){
+        closeGuide(); b.classList.remove("on");
+        try{ document.body.style.paddingBottom=b.dataset.basePad?b.dataset.basePad+"px":""; }catch(e2){}
+        try{ localStorage.setItem("qr_ios_install_off","1"); }catch(e2){}
+      }
+    });
     var x=document.getElementById("iosInstallX");
-    if(x) x.addEventListener("click",function(){
+    if(x) x.addEventListener("click",function(ev){
+      ev.stopPropagation();
       b.classList.remove("on");
-      try{ document.body.style.paddingBottom=b.dataset.basePad?b.dataset.basePad+"px":""; }catch(e){}
-      try{ localStorage.setItem("qr_ios_install_off","1"); }catch(e){}
+      try{ document.body.style.paddingBottom=b.dataset.basePad?b.dataset.basePad+"px":""; }catch(e2){}
+      try{ localStorage.setItem("qr_ios_install_off","1"); }catch(e2){}
     });
   }catch(e){}
 })();
