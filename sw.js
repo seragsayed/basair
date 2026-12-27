@@ -1,5 +1,5 @@
 /* إذاعة القرآن الكريم — service worker v3 */
-const CACHE = "quran-radio-v307";
+const CACHE = "qr-cache-v308";
 const AUDIO = "quran-radio-audio-v1";
 const SHELL = [
   "./",
@@ -133,6 +133,8 @@ function p21Key(url) {
   return null;
 }
 
+self.addEventListener("message", (e) => { if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); });
+
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -149,6 +151,12 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+
+  /* ملف النسخة وملف الـSW نفسهم: من الشبكة دائمًا، ومش بيتخزنوا */
+  if (url.pathname.endsWith("/version.json") || url.pathname.endsWith("/sw.js")) {
+    e.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
 
   // مسار ٢١: التلاوة المحمّلة تتقدّم من الكاش (أوفلاين + سيك برضه)
   const offKey = p21Key(url);
