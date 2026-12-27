@@ -1113,7 +1113,7 @@ function wirdAdd(delta){
 })();
 
 function stSec(d){ var s = String(d || "").replace(/[\u0660-\u0669]/g, function(c){ return String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(c)); }); var p = s.split(":"); if(p.length < 2) return 99999; return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0); }
-function stChips(list){ var id = "stFilterChips", box = document.getElementById(id); if(!box){ box = document.createElement("div"); box.id = id; box.className = "steps"; list.parentNode.insertBefore(box, list); } var mk = function(txt, on, val){ return "<button type=\"button\" class=\"stepchip" + (on ? " on" : "") + "\" data-stshort=\"" + val + "\">" + txt + "</button>"; }; box.innerHTML = mk("الكل", !window.__stShort, "0") + mk("قصص قصيرة", !!window.__stShort, "1"); Array.prototype.forEach.call(box.querySelectorAll("[data-stshort]"), function(b){ b.onclick = function(){ window.__stShort = b.getAttribute("data-stshort") === "1"; renderStories(); }; }); }
+function stChips(list){ var id = "stFilterChips", box = document.getElementById(id); if(!document.getElementById("stfchipsCss")){ var st = document.createElement("style"); st.id = "stfchipsCss"; st.textContent = "#stFilterChips{display:flex;gap:8px;padding:6px 0 10px;flex-wrap:wrap;justify-content:flex-start}#stFilterChips button{padding:8px 14px;border-radius:999px;border:1px solid var(--line,rgba(46,154,144,.22));background:transparent;color:inherit;font:inherit;font-size:12.5px;cursor:pointer}#stFilterChips button.on{background:var(--gold,#2E9A90);color:#04231d;font-weight:800;border-color:transparent}"; document.head.appendChild(st); } if(!box){ box = document.createElement("div"); box.id = id; list.parentNode.insertBefore(box, list); } var mk = function(txt, on, val){ return "<button type=\"button\" class=\"" + (on ? "on" : "") + "\" data-stshort=\"" + val + "\">" + txt + "</button>"; }; box.innerHTML = mk("الكل", !window.__stShort, "0") + mk("قصص قصيرة", !!window.__stShort, "1"); Array.prototype.forEach.call(box.querySelectorAll("[data-stshort]"), function(b){ b.onclick = function(){ window.__stShort = b.getAttribute("data-stshort") === "1"; renderStories(); }; }); }
 /* ===== v223: اسمع وأنت مشغول — طابور قصص قصيرة ورا بعض ===== */
 (function busyListen(){
   var btn = $("moreBusyListen");
@@ -2222,7 +2222,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "297";
+var APPVER = "298";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
