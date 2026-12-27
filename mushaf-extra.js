@@ -1442,3 +1442,41 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* ---- v321: تثبيت مساحة صفحة المصحف فوق شريط المشغّل ----
+   الصفحة تتوسّط في المساحة بين الشريط العلوي وأول شريط سفلي ظاهر،
+   عشان مفيش آخر سطر يتغطى بشريط المشغّل. */
+(function(){
+  function fit(){
+    var box = document.getElementById("qrPageImg");
+    if(!box) return;
+    var rb = document.querySelector("#readerView .readerbar");
+    var top = rb ? Math.round(rb.getBoundingClientRect().bottom) : 92;
+    var b = 0;
+    var cands = [document.querySelector(".qbar"), document.getElementById("axMini")];
+    for(var i = 0; i < cands.length; i++){
+      var el = cands[i]; if(!el) continue;
+      var r = el.getBoundingClientRect(), st = getComputedStyle(el);
+      if(st.display === "none" || st.visibility === "hidden" || r.height < 10) continue;
+      var d = Math.round(window.innerHeight - r.top);
+      if(d > b) b = d;
+    }
+    if(!b) b = 64;
+    box.style.cssText = "position:fixed;left:0;right:0;top:" + top + "px;bottom:" + b + "px;z-index:4;"
+      + "background:#fff;overflow:hidden;margin:0;padding:0;border:0;"
+      + "display:flex;align-items:center;justify-content:center";
+  }
+  var queued = false;
+  function soon(){ if(queued) return; queued = true; setTimeout(function(){ queued = false; fit(); }, 60); }
+  function boot(){
+    fit();
+    try{
+      new MutationObserver(soon).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["class"]});
+    }catch(e){}
+    window.addEventListener("resize", soon);
+    window.addEventListener("orientationchange", soon);
+    setInterval(fit, 1500);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
