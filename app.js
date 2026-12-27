@@ -1622,7 +1622,8 @@ window.addEventListener("keydown", function(e){
 var CUR_MARK = "";
 var userMarked = false;                 /* v228: true بس لما المستخدم يدوس على آية بنفسه */                      /* آخر آية اتعلّمت — بتفضل معاها لو قلبت ورجعت */
 function markCur(key){
-  var host = $("qtext");
+  var host = (document.getElementById("view-quran") && document.getElementById("view-quran").classList.contains("spread-on"))
+    ? document.getElementById("mfxSpread") : $("qtext");
   if(!host || !key) return null;
   CUR_MARK = key;
   var olds = host.querySelectorAll(".cur");
@@ -2206,7 +2207,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "262";
+var APPVER = "267";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -3992,6 +3993,7 @@ function paintQcf(d, n){
   /* v262: صفحة واحدة = نشيل كلاسات التوسيع اللي حطتها الصفحتين */
   host.classList.remove("spread");
   $$("#view-quran .spread-host").forEach(function(e){ e.classList.remove("spread-host"); });
+  spreadOff();
   host.classList.add("mpagehost", "linehost", "qcfhost");
   document.getElementById("view-quran").classList.add("reading");
   var cnt = 0;
@@ -4019,56 +4021,57 @@ function paintQcf(d, n){
     .then(function(){ sizePage(host); });
   setTimeout(function(){ sizePage(host); }, 400);
   wireMushafLines();
-  /* v257: الوضع الأفقي العريض — صفحة تانية جنب الأولى زي المصحف المطبوع */
-  if(spreadWanted() && pno < 604 && !host.querySelector(".msprd")){
+  /* v267: الوضع الأفقي — صفحتين في حاوية منفصلة بره محرّك mfx (المصحف العادي ما بيتلمسش) */
+  if(spreadWanted() && pno < 604){
     loadQcf(pno + 1, function(d2){
       if(!d2 || !d2.lines || !d2.lines.length) return;
       if(pageNo !== pno) return;
-      if(!spreadWanted() || host.querySelector(".msprd")) return;
+      if(!spreadWanted()) return;
       var P2 = qcfPageHtml(d2);
-      var wrap = document.createElement("div");
-      wrap.className = "msprd";
-      var pgA = document.createElement("div");
-      pgA.className = "msprd-pg";
-      while(host.firstChild) pgA.appendChild(host.firstChild);
-      wrap.appendChild(pgA);
-      var tmp = document.createElement("div");
-      tmp.innerHTML = P2.html;
-      var pgB = document.createElement("div");
-      pgB.className = "msprd-pg";
-      while(tmp.firstChild) pgB.appendChild(tmp.firstChild);
-      wrap.appendChild(pgB);
-      host.appendChild(wrap);
-      /* v262: الأب كله بمقاس المحتوى — بنوسّعه من الكود مش بـCSS من بره */
-      host.classList.add("spread");
-      var anc = host;
-      while(anc && anc !== document.body){
-        anc.classList.add("spread-host");
-        anc = anc.parentElement;
+      var stage = document.getElementById("mfxStage") || host;
+      var box = document.getElementById("mfxSpread");
+      if(!box){
+        box = document.createElement("div");
+        box.id = "mfxSpread";
+        if(stage && stage.parentNode) stage.parentNode.insertBefore(box, stage.nextSibling);
+        else host.parentNode.appendChild(box);
       }
-      sizePage(host);
-      /* تكبير موحّد (نفس النسبة للعرض والطول) وبحد أقصى — الصفحة كاملة أهم من ملء الشاشة */
-      try{
-        var availW = (host.clientWidth || window.innerWidth) - 28;
-        var availH = window.innerHeight - 190;
-        var needW = wrap.scrollWidth || 640;
-        var needH = wrap.scrollHeight || 580;
-        var k = Math.min(availW / needW, availH / needH, 1.6);
-        if(!isFinite(k) || k < 1.02) k = 1;
-        wrap.style.transformOrigin = "top center";
-        wrap.style.transform = (k > 1) ? "scale(" + k.toFixed(3) + ")" : "";
-        wrap.style.marginBottom = (k > 1) ? Math.round(needH * (k - 1)) + "px" : "";
-      }catch(e){}
+      box.innerHTML = '<div class="spread-pg">' + P.html + '</div><div class="spread-pg">' + P2.html + '</div>';
+      document.getElementById("view-quran").classList.add("spread-on");
       wireMushafLines();
-      setTimeout(function(){ sizePage(host); }, 350);
+      spreadFit(box);
+      setTimeout(function(){ spreadFit(box); }, 350);
+      setTimeout(function(){ spreadFit(box); }, 1200);
     });
   }
+}
+/* الحاوية المنفصلة: تكبير موحّد بحد أقصى — الصفحة كاملة أهم من ملء الشاشة */
+function spreadFit(box){
+  try{
+    box.style.transform = "";
+    box.style.marginBottom = "";
+    var availW = (box.parentNode ? box.parentNode.clientWidth : window.innerWidth) - 32;
+    var availH = window.innerHeight - 190;
+    var needW = box.scrollWidth || 900, needH = box.scrollHeight || 600;
+    if(!(needW > 100) || !(needH > 100)) return;
+    var k = Math.min(availW / needW, availH / needH, 1.6);
+    if(!isFinite(k) || k < 1.02) return;
+    box.style.transformOrigin = "top center";
+    box.style.transform = "scale(" + k.toFixed(3) + ")";
+    box.style.marginBottom = Math.round(needH * (k - 1)) + "px";
+  }catch(e){}
+}
+function spreadOff(){
+  var v = document.getElementById("view-quran");
+  if(v) v.classList.remove("spread-on");
+  var b = document.getElementById("mfxSpread");
+  if(b) b.innerHTML = "";
 }
 function spreadWanted(){
   try{ return window.innerWidth > window.innerHeight && window.innerWidth >= 1000; }catch(e){ return false; }
 }
 function wireMushafLines(){
-  $$("#qtext .mline").forEach(function(el){
+  $$("#qtext .mline, #mfxSpread .mline").forEach(function(el){
     if(el.__wired) return;
     el.__wired = 1;
     el.addEventListener("click", function(ev){

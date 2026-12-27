@@ -193,26 +193,20 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 .m22-l5-empty{font-size:12px;color:var(--muted);text-align:center;padding:20px 10px;line-height:1.9}
 
 /* v257: صفحتين جنب بعض في الوضع الأفقي العريض — زي المصحف المطبوع */
-.msprd{display:flex;flex-direction:row-reverse;gap:18px;justify-content:center;align-items:flex-start;width:100%;min-width:0}
-#qtext > .msprd{flex:1 1 100%;width:100%;max-width:none}
-#view-quran.reading #qtext:has(> .msprd){width:100%;flex:1 1 auto;max-width:none;justify-content:center}
-#view-quran.reading #readerView:has(.msprd),#view-quran.reading .card:has(#qtext > .msprd){width:100%;max-width:none}
-.msprd > .msprd-pg{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:0}
-@media (max-width:999px){
-  .msprd{display:block}
-  .msprd > .msprd-pg{margin-inline:auto}
-}
 /* v261: إيقاف مؤقت للصفحتين — العرض لسه مضبوطش، بنرجع صفحة واحدة لحد ما يتصلح */
 /* v262: توسيع سلسلة الآباء لما يبقى فيه صفحتين */
 #qtext.spread, #view-quran .spread-host{width:100%!important;max-width:none!important;flex:1 1 auto!important}
 #qtext.spread{justify-content:center}
 /* v263: صفحات المصحف بتترسم absolute — في وضع الصفحتين بنخليها static عشان يتجنبوا */
-#qtext.spread .msprd .mpage{position:relative!important;inset:auto!important;margin:0!important}
-#qtext.spread .msprd > .msprd-pg{width:auto;height:auto}
 /* v264: توسيط الصفحتين وضبط محاذاة أعلاهم */
-#qtext.spread .msprd{width:100%!important;justify-content:center;margin-inline:auto}
-#qtext.spread .msprd > .msprd-pg{align-self:flex-start}
-#qtext.spread .msprd .mhead{margin-top:0}
 /* v265: في وضع الصفحتين بنلغي تحجيم mfx اللي بيفترض صفحة واحدة */
 /* v266: رجوع آمن لصفحة واحدة — محرّك mfx بيفترض صفحة واحدة، فالصفحتين بيفضلوا مخفيين لحد ما يتحل */
-.msprd > .msprd-pg + .msprd-pg{display:none!important}
+/* v267: صفحتين في الوضع الأفقي — حاوية منفصلة، المصحف العادي (mfx) ما بيتلمسش */
+#mfxSpread{display:none}
+#view-quran.spread-on #mfxSpread{display:flex;flex-direction:row-reverse;gap:16px;justify-content:center;align-items:flex-start;padding:6px 12px 80px}
+#view-quran.spread-on #mfxStage{display:none!important}
+#mfxSpread > .spread-pg{flex:0 0 auto;display:flex;flex-direction:column;align-items:center}
+#mfxSpread .mpage{position:relative!important;inset:auto!important;margin:0!important}
+#mfxSpread .mline{cursor:pointer}
+#mfxSpread .cur .qrun,#mfxSpread .qrun.cur{color:var(--gold-soft)}
+#mfxSpread .qcfnum.cur{background:rgba(var(--accent-rgb),.30);border-radius:50%}
