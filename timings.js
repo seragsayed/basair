@@ -175,7 +175,9 @@
   }
 
   function clear() {
-    if (curEl) { try { curEl.classList.remove("qtn"); } catch (e) { } }
+    if (curEl && curEl.length) {
+      for (var ci = 0; ci < curEl.length; ci++) { try { curEl[ci].classList.remove("qtn"); } catch (e) { } }
+    } else if (curEl) { try { curEl.classList.remove("qtn"); } catch (e) { } }
     curEl = null; lastKey = "";
     if (band) { band.style.display = "none"; }
     bandKey = "";
@@ -183,13 +185,20 @@
 
   function mark(s, a) {
     var key = s + ":" + a;
-    if (key === lastKey && curEl && document.body.contains(curEl)) return;
+    if (key === lastKey && curEl && curEl.length && document.body.contains(curEl[0])) return;
     clear();
     lastKey = key;
-    var el = document.querySelector('#view-quran [data-ayah="' + key + '"]') ||
-             document.querySelector('#qtext [data-ayah="' + key + '"]');
-    if (el) { el.classList.add("qtn"); curEl = el; }
-    if (el) { try { paintWord(el, s, a, lastMs); } catch (e) { } }
+    /* التظليل لازم يقع على كل أجزاء الآية: مقاطع النص + وردة الرقم */
+    var els = document.querySelectorAll('#view-quran [data-ayah="' + key + '"]');
+    if (!els.length) els = document.querySelectorAll('#qtext [data-ayah="' + key + '"]');
+    var best = null, bestLen = -1;
+    for (var i = 0; i < els.length; i++) {
+      els[i].classList.add("qtn");
+      var L = (els[i].textContent || "").trim().length;
+      if (L > bestLen) { bestLen = L; best = els[i]; }
+    }
+    curEl = els.length ? els : null;
+    if (best) { try { paintWord(best, s, a, lastMs); } catch (e) { } }
   }
 
   var lastMs = 0;
@@ -205,7 +214,7 @@
       var r = pick(rows, lastMs);
       if (r) {
         mark(c.s, r[0]);
-        if (curEl) { try { paintWord(curEl, c.s, r[0], lastMs); } catch (e) { } }
+        if (curEl && curEl.length) { try { paintWord(curEl[0], c.s, r[0], lastMs); } catch (e) { } }
       }
     });
   }
