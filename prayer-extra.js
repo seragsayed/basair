@@ -86,18 +86,13 @@ function timingsFromCache(){
 }
 
 function readTimings(){
-  var t = timingsFromCache();
-  if(!t) t = timingsFromDom();
-  if(!t){
-    try{
-      var mine = JSON.parse(localStorage.getItem("qr_x_timings") || "null");
-      if(mine && mine.day === dayKey() && mine.t) t = mine.t;
-    }catch(e){}
-  }
-  if(t){
-    try{ localStorage.setItem("qr_x_timings", JSON.stringify({day:dayKey(), t:t})); }catch(e){}
-  }
-  return t;
+  /* مصدر واحد: نفس أرقام prayer-core — مفيش قراءة من الـDOM ولا كاش تاني */
+  if(window.QRTimes && window.QRTimes.today && window.QRTimes.today.timings) return window.QRTimes.today.timings;
+  try{
+    var mine = JSON.parse(localStorage.getItem("qr_x_timings") || "null");
+    if(mine && mine.day === dayKey() && mine.t) return mine.t;
+  }catch(e){}
+  return null;
 }
 
 /* الصلاة الجاية مع وقتها بالثانية */
@@ -106,7 +101,8 @@ function nextTarget(t, now){
   for(i = 0; i < PRAYERS.length; i++){
     m = mins(t[PRAYERS[i].key]);
     if(m < 0) continue;
-    d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(m / 60), m % 60, 0, 0);
+    d = (window.QRTimes && window.QRTimes.at) ? window.QRTimes.at(t, PRAYERS[i].key, now)
+      : new Date(now.getFullYear(), now.getMonth(), now.getDate(), Math.floor(m / 60), m % 60, 0, 0);
     if(d.getTime() > now.getTime()) return {key:PRAYERS[i].key, name:PRAYERS[i].name, at:d, time:clean(t[PRAYERS[i].key])};
   }
   /* كل مواقيت النهاردة عدّت: الفجر بكرة */

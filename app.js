@@ -292,7 +292,7 @@ function defaults(){
     quran:{surah:1,ayah:0,reciter:"ar.alafasy",fontSize:21},
     flipSound:true,
     reciterSurah:1,
-    settings:{city:"benisuef",method:5,minutesBefore:10,notify:{Fajr:true,Dhuhr:true,Asr:false,Maghrib:true,Isha:false}},
+    settings:{city:"benisuef",method:5,school:0,minutesBefore:10,notify:{Fajr:true,Dhuhr:true,Asr:false,Maghrib:true,Isha:false}},
     wird:{days:{},target:20},
     adhkar:{},
     notified:{}
@@ -800,19 +800,12 @@ var timings = null, prayerMeta = null;
 function prayerCacheKey(){ return "qr_prayer_"+todayKey()+"_"+S.settings.city+"_"+S.settings.method; }
 
 function loadPrayer(){
+  /* مصدر واحد: حساب محلي على إحداثيات المدينة (prayer-core.js). مفيش شبكة ومفيش كاش قديم. */
   var c = city();
-  var cached = null;
-  try{ cached = JSON.parse(localStorage.getItem(prayerCacheKey()) || "null"); }catch(e){}
-  if(cached && cached.timings){ applyPrayer(cached.timings, cached.hijri, c.name); }
-  var url = "https://api.aladhan.com/v1/timings/"+apiDate()+"?latitude="+c.lat+"&longitude="+c.lon+"&method="+S.settings.method+"&school=0";
-  fetch(url,{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(j){
-    if(!j || !j.data || !j.data.timings) throw new Error("bad");
-    var hijri = j.data.date && j.data.date.hijri ? j.data.date.hijri : null;
-    try{ localStorage.setItem(prayerCacheKey(), JSON.stringify({timings:j.data.timings, hijri:hijri})); }catch(e){}
-    applyPrayer(j.data.timings, hijri, c.name);
-  }).catch(function(){
-    if(!timings) $("countdown").textContent = "تعذّر جلب المواقيت";
-  });
+  if(!window.QRTimes){ $("countdown").textContent = "تعذّر حساب المواقيت"; return; }
+  var r = window.QRTimes.setToday(c, S.settings);
+  try{ localStorage.setItem(prayerCacheKey(), JSON.stringify({timings:r.timings, hijri:r.hijri, src:"local"})); }catch(e){}
+  applyPrayer(r.timings, r.hijri, c.name);
 }
 
 var HIJRI_MONTHS = {"Muharram":"محرم","Safar":"صفر","Rabi al-awwal":"ربيع الأول","Rabi al-thani":"ربيع الآخر",
@@ -855,7 +848,8 @@ function tickCountdown(){
   var key = nextPrayerKey(nowMin);
   var obj = PRAYERS.filter(function(p){ return p.key===key; })[0];
   var tstr = cleanTime(timings[key]);
-  var target = new Date(now); target.setHours(0,0,0,0); target.setMinutes(minutesOf(tstr));
+  var target = (window.QRTimes && window.QRTimes.at) ? window.QRTimes.at(timings, key, now) : null;
+  if(!target){ target = new Date(now); target.setHours(0,0,0,0); target.setMinutes(minutesOf(tstr)); }
   if(target <= now) target.setDate(target.getDate()+1);
   var diff = Math.max(0, target-now);
   var leftMin = Math.floor(diff/60000);
@@ -2063,6 +2057,7 @@ function renderSettings(){
   $("methodSel").value = String(S.settings.method);
   $("reciterSel").value = S.quran.reciter;
   $("minBefore").value = String(S.settings.minutesBefore);
+  if($("asrSel")) $("asrSel").value = String(Number(S.settings.school)===1?1:0);
 
   var host = $("notifyRows");
   host.innerHTML = "";
@@ -2092,6 +2087,9 @@ $("citySel").addEventListener("change", function(e){
 });
 $("methodSel").addEventListener("change", function(e){
   S.settings.method = Number(e.target.value); save(); loadPrayer();
+});
+if($("asrSel")) $("asrSel").addEventListener("change", function(e){
+  S.settings.school = Number(e.target.value)===1?1:0; save(); loadPrayer(); renderHome();
 });
 $("minBefore").addEventListener("change", function(e){
   S.settings.minutesBefore = Number(e.target.value); save();
@@ -2184,7 +2182,8 @@ function renderHome(){
     $("homeNextName").textContent = name;
     $("homeNextTime").textContent = arTime(timings[key]);
     var tstrHome = cleanTime(timings[key]);
-    var tgt = new Date(now); tgt.setHours(0,0,0,0); tgt.setMinutes(minutesOf(tstrHome));
+    var tgt = (window.QRTimes && window.QRTimes.at) ? window.QRTimes.at(timings, key, now) : null;
+    if(!tgt){ tgt = new Date(now); tgt.setHours(0,0,0,0); tgt.setMinutes(minutesOf(tstrHome)); }
     if(tgt <= now) tgt.setDate(tgt.getDate() + 1);
     var leftMin = Math.floor((tgt - now) / 60000);
     $("homeAfter").textContent = "بعد " + arDur(leftMin);
@@ -2222,7 +2221,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "305";
+var APPVER = "306";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
