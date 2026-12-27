@@ -173,6 +173,36 @@
       var mpBottom = miniRect ? Math.round(window.innerHeight - miniRect.top) : 52;
       var mpWant = mpBottom + 'px';
       try { mpBox.style.setProperty('bottom', mpWant, 'important'); } catch (e) { mpBox.style.bottom = mpWant; }
+      if (!mpBox.__mfxWatch) {
+        mpBox.__mfxWatch = 1;
+        try {
+          new MutationObserver(function () {
+            var mb = document.getElementById('mini');
+            if (!mb || !mb.classList.contains('show')) return;
+            var mr = mb.getBoundingClientRect();
+            if (mr.height < 20) return;
+            var want = Math.round(window.innerHeight - mr.top) + 'px';
+            if (mpBox.style.getPropertyValue('bottom') !== want) {
+              mpBox.style.setProperty('bottom', want, 'important');
+            }
+          }).observe(mpBox, { attributes: true, attributeFilter: ['style'] });
+        } catch (e) {}
+      }
+    }
+    /* v334: الصورة نفسها تتصغّر لتناسب الصندوق بدل ما تتقصّ — الصفحة كاملة لازم تبان */
+    if (mpBox) {
+      var mpImg = mpBox.querySelector('img.mpageimg') || mpBox.querySelector('img');
+      if (mpImg) {
+        try {
+          mpImg.style.setProperty('height', '100%', 'important');
+          mpImg.style.setProperty('width', 'auto', 'important');
+          mpImg.style.setProperty('max-width', '100%', 'important');
+          mpImg.style.setProperty('max-height', '100%', 'important');
+          mpImg.style.setProperty('margin', '0 auto', 'important');
+          mpImg.style.setProperty('object-fit', 'contain', 'important');
+          mpImg.style.setProperty('object-position', 'top center', 'important');
+        } catch (e) {}
+      }
     }
     var rv = document.getElementById('readerView');
     var rb = document.querySelector('#readerView .readerbar');
