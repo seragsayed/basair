@@ -2206,7 +2206,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "256";
+var APPVER = "257";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -3907,8 +3907,7 @@ function juzOf(surah, ayah){
   }
   return best;
 }
-function paintQcf(d, n){
-  var host = $("qtext");
+function qcfPageHtml(d, n){
   var pno = Number(d.page) || Number(n) || 1;      /* رقم الصفحة من بيانات الصفحة نفسها، مش من متغير قديم */
   var lines = d.lines || [];
   var used = {};
@@ -3983,6 +3982,12 @@ function paintQcf(d, n){
     html += "</div>";
   });
   html += '</div><div class="mpageno">' + toArNum(pno) + "</div>";
+  return {html: html, pno: pno, sNo: sNo, usedNames: usedNames};
+}
+function paintQcf(d, n){
+  var host = $("qtext");
+  var P = qcfPageHtml(d, n);
+  var pno = P.pno, sNo = P.sNo, usedNames = P.usedNames, html = P.html;
   host.innerHTML = html;
   host.classList.add("mpagehost", "linehost", "qcfhost");
   document.getElementById("view-quran").classList.add("reading");
@@ -4010,7 +4015,40 @@ function paintQcf(d, n){
   Promise.all(waits).then(function(){ if(document.fonts) return document.fonts.ready; })
     .then(function(){ sizePage(host); });
   setTimeout(function(){ sizePage(host); }, 400);
+  wireMushafLines();
+  /* v257: الوضع الأفقي العريض — صفحة تانية جنب الأولى زي المصحف المطبوع */
+  if(spreadWanted() && pno < 604 && !host.querySelector(".msprd")){
+    loadQcf(pno + 1, function(d2){
+      if(!d2 || !d2.lines || !d2.lines.length) return;
+      if(pageNo !== pno) return;
+      if(!spreadWanted() || host.querySelector(".msprd")) return;
+      var P2 = qcfPageHtml(d2);
+      var wrap = document.createElement("div");
+      wrap.className = "msprd";
+      var pgA = document.createElement("div");
+      pgA.className = "msprd-pg";
+      while(host.firstChild) pgA.appendChild(host.firstChild);
+      wrap.appendChild(pgA);
+      var tmp = document.createElement("div");
+      tmp.innerHTML = P2.html;
+      var pgB = document.createElement("div");
+      pgB.className = "msprd-pg";
+      while(tmp.firstChild) pgB.appendChild(tmp.firstChild);
+      wrap.appendChild(pgB);
+      host.appendChild(wrap);
+      sizePage(host);
+      wireMushafLines();
+      setTimeout(function(){ sizePage(host); }, 350);
+    });
+  }
+}
+function spreadWanted(){
+  try{ return window.innerWidth > window.innerHeight && window.innerWidth >= 1000; }catch(e){ return false; }
+}
+function wireMushafLines(){
   $$("#qtext .mline").forEach(function(el){
+    if(el.__wired) return;
+    el.__wired = 1;
     el.addEventListener("click", function(ev){
       ev.stopPropagation(); userLetGo();
       /* ضغطة على آية = تحديد (إطار)، والتشغيل من زرار «اسمع الآية» */
