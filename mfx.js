@@ -174,12 +174,22 @@
     var availW = o.card.clientWidth - 12;
     if (!(availH > 80)) availH = Math.max(120, window.innerHeight - 160);
     if (!(availW > 80)) availW = DW;
-    var k = Math.min(availW / DW, availH / DH);
+    var kH = availH / DH, kW = availW / DW;
+    var k = Math.min(kH, kW);
+    var scrollY = false;
+    /* v269: على الموبايل الأفقي الارتفاع صغير جدًا (200px) فالصفحة بتبقى غير مقروءة.
+       لو العرض يسمح بصفحة أكبر، بنكبر بالعرض ونسيب الصفحة تتسكرول بالطول. */
+    if (kW > kH && kH < 0.45 && kW > 0.3) {
+      /* بس لما الطول يخلي الصفحة غير مقروءة — 1280×720 (kH≈0.62) ما بيتأثرش */
+      k = Math.min(kW, 1);
+      scrollY = true;
+    }
     if (!(k > 0.05)) k = 0.05;
+    if (rv && reading) rv.style.overflowY = scrollY ? 'auto' : '';
 
     /* حلقة تصحيح واحدة: لو البطاقة (بحشوها) لسه بتعدّي حدّ سطر التحكم،
        بنصغّر بنفس النسبة. مفيش أي قياس خط هنا — بس مقاس الصفحة كوحدة. */
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < (scrollY ? 0 : 3); i++) {
       setK(o, k);
       var over = o.card.getBoundingClientRect().bottom - limit;
       if (over <= 0.5) break;
