@@ -1547,6 +1547,13 @@
     }
   }
   function tpRender() {
+    /* v332: لما صفحة النص نفسها بترسم، مفيش داعي لطبقة النص فوقها */
+    if (window.__mfxTextPage) {
+      var oldTp = document.querySelector('.vf-tp');
+      if (oldTp) oldTp.remove();
+      document.body.classList.remove('vf-tp-mode');
+      return;
+    }
     var o = pageParts();
     if (!o) return;
     var pg = o.pg;
@@ -1609,7 +1616,8 @@
     try {
       var st = (window.QR && QR.state) ? QR.state() : null;
       var sn = st && (st.surah || (st.S && st.S.quran && st.S.quran.surah));
-      if (sn) QR.openSurah(sn);
+      if (sn && typeof sn === 'object') sn = sn.number;
+      if (sn) QR.openSurah(Number(sn));
     } catch (e) { }
   }
   window.__vfTextPage = tpTextPage;
