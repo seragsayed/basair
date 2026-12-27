@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="القرآن الكريم">
+<meta name="apple-mobile-web-app-title" content="بصائر">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <!-- بند ١٣٥: preload للأصول الحرجة اللي بتظهر في أول ثانيتين بس (الخط + خلفية الهيرو) -->
@@ -735,5 +736,41 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 <script src="./qword.js?v=1"></script>
 <script src="./dateconv.js?v=2"></script>
 <script src="./surah-search.js?v=2"></script>
+<div id="iosInstall" class="iosinst" role="dialog" aria-label="تثبيت التطبيق">
+  <img class="iosinst-i" src="./icon-192.png" alt="">
+  <div class="iosinst-tx">
+    <div class="iosinst-t">ثبّت بصائر على شاشتك</div>
+    <div class="iosinst-s">اضغط <b>مشاركة</b> ← <b>إضافة إلى الشاشة الرئيسية</b></div>
+  </div>
+  <button id="iosInstallX" class="iosinst-x" aria-label="إغلاق">✕</button>
+</div>
+<style>
+.iosinst{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:9000;
+  display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;
+  background:var(--card,#12212e);border:1px solid var(--line,rgba(255,255,255,.14));
+  box-shadow:0 8px 22px rgba(0,0,0,.32);direction:rtl;text-align:right}
+.iosinst.on{display:flex}
+.iosinst-i{width:26px;height:26px;border-radius:7px;flex:0 0 auto;display:block}
+.iosinst-tx{flex:1;min-width:0;padding-inline-start:22px}
+.iosinst-t{font-size:12.5px;font-weight:700;color:var(--gold-soft,#e8cd94);margin-bottom:2px}
+.iosinst-s{font-size:10.5px;color:var(--muted,#9fb0bf);line-height:1.5}
+.iosinst-x{position:absolute;top:50%;transform:translateY(-50%);left:2px;width:22px;height:22px;padding:0;border:0;
+  background:transparent;color:var(--muted2,#8b98a5);font-size:11px;line-height:22px;text-align:center;opacity:.7}
+</style>
+<script>
+(function(){
+  try{
+    var iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    var standalone=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);
+    if(!iOS||standalone) return;
+    if(localStorage.getItem("qr_ios_install_off")==="1") return;
+    var b=document.getElementById("iosInstall"); if(!b) return;
+    b.classList.add("on");
+    var x=document.getElementById("iosInstallX");
+    if(x) x.addEventListener("click",function(){ b.classList.remove("on"); try{localStorage.setItem("qr_ios_install_off","1");}catch(e){} });
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
