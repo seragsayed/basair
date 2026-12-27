@@ -1078,7 +1078,7 @@ function wirdAdd(delta){
     ["نص المصحف (الرسم العثماني)", "٢٥ ديسمبر ٢٠٢٦"],
     ["صفحات المصحف المرسومة", "٢٦ ديسمبر ٢٠٢٦"],
     ["قصص الأنبياء", "٢٦ ديسمبر ٢٠٢٦"],
-    ["الأذكار", "٢٦ ديسمبر ٢٠٢٦"],
+    ["الأذكار", "٢٧ ديسمبر ٢٠٢٦"],
     ["أدعية القرآن وحصن المسلم", "٢٦ ديسمبر ٢٠٢٦"],
     ["السيرة", "٢٦ ديسمبر ٢٠٢٦"],
     ["أحكام التجويد", "٢٦ ديسمبر ٢٠٢٦"],
@@ -2217,7 +2217,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "282";
+var APPVER = "283";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
