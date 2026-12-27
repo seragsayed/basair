@@ -514,9 +514,147 @@
   }
 
   /* ======================= التشغيل ======================= */
+
+  /* ================= بند ٤٨: أكتر من مدينة (سفر) ================= */
+  function citiesSaved() {
+    var s = appState();
+    if (!s.settings) s.settings = {};
+    if (!Array.isArray(s.settings.cities)) s.settings.cities = [];
+    var cur = s.settings.city;
+    if (cur && s.settings.cities.indexOf(cur) < 0) s.settings.cities.unshift(cur);
+    return s.settings.cities;
+  }
+  function cityById(id) {
+    var list = D.cities || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  var PRAYER_KEYS = [["Fajr", "الفجر"], ["Dhuhr", "الظهر"], ["Asr", "العصر"], ["Maghrib", "المغرب"], ["Isha", "العشاء"]];
+  function nextFor(c) {
+    try {
+      if (!window.QRTimes || !c) return null;
+      var r = window.QRTimes.setToday(c, { method: methodId(), school: 0 }, new Date());
+      var t = r && r.timings; if (!t) return null;
+      var now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
+      for (var i = 0; i < PRAYER_KEYS.length; i++) {
+        var v = String(t[PRAYER_KEYS[i][0]] || "").split(" ")[0];
+        if (!v) continue;
+        var p2 = v.split(":"), m = Number(p2[0]) * 60 + Number(p2[1]);
+        if (m >= cur) return { name: PRAYER_KEYS[i][1], time: v };
+      }
+      var f = String(t.Fajr || "").split(" ")[0];
+      return f ? { name: "الفجر", time: f, tomorrow: true } : null;
+    } catch (e) { return null; }
+  }
+  function citiesCss() {
+    if (document.getElementById("p26CitiesCss")) return;
+    var st = document.createElement("style");
+    st.id = "p26CitiesCss";
+    st.textContent =
+      "#p26Cities .p26-c-list{display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px 4px}" +
+      "#p26Cities .p26-chip{display:flex;flex-direction:column;gap:2px;align-items:flex-start;" +
+      "padding:8px 12px;border-radius:12px;border:1px solid rgba(128,128,128,.30);background:transparent;" +
+      "color:inherit;font:inherit;font-size:13px;line-height:1.5;min-width:96px}" +
+      "#p26Cities .p26-chip b{font-size:14px;font-weight:700}" +
+      "#p26Cities .p26-chip small{font-size:11px;opacity:.7}" +
+      "#p26Cities .p26-chip.on{border-color:rgba(46,154,144,.75);background:rgba(46,154,144,.14)}" +
+      "#p26Cities .p26-c-add{display:flex;gap:8px;align-items:center;padding:10px 2px 2px}" +
+      "#p26Cities .p26-c-add select{flex:1;min-width:0;padding:8px 10px;border-radius:10px;" +
+      "background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35);font:inherit;font-size:13px}" +
+      "#p26Cities .p26-c-add button{padding:8px 14px;border-radius:10px;border:0;font:inherit;font-size:13px;" +
+      "font-weight:700;background:rgba(46,154,144,.22);color:inherit}" +
+      "#p26Cities .p26-c-empty{font-size:12px;opacity:.65;padding:6px 2px}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function paintCities() {
+    var box = document.getElementById("p26CitiesList");
+    if (!box) return;
+    citiesCss();
+    var s = appState(), cur = s.settings ? s.settings.city : "";
+    var ids = citiesSaved();
+    box.innerHTML = "";
+    ids.forEach(function (id) {
+      var c = cityById(id);
+      if (!c) return;
+      var nx = nextFor(c);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "p26-chip" + (id === cur ? " on" : "");
+      b.setAttribute("data-city", id);
+      var t1 = document.createElement("b"); t1.textContent = c.name;
+      var t2 = document.createElement("small");
+      t2.textContent = nx ? (nx.name + " " + nx.time + (nx.tomorrow ? " (بكرة)" : "")) : "—";
+      b.appendChild(t1); b.appendChild(t2);
+      b.addEventListener("click", function () { switchCity(id); });
+      box.appendChild(b);
+    });
+    if (!ids.length) {
+      var e = document.createElement("div"); e.className = "p26-c-empty";
+      e.textContent = "ضيف مدينة تانية من تحت — هتظهر هنا بمواقيتها.";
+      box.appendChild(e);
+    }
+    var sel = document.getElementById("p26CityPick");
+    if (sel && !sel.getAttribute("data-filled")) {
+      sel.setAttribute("data-filled", "1");
+      (D.cities || []).forEach(function (c) {
+        var o = document.createElement("option");
+        o.value = c.id; o.textContent = c.name;
+        sel.appendChild(o);
+      });
+    }
+  }
+  function switchCity(id) {
+    var sel = document.getElementById("citySel");
+    if (sel) {
+      sel.value = id;
+      try { sel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { }
+    } else {
+      var s = appState();
+      s.settings.city = id;
+      if (window.QR && QR.save) { try { QR.save(); } catch (e) { } }
+    }
+    setTimeout(function () { paintCities(); paintJumu(); computeJumu(); }, 120);
+  }
+  function mountCities() {
+    if (document.getElementById("p26Cities")) return;
+    var card = document.getElementById("plist");
+    var view = document.getElementById("view-radio");
+    if (!card || !view) return;
+    var host = card.closest ? card.closest(".card") : card.parentNode;
+    if (!host) return;
+    citiesCss();
+    var box = document.createElement("div");
+    box.className = "card p26-cities";
+    box.id = "p26Cities";
+    box.innerHTML =
+      '<div class="shead"><div class="stitle">مدن أخرى</div>' +
+        '<div class="smeta">اضغط على مدينة للتبديل</div></div>' +
+      '<div class="p26-c-list" id="p26CitiesList"></div>' +
+      '<div class="p26-c-add">' +
+        '<select id="p26CityPick" aria-label="اختر مدينة"><option value="">مدينة جديدة…</option></select>' +
+        '<button type="button" id="p26CityAdd">إضافة</button>' +
+      '</div>';
+    host.parentNode.insertBefore(box, host.nextSibling);
+    document.getElementById("p26CityAdd").addEventListener("click", function () {
+      var sel = document.getElementById("p26CityPick");
+      var id = sel && sel.value;
+      if (!id) { toast("اختار مدينة الأول"); return; }
+      var s = appState();
+      if (!Array.isArray(s.settings.cities)) s.settings.cities = [];
+      if (s.settings.cities.indexOf(id) < 0) s.settings.cities.push(id);
+      if (window.QR && QR.save) { try { QR.save(); } catch (e) { } }
+      sel.value = "";
+      paintCities();
+      toast("اتضافت: " + ((cityById(id) || {}).name || ""));
+    });
+    paintCities();
+    setInterval(paintCities, 60000);
+  }
+
   function boot() {
     mountAdhkar();
     mountJumu();
+    mountCities();
     setInterval(tickJumu, 30000);
   }
 
