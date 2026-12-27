@@ -703,7 +703,7 @@ html[data-qfont="scheh"] .qtext,html[data-qfont="scheh"] .bismillah,html[data-qf
 /* موبايل أفقي قصير (ارتفاع أقل من 420): شريط التنقل والمشغل المصغّر ياخدوا مساحة أقل
    عشان المحتوى يكبر — نفس التصميم، ارتفاع أقل بس. */
 @media (orientation:landscape) and (max-height:420px){
-  :root{--nav-h:48px;--mini-h:44px}
+  html:root{--nav-h:48px;--mini-h:44px}
   .nav{height:var(--nav-h)!important;padding:0 6px calc(env(safe-area-inset-bottom) + 2px)!important}
   .nav button{height:var(--nav-h)!important;font-size:9.5px;gap:2px;padding:3px 2px 2px}
   .nav button svg{width:17px;height:17px}
