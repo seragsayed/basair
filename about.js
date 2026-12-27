@@ -25,7 +25,7 @@
 
   /* ---------------- بيانات ثابتة ---------------- */
   var APP = {
-    name: "إذاعة القرآن الكريم",
+    name: "بَصَائِر",
     tagline: "بث مباشر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. صوت فقط، بلا موسيقى.",
     dev: "سراج سيد",
     mail: "seragsayed29@gmail.com",
@@ -348,7 +348,7 @@
   function pageHub() {
     var out = [];
     var c = card();
-    c.appendChild(head("إذاعة القرآن الكريم", "v" + version(), "qab-vertag"));
+    c.appendChild(head("بَصَائِر", "v" + version(), "qab-vertag"));
     c.appendChild(para("كل حاجة عن التطبيق ومصادره، وإيه اللي بيتخزن على جهازك، وإزاي تبلّغ أو تقترح."));
     var rows = mk("div", "qab-rows");
     SCREENS.forEach(function (s) {

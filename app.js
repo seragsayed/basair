@@ -1451,10 +1451,10 @@ function loadSurahList(){
      (King Fahd Complex chapter list) — nothing here is typed by hand */
   var cached = null;
   try{ cached = JSON.parse(localStorage.getItem("qr_surah_list_v2")||"null"); }catch(e){}
-  if(cached && cached.length === 114){ surahList = cached; renderSurahList(); renderSurahPicker(); }
+  if(cached && cached.length === 114){ surahList = cached; renderSurahList(); renderSurahPicker(); try{ if(typeof uniQ === "string" && uniQ) setTimeout(runSearch, 0); }catch(e){} }
   fetch("quran/surahs.json").then(function(r){ return r.json(); }).then(function(j){
     if(!j || j.length !== 114) throw new Error("bad");
-    surahList = j;
+    surahList = j; try{ if(typeof uniQ === "string" && uniQ) setTimeout(runSearch, 0); }catch(e){}
     try{ localStorage.setItem("qr_surah_list_v2", JSON.stringify(j)); }catch(e){}
     renderSurahList();
     renderSurahPicker();
@@ -2222,7 +2222,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "302";
+var APPVER = "303";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -4806,6 +4806,7 @@ function runSearch(){
   function res(html){ items.push({t:"res", html:html}); }
 
   /* سور */
+  if(want("surah") && !surahList){ ensureSurahList(); }
   if(want("surah") && surahList){
     var sh = [], n = 0;
     for(var i=0;i<surahList.length && n<6;i++){
