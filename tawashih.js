@@ -37,6 +37,45 @@
     "  border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));cursor:pointer;",
     "  text-align:start;color:var(--text);font-family:inherit;min-height:64px}",
     "#view-tawashih .tw-row.on{box-shadow:inset 0 0 0 1.5px var(--gold)}",
+   tawashih.js — قسم «تواشيح وابتهالات»
+   -------------------------------------------------------------------------
+   بيبني شاشة مستقلة (#view-tawashih) وبيضيف سطر في «المزيد».
+   المحتوى في tawashih-data.js (٢٤ مادة + ٥ احتياطي، كلها متحقَّق من لينكاتها).
+   التشغيل بيستخدم عنصر الصوت الرئيسي بتاع التطبيق (window.QRA.audio) عشان
+   زرار الإيقاف والعدادات الموجودة تشتغل معاه، وبيوقف أي حاجة شغالة قبله.
+   ========================================================================= */
+(function () {
+  function start(){
+  var D = window.AX_TAWASHIH;
+  if (!D || !D.tracks || !D.tracks.length) return;
+
+  var CATS = [
+    { k: "all", t: "الكل" },
+    { k: "tawashih", t: "تواشيح" },
+    { k: "ibtehalat", t: "ابتهالات" },
+    { k: "adhkar_anasheed", t: "أذكار وأناشيد" }
+  ];
+  var cur = "all";
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  /* ------------------------------- ستايل ------------------------------- */
+  var st = document.createElement("style");
+  st.textContent = [
+    "#view-tawashih .tw-cats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}",
+    "#view-tawashih .tw-cat{font-size:12.5px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);",
+    "  background:var(--card2);color:var(--text);font-family:inherit;cursor:pointer;min-height:38px}",
+    "#view-tawashih .tw-cat.sel{font-weight:700;box-shadow:inset 0 0 0 1px var(--gold)}",
+    "#view-tawashih .tw-list{display:flex;flex-direction:column;gap:10px}",
+    "#view-tawashih .tw-row{display:flex;align-items:center;gap:11px;padding:12px;border-radius:16px;",
+    "  border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));cursor:pointer;",
+    "  text-align:start;color:var(--text);font-family:inherit;min-height:64px}",
+    "#view-tawashih .tw-row.on{box-shadow:inset 0 0 0 1.5px var(--gold)}",
     "#view-tawashih .tw-ic{width:42px;height:42px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;",
     "  background:var(--accentsoft2);border:1px solid var(--line);color:var(--gold-soft)}",
     "#view-tawashih .tw-ic svg{width:18px;height:18px;fill:currentColor}",
@@ -156,6 +195,13 @@
     }, true);
     setInterval(addMoreRow, 4000);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  boot();
+  }
+  function ready(){
+    if (!window.AX_TAWASHIH) { setTimeout(ready, 200); return; }
+    if (!document.querySelector(".wrap")) { setTimeout(ready, 200); return; }
+    start();
+  }
+  if (document.readyState === "complete") setTimeout(ready, 0);
+  else window.addEventListener("load", function(){ setTimeout(ready, 0); });
 })();
