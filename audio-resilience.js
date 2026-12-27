@@ -513,3 +513,60 @@
     fail: fail
   };
 })();
+
+/* =========================================================================
+   v324 — «جاري التحميل» بدل الصمت عند التوقف
+   -------------------------------------------------------------------------
+   القياس على اللايف: أقصى مخزون قدام في البث المباشر ~٢٫٣ ثانية، فأي نزلة
+   شبكة بتعمل توقف قصير. الكود ده بيعرّف المستخدم إن ده حاصل (شريط صغير
+   «جاري التحميل…») وبيحاول يكمّل لوحده بسرعة، بدل ما يفضل ساكت من غير سبب.
+   مبيغيّرش أي منطق تشغيل موجود — بيضيف طبقة إظهار + محاولة استئناف بس.
+   ========================================================================= */
+(function () {
+  var a = document.getElementById("audio");
+  if (!a) return;
+
+  var pill = null, hideTimer = null, resumeTimer = null, waitingSince = 0;
+
+  function make() {
+    if (pill) return pill;
+    pill = document.createElement("div");
+    pill.id = "qrLoadPill";
+    pill.textContent = "جاري التحميل…";
+    pill.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 64px);"
+      + "z-index:60;background:rgba(20,26,24,.86);color:#fff;font:600 12.5px/1 Cairo,system-ui,sans-serif;"
+      + "padding:8px 14px;border-radius:999px;display:none;pointer-events:none;"
+      + "box-shadow:0 6px 18px rgba(0,0,0,.25)";
+    document.body.appendChild(pill);
+    return pill;
+  }
+  function show() {
+    var p = make();
+    clearTimeout(hideTimer);
+    p.style.display = "block";
+  }
+  function hide() {
+    if (!pill) return;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { if (pill) pill.style.display = "none"; }, 220);
+  }
+  function isLive() {
+    var s = a.currentSrc || a.getAttribute("src") || "";
+    return /radiojar|itworkscdn|osina|qurango\.net\/radio|icecast|:7987/i.test(s);
+  }
+
+  a.addEventListener("waiting", function () {
+    if (a.paused || !isLive()) return;
+    waitingSince = Date.now();
+    show();
+    /* لو التوقف طال أكتر من ٢٫٥ ثانية، نحاول نكمّل بدل ما نسيب المتصفح ساكت */
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(function () {
+      if (a.paused) return;
+      try { var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }, 2500);
+  });
+  a.addEventListener("playing", function () { clearTimeout(resumeTimer); hide(); });
+  a.addEventListener("canplay", function () { if (Date.now() - waitingSince > 400) hide(); });
+  a.addEventListener("pause", function () { clearTimeout(resumeTimer); hide(); });
+})();
