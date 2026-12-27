@@ -357,11 +357,10 @@
     try { var p = navigator.clearAppBadge(); if (p && p.catch) p.catch(function () { }); } catch (e) { }
   }
   function syncAppBadge() {
-    if (!badgeApi()) return;                 /* مش مدعوم: مفيش رسالة خطأ، مفيش أي حاجة */
-    if (!notifAllowed()) { clearBadge(); return; }   /* الإشعارات مرفوضة/متسألتش: مفيش badge */
-    if (!document.hidden) { clearBadge(); return; }  /* التطبيق في المقدمة: المستخدم شايف كل حاجة */
-    var n = adhRemaining();
-    if (n > 0) setBadge(n); else clearBadge();
+    /* v323: شلنا الرقم اللي كان بيظهر على أيقونة التطبيق (كان عدد الأذكار المتبقية).
+       رقم من غير كلمة جنبه مش مفهوم — «١٠» لوحدها مش بتقول للمستخدم حاجة،
+       فالأفضل الأيقونة تفضل نضيفة. الشارات نفسها جوّه التطبيق زي ما هي. */
+    clearBadge();
   }
 
   /* رقم الزرار في كارت الإحصائيات بيتحدّث مع أي تغيير في الأرقام */
