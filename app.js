@@ -2221,7 +2221,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "308";
+var APPVER = "312";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -3999,8 +3999,74 @@ function qcfPageHtml(d, n){
   html += '</div><div class="mpageno">' + toArNum(pno) + "</div>";
   return {html: html, pno: pno, sNo: sNo, usedNames: usedNames};
 }
+/* v312: المصحف بيتعرض كصور الصفحات المطبوعة الرسمية (مجمع الملك فهد، طبعة ١٤٤١هـ).
+   مفيش نص مرسوم — الصورة فيها الترويسة والبسملة وأرقام الآيات والإطار زي المطبوعة بالحرف. */
+function pageImgUrl(p){ return "quran/pages/p" + ("000" + p).slice(-3) + ".webp"; }
+function pageImgStyle(){
+  if(document.getElementById("mpimgStyle")) return;
+  var st = document.createElement("style");
+  st.id = "mpimgStyle";
+  st.textContent = '#qtext .mpimg{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;'
+    + 'display:flex;align-items:center;justify-content:center;width:100%;height:auto;max-height:none;margin:0 auto}'
+    + '#qtext .mpimg img.mpageimg{width:100%;height:auto;max-width:100%;display:block;border-radius:6px;background:#fff;'
+    + 'box-shadow:0 2px 10px rgba(0,0,0,.18)}'
+    + '#qtext.mpimgloading .mpageimg{opacity:.25}'
+    + '@media (max-width:520px){#qtext .mpimg img.mpageimg{max-height:calc(100vh - 190px);width:auto;margin:0 auto}}';
+  document.head.appendChild(st);
+}
+function preloadPage(p){
+  if(p < 1 || p > 604) return;
+  try{ var im = new Image(); im.decoding = "async"; im.src = pageImgUrl(p); }catch(e){}
+}
+function paintPageImage(host, d, n){
+  pageImgStyle();
+  var pno = Number(d.page) || Number(n) || 1;
+  var cnt = 0;
+  (d.surahs || []).forEach(function(s){ cnt += Math.max(0, (s.verse_end - s.verse_start + 1)); });
+  var firstSurah = (d.surahs && d.surahs[0] && d.surahs[0].id) || 1;
+  var html = '<div class="mpage mpimg" data-noframe="1" data-page="' + pno + '">'
+           + '<img class="mpageimg" src="' + pageImgUrl(pno) + '" alt="صفحة ' + pno + '" '
+           + 'width="1122" height="1604" decoding="async" fetchpriority="high"></div>';
+  host.innerHTML = html;
+  host.classList.remove("spread","measuring");
+  $$("#view-quran .spread-host").forEach(function(e){ e.classList.remove("spread-host"); });
+  spreadOff();
+  host.classList.add("mpagehost","linehost");
+  document.getElementById("view-quran").classList.add("reading");
+  if(PAGE_IS_NEW){ PAGE_IS_NEW = false; statsAyahAdd(cnt); }
+  var subEl = $("readerSub");
+  if(subEl) subEl.textContent = "صفحة " + pno + (cnt ? " · " + cnt + " آية" : "");
+  var hdrName = "";
+  (d.surahs || []).forEach(function(s){ if(Number(s.id) === Number(firstSurah)) hdrName = s.name_arabic || s.name || ""; });
+  if(!hdrName){ var hm = surahMeta(firstSurah); hdrName = hm ? hm.name : ""; }
+  var tEl = $("readerTitle");
+  if(tEl && hdrName) tEl.textContent = hdrName;
+  pageNo = pno; S.quran.page = pno; save();
+  loadPageJuz(pno, function(j){});
+  preloadPage(pno - 1); preloadPage(pno + 1);
+  var img = host.querySelector("img.mpageimg");
+  if(img){
+    img.addEventListener("load", function(){ host.classList.remove("mpimgloading"); }, {once:true});
+    img.addEventListener("error", function(){
+      host.innerHTML = '<div class="empty">صفحة ' + pno + ' مش موجودة في نسخة المصحف المحمّلة.<br>اتأكد إن فيه نت وافتح الصفحة تاني.</div>';
+    }, {once:true});
+  }
+  /* دوسة يمين/شمال على الصورة = تقليب */
+  var box = host.querySelector(".mpimg");
+  if(box){
+    box.addEventListener("click", function(ev){
+      var r = box.getBoundingClientRect();
+      var x = ev.clientX - r.left;
+      if(x < r.width * 0.25){ flipPage(-1); return; }
+      if(x > r.width * 0.75){ flipPage(1); return; }
+      userLetGo();
+    });
+  }
+  if(typeof window.__mfxFixPageno === "function") setTimeout(window.__mfxFixPageno, 250);
+}
 function paintQcf(d, n){
   var host = $("qtext");
+  paintPageImage(host, d, n); return;
   var P = qcfPageHtml(d, n);
   var pno = P.pno, sNo = P.sNo, usedNames = P.usedNames, html = P.html;
   host.innerHTML = html;
