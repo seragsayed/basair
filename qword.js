@@ -1,10 +1,12 @@
-/* qword.js — تظليل الكلمة اللي بتتقرا دلوقتي في صفحة المصحف (بند ٣٨) */
+/* qword.js — تظليل الكلمة اللي بتتقرا دلوقتي في صفحة المصحف (بند ٣٨)
+   التوقيتات من quran.com (qdc) لنفس التسجيلات اللي على cdn.islamic.network.
+   التظليل بيحصل بتغليف الحرف نفسه في span، فالنص بيبقى فوق الخلفية ومقروء. */
 (function(){
   "use strict";
   if (window.__qword) return;
   window.__qword = 1;
   var REC = {"ar.alafasy":7, "ar.husary":6, "ar.minshawi":9, "ar.abdulbasitmurattal":2, "ar.abdurrahmaansudais":3};
-  var MAP = {}, WAIT = {}, BOX = null, LAST = null, RAFL = 0;
+  var MAP = {}, WAIT = {}, LAST = null, ON = null;
   function qstate(){ try { return (window.QR && QR.state && QR.state().S.quran) || null; } catch(e){ return null; } }
   function rid(){ var q = qstate(); return (q && REC[q.reciter]) ? REC[q.reciter] : null; }
   function vkey(){ var q = qstate(); if (!q || !q.surah || !q.ayah) return null; return q.surah + ":" + q.ayah; }
@@ -27,53 +29,65 @@
         .catch(function(){ done(null); });
     } catch(e) { done(null); }
   }
-  function box(){ if (BOX && BOX.parentNode) return BOX; BOX = document.createElement("div"); BOX.id = "qword-box"; document.body.appendChild(BOX); return BOX; }
-  function hide(){ LAST = null; if (BOX) BOX.style.display = "none"; }
+  function clear(){
+    if (ON) { try { ON.className = "qw"; } catch(e){} }
+    ON = null; LAST = null;
+  }
+  /* بنقسّم حروف السطر لـ spans مرة واحدة بس؛ النص نفسه ما بيتغيرش */
+  function split(sp){
+    if (sp.getAttribute("data-qws")) return;
+    var t = sp.textContent || "", n = t.length;
+    if (!n) return;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < n; i++){
+      var e = document.createElement("span");
+      e.className = "qw";
+      e.textContent = t.charAt(i);
+      frag.appendChild(e);
+    }
+    sp.textContent = "";
+    sp.appendChild(frag);
+    sp.setAttribute("data-qws", "1");
+  }
   function paint(key, wi){
-    LAST = {key:key, wi:wi};
     var host = document.getElementById("qtext");
-    if (!host) { hide(); return; }
+    if (!host) { clear(); return; }
     var spans = host.querySelectorAll('[data-ayah="' + key + '"].qrun');
-    if (!spans.length) { hide(); return; }
-    var idx = wi - 1, node = null, off = 0, acc = 0;
+    if (!spans.length) { clear(); return; }
+    var idx = wi - 1, sp = null, off = 0, acc = 0;
     for (var i = 0; i < spans.length; i++){
       var t = spans[i].textContent || "";
-      if (idx < acc + t.length) { node = spans[i].firstChild; off = idx - acc; break; }
+      if (idx < acc + t.length) { sp = spans[i]; off = idx - acc; break; }
       acc += t.length;
     }
-    if (!node || node.nodeType !== 3 || off < 0 || off >= node.length) { hide(); return; }
-    var rg = document.createRange();
-    rg.setStart(node, off); rg.setEnd(node, off + 1);
-    var rs = rg.getClientRects();
-    if (!rs.length) { hide(); return; }
-    var r = rs[0];
-    if (!r.width || !r.height) { hide(); return; }
-    var b = box();
-    b.style.display = "block";
-    b.style.left = Math.round(r.left - 2) + "px";
-    b.style.top = Math.round(r.top - 1) + "px";
-    b.style.width = Math.round(r.width + 4) + "px";
-    b.style.height = Math.round(r.height + 2) + "px";
+    if (!sp) { clear(); return; }
+    split(sp);
+    var target = sp.children[off];
+    if (!target) { clear(); return; }
+    if (ON === target) { LAST = {key:key, wi:wi}; return; }
+    if (ON) ON.className = "qw";
+    target.className = "qw qw-on";
+    ON = target;
+    LAST = {key:key, wi:wi};
   }
   function tick(){
     var a = audio();
-    if (!a || a.paused || !a.duration) { hide(); return; }
-    var k = vkey(); if (!k) { hide(); return; }
+    if (!a || a.paused || !a.duration) { clear(); return; }
+    var k = vkey(); if (!k) { clear(); return; }
     var surah = parseInt(k.split(":")[0], 10);
     load(surah, function(m){
-      if (!m || !m[k]) { hide(); return; }
+      if (!m || !m[k]) { clear(); return; }
       var v = m[k], dq = (v.t - v.f) / 1000;
-      if (!(dq > 0)) { hide(); return; }
+      if (!(dq > 0)) { clear(); return; }
       var sc = a.duration / dq, t = a.currentTime, wi = 0;
       for (var i = 0; i < v.s.length; i++){
         var s = (v.s[i][1] - v.f) / 1000 * sc, e = (v.s[i][2] - v.f) / 1000 * sc;
         if (t >= s - 0.08 && t < e + 0.02) { wi = v.s[i][0]; break; }
       }
-      if (!wi) { hide(); return; }
+      if (!wi) { clear(); return; }
       paint(k, wi);
     });
   }
-  function onScroll(){ if (!LAST || RAFL) return; RAFL = 1; setTimeout(function(){ RAFL = 0; if (LAST) paint(LAST.key, LAST.wi); }, 90); }
   function bind(){
     var a = audio();
     if (!a) { setTimeout(bind, 700); return; }
@@ -81,11 +95,9 @@
     a.__qwBound = 1;
     a.addEventListener("timeupdate", tick);
     a.addEventListener("seeked", tick);
-    a.addEventListener("pause", hide);
-    a.addEventListener("ended", hide);
+    a.addEventListener("pause", clear);
+    a.addEventListener("ended", clear);
     a.addEventListener("loadedmetadata", tick);
-    window.addEventListener("scroll", onScroll, true);
-    document.addEventListener("scroll", onScroll, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   else bind();
