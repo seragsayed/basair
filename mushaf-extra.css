@@ -215,3 +215,19 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 @media (orientation:landscape) and (max-height:460px){
   html.vf-noscroll.vf-noscroll, body.vf-noscroll.vf-noscroll{overflow-y:auto!important;overflow-x:hidden!important;height:auto!important}
 }
+
+/* v322: شريط القارئ في وضع الصورة — عنوان الصفحة في سطر كامل مش مقطوع،
+   والأيقونات واختيار القارئ في سطر تحته (بدل ما كل حاجة تتزحم في سطر ٣٤px) */
+#view-quran.reading .readerbar{
+  height:auto!important;min-height:0!important;flex-wrap:wrap!important;
+  row-gap:4px!important;padding:6px 10px!important;margin:0 0 6px!important;
+}
+#view-quran.reading .readerbar .ttl{
+  flex:1 1 100%!important;order:-1;min-width:0!important;overflow:visible!important;
+}
+#view-quran.reading .readerbar .ttl b,
+#view-quran.reading .readerbar .ttl span{
+  display:inline!important;white-space:nowrap!important;overflow:visible!important;
+  text-overflow:clip!important;
+}
+#view-quran.reading .readerbar .ttl span{margin-inline-start:6px!important}
