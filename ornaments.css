@@ -1,0 +1,25 @@
+/* ============================================================================
+   ornaments.css — بند ٦ (خلفيات زخرفية)
+   ----------------------------------------------------------------------------
+   زخرفة هندسية إسلامية (نجمة ثمانية + دائرة) بـSVG مضمّن — مفيش صور ولا ملفات.
+   بتتطبق على البانرات ورؤوس الصفحات بس: `.hero` و`.vhead`.
+   **ممنوع** أي خلفية تحت نص القرآن أو جوه صفحات المصحف — القاعدة: الوضوح أهم.
+   الشفافية منخفضة (٥٪ فاتح / ٧٪ غامق) عشان ما تأثرش على تباين النص فوقها.
+   ========================================================================== */
+.hero,.vhead{position:relative}
+.hero::after,.vhead::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a86a' stroke-width='1.1'%3E%3Cpath d='M36 4 48.5 16.5 61 36 48.5 55.5 36 68 23.5 55.5 11 36 23.5 16.5Z'/%3E%3Cpath d='M23.5 16.5 36 36 48.5 16.5M23.5 55.5 36 36 48.5 55.5M11 36h50'/%3E%3Ccircle cx='36' cy='36' r='5.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:72px 72px;
+  background-repeat:repeat;
+}
+html[data-dark] .hero::after,html[data-dark] .vhead::after{opacity:.07}
+/* على الموبايل الزخرفة أصغر شوية عشان ما تبقاش زحمة */
+@media (max-width:520px){
+  .hero::after,.vhead::after{background-size:56px 56px}
+}
