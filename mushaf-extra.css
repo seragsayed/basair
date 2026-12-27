@@ -203,7 +203,7 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 /* v266: رجوع آمن لصفحة واحدة — محرّك mfx بيفترض صفحة واحدة، فالصفحتين بيفضلوا مخفيين لحد ما يتحل */
 /* v267: صفحتين في الوضع الأفقي — حاوية منفصلة، المصحف العادي (mfx) ما بيتلمسش */
 #mfxSpread{display:none}
-#view-quran.spread-on #mfxSpread{display:flex;flex-direction:row-reverse;gap:16px;justify-content:center;align-items:flex-start;padding:6px 12px 80px}
+#view-quran.spread-on #mfxSpread{display:flex;flex-direction:row;gap:16px;justify-content:center;align-items:flex-start;padding:6px 12px 80px}
 #view-quran.spread-on #mfxStage{display:none!important}
 #mfxSpread > .spread-pg{flex:0 0 auto;display:flex;flex-direction:column;align-items:center}
 #mfxSpread .mpage{position:relative!important;inset:auto!important;margin:0!important}
