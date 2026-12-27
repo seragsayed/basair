@@ -662,5 +662,5 @@ html #scrub::-moz-range-thumb{background:var(--gold)}
 @media (max-width:420px){
   .ufilters{gap:4px}
   /* ٤ أزرار في السطر الأول و٣ في التاني — عرض متساوي ومفيش زر ممتد لوحده */
-  .ufilters button{flex:1 1 0;min-width:0;max-width:calc(25% - 5px);padding:0 3px;font-size:11px;letter-spacing:0}
+  .ufilters button{flex:0 0 calc(25% - 5px);min-width:0;padding:0 3px;font-size:11px;letter-spacing:0;justify-content:center}
 }
