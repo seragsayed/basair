@@ -688,3 +688,14 @@ html[data-dark] .wwkc.is-today .wwkl{color:#F2F0E6}
 html[data-dark] .wwkc.is-off .wwkt{background-color:rgba(255,255,255,.07);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 1.5px,transparent 1.5px 5.5px)}
 html[data-dark] .wwkc.is-off.is-today .wwkt{background-color:rgba(194,173,120,.12);border:1.5px dashed rgba(194,173,120,.8)}
 html[data-dark] .wstrk-note{color:#9BB4AF}
+
+
+/* ===== خطوط النص القرآني الاختيارية (بند ٤) =====
+   Noto Naskh Arabic — Google Fonts (github.com/notofonts/naskh-arabic) — SIL Open Font License 1.1
+   Scheherazade New  — SIL International (software.sil.org/scheherazade) — SIL Open Font License 1.1
+   الملفّان مستضافان محليًا في جذر الريبو (noto-naskh-arabic.woff2 / scheherazade-new.woff2)
+   عشان التطبيق يفضل شغال أوفلاين. الافتراضي «أميري قرآن» — مفيش أي تغيير لحد ما المستخدم يختار. */
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400;font-display:swap;src:url("./noto-naskh-arabic.woff2") format('woff2')}
+@font-face{font-family:'Scheherazade New';font-style:normal;font-weight:400;font-display:swap;src:url("./scheherazade-new.woff2") format('woff2')}
+html[data-qfont="naskh"] .qtext,html[data-qfont="naskh"] .bismillah,html[data-qfont="naskh"] .stv,html[data-qfont="naskh"] .uayah,html[data-qfont="naskh"] .tafayah,html[data-qfont="naskh"] .px-wtext.q,html[data-qfont="naskh"] .tltext,html[data-qfont="naskh"] .dp-body,html[data-qfont="naskh"] .dp-surah,html[data-qfont="naskh"] .dp-bsm,html[data-qfont="naskh"] .dp-ayah-ar{font-family:'Noto Naskh Arabic','Amiri Quran','Cairo',serif!important}
+html[data-qfont="scheh"] .qtext,html[data-qfont="scheh"] .bismillah,html[data-qfont="scheh"] .stv,html[data-qfont="scheh"] .uayah,html[data-qfont="scheh"] .tafayah,html[data-qfont="scheh"] .px-wtext.q,html[data-qfont="scheh"] .tltext,html[data-qfont="scheh"] .dp-body,html[data-qfont="scheh"] .dp-surah,html[data-qfont="scheh"] .dp-bsm,html[data-qfont="scheh"] .dp-ayah-ar{font-family:'Scheherazade New','Amiri Quran','Cairo',serif!important}
