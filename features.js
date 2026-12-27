@@ -162,8 +162,13 @@
      ١) البحث الصوتي — Web Speech API + رجوع للبحث النصي
      ================================================================ */
   function initVoice() {
+    var tries = 0;
+    /* الشاشة ممكن تكون لسه مش جاهزة وقت تشغيل السكربت، فبنعيد المحاولة
+       بدل ما نرجع ونسيب الزرار مش موجود (كان بيحصل على اللايف). */
+    function mount() {
     var box = document.querySelector("#view-search .sbox2");
-    if (!box || $("fMic")) return;
+    if (!box) { try { window.__fMicDbg = "no-box@" + (tries); } catch (e) { } return false; }
+    if ($("fMic")) { try { window.__fMicDbg = "already"; } catch (e) { } return true; }
 
     var inp = $("uniSearch");
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -273,6 +278,15 @@
     if (inp) inp.addEventListener("input", function () {
       if (!listening && st.classList.contains("on") && !inp.value) setState("");
     });
+    try { window.__fMicDbg = "mounted@" + tries; } catch (e) { }
+    return true;
+    }
+    if (mount()) return;
+    var iv = setInterval(function () {
+      if (mount() || ++tries > 60) clearInterval(iv);
+    }, 250);
+    document.addEventListener("DOMContentLoaded", mount);
+    window.addEventListener("load", mount);
   }
 
   /* ================================================================
