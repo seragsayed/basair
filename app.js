@@ -1691,6 +1691,19 @@ function stopQuranAudio(){
 qAudio.addEventListener("ended", function(){
   /* v177: التكرار (آية/سورة) بياخد القرار الأول — لو رجّع true مفيش تقدّم */
   try{ if(window.QREP && QREP.onEnded()) return; }catch(e){ }
+  /* v253: مؤقت الإيقاف الذكي — يسأل قبل ما يكمّل للآية اللي بعدها */
+  try{
+    var _cur = (curAyahs && playIdx > -1) ? curAyahs[playIdx] : null;
+    var _nx  = (curAyahs && playIdx > -1) ? curAyahs[playIdx+1] : null;
+    var _sn  = (curSurah && curSurah.number) || 1;
+    if(_cur && window.__qaBoundary && window.__qaBoundary({
+      surah: _sn,
+      ayah: _cur.number || 0,
+      nextAyah: (_nx && _nx.number) || 0,
+      page: pageOfAyah(_sn, _cur.number || 1),
+      nextPage: _nx ? pageOfAyah(_sn, _nx.number || 1) : 0
+    })){ playIdx = -1; setQPlay(false); msState("paused"); return; }
+  }catch(e){}
   if(playSingle){ playSingle = false; playIdx = -1; setQPlay(false); msState("paused"); return; }
   if(playIdx > -1) playAyah(playIdx+1);
 });
@@ -2193,7 +2206,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "252";
+var APPVER = "253";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */

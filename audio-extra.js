@@ -238,7 +238,7 @@ ax.addEventListener("timeupdate", function(){ paintProg(); });
 ax.addEventListener("durationchange", function(){ paintProg(); });
 ax.addEventListener("loadedmetadata", function(){ paintProg(); });
 ax.addEventListener("ended", function(){
-  if(SL.mode === "item"){ axStop(); slOff(true); toast("خلصت — المؤقت قفل الصوت"); return; }
+  if(SL.mode === "item" || SL.mode === "ayah" || SL.mode === "page" || SL.pending){ axStop(); slOff(true); toast("خلصت — المؤقت قفل الصوت"); return; }
   if(Q.queue.length){ axNext(true); return; }
   Q.now = null; saveQ(); msHandBack(); renderAll();
   toast("خلصت قائمة الانتظار");
@@ -295,8 +295,9 @@ document.addEventListener("play", function(e){
 }, true);
 
 /* ---------------- المؤقت الذكي ---------------- */
-var SL = lsGet(K_SLEEP, {mode:"off", end:0, min:0});
-if(!SL || typeof SL !== "object") SL = {mode:"off", end:0, min:0};
+var SL = lsGet(K_SLEEP, {mode:"off", end:0, min:0, pending:false});
+if(!SL || typeof SL !== "object") SL = {mode:"off", end:0, min:0, pending:false};
+if(typeof SL.pending !== "boolean") SL.pending = false;
 if(SL.mode === "min" && !(SL.end > Date.now())) SL = {mode:"off", end:0, min:0};
 
 function slSave(){ lsSet(K_SLEEP, SL); }
@@ -308,13 +309,17 @@ function slSetMin(m){
   renderSleep();
   toast("الصوت هيقف بعد " + toAr(m) + " دقيقة");
 }
-function slSetItem(){
-  SL = {mode:"item", end:0, min:0};
+function slSetEnd(mode){
+  SL = {mode: mode || "item", end:0, min:0, pending:false};
   slSave();
   try{ B.cancelSleep(); }catch(e){}
   renderSleep();
-  toast("الصوت هيقف بعد آخر سورة/حلقة");
+  toast(mode === "ayah" ? "الصوت هيقف بعد آخر آية"
+      : mode === "page" ? "الصوت هيقف بعد آخر صفحة"
+      : "الصوت هيقف بعد آخر سورة/حلقة");
 }
+function slSetItem(){ slSetEnd("item"); }
+function quranPlaying(){ try{ return !!(B.qAudio && !B.qAudio.paused); }catch(e){ return false; } }
 function slOff(silent){
   SL = {mode:"off", end:0, min:0};
   slSave();
@@ -331,10 +336,26 @@ function slFire(){
 }
 setInterval(function(){
   if(SL.mode === "min"){
-    if(Date.now() >= SL.end) slFire();
+    if(Date.now() >= SL.end){
+      /* v253: لو المصحف شغال بنستنى آخر الآية بدل ما نقطعها في نصها */
+      if(quranPlaying()){ if(!SL.pending){ SL.pending = true; slSave(); renderSleep(); } }
+      else slFire();
+    }
     else renderSleepNote();
   }
 }, 1000);
+/* v253: app.js بينده الدالة دي لما آية تخلص، وقبل ما يكمّل للي بعدها */
+window.__qaBoundary = function(info){
+  if(SL.mode === "off" && !SL.pending) return false;
+  if(SL.mode === "ayah"){ slFire(); return true; }
+  if(SL.mode === "page"){
+    if(!info.nextAyah || (info.nextPage && info.page && info.nextPage !== info.page)){ slFire(); return true; }
+    return false;
+  }
+  if(SL.mode === "item"){ if(!info.nextAyah){ slFire(); return true; } return false; }
+  if(SL.pending){ slFire(); return true; }
+  return false;
+};
 /* «بعد آخر سورة»: التطبيق نفسه لما يخلص سورة بيقلب على اللي بعدها — بنوقفه */
 try{
   B.audio.addEventListener("ended", function(){
@@ -439,7 +460,9 @@ function injectUI(){
         '<button class="chip" data-axmin="15">15</button>' +
         '<button class="chip" data-axmin="30">30</button>' +
         '<button class="chip" data-axmin="60">60</button>' +
-        '<button class="chip" data-axend="1">آخر سورة</button>' +
+        '<button class="chip" data-axend="item">آخر سورة</button>' +
+        '<button class="chip" data-axend="ayah">آخر آية</button>' +
+        '<button class="chip" data-axend="page">آخر صفحة</button>' +
         '<button class="chip" data-axmin="0">إلغاء</button>' +
       '</div>' +
       '<div class="ax-sleepnote" id="axSleepNote"></div>' +
@@ -726,7 +749,7 @@ function renderSleep(){
     var m = Number(c.getAttribute("data-axmin"));
     var end = c.getAttribute("data-axend");
     var sel = false;
-    if(end) sel = (SL.mode === "item");
+    if(end) sel = (SL.mode === end);
     else if(m === 0) sel = false;
     else sel = (SL.mode === "min" && SL.min === m);
     c.classList.toggle("sel", sel);
@@ -742,9 +765,14 @@ function renderSleepNote(){
     n.textContent = "المؤقت شغال — فاضل " + m + ":" + (s<10?"0":"") + s;
   } else if(SL.mode === "item"){
     n.textContent = "الصوت هيقف بعد آخر سورة أو حلقة";
+  } else if(SL.mode === "ayah"){
+    n.textContent = "الصوت هيقف بعد آخر آية";
+  } else if(SL.mode === "page"){
+    n.textContent = "الصوت هيقف بعد آخر صفحة";
   } else {
     n.textContent = "";
   }
+  if(SL.pending) n.textContent = "المؤقت خلص — هيوقف بعد آخر آية";
 }
 function renderRate(){
   $$("#axSpeedRow .spchip").forEach(function(c){
@@ -980,7 +1008,7 @@ function wire(){
   var sr = $("axSleepRow");
   if(sr) Array.prototype.forEach.call(sr.querySelectorAll(".chip"), function(c){
     c.addEventListener("click", function(){
-      if(c.getAttribute("data-axend")){ slSetItem(); return; }
+      if(c.getAttribute("data-axend")){ slSetEnd(c.getAttribute("data-axend")); return; }
       var m = Number(c.getAttribute("data-axmin")) || 0;
       if(!m){ slOff(false); return; }
       slSetMin(m);
