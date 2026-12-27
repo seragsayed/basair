@@ -210,12 +210,8 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 #mfxSpread .mline{cursor:pointer}
 #mfxSpread .cur .qrun,#mfxSpread .qrun.cur{color:var(--gold-soft)}
 #mfxSpread .qcfnum.cur{background:rgba(var(--accent-rgb),.30);border-radius:50%}
-/* v270: موبايل أفقي قصير — الصفحة بتكبر بالعرض وبتتسكرول بالطول بدل ما تتصغّر */
+/* v270/v271: موبايل أفقي قصير — الصفحة بتكبر بالعرض وبتتسكرول بالطول بدل ما تتصغّر.
+   محتاج تخصيص أعلى من mfx.css اللي بيقفل السكرول. */
 @media (orientation:landscape) and (max-height:460px){
-  html.vf-noscroll, body.vf-noscroll{overflow-y:auto!important;overflow-x:hidden!important}
-  #view-quran.reading #readerView{height:auto!important;min-height:0!important;max-height:none!important;
-    overflow-y:visible!important;display:block!important}
-  #view-quran.reading #mfxStage{height:auto!important;max-height:none!important}
-  #view-quran.reading #mfxPage{height:auto!important}
-  #view-quran.reading #qtext{height:auto!important;max-height:none!important}
+  html.vf-noscroll.vf-noscroll, body.vf-noscroll.vf-noscroll{overflow-y:auto!important;overflow-x:hidden!important;height:auto!important}
 }
