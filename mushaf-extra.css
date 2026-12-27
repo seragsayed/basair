@@ -209,3 +209,7 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 /* v263: صفحات المصحف بتترسم absolute — في وضع الصفحتين بنخليها static عشان يتجنبوا */
 #qtext.spread .msprd .mpage{position:relative!important;inset:auto!important;margin:0!important}
 #qtext.spread .msprd > .msprd-pg{width:auto;height:auto}
+/* v264: توسيط الصفحتين وضبط محاذاة أعلاهم */
+#qtext.spread .msprd{width:100%!important;justify-content:center;margin-inline:auto}
+#qtext.spread .msprd > .msprd-pg{align-self:flex-start}
+#qtext.spread .msprd .mhead{margin-top:0}
