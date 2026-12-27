@@ -20,7 +20,20 @@
   "use strict";
 
   /* ======================== ١) بيانات النسخة ======================== */
-  var VERSION = "237";              /* رقم النسخة الحالية (زي sw.js CACHE) */
+  var VERSION = "328";              /* احتياطي فقط — الرقم الحقيقي بيُقرأ من version.json */
+  /* v335: مصدر واحد للحقيقة لرقم النسخة: version.json (نفس اللي بيقراه الـsw والكاش) */
+  var vReady = null;
+  function loadVersion() {
+    if (vReady) return vReady;
+    vReady = fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      var b = j && (j.build || j.version || j.v);
+      if (!b) return;
+      VERSION = String(b);
+      window.QR_VERSION = VERSION;
+      if (window.WN) window.WN.version = VERSION;
+    }).catch(function () { });
+    return vReady;
+  }
   var RELEASED = "2026-12-26";      /* تاريخ النشر */
 
   /* مصدر واحد للحقيقة لرقم النسخة: أي حاجة في التطبيق تقرأ ده.
@@ -401,8 +414,14 @@
   }
 
   function boot() {
-    injectAll();
-    watch();
+    loadVersion().then(function () {
+      injectAll();
+      watch();
+      afterInject();
+    });
+  }
+
+  function afterInject() {
 
     /* الشاشة بعد تحميل الصفحة، وبعد ما الـsplash يمشي — مش قبله */
     setTimeout(function () {

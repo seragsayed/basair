@@ -284,11 +284,26 @@
     return "";
   }
 
+
+  /* v335: وقت الجمعة من نفس محرك حساب المواقيت المحلي اللي بيرسم كارت الظهر،
+     عشان الرقمين ما يتناقضوش على نفس الشاشة (كان بيجي من Aladhan برقم مختلف بدقيقتين). */
+  function localDhuhr(day) {
+    try {
+      if (!window.QRTimes || !window.QRTimes.setToday) return "";
+      var c = cityInfo();
+      var r = window.QRTimes.setToday(c, { method: methodId(), school: 0 }, day);
+      var t = r && r.timings && r.timings.Dhuhr;
+      return t ? String(t).split(" ")[0] : "";
+    } catch (e) { return ""; }
+  }
+
   function jumuCacheKey(day) { return "qr26_jumu_" + dayKey(day) + "_" + cityInfo().id + "_" + methodId(); }
 
   function jumuResolve(cb) {
     var day = fridayTarget(new Date());
     var today = dayKey() === dayKey(day);
+    var loc = localDhuhr(day);
+    if (loc) { write(jumuCacheKey(day), { t: loc }); cb(loc, true); return; }
     var cached = read(jumuCacheKey(day), null);
     if (cached && cached.t) { cb(cached.t, true); return; }
     if (today) {
@@ -377,6 +392,8 @@
     });
   }
   function jumuResolve2(day) {
+    var loc2 = localDhuhr(day);
+    if (loc2) { write(jumuCacheKey(day), { t: loc2 }); jumuStr = loc2; jumuAt = hm2date(day, loc2); paintJumu(); return; }
     var cached = read(jumuCacheKey(day), null);
     if (cached && cached.t) { jumuStr = cached.t; jumuAt = hm2date(day, jumuStr); paintJumu(); return; }
     var c = cityInfo(), m = methodId();
@@ -430,7 +447,7 @@
         '<div class="smeta" id="p26JumuCity">—</div></div>' +
       '<div class="p26-j-top">' +
         '<div class="p26-j-time"><b id="p26JumuTime">—</b>' +
-          '<small>نفس وقت الظهر</small></div>' +
+          '' +
         '<div class="p26-j-cd" id="p26JumuCd">—</div>' +
       "</div>" +
       '<div class="p26-j-row">' +
