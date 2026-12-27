@@ -2206,7 +2206,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "257";
+var APPVER = "262";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -3989,6 +3989,9 @@ function paintQcf(d, n){
   var P = qcfPageHtml(d, n);
   var pno = P.pno, sNo = P.sNo, usedNames = P.usedNames, html = P.html;
   host.innerHTML = html;
+  /* v262: صفحة واحدة = نشيل كلاسات التوسيع اللي حطتها الصفحتين */
+  host.classList.remove("spread");
+  $$("#view-quran .spread-host").forEach(function(e){ e.classList.remove("spread-host"); });
   host.classList.add("mpagehost", "linehost", "qcfhost");
   document.getElementById("view-quran").classList.add("reading");
   var cnt = 0;
@@ -4036,7 +4039,26 @@ function paintQcf(d, n){
       while(tmp.firstChild) pgB.appendChild(tmp.firstChild);
       wrap.appendChild(pgB);
       host.appendChild(wrap);
+      /* v262: الأب كله بمقاس المحتوى — بنوسّعه من الكود مش بـCSS من بره */
+      host.classList.add("spread");
+      var anc = host;
+      while(anc && anc !== document.body){
+        anc.classList.add("spread-host");
+        anc = anc.parentElement;
+      }
       sizePage(host);
+      /* تكبير موحّد (نفس النسبة للعرض والطول) وبحد أقصى — الصفحة كاملة أهم من ملء الشاشة */
+      try{
+        var availW = (host.clientWidth || window.innerWidth) - 28;
+        var availH = window.innerHeight - 190;
+        var needW = wrap.scrollWidth || 640;
+        var needH = wrap.scrollHeight || 580;
+        var k = Math.min(availW / needW, availH / needH, 1.6);
+        if(!isFinite(k) || k < 1.02) k = 1;
+        wrap.style.transformOrigin = "top center";
+        wrap.style.transform = (k > 1) ? "scale(" + k.toFixed(3) + ")" : "";
+        wrap.style.marginBottom = (k > 1) ? Math.round(needH * (k - 1)) + "px" : "";
+      }catch(e){}
       wireMushafLines();
       setTimeout(function(){ sizePage(host); }, 350);
     });
