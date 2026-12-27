@@ -31,7 +31,7 @@
     document.documentElement.style.setProperty("--qtbd", rgba(a, 0.34));
     var st = document.createElement("style");
     st.id = "qtCss";
-    st.textContent = "#qtext [data-ayah].qtn{border-radius:8px;background:var(--qtbg);" +
+    st.textContent = "#view-quran [data-ayah].qtn{border-radius:8px;background:var(--qtbg);" +
       "box-shadow:inset 0 0 0 2px var(--qtbd);transition:background .15s linear}";
     (document.head || document.documentElement).appendChild(st);
   }
@@ -88,7 +88,8 @@
     if (key === lastKey && curEl && document.body.contains(curEl)) return;
     clear();
     lastKey = key;
-    var el = document.querySelector('#qtext [data-ayah="' + key + '"]');
+    var el = document.querySelector('#view-quran [data-ayah="' + key + '"]') ||
+             document.querySelector('#qtext [data-ayah="' + key + '"]');
     if (el) { el.classList.add("qtn"); curEl = el; }
   }
 
