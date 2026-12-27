@@ -1606,6 +1606,50 @@
     if (taf) qb.insertBefore(b, taf); else qb.appendChild(b);
     paintTpBtn();
   }
+  /* ===== v336 · بند ٣٩: وضع «قراءة الليل» — خلفية داكنة دافئة ونص مش أبيض حاد ===== */
+  var NIGHT_K = 'qrvf_night';
+  function nightIsOn() { return document.body.classList.contains('mfx-night'); }
+  function nightCss() {
+    if ($('vfNightCss')) return;
+    var st = document.createElement('style');
+    st.id = 'vfNightCss';
+    st.textContent =
+      'body.mfx-night{background:#100e0b!important}' +
+      'body.mfx-night #view-quran.reading{background:#100e0b!important}' +
+      'body.mfx-night #view-quran .readerbar,body.mfx-night #view-quran .qbar,' +
+      'body.mfx-night #view-quran #pxJuzBar{background:#16130f!important;color:#e3d7c2!important;border-color:rgba(227,215,194,.14)!important}' +
+      'body.mfx-night #qtext{background:#100e0b!important}' +
+      'body.mfx-night #qtext .mpage.mlines{background:#1a1611!important;border-color:rgba(227,215,194,.16)!important;box-shadow:none!important}' +
+      'body.mfx-night #qtext .mpage.mlines *{color:#e6dac4!important}' +
+      'body.mfx-night #qtext .mpage.mlines .qcfnum,body.mfx-night #qtext .mpage.mlines .num{color:#c9b895!important}' +
+      'body.mfx-night #qrPageImg{background:#100e0b!important}' +
+      'body.mfx-night #qrPageImg img.mpageimg{filter:sepia(.22) brightness(.80) contrast(.96)}' +
+      'body.mfx-night #view-quran [data-ayah].qtn{background:rgba(46,154,144,.34)!important;' +
+      'box-shadow:inset 0 0 0 2px rgba(46,154,144,.70)!important}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function applyNight(on) {
+    nightCss();
+    document.body.classList.toggle('mfx-night', !!on);
+    var b = $('vfNightBtn');
+    if (b) { b.classList.toggle('on', !!on); b.textContent = on ? 'نهاري' : 'ليلي'; }
+    try { localStorage.setItem(NIGHT_K, on ? '1' : '0'); } catch (e) { }
+  }
+  function buildNightBtn() {
+    var qb = document.querySelector('#view-quran .qbar.fixedbar');
+    if (!qb || $('vfNightBtn')) return;
+    var b = document.createElement('button');
+    b.id = 'vfNightBtn'; b.type = 'button'; b.textContent = 'ليلي';
+    b.setAttribute('aria-label', 'وضع قراءة الليل');
+    b.addEventListener('click', function () { applyNight(!nightIsOn()); });
+    var tp = $('vfTpBtn');
+    if (tp && tp.parentNode) tp.parentNode.insertBefore(b, tp); else qb.appendChild(b);
+    b.classList.toggle('on', nightIsOn());
+  }
+  setTimeout(buildNightBtn, 1700);
+  setInterval(function () { if (!$('vfNightBtn')) buildNightBtn(); }, 3000);
+  try { if (localStorage.getItem(NIGHT_K) === '1') setTimeout(function () { applyNight(true); }, 900); } catch (e) { }
+
   setTimeout(buildTpBtn, 1600);
   setInterval(function () { if (!$('vfTpBtn')) buildTpBtn(); }, 3000);
 
