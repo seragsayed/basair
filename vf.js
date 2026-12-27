@@ -634,6 +634,37 @@
     CAR.classList.remove('on');
   }
 
+  /* v256: المصحف في الوضع الأفقي — الصفحة كانت بتفضل عمود ضيق ٣٠٨px في نص الشاشة.
+     بنكبّرها على قد المساحة المتاحة (عرض/طول) من غير ما نلمس تنسيق الصفحة نفسه. */
+  (function mushafLandscape(){
+    var lastK = 0;
+    function fit(){
+      var host = document.getElementById('qtext');
+      if(!host) return;
+      var pg = host.querySelector('.mpage.mlines');
+      if(!pg){ return; }
+      var land = window.innerWidth > window.innerHeight;
+      if(!land || window.innerWidth < 820){
+        if(lastK){ pg.style.transform = ''; pg.style.marginBottom = ''; lastK = 0; }
+        return;
+      }
+      var pw = pg.offsetWidth || 308, ph = pg.offsetHeight || 574;
+      if(pw < 60 || ph < 60) return;
+      var availW = Math.min(window.innerWidth - 48, 940);
+      var availH = Math.max(260, window.innerHeight - 180);
+      var k = Math.min(availW / pw, availH / ph, 2.2);
+      if(!(k > 1.02)){ if(lastK){ pg.style.transform = ''; pg.style.marginBottom = ''; lastK = 0; } return; }
+      if(Math.abs(k - lastK) < 0.02) return;
+      lastK = k;
+      pg.style.transformOrigin = 'top center';
+      pg.style.transform = 'scale(' + k.toFixed(3) + ')';
+      pg.style.marginBottom = Math.round(ph * (k - 1)) + 'px';
+    }
+    setInterval(fit, 1200);
+    window.addEventListener('resize', fit);
+    document.addEventListener('click', function(){ setTimeout(fit, 400); }, true);
+  })();
+
   (function tryBuild(n) {
     var rb = document.querySelector('.readerbar');
     if (rb) { buildCar(); return; }
