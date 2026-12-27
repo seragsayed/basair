@@ -654,3 +654,6 @@ html #scrub::-moz-range-thumb{background:var(--gold)}
 
 /* ٢٣) عناصر مسار ٢: شريط البحث اللاصق */
 .hsearch-stick{position:sticky;top:0;z-index:20;background:var(--bg)}
+
+/* صف المظاهر: العدد فردي (٧) فالأخير بيمتد بعرض الصف — نصّه في النص مش على اليمين */
+.themes .themebtn:last-child:nth-child(odd){justify-content:center}
