@@ -505,7 +505,15 @@
 
   var CAR = null;
 
+  /* v254: وضع السيارة لازم يشتغل على اللي شغّال فعلاً — تلاوة/قصة/إذاعة (ax) أو المصحف */
+  function carAxPlaying() {
+    try { return !!(window.AX && window.AX.audio && !window.AX.audio.paused); } catch (e) { return false; }
+  }
+  function carAxItem() {
+    try { var st = window.AX && window.AX.state && window.AX.state(); return !!(st && st.now); } catch (e) { return false; }
+  }
   function carState() {
+    if (carAxPlaying()) return true;
     var p = $('qPauseIcon');
     return !!(p && getComputedStyle(p).display !== 'none');
   }
@@ -516,6 +524,13 @@
     if (!CAR || !CAR.classList.contains('on')) return;
     var t = $('readerTitle'), sub = $('readerSub');
     var t1 = t ? t.textContent : '', s1 = sub ? sub.textContent : '';
+    if (carAxItem()) {
+      try {
+        var n = window.AX.state().now, mt = $('axMiniTitle'), ms = $('axMiniSub');
+        if (mt && mt.textContent.trim()) t1 = mt.textContent.trim();
+        if (ms && ms.textContent.trim()) s1 = ms.textContent.trim();
+      } catch (e) {}
+    }
     /* العنوان ما يطلعش شرطة: لو المصحف لسه ما رسمش صفحة بناخد اسم اللي شغال، وإلا «المصحف» */
     if (isDash(t1)) {
       var alt = $('miniName') || $('homeNowName') || $('qName');
@@ -577,15 +592,33 @@
       if (!b) return;
       var a = b.getAttribute('data-a');
       if (a === 'exit') { closeCar(); return; }
-      if (a === 'prev') { var p = $('qPrev'); if (p) p.click(); }
-      if (a === 'next') { var n = $('qNext'); if (n) n.click(); }
-      if (a === 'play') { var q = $('qPlayBtn'); if (q) q.click(); }
+      if (a === 'prev') { var p = carAxItem() ? $('axPrevBtn') : $('qPrev'); if (p) p.click(); }
+      if (a === 'next') { var n = carAxItem() ? $('axNextBtn') : $('qNext'); if (n) n.click(); }
+      if (a === 'play') { var q = carAxItem() ? $('axPlayBtn') : $('qPlayBtn'); if (q) q.click(); }
       if (a === 'vup') vol(10);
       if (a === 'vdown') vol(-10);
       setTimeout(carRefresh, 350);
     });
 
     btn.addEventListener('click', openCar);
+    /* v254: مدخل تاني لوضع السيارة من كارت المشغّل (تلاوة/قصة/إذاعة) مش بس من المصحف */
+    (function carBtn2(tries) {
+      var nctl = document.querySelector('.ax-nctl');
+      if (nctl) {
+        if (!$('vfCarBtn2')) {
+          var b2 = btn.cloneNode(true);
+          b2.id = 'vfCarBtn2';
+          b2.className = 'ax-mb vf-car2';
+          b2.style.cssText = 'width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);display:grid;place-items:center;padding:0';
+          b2.querySelector('svg').style.width = '15px';
+          b2.querySelector('svg').style.height = '15px';
+          b2.addEventListener('click', openCar);
+          nctl.appendChild(b2);
+        }
+        return;
+      }
+      if (tries > 0) setTimeout(function () { carBtn2(tries - 1); }, 800);
+    })(8);
     setInterval(carRefresh, 1500);
   }
 
