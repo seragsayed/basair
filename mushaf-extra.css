@@ -206,3 +206,6 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 /* v262: توسيع سلسلة الآباء لما يبقى فيه صفحتين */
 #qtext.spread, #view-quran .spread-host{width:100%!important;max-width:none!important;flex:1 1 auto!important}
 #qtext.spread{justify-content:center}
+/* v263: صفحات المصحف بتترسم absolute — في وضع الصفحتين بنخليها static عشان يتجنبوا */
+#qtext.spread .msprd .mpage{position:relative!important;inset:auto!important;margin:0!important}
+#qtext.spread .msprd > .msprd-pg{width:auto;height:auto}
