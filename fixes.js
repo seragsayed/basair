@@ -91,41 +91,10 @@
     if (norm(cur) !== norm(d)) el.textContent = d;
   }
 
-  /* ---------- ٥) صفحة المصحف متتغطّاش بالمشغّل الصغير ---------- */
-  var MFX_BUSY = false;
-  function mfxFit() {
-    if (MFX_BUSY) return;
-    MFX_BUSY = true;
-    try {
-      var pg = document.getElementById("mfxPage");
-      var st = document.getElementById("mfxStage");
-      if (!pg || !st) return;
-      var card = st.parentElement;
-      var mini = document.getElementById("mini");
-      var miniOn = !!(mini && getComputedStyle(mini).display !== "none" && mini.getBoundingClientRect().height > 20);
-      if (!miniOn) { st.style.transform = ""; return; }
-      var stR = st.getBoundingClientRect();
-      var avail = Math.floor(mini.getBoundingClientRect().top - stR.top - 6);
-      if (avail < 140) return;
-      var baseH = parseFloat(pg.style.height) || 802;
-      var k = avail / baseH;
-      if (!(k > 0.2 && k < 1.6)) return;
-      var mm = pg.style.transform.match(/scale\(([0-9.]+)\)/);
-      var cur = mm ? parseFloat(mm[1]) : 0;
-      if (Math.abs(stR.height - avail) > 1 || Math.abs(k - cur) > 0.002) {
-        if (card) card.style.height = avail + "px";
-        pg.style.transformOrigin = "top center";
-        pg.style.transform = "scale(" + k.toFixed(4) + ")";
-        st.style.height = avail + "px";
-      }
-    } finally { MFX_BUSY = false; }
-  }
-
   function run() {
     try { fixDigits(); } catch (e) {}
     try { fixTasbih(); } catch (e) {}
     try { fixJumu(); } catch (e) {}
-    try { mfxFit(); } catch (e) {}
   }
 
   function boot() {
@@ -134,9 +103,6 @@
       new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
     setInterval(run, 2500);
-    try { new MutationObserver(function () { mfxFit(); }).observe(document.body, { attributes: true, attributeFilter: ["style"], subtree: true }); } catch (e) {}
-    try { setInterval(mfxFit, 120); } catch (e) {}
-    try { setInterval(mfxFit, 250); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
