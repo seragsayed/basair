@@ -27,8 +27,8 @@
   function css() {
     if ($("qtCss")) return;
     var a = accent();
-    document.documentElement.style.setProperty("--qtbg", rgba(a, 0.30));
-    document.documentElement.style.setProperty("--qtbd", rgba(a, 0.62));
+    document.documentElement.style.setProperty("--qtbg", rgba(a, 0.16));
+    document.documentElement.style.setProperty("--qtbd", rgba(a, 0.34));
     var st = document.createElement("style");
     st.id = "qtCss";
     st.textContent = "#view-quran [data-ayah].qtn{border-radius:8px;background:var(--qtbg);" +
@@ -78,9 +78,107 @@
     return hi >= 0 ? rows[hi] : null;
   }
 
+
+  /* ================= بند ٤٤: تزامن كلمة بكلمة ================= */
+  var V4 = { basit: 51, husary: 113, minshawi: 107, afasy: 118, maher: 97, sudais: 52,
+    shuraim: 30, alijaber: 74, ayyub: 104, saadghamdi: 29, ajmi: 5, yaserdosari: 89,
+    shatri: 4, banna: 116, mustafaisamil: 120, tablawi: 101 };
+  var W = {};          /* rid|surah -> rows */
+  var WASK = {};
+  var band = null, bandKey = "";
+
+  function loadWords(rid, s, cb) {
+    var k = rid + "|" + s;
+    if (W[k]) { cb(W[k]); return; }
+    if (WASK[k]) { WASK[k].push(cb); return; }
+    WASK[k] = [cb];
+    var done = function (rows) {
+      if (rows) W[k] = rows;
+      var q = WASK[k] || []; delete WASK[k];
+      q.forEach(function (f) { try { f(rows || null); } catch (e) { } });
+    };
+    var id = V4[rid];
+    if (!id) { done(null); return; }
+    try {
+      fetch("https://api.mp3quran.net/v4/recitations/" + id + "/surahs/" + s + "/word-timings")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { done(j && j.data && j.data.words ? j.data.words : null); })
+        .catch(function () { done(null); });
+    } catch (e) { done(null); }
+  }
+
+  /* الشريط بيتحسب من نطاق الكلمة نفسه — مفيش أي تغيير في نص الصفحة أو خطها */
+  function bandEl() {
+    if (band && document.body.contains(band)) return band;
+    band = document.createElement("div");
+    band.id = "qtBand";
+    band.style.cssText = "position:fixed;pointer-events:none;z-index:5;border-radius:5px;" +
+      "background:rgba(46,154,144,.34);box-shadow:inset 0 0 0 1px rgba(46,154,144,.60);display:none";
+    document.body.appendChild(band);
+    return band;
+  }
+
+  function textNodes(el) {
+    var out = [], w = document.createTreeWalker(el, 4, null, false), n;
+    while ((n = w.nextNode())) out.push(n);
+    return out;
+  }
+
+  function wordRange(el, idx) {
+    var nodes = textNodes(el), pos = 0, words = [], cur = null;
+    for (var i = 0; i < nodes.length; i++) {
+      var t = nodes[i].nodeValue || "";
+      for (var c = 0; c < t.length; c++) {
+        var ch = t.charAt(c);
+        if (/\s/.test(ch)) { if (cur) { words.push(cur); cur = null; } }
+        else {
+          if (!cur) cur = { n: nodes[i], s: c, e: c + 1 };
+          else cur.e = c + 1;
+        }
+        pos++;
+      }
+      if (cur) { words.push(cur); cur = null; }
+    }
+    var w2 = words[idx];
+    if (!w2) return null;
+    try {
+      var r = document.createRange();
+      r.setStart(w2.n, w2.s); r.setEnd(w2.n, w2.e);
+      return r;
+    } catch (e) { return null; }
+  }
+
+  function paintWord(el, s, a, ms) {
+    var c = current(); if (!c) return;
+    loadWords(c.rid, s, function (rows) {
+      if (!rows) return;
+      var idx = -1;
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r[0] === a && ms >= r[2] && ms < r[3]) { idx = r[1]; break; }
+      }
+      var key = s + ":" + a + ":" + idx;
+      if (idx < 0) { if (band) band.style.display = "none"; bandKey = ""; return; }
+      if (key === bandKey) return;
+      var rng = wordRange(el, idx - 1);
+      if (!rng) return;
+      var rect = rng.getBoundingClientRect();
+      if (!rect || !rect.width) return;
+      var b = bandEl();
+      b.style.display = "block";
+      b.style.left = rect.left + "px";
+      b.style.top = rect.top + "px";
+      b.style.width = rect.width + "px";
+      b.style.height = rect.height + "px";
+      bandKey = key;
+    });
+  }
+
   function clear() {
     if (curEl) { try { curEl.classList.remove("qtn"); } catch (e) { } }
     curEl = null; lastKey = "";
+    if (band) { band.style.display = "none"; }
+    bandKey = "";
   }
 
   function mark(s, a) {
@@ -91,8 +189,10 @@
     var el = document.querySelector('#view-quran [data-ayah="' + key + '"]') ||
              document.querySelector('#qtext [data-ayah="' + key + '"]');
     if (el) { el.classList.add("qtn"); curEl = el; }
+    if (el) { try { paintWord(el, s, a, lastMs); } catch (e) { } }
   }
 
+  var lastMs = 0;
   function tick() {
     var c = current();
     if (!c) { clear(); return; }
@@ -101,8 +201,12 @@
       if (!j) return;
       var rows = j[String(c.s)];
       if (!rows || !rows.length) return;
-      var r = pick(rows, Math.round(c.ax.currentTime * 1000));
-      if (r) mark(c.s, r[0]);
+      lastMs = Math.round(c.ax.currentTime * 1000);
+      var r = pick(rows, lastMs);
+      if (r) {
+        mark(c.s, r[0]);
+        if (curEl) { try { paintWord(curEl, c.s, r[0], lastMs); } catch (e) { } }
+      }
     });
   }
 
