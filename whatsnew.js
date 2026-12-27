@@ -31,6 +31,9 @@
       VERSION = String(b);
       window.QR_VERSION = VERSION;
       if (window.WN) window.WN.version = VERSION;
+      /* أي لافتة اتبنت قبل ما الرقم يوصل، بنصلّحها هنا (مفيش رقم قديم يفضل على الشاشة) */
+      syncAllVersionLabels();
+      [400, 1500, 3000].forEach(function (ms) { setTimeout(syncAllVersionLabels, ms); });
     }).catch(function () { });
     return vReady;
   }
@@ -373,6 +376,18 @@
       if (m) return m[1];
     }
     return "";
+  }
+
+  /* v336: أي نص في الصفحة شكله v<رقم> ولسه على رقم قديم → يتحدّث للرقم الحقيقي */
+  function syncAllVersionLabels() {
+    if (!document.createTreeWalker) return;
+    var w = document.createTreeWalker(document.body, 4, null, false), n;
+    var re = /^v(\d{2,4})$/;
+    while ((n = w.nextNode())) {
+      var t = (n.nodeValue || "").trim();
+      var m = re.exec(t);
+      if (m && m[1] !== VERSION) n.nodeValue = n.nodeValue.replace("v" + m[1], "v" + VERSION);
+    }
   }
 
   function syncVersionLabels() {
