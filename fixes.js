@@ -92,41 +92,33 @@
   }
 
   /* ---------- ٥) صفحة المصحف متتغطّاش بالمشغّل الصغير ---------- */
-  var MFX_ORIG = null;
+  var MFX_BUSY = false;
   function mfxFit() {
-    var pg = document.getElementById("mfxPage");
-    var st = document.getElementById("mfxStage");
-    if (!pg || !st) { MFX_ORIG = null; return; }
-    var card = st.parentElement;
-    var mini = document.getElementById("mini");
-    var miniOn = !!(mini && getComputedStyle(mini).display !== "none" && mini.getBoundingClientRect().height > 20);
-    if (!miniOn) {
-      if (MFX_ORIG && pg.getAttribute("data-mfxfit") === "1") {
-        pg.style.transform = MFX_ORIG.t;
-        pg.style.transformOrigin = MFX_ORIG.o;
-        st.style.height = MFX_ORIG.h;
-        if (card && MFX_ORIG.c != null) card.style.height = MFX_ORIG.c;
-        pg.setAttribute("data-mfxfit", "0");
+    if (MFX_BUSY) return;
+    MFX_BUSY = true;
+    try {
+      var pg = document.getElementById("mfxPage");
+      var st = document.getElementById("mfxStage");
+      if (!pg || !st) return;
+      var card = st.parentElement;
+      var mini = document.getElementById("mini");
+      var miniOn = !!(mini && getComputedStyle(mini).display !== "none" && mini.getBoundingClientRect().height > 20);
+      if (!miniOn) { st.style.transform = ""; return; }
+      var stR = st.getBoundingClientRect();
+      var avail = Math.floor(mini.getBoundingClientRect().top - stR.top - 6);
+      if (avail < 140) return;
+      var baseH = parseFloat(pg.style.height) || 802;
+      var k = avail / baseH;
+      if (!(k > 0.2 && k < 1.6)) return;
+      var mm = pg.style.transform.match(/scale\(([0-9.]+)\)/);
+      var cur = mm ? parseFloat(mm[1]) : 0;
+      if (Math.abs(stR.height - avail) > 1 || Math.abs(k - cur) > 0.002) {
+        if (card) card.style.height = avail + "px";
+        pg.style.transformOrigin = "top center";
+        pg.style.transform = "scale(" + k.toFixed(4) + ")";
+        st.style.height = avail + "px";
       }
-      return;
-    }
-    var stR = st.getBoundingClientRect();
-    var avail = Math.floor(mini.getBoundingClientRect().top - stR.top - 6);
-    if (avail < 140) return;
-    if (pg.getAttribute("data-mfxfit") !== "1") {
-      MFX_ORIG = { t: pg.style.transform, o: pg.style.transformOrigin, h: st.style.height, c: card ? card.style.height : null };
-      pg.setAttribute("data-mfxfit", "1");
-    }
-    if (card && card.style.height !== avail + "px") card.style.height = avail + "px";
-    var baseH = parseFloat(pg.style.height) || 802;
-    var k = avail / baseH;
-    if (!(k > 0.2 && k < 1.6)) return;
-    var cur = parseFloat((pg.style.transform.match(/scale\(([0-9.]+)\)/) || [0, 0])[1]) || 0;
-    if (Math.abs(stR.height - avail) > 1 || Math.abs(k - cur) > 0.002) {
-      pg.style.transformOrigin = "top center";
-      pg.style.transform = "scale(" + k.toFixed(4) + ")";
-      st.style.height = avail + "px";
-    }
+    } finally { MFX_BUSY = false; }
   }
 
   function run() {
@@ -142,6 +134,8 @@
       new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
     setInterval(run, 2500);
+    try { new MutationObserver(function () { mfxFit(); }).observe(document.body, { attributes: true, attributeFilter: ["style"], subtree: true }); } catch (e) {}
+    try { setInterval(mfxFit, 120); } catch (e) {}
     try { setInterval(mfxFit, 250); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
