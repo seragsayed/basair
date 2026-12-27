@@ -766,8 +766,25 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
     if(localStorage.getItem("qr_ios_install_off")==="1") return;
     var b=document.getElementById("iosInstall"); if(!b) return;
     b.classList.add("on");
+    /* احجز مكان الشريط في أسفل الصفحة عشان مفيش عنصر يتغطى */
+    function reserve(){
+      try{
+        var h=b.offsetHeight||60;
+        var cs=getComputedStyle(document.body);
+        var base=parseFloat(b.dataset.basePad||cs.paddingBottom)||0;
+        if(!b.dataset.basePad) b.dataset.basePad=String(base);
+        document.body.style.paddingBottom=(base+h+10)+"px";
+      }catch(e){}
+    }
+    reserve();
+    setTimeout(reserve,300);
+    window.addEventListener("resize",reserve);
     var x=document.getElementById("iosInstallX");
-    if(x) x.addEventListener("click",function(){ b.classList.remove("on"); try{localStorage.setItem("qr_ios_install_off","1");}catch(e){} });
+    if(x) x.addEventListener("click",function(){
+      b.classList.remove("on");
+      try{ document.body.style.paddingBottom=b.dataset.basePad?b.dataset.basePad+"px":""; }catch(e){}
+      try{ localStorage.setItem("qr_ios_install_off","1"); }catch(e){}
+    });
   }catch(e){}
 })();
 </script>
