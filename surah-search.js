@@ -80,4 +80,23 @@
     tmr = setTimeout(function(){ render(q); }, 120);
   }, true);
   load(function(){});
+
+  /* إعادة الإدراج لو البحث الأصلي مسح المحتوى أو أعاد الرسم */
+  var guard = false;
+  function ensure(){
+    if(guard) return;
+    var host = document.getElementById("uniResults");
+    if(!host) return;
+    var inp = document.getElementById("uniSearch");
+    var q = inp ? (inp.value || "") : "";
+    if(!q.trim()) return;
+    var b = document.getElementById("surahQuick");
+    if(b && b.parentNode === host && host.firstChild === b) return;
+    guard = true;
+    render(q);
+    setTimeout(function(){ guard = false; }, 40);
+  }
+  var mo = new MutationObserver(function(){ ensure(); });
+  function startObs(){ var host = document.getElementById("uniResults"); if(host) mo.observe(host, { childList: true }); }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", startObs); else startObs();
 })();
