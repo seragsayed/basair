@@ -214,5 +214,5 @@ body.m22-focus .m22-exit{position:fixed!important;opacity:.9}
 #qtext.spread .msprd > .msprd-pg{align-self:flex-start}
 #qtext.spread .msprd .mhead{margin-top:0}
 /* v265: في وضع الصفحتين بنلغي تحجيم mfx اللي بيفترض صفحة واحدة */
-#view-quran.spread-host #mfxStage{width:auto!important;height:auto!important;transform:none!important}
-#view-quran.spread-host #mfxPage{width:100%!important;height:auto!important;transform:none!important}
+/* v266: رجوع آمن لصفحة واحدة — محرّك mfx بيفترض صفحة واحدة، فالصفحتين بيفضلوا مخفيين لحد ما يتحل */
+.msprd > .msprd-pg + .msprd-pg{display:none!important}
