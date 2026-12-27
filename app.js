@@ -2222,7 +2222,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "298";
+var APPVER = "299";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -5089,7 +5089,7 @@ function netUI(){
   var o = $("offbar");
   if(!o) return;
   var off = (navigator.onLine === false);
-  if(!off) o.textContent = "مفيش نت — التطبيق شغال من النسخة المحفوظة على جهازك";
+  o.textContent = "مفيش نت — التطبيق شغال من النسخة المحفوظة على جهازك";
   o.classList.toggle("on", off);
   document.body.classList.toggle("offline", off);
 }
