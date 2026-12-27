@@ -162,9 +162,17 @@
     var barTop = qbar ? qbar.getBoundingClientRect().top : window.innerHeight;
     /* v333: المشغّل الصغير بيقعد فوق شريط التنقل — لازم يتحسب في المساحة المتاحة */
     var miniBar = document.getElementById('mini');
+    var miniRect = null;
     if (miniBar && miniBar.classList.contains('show')) {
-      var miniRect = miniBar.getBoundingClientRect();
+      miniRect = miniBar.getBoundingClientRect();
       if (miniRect.height > 20 && miniRect.top > 100 && miniRect.top < barTop) barTop = miniRect.top;
+    }
+    /* v334: الصندوق الثابت بتاع صورة الصفحة لازم يقف فوق المشغّل الصغير كمان، مش فوق شريط التنقل بس */
+    var mpBox = document.querySelector('#qtext .mpage.mpimg');
+    if (mpBox) {
+      var mpBottom = miniRect ? Math.round(window.innerHeight - miniRect.top) : 52;
+      var mpWant = mpBottom + 'px';
+      if (mpBox.style.bottom !== mpWant) mpBox.style.bottom = mpWant;
     }
     var rv = document.getElementById('readerView');
     var rb = document.querySelector('#readerView .readerbar');
