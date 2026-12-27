@@ -699,3 +699,14 @@ html[data-dark] .wstrk-note{color:#9BB4AF}
 @font-face{font-family:'Scheherazade New';font-style:normal;font-weight:400;font-display:swap;src:url("./scheherazade-new.woff2") format('woff2')}
 html[data-qfont="naskh"] .qtext,html[data-qfont="naskh"] .bismillah,html[data-qfont="naskh"] .stv,html[data-qfont="naskh"] .uayah,html[data-qfont="naskh"] .tafayah,html[data-qfont="naskh"] .px-wtext.q,html[data-qfont="naskh"] .tltext,html[data-qfont="naskh"] .dp-body,html[data-qfont="naskh"] .dp-surah,html[data-qfont="naskh"] .dp-bsm,html[data-qfont="naskh"] .dp-ayah-ar{font-family:'Noto Naskh Arabic','Amiri Quran','Cairo',serif!important}
 html[data-qfont="scheh"] .qtext,html[data-qfont="scheh"] .bismillah,html[data-qfont="scheh"] .stv,html[data-qfont="scheh"] .uayah,html[data-qfont="scheh"] .tafayah,html[data-qfont="scheh"] .px-wtext.q,html[data-qfont="scheh"] .tltext,html[data-qfont="scheh"] .dp-body,html[data-qfont="scheh"] .dp-surah,html[data-qfont="scheh"] .dp-bsm,html[data-qfont="scheh"] .dp-ayah-ar{font-family:'Scheherazade New','Amiri Quran','Cairo',serif!important}
+
+/* موبايل أفقي قصير (ارتفاع أقل من 420): شريط التنقل والمشغل المصغّر ياخدوا مساحة أقل
+   عشان المحتوى يكبر — نفس التصميم، ارتفاع أقل بس. */
+@media (orientation:landscape) and (max-height:420px){
+  :root{--nav-h:48px;--mini-h:44px}
+  .nav{height:var(--nav-h)!important;padding:0 6px calc(env(safe-area-inset-bottom) + 2px)!important}
+  .nav button{height:var(--nav-h)!important;font-size:9.5px;gap:2px;padding:3px 2px 2px}
+  .nav button svg{width:17px;height:17px}
+  .mini{height:var(--mini-h);padding:4px 12px}
+  .mini button{width:34px;height:34px}
+}
