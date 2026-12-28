@@ -141,6 +141,26 @@ function duaToday(){
   return (dayNo + duaOffset) % DUAS.length;
 }
 
+/* تخطيط تقويم الصيام: شبكة ٧ أعمدة منتظمة + تمييز اليوم الحالي */
+(function(){
+  if(document.getElementById("pxWCalCss")) return;
+  var st = document.createElement("style");
+  st.id = "pxWCalCss";
+  st.textContent =
+    ".px-wcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 4px;direction:rtl}" +
+    ".px-wd{font-size:11px;text-align:center;opacity:.6;padding:2px 0;line-height:1.5;font-weight:600}" +
+    ".px-wday{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:10px;" +
+    "border:1px solid var(--line,rgba(10,92,97,.22));background:transparent;color:inherit;font:inherit;" +
+    "font-size:13px;padding:0;position:relative}" +
+    ".px-wday.blank{border-color:transparent;background:transparent;pointer-events:none}" +
+    ".px-wday.on{background:#0a5c61;color:#fff;border-color:#0a5c61;font-weight:700}" +
+    ".px-wday.on::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);" +
+    "width:4px;height:4px;border-radius:50%;background:var(--gold,#c9a86a)}" +
+    ".px-wday.today{box-shadow:inset 0 0 0 2px var(--gold,#c9a86a)}" +
+    ".px-wday.future{opacity:.42}";
+  (document.head || document.documentElement).appendChild(st);
+})();
+
 /* ---------------- تقويم الصيام ---------------- */
 var fastIdx = null;   /* مكان الشهر المعروض داخل monthStarts() */
 function fastKey(y, m, d){ return y + "-" + pad(m) + "-" + pad(d); }
