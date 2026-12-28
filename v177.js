@@ -337,16 +337,13 @@
   window.QKBD = { open: openHelp };
 
   function buildEntries() {
-    /* سطر «قارن قارئين» في المزيد */
+    /* بند ١١٧: «قارن قارئين (أ/ب)» اتشال من «المزيد» لأن «قارن القرّاء» بقى
+       المدخل الوحيد للمقارنة. الشاشة نفسها (openAB) لسه موجودة في الملف
+       وبتتنادى من أي مكان تاني لو احتجناها — اتشال السطر بس. */
     var list = document.querySelector("#view-more .morelist");
-    if (list && !list.querySelector('[data-ab="1"]')) {
-      var b = el("button");
-      b.type = "button";
-      b.setAttribute("data-ab", "1");
-      b.innerHTML = "قارن قارئين (أ/ب)" + '<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>';
-      b.addEventListener("click", openAB);
-      var listen = list.querySelector('[data-axgo="compare"]') || list.querySelector('[data-view="reciters"]');
-      if (listen && listen.parentNode === list) list.insertBefore(b, listen.nextSibling); else list.appendChild(b);
+    if (list) {
+      var oldAb = list.querySelector('[data-ab="1"]');
+      if (oldAb) oldAb.remove();
     }
     /* سطر الاختصارات في الإعدادات */
     var set = $("view-settings");
