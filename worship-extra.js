@@ -147,7 +147,7 @@ function duaToday(){
   var st = document.createElement("style");
   st.id = "pxWCalCss";
   st.textContent =
-    ".px-wcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0 4px;direction:rtl}" +
+    ".px-wcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px auto 4px;max-width:420px;direction:rtl}" +
     ".px-wd{font-size:11px;text-align:center;opacity:.6;padding:2px 0;line-height:1.5;font-weight:600}" +
     ".px-wday{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:10px;" +
     "border:1px solid var(--line,rgba(10,92,97,.22));background:transparent;color:inherit;font:inherit;" +
