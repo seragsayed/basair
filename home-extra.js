@@ -477,12 +477,13 @@
      ٥) التنقل السفلي
      ========================================================================== */
   var NAV = [
-    { key: "radio", label: "البث", attr: 'data-view="radio"', svg: '<circle cx="12" cy="12" r="2.9"/><path d="M4 20V8.4L16.6 4v4.2M4 8.4h16V20z"/>' },
+    { key: "home", label: "الرئيسية", attr: 'data-view="home"', svg: '<path d="M12 3.4 3.1 11.3h2.6v9.3h5.1v-5.3h2.4v5.3h5.1v-9.3h2.6z"/>' },
     { key: "quran", label: "المصحف", attr: 'data-view="quran"', svg: '<path d="M4 5.6c3-1 6-1 8 .8 2-1.8 5-1.8 8-.8V19c-3-1-6-1-8 .8-2-1.8-5-1.8-8-.8z"/><path d="M12 6.4v13.4"/>' },
+    { key: "radio", label: "الاستماع", attr: 'data-view="radio"', fab: true, svg: '<circle cx="12" cy="12" r="2.9"/><path d="M4 20V8.4L16.6 4v4.2M4 8.4h16V20z"/>' },
     { key: "adhkar", label: "الأذكار", attr: 'data-view="adhkar"', svg: '<path d="M12 3.6c3.2 3.6 5.4 6.4 5.4 9.1a5.4 5.4 0 0 1-10.8 0c0-2.7 2.2-5.5 5.4-9.1z"/>' },
-    { key: "prayer", label: "المواقيت", attr: 'data-view="prayer" data-nav="prayer"', svg: '<path fill-rule="evenodd" d="M12 3.4a8.6 8.6 0 1 1 0 17.2 8.6 8.6 0 0 1 0-17.2zm0 2a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2z"/><path d="M11.1 7.3h1.8v5.3l3.1 1.8-.9 1.5-4-2.3z"/>' },
     { key: "more", label: "المزيد", attr: 'data-view="more"', svg: '<circle cx="6" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/>' }
   ];
+
   var pinnedNav = null;
 
   function buildNav() {
@@ -490,9 +491,11 @@
     if (!nav) return;
     var html = "";
     NAV.forEach(function (it) {
-      html += '<button ' + it.attr + ' aria-label="' + it.label + '">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true">' + it.svg + '</svg>' +
-        '<span class="lbl">' + it.label + '</span></button>';
+      var inner = it.fab
+        ? '<span class="cfc"><svg viewBox="0 0 24 24" aria-hidden="true">' + it.svg + '</svg></span>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true">' + it.svg + '</svg>';
+      html += '<button ' + it.attr + (it.fab ? ' class="cfab"' : '') + ' aria-label="' + it.label + '">' +
+        inner + '<span class="lbl">' + it.label + '</span></button>';
     });
     nav.innerHTML = html;
     all("button", nav).forEach(function (b) {
@@ -515,6 +518,14 @@
     brand.setAttribute("aria-label", "الرئيسية");
     brand.style.cursor = "pointer";
     on(brand, "click", function () { showView("home"); });
+  }
+  function bindHomePrayer() {
+    var row = document.getElementById("homePrayers");
+    var card = row && row.parentNode;
+    if (!card || card.getAttribute("data-hn-pr")) return;
+    card.setAttribute("data-hn-pr", "1");
+    card.style.cursor = "pointer";
+    on(card, "click", function () { gotoPrayer(); });
   }
   function gotoPrayer() {
     showView("radio", "prayer");
@@ -701,6 +712,7 @@
   function init() {
     buildNav();
     bindHomeBrand();
+    bindHomePrayer();
     orderHome();
     bindResumeWatch();
     hookPlays();
