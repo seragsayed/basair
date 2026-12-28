@@ -360,13 +360,9 @@ body:has(#view-quran.reading){overflow:hidden;overscroll-behavior:none}
   .readerbar select{max-width:32vw!important;min-width:0!important}
 }
 
-/* ===== v373: إصلاحات مراجعة ===== */
-/* ١) نتائج البحث: شارة النوع النصية ما تلزقش في اسم السورة */
-.ures .uic.uic-t{width:auto;min-width:34px;height:24px;padding:0 7px;border-radius:8px;font-size:11px;line-height:1;font-weight:700}
-/* ٢) هيدر المصحف/المشغل: اسم القارئ ما يتقطعش بحذف — سطرين وبس */
-.ax-mini .ax-mt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
-/* ٣) الديسكتوب: الناف بار على نفس عمود المحتوى بدل الأطراف، والمصحف مش يتمدد بلا سقف */
-@media (min-width:900px){
-  .nav{max-width:460px;margin-inline:auto;left:0;right:0;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
-  #view-quran{max-width:760px;margin-inline:auto}
-}
+/* v374: اقتراح البحث السريع فوق النتائج — مسافات وفواصل بين النوع والاسم والتفاصيل */
+#surahQuick .uni-res{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:8px 10px;border-radius:12px;
+  border:1px solid rgba(10,92,97,.22);background:var(--card,#fff);width:100%;text-align:right}
+#surahQuick .uni-k{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid rgba(10,92,97,.35);background:rgba(10,92,97,.08)}
+#surahQuick .uni-t{font-weight:700;font-size:14px}
+#surahQuick .uni-s{font-size:11.5px;opacity:.8}

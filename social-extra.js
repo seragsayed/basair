@@ -8,7 +8,7 @@
    البنود:
     ٢٦ — مشاركة التقدم كصورة
     ٢٧ — آية اليوم + إشعار يومي
-    ٢٨ — تحدي 30 يوم
+    ٢٨ — تحدي ٣٠ يوم
     ٢٩ — أدعية مختارة
     ٣٠ — اسأل (قاعدة offline من سلسلة القصص)
    ================================================================ */
@@ -786,7 +786,7 @@
   }
 
   /* ================================================================
-     ٢٨ — تحدي 30 يوم
+     ٢٨ — تحدي ٣٠ يوم
      ================================================================ */
   var CH = readJSON("qr_s_chal", { start: "" });
   if (!CH || typeof CH !== "object") CH = { start: "" };
@@ -826,7 +826,7 @@
   function buildChallengeView() {
     var v = mk("div", "view"); v.id = "view-challenge";
     var head = mk("div", "vhead");
-    head.innerHTML = '<button class="vback" data-sback="home" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>تحدي 30 يوم</b><span class="vsp"></span>';
+    head.innerHTML = '<button class="vback" data-sback="home" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>تحدي ٣٠ يوم</b><span class="vsp"></span>';
     v.appendChild(head);
 
     var hero = mk("div", "s-hero");
@@ -888,7 +888,7 @@
       if ($("sChalFoot")) {
         $("sChalFoot").innerHTML = m.start
           ? ("بدأت في <b>" + arDate(m.start) + "</b> · الهدف <b>" + num(m.target) + "</b> صفحة في اليوم")
-          : "التحدي 30 يوم متواصلين، وكل يوم بيتحسب لما وردك يوصل الهدف.";
+          : "التحدي ٣٠ يوم متواصلين، وكل يوم بيتحسب لما وردك يوصل الهدف.";
       }
 
       var tp = m.todayPages;
@@ -1435,7 +1435,7 @@
       var settingsBtn = list.querySelector('[data-view="settings"]');
       var rows = [
         entryRow("آية اليوم", "verse"),
-        entryRow("تحدي 30 يوم", "challenge"),
+        entryRow("تحدي ٣٠ يوم", "challenge"),
         entryRow("أدعية مختارة", "duas"),
         entryRow("اسأل", "ask"),
         entryRow("شارك تقدمك", "share")
