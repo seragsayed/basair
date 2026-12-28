@@ -1,7 +1,7 @@
 /* =========================================================================
    timings.js — تظليل الآية اللي بتتقرا مع التلاوة (v1)
    -------------------------------------------------------------------------
-   بيقرا timings/{reciter}.ayahs.json (مولّد من mp3quran v4: صف لكل آية
+   بيقرا data/timings/{bundle}.json.gz (مولّد من mp3quran v4: صف لكل آية
    [رقم الآية, بداية ms, نهاية ms]، والبسملة آية ٠ مدمجة مع الآية ١).
    وبيحرّك التظليل مع صوت «تلاوات كاملة» (#axAudio) على شاشة النص.
    مفيش أي نص ديني مكتوب هنا — أرقام بس.
@@ -51,6 +51,61 @@
     return null;
   }
 
+  /* الحزم محفوظة gzip في data/timings/ — نقرا index.json ونجيب ملف المقرئ ونفكّه */
+  var IDX = null, IDXASK = null, BG = {}, BASK = {};
+  function bundleIndex(cb) {
+    if (IDX) { cb(IDX); return; }
+    if (IDXASK) { IDXASK.push(cb); return; }
+    IDXASK = [cb];
+    var done = function (j) {
+      if (j) IDX = j;
+      var q = IDXASK || []; IDXASK = null;
+      q.forEach(function (f) { try { f(IDX || null); } catch (e) { } });
+    };
+    try {
+      fetch("data/timings/index.json", { cache: "force-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(done).catch(function () { done(null); });
+    } catch (e) { done(null); }
+  }
+  function gunzipJson(buf) {
+    if (!("DecompressionStream" in window)) return Promise.resolve(null);
+    try {
+      var st = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(st).json();
+    } catch (e) { return Promise.resolve(null); }
+  }
+  /* يرجّع { "1": [[n,start,end],...], ... } زي اللي tick() بيتوقعه */
+  function bundle(rid, cb) {
+    if (BG[rid]) { cb(BG[rid]); return; }
+    if (BASK[rid]) { BASK[rid].push(cb); return; }
+    BASK[rid] = [cb];
+    var done = function (j) {
+      if (j) BG[rid] = j;
+      var q = BASK[rid] || []; delete BASK[rid];
+      q.forEach(function (f) { try { f(j || null); } catch (e) { } });
+    };
+    bundleIndex(function (idx) {
+      var e = idx && idx.map ? idx.map[rid] : null;
+      if (!e || !e.file) { done(null); return; }
+      fetch(e.file, { cache: "force-cache" })
+        .then(function (r) { return r.ok ? r.arrayBuffer() : null; })
+        .then(function (b) { return b ? gunzipJson(b) : null; })
+        .then(function (j) {
+          if (!j || !j.surahs) { done(null); return; }
+          var out = {};
+          for (var k in j.surahs) {
+            if (!Object.prototype.hasOwnProperty.call(j.surahs, k)) continue;
+            var ay = (j.surahs[k] || {}).ayahs || [];
+            var rows = [];
+            for (var i = 0; i < ay.length; i++) rows.push([ay[i].n, ay[i].start, ay[i].end]);
+            if (rows.length) out[String(k)] = rows;
+          }
+          done(out);
+        }).catch(function () { done(null); });
+    });
+  }
+
   function load(rid, cb) {
     if (MEM[rid]) { cb(MEM[rid]); return; }
     if (ASK[rid]) { ASK[rid].push(cb); return; }
@@ -61,9 +116,7 @@
       q.forEach(function (f) { try { f(j || null); } catch (e) { } });
     };
     try {
-      fetch("timings/" + rid + ".ayahs.json", { cache: "force-cache" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(done).catch(function () { done(null); });
+      bundle(rid).then(done).catch(function () { done(null); });
     } catch (e) { done(null); }
   }
 
