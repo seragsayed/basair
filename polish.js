@@ -40,7 +40,12 @@
       /* ٤) النصوص */
       each(".noterow") + "," + each(".note") + "," + each(".card p", true) + "{line-height:1.75}",
       /* ٥) حواف الأزرار جوه الكروت */
-      each(" button", true) + "{border-radius:12px}"
+      each(" button", true) + "{border-radius:12px}",
+      /* ٦) توحيد العرض: كل الشاشات بنفس عمود الرئيسية (٤٦٠px في النص).
+         الهيدر وشريط التنقل والمسجّل بيفضلوا مفرودين لأنهم مش جوه .view.
+         المصحف مستثنى: بيفضل بعرضه الكامل. */
+      "body > .view{max-width:460px !important;margin-left:auto !important;margin-right:auto !important}",
+      "body > #view-quran{max-width:none !important;margin-left:0 !important;margin-right:0 !important}"
     ].join("\n");
     (document.head || document.documentElement).appendChild(st);
   }
