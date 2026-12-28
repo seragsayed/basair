@@ -60,12 +60,13 @@
     });
 
     /* ٣) نرتّب الأقسام نفسها */
-    blocks.sort(function (a, z) {
-      var ia = SECTIONS.indexOf(a.title), iz = SECTIONS.indexOf(z.title);
-      if (ia < 0) ia = 999;
-      if (iz < 0) iz = 999;
-      return ia - iz;
-    });
+    function secRank(t) {
+      for (var i = 0; i < SECTIONS.length; i++) {
+        if (String(t || "").indexOf(SECTIONS[i]) > -1) return i;
+      }
+      return 999;
+    }
+    blocks.sort(function (a, z) { return secRank(a.title) - secRank(z.title); });
 
     /* ٤) نعيد الرسم بنفس العناصر (مفيش حذف ولا إنشاء) */
     blocks.forEach(function (b) {
@@ -77,6 +78,10 @@
   function boot() { try { run(); } catch (e) { } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
-  setTimeout(boot, 1500);
-  setTimeout(boot, 3000);
+  /* الملفات التانية بتبني أجزاء من القايمة بعدينا، فبنعيد الترتيب كذا مرة
+     في أول ١٥ ثانية، وبعدها بنقف — مفيش لوب شغال على طول. */
+  var n = 0, t = setInterval(function () {
+    boot();
+    if (++n >= 10) clearInterval(t);
+  }, 1500);
 })();
