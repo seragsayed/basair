@@ -22,15 +22,15 @@
     st.id = "polishCss";
     st.textContent =
       /* ١) إيقاع المسافات */
-      CARD + "{margin-bottom:12px}" +
+      CARD + "{margin-bottom:12px !important}" +
       CARD + " .card{margin-bottom:10px}" +
       /* ٢) عناوين الأقسام بنفس المقاس والوزن */
-      S + " .secttl{font-size:13px;font-weight:700;letter-spacing:.2px;margin:16px 14px 8px;opacity:.9}" +
-      CARD + " .shead{margin-bottom:10px}" +
-      CARD + " .stitle{font-size:15px;font-weight:700;letter-spacing:.1px}" +
-      CARD + " .smeta{font-size:11.5px;opacity:.62}" +
+      S + " .secttl{font-size:13px !important;font-weight:700;letter-spacing:.2px;margin:16px 14px 8px !important;opacity:.9}" +
+      CARD + " .shead{margin-bottom:10px !important}" +
+      CARD + " .stitle{font-size:15px !important;font-weight:700;letter-spacing:.1px}" +
+      CARD + " .smeta{font-size:11.5px !important;opacity:.62}" +
       /* ٣) صفوف القوايم: نفس الارتفاع ونفس مساحة اللمس */
-      S + " .morelist > button{min-height:46px;padding:12px 14px;font-size:14px;line-height:1.5}" +
+      S + " .morelist > button{min-height:46px !important;padding:12px 14px !important;font-size:14px !important;line-height:1.5 !important}" +
       S + " .morelist > button .chev{opacity:.45}" +
       /* ٤) النصوص: سطر أريح للقراءة */
       S + " .noterow," + S + " .note," + S + " .card p{line-height:1.75}" +
