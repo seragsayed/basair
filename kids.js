@@ -61,8 +61,7 @@
     b.id = "kidsBar";
     b.innerHTML = '<button class="main" id="kidsPlayAll">شغّل القصص ورا بعض</button>' +
                   '<button id="kidsOff">قفل وضع الأطفال</button>';
-    var first = v.querySelector(".trow") || v.firstChild;
-    v.insertBefore(b, first);
+    v.insertBefore(b, v.firstChild);
     $("kidsPlayAll").addEventListener("click", playAll);
     $("kidsOff").addEventListener("click", function () {
       setKids(false);
@@ -100,5 +99,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
   setTimeout(boot, 1200);
-  setInterval(function () { if (kidsOn()) bar(); }, 2500);
+  setInterval(function () { if (kidsOn()) bar(); }, 800);
 })();
