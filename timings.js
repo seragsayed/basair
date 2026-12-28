@@ -124,43 +124,60 @@
     return out;
   }
 
-  function wordRange(el, idx) {
-    var nodes = textNodes(el), pos = 0, words = [], cur = null;
-    for (var i = 0; i < nodes.length; i++) {
-      var t = nodes[i].nodeValue || "";
-      for (var c = 0; c < t.length; c++) {
-        var ch = t.charAt(c);
-        if (/\s/.test(ch)) { if (cur) { words.push(cur); cur = null; } }
-        else {
-          if (!cur) cur = { n: nodes[i], s: c, e: c + 1 };
-          else cur.e = c + 1;
+  function ayahTokens(els) {
+    var toks = [];
+    for (var i = 0; i < els.length; i++) {
+      var nodes = textNodes(els[i]);
+      for (var j = 0; j < nodes.length; j++) {
+        var t = nodes[j].nodeValue || "", cur = null;
+        for (var c = 0; c < t.length; c++) {
+          var ch = t.charAt(c);
+          if (/\s/.test(ch)) { if (cur) { toks.push(cur); cur = null; } }
+          else {
+            if (!cur) cur = { n: nodes[j], s: c, e: c + 1 };
+            else cur.e = c + 1;
+          }
         }
-        pos++;
+        if (cur) { toks.push(cur); cur = null; }
       }
-      if (cur) { words.push(cur); cur = null; }
     }
-    var w2 = words[idx];
-    if (!w2) return null;
+    return toks;
+  }
+
+  /* بيرجّع نطاق كلمة واحدة بالظبط من الرسم — ولو ترقيم المزوّد مختلف عن تقسيم
+     الرسم بنربط بالنسبة عشان الشريط ما يقعش على أكتر من كلمة */
+  function wordRangeFrom(els, apiIdx, apiTotal) {
+    var toks = ayahTokens(els);
+    if (!toks.length) return null;
+    var M = toks.length, N = apiTotal || M, k;
+    if (N <= 1 || M <= 1) k = 0;
+    else if (N === M) k = apiIdx - 1;
+    else k = Math.round((apiIdx - 1) * (M - 1) / (N - 1));
+    if (k < 0) k = 0;
+    if (k > M - 1) k = M - 1;
+    var w = toks[k];
     try {
       var r = document.createRange();
-      r.setStart(w2.n, w2.s); r.setEnd(w2.n, w2.e);
+      r.setStart(w.n, w.s); r.setEnd(w.n, w.e);
       return r;
     } catch (e) { return null; }
   }
 
-  function paintWord(el, s, a, ms) {
+  function paintWord(els, s, a, ms) {
     var c = current(); if (!c) return;
     loadWords(c.rid, s, function (rows) {
       if (!rows) return;
-      var idx = -1;
+      var idx = -1, total = 0;
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
-        if (r[0] === a && ms >= r[2] && ms < r[3]) { idx = r[1]; break; }
+        if (r[0] !== a) continue;
+        if (r[1] > total) total = r[1];
+        if (idx < 0 && ms >= r[2] && ms < r[3]) idx = r[1];
       }
-      var key = s + ":" + a + ":" + idx;
       if (idx < 0) { if (band) band.style.display = "none"; bandKey = ""; return; }
+      var key = s + ":" + a + ":" + idx;
       if (key === bandKey) return;
-      var rng = wordRange(el, idx - 1);
+      var rng = wordRangeFrom(els, idx, total);
       if (!rng) return;
       var rect = rng.getBoundingClientRect();
       if (!rect || !rect.width) return;
@@ -198,7 +215,7 @@
       if (L > bestLen) { bestLen = L; best = els[i]; }
     }
     curEl = els.length ? els : null;
-    if (best) { try { paintWord(best, s, a, lastMs); } catch (e) { } }
+    if (els.length) { try { paintWord(els, s, a, lastMs); } catch (e) { } }
   }
 
   var lastMs = 0;
@@ -214,7 +231,7 @@
       var r = pick(rows, lastMs);
       if (r) {
         mark(c.s, r[0]);
-        if (curEl && curEl.length) { try { paintWord(curEl[0], c.s, r[0], lastMs); } catch (e) { } }
+        if (curEl && curEl.length) { try { paintWord(curEl, c.s, r[0], lastMs); } catch (e) { } }
       }
     });
   }
