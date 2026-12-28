@@ -5,7 +5,7 @@
    ========================================================================= */
 (function () {
   "use strict";
-  var MAX = 8;
+  var MAX = 8, TRY = 16;
 
   function $(id) { return document.getElementById(id); }
 
@@ -15,32 +15,59 @@
     return Array.prototype.slice.call(v.querySelectorAll(".trow"));
   }
 
+  /* أرقام عربية-هندية ← لاتينية، عشان ترتيب المدة يشتغل */
+  function toEn(s) {
+    return String(s || "").replace(/[\u0660-\u0669]/g, function (d) {
+      return String(d.charCodeAt(0) - 0x0660);
+    });
+  }
+
   function durOf(txt) {
-    var m = /(\d+):(\d+)/.exec(txt || "");
+    var m = /(\d+):(\d+)/.exec(toEn(txt));
     return m ? Number(m[1]) * 60 + Number(m[2]) : 1e9;
   }
 
+  function qLen() {
+    try {
+      var o = JSON.parse(localStorage.getItem("qr_axq_v1") || "{}");
+      return (o.queue || []).length;
+    } catch (e) { return 0; }
+  }
+
   function toast(m) { try { if (window.QR && QR.toast) QR.toast(m); } catch (e) { } }
+
+  function addOf(row) {
+    var bs = row.querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) {
+      if ((bs[i].textContent || "").trim() === "＋") return bs[i];
+    }
+    return null;
+  }
 
   function start() {
     var list = rows().filter(function (r) { return /صوت/.test(r.textContent || ""); });
     if (!list.length) { toast("مفيش قصص صوتية ظاهرة دلوقتي"); return; }
     list.sort(function (a, b) { return durOf(a.textContent) - durOf(b.textContent); });
-    var pick = list.slice(0, MAX), added = 0;
-    pick.forEach(function (r) {
-      var bs = r.querySelectorAll("button");
-      for (var i = 0; i < bs.length; i++) {
-        if ((bs[i].textContent || "").trim() === "＋") { bs[i].click(); added++; break; }
-      }
+
+    var before = qLen(), added = 0;
+    list.slice(0, TRY).forEach(function (r) {
+      if (added >= MAX) return;
+      var b = addOf(r);
+      if (!b) return;
+      b.click();
+      added = qLen() - before;
     });
-    toast(added ? ("اتضاف " + added + " قصة — بنشغّل القائمة") : "مقدرتش أضيف حاجة");
+
+    toast(added ? ("اتضاف " + added + " قصة — بنشغّل القائمة") : "القائمة مليانة أو مفيش حاجة تتضاف");
+    if (!added) return;
+
     setTimeout(function () {
       try { QR.showView("queue"); } catch (e) { }
       setTimeout(function () {
         var p = $("axQPlay");
         if (p) p.click();
-      }, 600);
-    }, 700);
+      }, 500);
+    }, 500);
   }
 
   function css() {
@@ -69,5 +96,5 @@
 
   setInterval(build, 2000);
   setTimeout(build, 1200);
-  window.QR_BUSY = { start: start };
+  window.QR_BUSY = { start: start, durOf: durOf };
 })();
