@@ -138,20 +138,22 @@
     shatri: 4, banna: 116, mustafaisamil: 120, tablawi: 101 };
   var W = {};          /* rid|surah -> rows */
   var WASK = {};
+  var NO = {};         /* rid|surah -> غير مدعوم (مفيش word-timings) — مش بنعيد الطلب */
   var band = null, bandKey = "";
 
   function loadWords(rid, s, cb) {
     var k = rid + "|" + s;
     if (W[k]) { cb(W[k]); return; }
+    if (NO[k]) { cb(null); return; }   /* قارئ/سورة مش مدعومين: بنسكت من غير أي طلب تاني */
     if (WASK[k]) { WASK[k].push(cb); return; }
     WASK[k] = [cb];
     var done = function (rows) {
-      if (rows) W[k] = rows;
+      if (rows) W[k] = rows; else NO[k] = true;
       var q = WASK[k] || []; delete WASK[k];
       q.forEach(function (f) { try { f(rows || null); } catch (e) { } });
     };
     var id = V4[rid];
-    if (!id) { done(null); return; }
+    if (!id) { NO[k] = true; done(null); return; }
     try {
       fetch("https://api.mp3quran.net/v4/recitations/" + id + "/surahs/" + s + "/word-timings")
         .then(function (r) { return r.ok ? r.json() : null; })
