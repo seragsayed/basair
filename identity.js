@@ -1,0 +1,48 @@
+/* ============================================================================
+   identity.js — هوية واحدة ثابتة: تيل #0a5c61 + عاجي + ذهبي.
+   الذهبي للحالة النشطة والأرقام المهمة بس — مش للعناوين ولا الحدود ولا الأزرار.
+   مفيش أي مدخل لتغيير الثيم في التطبيق: نهاري / ليلي بس.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var CSS = "/* هوية واحدة: تيل #0a5c61 + عاجي + ذهبي. الذهبي للحالة النشطة والأرقام بس */\n.stitle,.secttl,.vhtitle,.px-wcalhead b{color:#0B3D3A !important}\nhtml[data-dark] .stitle,html[data-dark] .secttl,html[data-dark] .vhtitle,html[data-dark] .px-wcalhead b{color:#F4EEDF !important}\n/* كارت «استكمل آخر حاجة» بنفس لون باقي الكروت */\n#contCard{background:linear-gradient(180deg,var(--card2),var(--card)) !important}\n/* «صفحة +» و«صفحة −» نفس النوع فبنفس الحدود */\n.wbtn,.wbtn.primary{border:1px solid rgba(20,112,106,.5) !important;background-image:none !important}\nhtml[data-dark] .wbtn,html[data-dark] .wbtn.primary{border-color:rgba(143,216,207,.35) !important}\n/* حدود كروت القصص أرفع وأهدى */\n.story{border-color:rgba(20,112,106,.18) !important}\nhtml[data-dark] .story{border-color:rgba(244,238,223,.14) !important}\n/* زر «فوق»: مش ذهبي، ومش قاعد فوق نص */\n#toTop{background:var(--card) !important;border:1px solid var(--line) !important;color:var(--gold) !important;\n  width:38px !important;height:38px !important;\n  bottom:calc(var(--nav-h) + var(--mini-h) + 64px + env(safe-area-inset-bottom)) !important}\n#toTop svg{stroke:currentColor !important}\n/* النصوص الصغيرة الذهبية على الكحلي تبقى كريمي */\nhtml[data-dark] .smeta,html[data-dark] .noterow,html[data-dark] .note{color:#EDE4D2 !important;opacity:.86 !important}\n/* مفيش أي مدخل لتغيير الثيم */\n#themeRow{display:none !important}\n";
+
+  function css() {
+    if (document.getElementById("identityCss")) return;
+    var st = document.createElement("style");
+    st.id = "identityCss";
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  /* أي مدخل لتغيير الثيم يتشال من الواجهة (الكود بيفضل، المدخل بيتخفي) */
+  function hideThemeEntries() {
+    var els = document.querySelectorAll("#themeRow, button, [role=button]");
+    for (var i = 0; i < els.length; i++) {
+      var t = (els[i].textContent || "").replace(/\s+/g, " ").trim();
+      if (t.indexOf("ثيمات زيادة") >= 0) els[i].style.display = "none";
+    }
+    var row = document.getElementById("themeRow");
+    if (row) row.style.display = "none";
+  }
+
+  /* لو الثيم المحفوظ من نسخة قديمة بره الهوية، بنرجّعه للتيل */
+  function normalizeTheme() {
+    try {
+      if (window.S && S.theme && ["teal", "amber"].indexOf(S.theme) < 0 && typeof applyTheme === "function") {
+        applyTheme("teal");
+      }
+    } catch (e) {}
+  }
+
+  function run() { css(); hideThemeEntries(); normalizeTheme(); }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+  setTimeout(run, 1200);
+  setTimeout(hideThemeEntries, 2600);
+  if (window.MutationObserver) {
+    new MutationObserver(function () { hideThemeEntries(); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
+})();

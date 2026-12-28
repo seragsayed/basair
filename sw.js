@@ -1,4 +1,4 @@
-const CACHE = "qr-cache-v361";
+const CACHE = "qr-cache-v362";
 const AUDIO = "quran-radio-audio-v1";
 const SHELL = [
   "./",
