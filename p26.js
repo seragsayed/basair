@@ -323,6 +323,10 @@
     });
   }
 
+  var MONTHS_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  function arDayNum(n){ return String(n).replace(/[0-9]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩"[Number(c)]; }); }
+  function dayAr(d){ return arDayNum(d.getDate())+" "+MONTHS_AR[d.getMonth()]; }
+
   function clock12(hhmm) {
     var p = String(hhmm || "").split(":");
     if (p.length < 2) return "—";
@@ -347,7 +351,7 @@
     if (!box) return;
     var c = cityInfo();
     var cityEl = $("p26JumuCity");
-    if (cityEl) cityEl.textContent = c.name;
+    if (cityEl) cityEl.textContent = c.name + (jumuAt ? " · الجمعة " + dayAr(jumuAt) : "");
     var tEl = $("p26JumuTime");
     if (tEl) tEl.textContent = jumuStr ? clock12(jumuStr) : "—";
     var cdEl = $("p26JumuCd");
