@@ -2,10 +2,12 @@
    identity.js — هوية واحدة ثابتة: تيل #0a5c61 + عاجي + ذهبي.
    الذهبي للحالة النشطة والأرقام المهمة بس — مش للعناوين ولا الحدود ولا الأزرار.
    مفيش أي مدخل لتغيير الثيم في التطبيق: نهاري / ليلي بس.
+   اللي بيفضل من الإعدادات: الوضع الليلي · خط المصحف · المصحف النصي ·
+   إعادة تعيين المظهر · دليل ألوان التجويد.
    ========================================================================== */
 (function () {
   "use strict";
-  var CSS = "/* هوية واحدة: تيل #0a5c61 + عاجي + ذهبي. الذهبي للحالة النشطة والأرقام بس */\n.stitle,.secttl,.vhtitle,.px-wcalhead b{color:#0B3D3A !important}\nhtml[data-dark] .stitle,html[data-dark] .secttl,html[data-dark] .vhtitle,html[data-dark] .px-wcalhead b{color:#F4EEDF !important}\n/* كارت «استكمل آخر حاجة» بنفس لون باقي الكروت */\n#contCard{background:linear-gradient(180deg,var(--card2),var(--card)) !important}\n/* «صفحة +» و«صفحة −» نفس النوع فبنفس الحدود */\n.wbtn,.wbtn.primary{border:1px solid rgba(20,112,106,.5) !important;background-image:none !important}\nhtml[data-dark] .wbtn,html[data-dark] .wbtn.primary{border-color:rgba(143,216,207,.35) !important}\n/* حدود كروت القصص أرفع وأهدى */\n.story{border-color:rgba(20,112,106,.18) !important}\nhtml[data-dark] .story{border-color:rgba(244,238,223,.14) !important}\n/* زر «فوق»: مش ذهبي، ومش قاعد فوق نص */\n#toTop,html[data-dark] #toTop{background:var(--card) !important;border:1px solid var(--line) !important;color:var(--gold) !important;\n  width:38px !important;height:38px !important;\n  bottom:calc(var(--nav-h) + var(--mini-h) + 64px + env(safe-area-inset-bottom)) !important}\n#toTop svg,html[data-dark] #toTop svg{stroke:currentColor !important}\n/* النصوص الصغيرة الذهبية على الكحلي تبقى كريمي */\nhtml[data-dark] .smeta,html[data-dark] .noterow,html[data-dark] .note{color:#EDE4D2 !important;opacity:.86 !important}\n/* مفيش أي مدخل لتغيير الثيم */\n#themeRow{display:none !important}\n/* النصوص الصغيرة الذهبية على الكحلي تبقى كريمي — الذهبي للأرقام والحالة النشطة بس */\nhtml[data-dark] .grouphead,html[data-dark] .sleepnote,html[data-dark] .station-mode,\nhtml[data-dark] .comphead,html[data-dark] .hijri,html[data-dark] .srow.now .nm,\nhtml[data-dark] .pitem.now .n,html[data-dark] .pitem.now .t,html[data-dark] .readerbar .back,\nhtml[data-dark] .m22-hd b{color:#EDE4D2 !important}\n";
+  var CSS = "/* هوية واحدة: تيل #0a5c61 + عاجي + ذهبي. الذهبي للحالة النشطة والأرقام بس */\n.stitle,.secttl,.vhtitle,.px-wcalhead b{color:#0B3D3A !important}\nhtml[data-dark] .stitle,html[data-dark] .secttl,html[data-dark] .vhtitle,html[data-dark] .px-wcalhead b{color:#F4EEDF !important}\n/* كارت «استكمل آخر حاجة» بنفس لون باقي الكروت */\n#contCard{background:linear-gradient(180deg,var(--card2),var(--card)) !important}\n/* «صفحة +» و«صفحة −» نفس النوع فبنفس الحدود */\n.wbtn,.wbtn.primary{border:1px solid rgba(20,112,106,.5) !important;background-image:none !important}\nhtml[data-dark] .wbtn,html[data-dark] .wbtn.primary{border-color:rgba(143,216,207,.35) !important}\n/* حدود كروت القصص أرفع وأهدى */\n.story{border-color:rgba(20,112,106,.18) !important}\nhtml[data-dark] .story{border-color:rgba(244,238,223,.14) !important}\n/* زر «فوق»: مش ذهبي، ومش قاعد فوق نص */\n#toTop,html[data-dark] #toTop{background:var(--card) !important;border:1px solid var(--line) !important;color:var(--gold) !important;\n  width:38px !important;height:38px !important;\n  bottom:calc(var(--nav-h) + var(--mini-h) + 64px + env(safe-area-inset-bottom)) !important}\n#toTop svg,html[data-dark] #toTop svg{stroke:currentColor !important}\n/* نفس الزر بمحدّد أقوى من vf.css (اللي فيه #FCB215 !important) */\nhtml body #toTop,html[data-dark] body #toTop{background:var(--card) !important;background-image:none !important}\nhtml body #toTop:hover,html[data-dark] body #toTop:hover{background:var(--card) !important;background-image:none !important}\n/* النصوص الصغيرة الذهبية على الكحلي تبقى كريمي */\nhtml[data-dark] .smeta,html[data-dark] .noterow,html[data-dark] .note{color:#EDE4D2 !important;opacity:.86 !important}\n/* مفيش أي مدخل لتغيير الثيم */\n#themeRow{display:none !important}\n/* النصوص الصغيرة الذهبية على الكحلي تبقى كريمي — الذهبي للأرقام والحالة النشطة بس */\nhtml[data-dark] .grouphead,html[data-dark] .sleepnote,html[data-dark] .station-mode,\nhtml[data-dark] .comphead,html[data-dark] .hijri,html[data-dark] .srow.now .nm,\nhtml[data-dark] .pitem.now .n,html[data-dark] .pitem.now .t,html[data-dark] .readerbar .back,\nhtml[data-dark] .m22-hd b{color:#EDE4D2 !important}\n";
 
   function css() {
     if (document.getElementById("identityCss")) return;
@@ -26,23 +28,39 @@
     if (row) row.style.display = "none";
   }
 
-  /* لو الثيم المحفوظ من نسخة قديمة بره الهوية، بنرجّعه للتيل */
-  function normalizeTheme() {
-    try {
-      if (window.S && S.theme && ["teal", "amber"].indexOf(S.theme) < 0 && typeof applyTheme === "function") {
-        applyTheme("teal");
-      }
-    } catch (e) {}
+  /* كروت تغيير الشكل في الإعدادات: المظهر (تيل/رملي/أخضر) · ثيمات زيادة · خلفية زخرفية */
+  function hideLookCards() {
+    var cards = document.querySelectorAll("#view-settings .card");
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.__idHidden) continue;
+      var t = (c.textContent || "").replace(/\s+/g, " ").trim();
+      var kill = false;
+      if (/^المظهر/.test(t) && /(تيل|رملي|أخضر)/.test(t)) kill = true;
+      if (/^ثيمات زيادة/.test(t)) kill = true;
+      if (/^خلفية زخرفية/.test(t)) kill = true;
+      if (kill) { c.style.display = "none"; c.__idHidden = true; }
+    }
   }
 
-  function run() { css(); hideThemeEntries(); normalizeTheme(); }
+  /* أي ثيم قديم محفوظ بره نهاري/ليلي بيرجع لتيل */
+  function normalizeTheme() {
+    var h = document.documentElement;
+    var t = h.getAttribute("data-theme");
+    if (t && t !== "teal" && t !== "navy") {
+      h.setAttribute("data-theme", "teal");
+      h.removeAttribute("data-dark");
+    }
+  }
+
+  function run() { css(); hideThemeEntries(); hideLookCards(); normalizeTheme(); }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
   setTimeout(run, 1200);
-  setTimeout(hideThemeEntries, 2600);
+  setTimeout(run, 2600);
   if (window.MutationObserver) {
-    new MutationObserver(function () { hideThemeEntries(); })
+    new MutationObserver(function () { hideThemeEntries(); hideLookCards(); })
       .observe(document.body, { childList: true, subtree: true });
   }
 })();
