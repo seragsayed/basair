@@ -188,8 +188,8 @@
     { id: "ayahs_1000", g: 0, name: "1000 آية", unit: "آية", goal: 1000, icon: "lines", val: totalAyahs },
     { id: "khatma_1", g: 0, name: "أول ختمة", unit: "صفحة", goal: KHATMA_PAGES, icon: "seal", val: totalPages },
     { id: "streak_7", g: 1, name: "7 أيام مواظبة", unit: "يوم", goal: 7, icon: "flame", val: streakNow },
-    { id: "streak_30", g: 1, name: "30 يوم", unit: "يوم", goal: 30, icon: "star", val: streakNow },
-    { id: "chal_10", g: 1, name: "10 أيام من التحدي", unit: "يوم", goal: 10, icon: "cal", val: chalDone },
+    { id: "streak_30", g: 1, name: "٣٠ يوم", unit: "يوم", goal: 30, icon: "star", val: streakNow },
+    { id: "chal_10", g: 1, name: "١٠ أيام من التحدي", unit: "يوم", goal: 10, icon: "cal", val: chalDone },
     { id: "memo_1", g: 2, name: "أول آية محفوظة", unit: "آية", goal: 1, icon: "mark", val: memoCount },
     { id: "memo_50", g: 2, name: "50 آية محفوظة", unit: "آية", goal: 50, icon: "target", val: memoCount },
     { id: "adh_day", g: 2, name: "أذكار اليوم كاملة", unit: "ذكر", goal: 10, icon: "beads", val: adhBest }

@@ -125,12 +125,13 @@
   }
   function $(id) { return document.getElementById(id); }
 
-  /* 2026-12-26 → 26 ديسمبر 2026 (أرقام لاتينية) */
+  /* 2026-12-26 → ٢٦ ديسمبر ٢٠٢٦ (أرقام عربية-هندية زي باقي التطبيق) */
+  function arN(v) { return String(v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function dateAr(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
     if (!m) return String(iso || "");
     var mo = MONTHS[parseInt(m[2], 10) - 1] || "";
-    return parseInt(m[3], 10) + " " + mo + " " + m[1];
+    return arN(parseInt(m[3], 10)) + " " + mo + " " + arN(m[1]);
   }
 
   function readSeen() {

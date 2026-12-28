@@ -983,6 +983,7 @@ function wirdWeekRender(streak, everDays){
   if($("wirdNote")) $("wirdNote").hidden = !(everDays && streak === 0);
   if($("wirdWeekTotal")) $("wirdWeekTotal").textContent = toAr(weekTotal);
   if($("wirdWeekDays")) $("wirdWeekDays").textContent = toAr(active);
+  var _wu = $("wirdWeekUnit"); if(_wu) _wu.textContent = (Number(active) === 1 ? "يوم واحد" : "أيام");
   var btns = document.querySelectorAll(".wirdbtns .wbtn");
   [].forEach.call(btns, function(b){
     b.style.opacity = everDays ? "" : "0.45";
@@ -4882,7 +4883,7 @@ function loadAyahIndex(cb){
 }
 function uniRes(kind, label, title, sub, extra, data, body){
   return '<button class="ures" data-r="' + kind + '" ' + (data||"") + '>' +
-    '<span class="uic">' + label + '</span>' +
+    '<span class="uic uic-t">' + label + '</span>' +
     '<span class="utx"><b>' + title + '</b>' + (sub ? '<span class="usub">' + sub + '</span>' : '') +
     (body ? '<span class="uayah">' + body + '</span>' : '') + '</span>' +
     '<span class="ugo">'+IC_CHEV_L+'</span></button>';

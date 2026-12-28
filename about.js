@@ -409,7 +409,7 @@
     src.appendChild(para("دي المصادر اللي التطبيق بيستخدمها فعلًا، مأخوذة من ملفات المشروع نفسها."));
     [
       ["النص القرآني", "مشروع تنزيل (Tanzil)، النص العثماني إصدار 1.1، منقول حرفيًا بدون تعديل.", "https://tanzil.net/"],
-      ["التفسير", "التفسير الميسر من Quran.com (معرّف 16).", "https://quran.com"],
+      ["التفسير", "التفسير الميسر من Quran.com (معرّف ١٦).", "https://quran.com"],
       ["الترجمة الإنجليزية", "Saheeh International عن طريق alquran.cloud.", "https://alquran.cloud"],
       ["التلاوات", "mp3quran.net، سيرفرات cdn.mp3quran.net.", "https://mp3quran.net"],
       ["صوت الآيات", "cdn.islamic.network، تلاوة آية آية.", "https://islamic.network"],
