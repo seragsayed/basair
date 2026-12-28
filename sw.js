@@ -1,4 +1,4 @@
-const CACHE = "qr-cache-v368";
+const CACHE = "qr-cache-v370";
 const AUDIO = "quran-radio-audio-v1";
 const SHELL = [
   "./",
@@ -72,6 +72,10 @@ const SHELL = [
   "./adhkar-hisn-data.js",
   "./fatwas-data.js",
   "./hadith-data.js",
+  "./wudu-data.js",
+  "./wudu.js",
+  "./virtues-data.js",
+  "./virtues.js",
   "./tilawa.js",
   "./tilawa.css",
   "./deep-extra.css",
