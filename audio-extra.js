@@ -374,6 +374,7 @@ var VIEWS_HTML =
     '<div class="ax-note">المصحف كامل بصوت ' + toAr(AR.length) + ' قارئ. اختار القارئ، وبعدين السورة. كل التلاوات من مصدر عام مجاني، ومتأكدين من كل سورة فيه واحدة واحدة.</div>' +
     '<div class="ax-quick" id="axQuick"></div>' +
     '<div class="ax-sbox"><input id="axRecSearch" type="search" autocomplete="off" placeholder="دوّر على قارئ…" aria-label="بحث عن قارئ"><button id="axRecClear" aria-label="مسح البحث" hidden>×</button></div>' +
+    '<div class="ax-quick" id="axRareChips" role="group" aria-label="تصفية القرّاء"><button class="chip on" data-rare="all">كل القرّاء</button><button class="chip" data-rare="rare">نادر وقديم</button></div>' +
     '<div id="axRecList"></div>' +
   '</div>' +
   '<div class="view" id="view-queue">' +
@@ -411,6 +412,14 @@ var MINI_HTML =
     '<button class="ax-mb ax-x" id="axMiniClose" aria-label="إيقاف وإخفاء المشغّل">✕</button>' +
     '<div class="ax-prog"><i id="axMiniProg"></i></div>' +
   '</div>';
+
+try{
+  var st = document.createElement("style");
+  st.id = "axRareCss";
+  st.textContent = ".ax-rare{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;" +
+    "border:1px solid rgba(46,154,144,.5);background:rgba(46,154,144,.14);font-size:10px;font-weight:700;vertical-align:middle}";
+  (document.head || document.documentElement).appendChild(st);
+}catch(e){}
 
 function injectUI(){
   var wrap = document.querySelector(".wrap");
@@ -545,9 +554,9 @@ function quickPresets(){
   });
 }
 
-function surahOptions(sel, picked){
+function surahOptions(sel, picked, max){
   sel.innerHTML = "";
-  SURAHS.forEach(function(s){
+  SURAHS.filter(function(s){ return !max || s.number <= max; }).forEach(function(s){
     var o = document.createElement("option");
     o.value = String(s.number);
     o.textContent = s.number + " — " + s.name;
@@ -556,13 +565,14 @@ function surahOptions(sel, picked){
   if(picked) sel.value = String(picked);
 }
 
+var RARE_ONLY = false;                       /* بند ٧٦: فلتر «نادر وقديم» */
 function renderRecList(){
   var host = $("axRecList");
   if(!host) return;
   var q = String(($("axRecSearch") && $("axRecSearch").value) || "").trim();
   /* بند ١٣٣: القايمة بتترسم على دفعات (٢٠ + الباقي مع السكرول).
      البحث فوق بيفلتر على AR كلها قبل الرسم، مش على اللي اترسم بس. */
-  var list = AR.filter(function(r){ return !q || r.name.indexOf(q) > -1; });
+  var list = AR.filter(function(r){ return (!q || r.name.indexOf(q) > -1) && (!RARE_ONLY || r.rare); });
   if(!list.length){ host.innerHTML = '<div class="ax-empty">مفيش قارئ بالاسم ده.</div>'; return; }
   QRLazy.render(host, list, function(r){
     var card = document.createElement("div");
@@ -570,7 +580,7 @@ function renderRecList(){
     card.setAttribute("data-rid", r.id);
     card.innerHTML =
       '<div class="ax-rp">' + (r.img ? pic(r.img, "") : '<span>۩</span>') + '</div>' +
-      '<div class="ax-rm"><b>' + esc(r.name) + '</b><span>' + esc(r.riwaya) + ' · المصحف كامل</span></div>' +
+      '<div class="ax-rm"><b>' + esc(r.name) + (r.rare ? ' <span class="ax-rare">نادر</span>' : '') + '</b><span>' + esc(r.riwaya) + ' · ' + (r.rare && r.surahs < 114 ? esc(r.note || (r.surahs + ' سورة متاحة')) : 'المصحف كامل') + '</span></div>' +
       '<div class="ax-chev">▾</div>';
     var panel = document.createElement("div");
     panel.className = "ax-panel";
@@ -585,7 +595,7 @@ function renderRecList(){
     card.addEventListener("click", function(){
       var wasOpen = !panel.hidden;
       if(openPanel && openPanel !== panel){ openPanel.hidden = true; var oc = openPanel.__card; if(oc) oc.classList.remove("on"); }
-      if(!built){ surahOptions(panel.querySelector(".ax-ssel"), 1); built = true; }
+      if(!built){ surahOptions(panel.querySelector(".ax-ssel"), 1, r.surahs); built = true; }
       panel.hidden = wasOpen;
       card.classList.toggle("on", !wasOpen);
       openPanel = wasOpen ? null : panel;
@@ -1037,6 +1047,17 @@ function wire(){
   }
   if(rc) rc.addEventListener("click", function(){
     rs.value = ""; rc.hidden = true; renderRecList(); rs.focus();
+  });
+
+  var rareHost = $("axRareChips");
+  if(rareHost) rareHost.addEventListener("click", function(e){
+    var b = e.target.closest("[data-rare]");
+    if(!b) return;
+    RARE_ONLY = b.getAttribute("data-rare") === "rare";
+    Array.prototype.forEach.call(rareHost.querySelectorAll(".chip"), function(c){
+      c.classList.toggle("on", c === b);
+    });
+    renderRecList();
   });
 
   var all = $("axCmpAll"), cq = $("axCmpQueue");

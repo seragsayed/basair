@@ -20,6 +20,8 @@ window.AX_RECITERS = [
  {id:"banna", name:"محمود علي البنا", server:"https://cdn.mp3quran.net/audio/mahmoud-banna/r1/", img:"img/reciters/banna.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"mustafaisamil", name:"مصطفى إسماعيل", server:"https://cdn.mp3quran.net/audio/mustafa-ismail/r1/", img:"img/reciters/mustafaisamil.jpg", riwaya:"حفص عن عاصم", surahs:114},
  {id:"tablawi", name:"محمد الطبلاوي", server:"https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/", img:"img/reciters/tablawi.jpg", riwaya:"حفص عن عاصم", surahs:114},
+ {id:"refaat", name:"محمد رفعت", server:"https://cdn.mp3quran.net/audio/muhammad-refaat/r1/", riwaya:"حفص عن عاصم", surahs:31, rare:true, note:"تسجيلات قديمة · ٣١ سورة متاحة"},
+ {id:"abdullahkamel", name:"عبدالله كامل", server:"https://cdn.mp3quran.net/audio/abdullah-kamel/r1/", riwaya:"حفص عن عاصم", surahs:114, rare:true, note:"تسجيلات قديمة · المصحف كامل"},
 ];
 
 /* قرّاء آية بآية للمقارنة — نفس مصدر التطبيق في المصحف */
