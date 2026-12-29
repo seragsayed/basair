@@ -527,6 +527,18 @@
     card.style.cursor = "pointer";
     on(card, "click", function () { gotoPrayer(); });
   }
+  function bindPrayerBack() {
+    var v = document.getElementById("view-prayer");
+    if (!v || v.querySelector(".vhback")) return;
+    var host = v.querySelector(".viewhead") || v;
+    var b = document.createElement("button");
+    b.className = "vhback";
+    b.type = "button";
+    b.setAttribute("aria-label", "رجوع");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    b.addEventListener("click", function () { showView("home"); syncNav("home"); });
+    if (host === v) v.insertBefore(b, v.firstChild); else host.appendChild(b);
+  }
   function gotoPrayer() {
     showView("prayer", "home");
     syncNav("home");
@@ -707,6 +719,7 @@
     buildNav();
     bindHomeBrand();
     bindHomePrayer();
+    bindPrayerBack();
     orderHome();
     bindResumeWatch();
     hookPlays();
