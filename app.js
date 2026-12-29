@@ -2226,7 +2226,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "324";
+var APPVER = "326";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -2288,6 +2288,14 @@ function reloadForNewBuild(v){
   if(reloadedOnce) return false;
   try{
     if(sessionStorage.getItem("qr_reloaded") === v) return false;
+    /* حارس ضد حلقة التحديث: أقصى محاولتين في الساعة */
+    var log = [];
+    try{ log = JSON.parse(sessionStorage.getItem("qr_reload_log") || "[]"); }catch(e2){ log = []; }
+    var now = Date.now();
+    log = log.filter(function(t){ return now - t < 3600000; });
+    if(log.length >= 2) return false;
+    log.push(now);
+    sessionStorage.setItem("qr_reload_log", JSON.stringify(log));
     sessionStorage.setItem("qr_reloaded", v);
   }catch(e){ /* لو التخزين ممنوع، الحارس اللي فوق بيمنع التكرار */ }
   if(!audio.paused || !qAudio.paused) return false;   /* audio playing: next launch */
@@ -2295,25 +2303,36 @@ function reloadForNewBuild(v){
   setTimeout(function(){ location.reload(); }, 40);
   return true;
 }
-/* بصمة البناء: كل أصول الصفحة بإصداراتها (?v=) — أي ملف يتغيّر إصداره
-   بتبان البصمة مختلفة، فالتبويب المفتوح بياخد النسخة الجديدة لوحده. */
-function assetSigFrom(root){
-  var a = [], els = root.querySelectorAll("script[src],link[href]");
+/* بصمة البناء: بنقارن إصدارات الملفات اللي الصفحة حمّلتها فعلاً
+   (من performance) بإصداراتها في index.html اللي على السيرفر.
+   أي ملف الاتنين عندهم ونسختهم مختلفة → نسخة جديدة → reload مرة واحدة. */
+function verMapFrom(root){
+  var out = {}, els = root.querySelectorAll("script[src],link[href]");
   for(var i = 0; i < els.length; i++){
     var u = els[i].getAttribute("src") || els[i].getAttribute("href") || "";
     var m = u.match(/([A-Za-z0-9_.-]+\.(?:js|css))\?v=(\d+)/);
-    if(m) a.push(m[1] + "=" + m[2]);
+    if(m) out[m[1]] = m[2];
   }
-  a.sort();
-  return a.join("|");
+  return out;
 }
-var BOOT_SIG = assetSigFrom(document);
+function verMapLoaded(){
+  var out = {};
+  var list = (performance && performance.getEntriesByType) ? performance.getEntriesByType("resource") : [];
+  for(var i = 0; i < list.length; i++){
+    var m = String(list[i].name || "").match(/([A-Za-z0-9_.-]+\.(?:js|css))\?v=(\d+)/);
+    if(m && !out[m[1]]) out[m[1]] = m[2];
+  }
+  return out;
+}
 function checkBuild(){
   fetch("./index.html?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(html){
     var doc = new DOMParser().parseFromString(html, "text/html");
-    var sig = assetSigFrom(doc);
-    if(!sig || sig === BOOT_SIG) return;
-    reloadForNewBuild("sig" + sig.length + ":" + sig.slice(0, 100));
+    var fresh = verMapFrom(doc), mine = verMapLoaded(), diff = null;
+    for(var k in fresh){
+      if(mine[k] && mine[k] !== fresh[k]){ diff = k + ":" + mine[k] + ">" + fresh[k]; break; }
+    }
+    if(!diff) return;
+    reloadForNewBuild(diff);
   }).catch(function(){});
 }
 if("serviceWorker" in navigator && navigator.serviceWorker.getRegistration){
