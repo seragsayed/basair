@@ -283,15 +283,6 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
     </div>
 
     <div class="card">
-      <div class="shead"><div class="stitle">مواقيت الصلاة</div><div class="smeta" id="prayerPlace">—</div></div>
-      <div class="nextprayer">
-        <div><div class="pname" id="nextName">—</div><div class="ptime" id="nextTime">—</div></div>
-        <div class="countdown" id="countdown">—</div>
-      </div>
-      <div class="plist" id="plist"></div>
-    </div>
-
-    <div class="card">
       <div class="shead"><div class="stitle">ورد اليوم</div><div class="smeta" id="wirdStreak">—</div></div>
       <div class="wirdtop">
         <div class="wirdnum"><span id="wirdCount">0</span><small>صفحة</small></div>
@@ -313,6 +304,29 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
       </div>
       <div class="wirdfoot"><div>الأسبوع <b id="wirdWeekTotal">٠</b> صفحة</div><div><b id="wirdWeekDays">٠</b> أيام من ٧</div></div>
     </div>
+  </div>
+
+  <!-- ============ PRAYER (شاشة المواقيت الكاملة) ============ -->
+  <div class="view" id="view-prayer">
+    <div class="viewhead">
+      <img src="./img/hero-mosque.webp" alt="" loading="lazy">
+      <div class="vhshade"></div>
+      <div class="vhglyph">✧</div>
+      <div class="vhtxt">
+        <div class="vhkicker">من موقعك الحالي</div>
+        <div class="vhtitle">المواقيت</div>
+        <div class="vhsub">مواقيت الصلاة والقبلة والتقويم الهجري في مكان واحد.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="shead"><div class="stitle">مواقيت الصلاة</div><div class="smeta" id="prayerPlace">—</div></div>
+      <div class="nextprayer">
+        <div><div class="pname" id="nextName">—</div><div class="ptime" id="nextTime">—</div></div>
+        <div class="countdown" id="countdown">—</div>
+      </div>
+      <div class="plist" id="plist"></div>
+    </div>
+
   </div>
 
   <!-- ============ QURAN ============ -->
@@ -661,7 +675,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 <script src="./fixes.js?v=1"></script>
 <script src="./settings-hub.js?v=2"></script>
 <script src="./design-system.js?v=1"></script>
-<script src="./home-extra.js?v=2"></script>
+<script src="./home-extra.js?v=4"></script>
 <script src="./duas-data.js?v=1"></script>
 <script src="./path24.js?v=2"></script>
 <script defer src="./path21-data.js?v=1"></script>
