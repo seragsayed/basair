@@ -38,6 +38,10 @@
     ["view-settings", "المزيد", ["المساعده", "وضع الاطفال", "الابلاغ", "مشاركه التطبيق", "اسال"]]
   ];
 
+  /* «أدعية مختارة» و«أسماء الله الحسنى» بيوصلهم كمان من تاب الأذكار (زي الموك أب)
+     وفاضلين في «المزيد» برضه — مفيش حاجة بتتشال. */
+  var ADHKAR_CHIPS = [["أدعية", "ادعيه مختاره"], ["أسماء الله", "اسماء الله"]];
+
   /* بنود بقت موجودة فعلًا في تاب/شاشة تانية بنفس الوظيفة: تتخفي من «المزيد» بس */
   var ALREADY = ["الاذكار", "ايه اليوم", "التقويم الهجري"];
 
@@ -141,12 +145,41 @@
     }
   }
 
+  function adhkarChips() {
+    var view = document.getElementById("view-adhkar");
+    if (!view) return;
+    var seed = null;
+    Array.prototype.forEach.call(view.querySelectorAll("button"), function (b) {
+      if (!seed && norm(txt(b)).indexOf("اذكار الصباح") === 0) seed = b;
+    });
+    if (!seed || !seed.parentElement) return;
+    var row = seed.parentElement;
+    ADHKAR_CHIPS.forEach(function (pair) {
+      if (row.querySelector('[data-mo-chip="' + pair[0] + '"]')) return;
+      var src = null;
+      Array.prototype.forEach.call(document.querySelectorAll("#view-more button"), function (b) {
+        if (!src && norm(txt(b)).indexOf(norm(pair[1])) > -1) src = b;
+      });
+      if (!src) return;
+      var c = document.createElement("button");
+      c.className = String(seed.className || "").replace(/\b(on|active|sel)\b/g, "").trim();
+      c.textContent = pair[0];
+      c.setAttribute("data-mo-chip", pair[0]);
+      c.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        src.click();
+      });
+      row.appendChild(c);
+    });
+  }
+
   function run() {
     var list = document.querySelector("#view-more .morelist");
     if (!list) return;
     if (!list.children.length) return;
     moveOut(list);
     regroup(list);
+    adhkarChips();
   }
 
   function boot() { try { run(); } catch (e) { } }
