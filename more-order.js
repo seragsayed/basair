@@ -1,84 +1,158 @@
 /* ============================================================================
-   more-order.js — بند ١١٧: ترتيب قسم «المزيد»
-   بيعيد ترتيب أقسام «المزيد» وبنودها: الأكثر استخدامًا فوق، والإعدادات
-   والمشاركة والإبلاغ آخر حاجة. مفيش بند بيتشال ومفيش بند بيتضاف —
-   الترتيب بس، وأي بند مش مذكور هنا بيفضل في آخر قسمه بترتيبه الأصلي.
+   more-order.js — بند ١١٧ + المرحلة ٣ (تنظيم «المزيد»)
+   بيعيد تنظيم «المزيد»: ٤ مجموعات (العبادات · التعلّم · تقدّمك · التطبيق)،
+   وكل بند له بيت طبيعي في تاب تاني بيتنقل ليه بدل ما يتكرر هنا.
+   مفيش بند بيتحذف: البنود اللي بقت جوه تاب بتتخفي من «المزيد» بس (نفس الوظيفة
+   موجودة في التاب)، والباقي بيتنقل بشاشة كاملة لنفس العُنصر.
    ========================================================================== */
 (function () {
   "use strict";
 
-  /* ترتيب الأقسام */
-  var SECTIONS = ["الاستماع", "العبادات والذكر", "القرآن والورد", "المحتوى", "التطبيق"];
-
-  /* ترتيب البنود جوه كل قسم — بالبداية من نصّ الزرار */
-  var ORDER = {
-    "الاستماع": ["قارن القرّاء", "رواد الإذاعة", "تنزيل التلاوات"],
-    "العبادات والذكر": ["الأذكار", "أدعية مختارة", "أسماء الله", "العبادات", "ختمة", "آخر ٥ آيات"],
-    "القرآن والورد": ["آية اليوم", "قصص الأنبياء", "سيرة النبي", "درس تجويد", "تحدي", "مسابقة", "الشارات", "شارك تقدمك", "التقويم الهجري", "اسأل"],
-    "المحتوى": ["فتاوى", "أحاديث", "قصص الصحابة", "قصص للأطفال", "اسمع وأنت مشغول", "تلاوة بكلمة مظللة", "قارن قارئين", "تواريخ المحتوى", "تحويل التاريخ"],
-    "التطبيق": ["الإعدادات", "وضع الأطفال", "المساعدة", "الإبلاغ", "مشاركة التطبيق", "حول التطبيق"]
-  };
-
   function txt(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
 
-  function rankFor(sec, el) {
-    var list = ORDER[sec] || [];
-    var t = txt(el);
-    for (var i = 0; i < list.length; i++) {
-      if (t.indexOf(list[i]) > -1) return i;
+  function norm(s) {
+    return String(s || "")
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /* المجموعات الأربعة وترتيب بنودها */
+  var SECTIONS = ["العبادات", "التعلم", "التقدم", "التطبيق"];
+  var ORDER = {
+    "العبادات": ["ادعيه مختاره", "اسماء الله", "احاديث", "فتاوي", "الوضوء والصلاة"],
+    "التعلم": ["قصص الانبياء", "قصص الصحابه", "قصص للاطفال", "سيره النبي", "درس تجويد", "فضائل السور"],
+    "التقدم": ["تحدي", "الشارات", "مسابقه", "شارك تقدمك", "ختمه"],
+    "التطبيق": ["الاعدادات", "حول التطبيق"]
+  };
+
+  /* بنود ليها بيت في تاب تاني: [شاشة الهدف، عنوان القسم هناك، نصوص البنود] */
+  var MOVES = [
+    ["view-radio", "المصادر", ["قارن القراء", "رواد الاذاعه", "تنزيل التلاوات", "تلاوه بكلمه مظلله", "اسمع وانت مشغول"]],
+    ["view-adhkar", "من المزيد", ["العبادات", "اخر 5 ايات"]],
+    ["view-prayer", "أدوات", ["تحويل التاريخ", "تواريخ المحتوي"]],
+    ["view-settings", "المزيد", ["المساعده", "وضع الاطفال", "الابلاغ", "مشاركه التطبيق", "اسال"]]
+  ];
+
+  /* بنود بقت موجودة فعلًا في تاب/شاشة تانية بنفس الوظيفة: تتخفي من «المزيد» بس */
+  var ALREADY = ["الاذكار", "ايه اليوم", "التقويم الهجري"];
+
+  function items(list) {
+    return Array.prototype.slice.call(list.querySelectorAll(":scope > button"));
+  }
+
+  function matches(label, keys) {
+    var t = norm(label);
+    for (var i = 0; i < keys.length; i++) {
+      if (t.indexOf(norm(keys[i])) === 0 || t.indexOf(norm(keys[i])) > -1) return keys[i];
     }
-    return 999;   /* مش مذكور: آخر القسم بترتيبه الأصلي */
+    return null;
+  }
+
+  function hostBox(viewId, title) {
+    var host = document.getElementById(viewId);
+    if (!host) return null;
+    var box = host.querySelector('[data-mo-moved="1"]');
+    if (box) return box.querySelector(".morelist");
+    box = document.createElement("div");
+    box.className = "card";
+    box.setAttribute("data-mo-moved", "1");
+    var head = document.createElement("div");
+    head.className = "shead";
+    var st = document.createElement("div");
+    st.className = "stitle";
+    st.textContent = title;
+    var sm = document.createElement("div");
+    sm.className = "smeta";
+    sm.textContent = "من المزيد";
+    head.appendChild(st);
+    head.appendChild(sm);
+    var lst = document.createElement("div");
+    lst.className = "morelist";
+    lst.style.margin = "0";
+    lst.style.padding = "0";
+    box.appendChild(head);
+    box.appendChild(lst);
+    host.appendChild(box);
+    return lst;
+  }
+
+  function moveOut(list) {
+    MOVES.forEach(function (m) {
+      var box = hostBox(m[0], m[1]);
+      if (!box) return;
+      m[2].forEach(function (key) {
+        items(list).forEach(function (b) {
+          if (b.getAttribute("data-mo-done")) return;
+          if (norm(txt(b)).indexOf(norm(key)) === -1) return;
+          b.setAttribute("data-mo-done", "1");
+          box.appendChild(b);
+        });
+      });
+    });
+    items(list).forEach(function (b) {
+      if (b.getAttribute("data-mo-done")) return;
+      if (matches(txt(b), ALREADY)) {
+        b.style.display = "none";
+        b.setAttribute("data-mo-hidden", "1");
+      }
+    });
+  }
+
+  function regroup(list) {
+    var all = items(list).filter(function (b) {
+      return !b.getAttribute("data-mo-done") && b.style.display !== "none";
+    });
+    if (!all.length) return;
+    /* نشيل العناوين القديمة كلها */
+    Array.prototype.slice.call(list.querySelectorAll(".secttl")).forEach(function (h) {
+      if (h.parentNode) h.parentNode.removeChild(h);
+    });
+    var used = [];
+    SECTIONS.forEach(function (sec) {
+      var keys = ORDER[sec] || [];
+      var picked = [];
+      keys.forEach(function (k) {
+        for (var i = 0; i < all.length; i++) {
+          var b = all[i];
+          if (used.indexOf(b) > -1) continue;
+          if (norm(txt(b)).indexOf(norm(k)) > -1) { used.push(b); picked.push(b); break; }
+        }
+      });
+      if (!picked.length) return;
+      var h = document.createElement("div");
+      h.className = "secttl";
+      h.textContent = sec;
+      list.appendChild(h);
+      picked.forEach(function (b) { list.appendChild(b); });
+    });
+    /* أي بند مالوش مجموعة معروفة يفضل آخر «المزيد» من غير ما يضيع */
+    var rest = all.filter(function (b) { return used.indexOf(b) === -1; });
+    if (rest.length) {
+      var h2 = document.createElement("div");
+      h2.className = "secttl";
+      h2.textContent = "المزيد";
+      list.appendChild(h2);
+      rest.forEach(function (b) { list.appendChild(b); });
+    }
   }
 
   function run() {
     var list = document.querySelector("#view-more .morelist");
     if (!list) return;
-    var nodes = Array.prototype.slice.call(list.children);
-    if (!nodes.length) return;
-
-    /* ١) نقسم لبلوكات: كل بلوك = عنوان قسم + بنوده */
-    var blocks = [], cur = null;
-    nodes.forEach(function (n) {
-      if (n.classList && n.classList.contains("secttl")) {
-        cur = { title: txt(n), head: n, items: [] };
-        blocks.push(cur);
-      } else if (cur) {
-        cur.items.push(n);
-      } else {
-        if (!blocks.length) { cur = { title: "", head: null, items: [] }; blocks.push(cur); }
-        blocks[0].items.push(n);
-      }
-    });
-    if (!blocks.length) return;
-
-    /* ٢) نرتّب بنود كل قسم */
-    blocks.forEach(function (b) {
-      b.items = b.items
-        .map(function (n, i) { return { n: n, r: rankFor(b.title, n), i: i }; })
-        .sort(function (a, z) { return a.r === z.r ? a.i - z.i : a.r - z.r; })
-        .map(function (o) { return o.n; });
-    });
-
-    /* ٣) نرتّب الأقسام نفسها */
-    function secRank(t) {
-      for (var i = 0; i < SECTIONS.length; i++) {
-        if (String(t || "").indexOf(SECTIONS[i]) > -1) return i;
-      }
-      return 999;
-    }
-    blocks.sort(function (a, z) { return secRank(a.title) - secRank(z.title); });
-
-    /* ٤) نعيد الرسم بنفس العناصر (مفيش حذف ولا إنشاء) */
-    blocks.forEach(function (b) {
-      if (b.head) list.appendChild(b.head);
-      b.items.forEach(function (n) { list.appendChild(n); });
-    });
+    if (!list.children.length) return;
+    moveOut(list);
+    regroup(list);
   }
 
   function boot() { try { run(); } catch (e) { } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
-  /* الملفات التانية بتبني أجزاء من القايمة بعدينا، فبنعيد الترتيب كذا مرة
+  /* الملفات التانية بتبني أجزاء من القايمة بعدينا، فبنعيد التنظيم كذا مرة
      في أول ١٥ ثانية، وبعدها بنقف — مفيش لوب شغال على طول. */
   var n = 0, t = setInterval(function () {
     boot();
