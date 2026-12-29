@@ -154,6 +154,15 @@
     });
     if (!seed || !seed.parentElement) return;
     var row = seed.parentElement;
+    /* ٦ شرائح مش بتدخل في سطر واحد على الموبايل: نخليها سطر واحد بيتسحب */
+    row.style.flexWrap = "nowrap";
+    row.style.overflowX = "auto";
+    row.style.scrollbarWidth = "none";
+    row.style.webkitOverflowScrolling = "touch";
+    Array.prototype.forEach.call(row.children, function (c) {
+      c.style.flex = "0 0 auto";
+      c.style.whiteSpace = "nowrap";
+    });
     ADHKAR_CHIPS.forEach(function (pair) {
       if (row.querySelector('[data-mo-chip="' + pair[0] + '"]')) return;
       var src = null;
