@@ -458,7 +458,7 @@
       });
       listEl.innerHTML = '';
       if (!rows.length) {
-        listEl.innerHTML = '<div class="empty">مفيش قارئ بالاسم ده</div>';
+        listEl.innerHTML = '<div class="empty">لا يوجد قارئ بهذا الاسم</div>';
         return;
       }
       rows.forEach(function (r) {
@@ -850,7 +850,7 @@
         '<div class="vf-row" id="vfTpSizeRow"></div>' +
         '<div class="vf-row" id="vfTajRow"></div>' +
         '<div class="vf-row" id="vfWaqfRow"></div>' +
-        '<div class="vf-note">دي إعدادات وضع «نصي» في صفحة المصحف. الحجم بيزيد/يقل عن مقاس الصفحة، ولو النص كبر أكتر من الصفحة بتتمرّر بدل ما تتقص. ' +
+        '<div class="vf-note">هذه إعدادات وضع «نصي» في صفحة المصحف. الحجم بيزيد/يقل عن مقاس الصفحة، ولو النص كبر أكتر من الصفحة بتتمرّر بدل ما تتقص. ' +
         'التلوين <b>تقريبي</b> على ٤ قواعد: <b class="tj tj-md">مدّ</b> · <b class="tj tj-gn">غنّة</b> · <b class="tj tj-ql">قلقلة</b> · <b class="tj tj-wq">وقف</b> — مش بدقة مصحف تجويد مطبوع، وبيتلوّن موضع واحد في الكلمة كحد أقصى.</div>';
       bbox.parentNode.insertBefore(tbox, bbox.nextSibling);
 
@@ -984,8 +984,8 @@
   }
 
   function validateBackup(o) {
-    if (!o || typeof o !== 'object') return 'الملف مش JSON صالح.';
-    if (o.app !== 'quran-radio') return 'الملف ده مش نسخة احتياطية من التطبيق.';
+    if (!o || typeof o !== 'object') return 'الملف ليس JSON صالحًا.';
+    if (o.app !== 'quran-radio') return 'هذا الملف ليس نسخة احتياطية من التطبيق.';
     var d = o.data;
     if (!d || typeof d !== 'object' || Array.isArray(d)) return 'الملف ناقص البيانات.';
     if (d.stats != null && (typeof d.stats !== 'object' || Array.isArray(d.stats))) return 'الإحصائيات في الملف بايظة.';
@@ -1002,7 +1002,7 @@
       var obj = null;
       try { obj = JSON.parse(String(fr.result || '')); } catch (e) { obj = null; }
       var err = validateBackup(obj);
-      if (err) { ask('الملف مرفوض', '<span class="vf-warn">' + err + '</span><br>مفيش أي حاجة اتغيرت في التطبيق.', 'تمام', null); return; }
+      if (err) { ask('الملف مرفوض', '<span class="vf-warn">' + err + '</span><br>لم يتغيّر شيء في التطبيق.', 'تمام', null); return; }
       var d = obj.data;
       var pages = 0, days = 0, k;
       if (d.stats && d.stats.days) { for (k in d.stats.days) { days++; pages += (((d.stats.days[k] || {}).pages) || []).length; } }
@@ -1011,12 +1011,12 @@
       ask('استرجاع النسخة', 'هيتم استبدال الإعدادات والإحصائيات والمفضلة وآخر موضع باللي في الملف:<br>' +
         '• إحصائيات: ' + days + ' يوم · ' + pages + ' صفحة<br>' +
         '• المفضلة: ' + favs + '<br>• آخر موضع: ' + pos +
-        '<br><br>مفيش أي حاجة هتتغير غير لما تدوس «استرجاع».', 'استرجاع', function () {
+        '<br><br>لن يتغيّر شيء إلا بعد الضغط على «استرجاع».', 'استرجاع', function () {
           if (setAppState(d)) location.reload();
-          else ask('مش قادر', 'التخزين ممتلئ أو مقفول في المتصفح. مفيش حاجة اتغيرت.', 'تمام', null);
+          else ask('مش قادر', 'التخزين ممتلئ أو مقفل في المتصفح. لم يتغيّر شيء.', 'تمام', null);
         });
     };
-    fr.onerror = function () { ask('مش قادر أقرا الملف', 'جرّب تختار الملف تاني.', 'تمام', null); };
+    fr.onerror = function () { ask('تعذّرت قراءة الملف', 'جرّب تختار الملف تاني.', 'تمام', null); };
     fr.readAsText(file);
   }
 
@@ -1300,7 +1300,7 @@
     if (uniHost.querySelector('.vf-uni-empty')) return;
     var chips = ['الصلاة', 'الجنة', 'الكهف', 'يس'];
     var h = '<div class="vf-uni-empty">' +
-      '<b>مفيش نتائج لـ «' + q.replace(/[<>&]/g, '') + '»</b>' +
+      '<b>لا توجد نتائج لـ «' + q.replace(/[<>&]/g, '') + '»</b>' +
       '<span>جرّب كلمة أقصر، أو من غير تشكيل، أو ابحث بجذر الكلمة (مثال: «صلا» بدل «الصلاة»).</span>' +
       '<div class="vf-uni-chips">';
     for (var i = 0; i < chips.length; i++) h += '<button data-q="' + chips[i] + '">' + chips[i] + '</button>';
@@ -1351,7 +1351,7 @@
       var pl = $('plist');
       var ok = pl && pl.children.length > 0 && pl.textContent.indexOf('—') === -1;
       paintPrayerStamp(ok);
-      if (msg) vfToast(ok ? msg : 'لسه مفيش نت — هنحاول تاني أول ما الشبكة ترجع');
+      if (msg) vfToast(ok ? msg : 'لا يوجد اتصال بعد — سنحاول مرة أخرى فور رجوع الشبكة');
     }, 2200);
     return true;
   }

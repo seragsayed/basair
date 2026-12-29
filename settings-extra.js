@@ -192,7 +192,7 @@
       navigator.share(data).catch(function () { });
       return;
     }
-    copyText(data.url || data.text || "", okMsg || "اتنسخ الرابط", "مش عارف أشارك من المتصفح ده");
+    copyText(data.url || data.text || "", okMsg || "اتنسخ الرابط", "تعذّرت المشاركة من هذا المتصفح");
   }
 
   /* ---------------- الستايل (متغيرات التطبيق بس) ---------------- */
@@ -463,8 +463,8 @@
   function kidsSetPin(change) {
     openSheet(change ? "تغيير رقم وضع الأطفال" : "وضع الأطفال", function (box) {
       box.appendChild(mk("div", "sx-p", change
-        ? "اكتب رقم سري جديد من 4 أرقام. الرقم القديم مش هيتغير غير لما تحفظ الجديد."
-        : "اكتب رقم سري من 4 أرقام. هتحتاجه عشان تقفل وضع الأطفال وترجع للتطبيق كامل."));
+        ? "اكتب رقمًا سريًا جديدًا من 4 أرقام. الرقم القديم لا يتغيّر إلا بعد حفظ الجديد."
+        : "اكتب رقمًا سريًا من 4 أرقام. ستحتاجه لفتح وضع الأطفال والرجوع إلى التطبيق كاملًا."));
       var inp = pinInput(box, "الرقم السري");
       var row = mk("div", "sx-row");
       var cancel = mk("button", "btn", "إلغاء");
@@ -492,7 +492,7 @@
 
   function kidsAskPin(onOk) {
     openSheet("قفل وضع الأطفال", function (box) {
-      box.appendChild(mk("div", "sx-p", "اكتب الرقم السري اللي عملته وقت تفعيل وضع الأطفال."));
+      box.appendChild(mk("div", "sx-p", "اكتب الرقم السري الذي حددته عند تفعيل وضع الأطفال."));
       var inp = pinInput(box);
       var err = mk("div", "sx-p", "");
       err.style.color = "var(--gold-soft)";
@@ -565,7 +565,7 @@
       });
       row.appendChild(cancel); row.appendChild(yes);
       box.appendChild(row);
-      box.appendChild(mk("div", "sx-p", "لو عايز ترجع وضع الأطفال تاني، حدد رقم جديد من الإعدادات ← وضع الأطفال."));
+      box.appendChild(mk("div", "sx-p", "للرجوع إلى وضع الأطفال مرة أخرى، حدِّد رقمًا جديدًا من الإعدادات ← وضع الأطفال."));
       setTimeout(function () { inp.focus(); }, 180);
     });
   }
@@ -739,7 +739,7 @@
     if (!host) return;
     host.innerHTML = "";
     if (!LAST.length) {
-      host.appendChild(mk("div", "sx-empty", "لسه مفتحتش المصحف. أول ما تقرا آية هتظهر هنا."));
+      host.appendChild(mk("div", "sx-empty", "لم تفتح المصحف بعد. أول آية تقرأها ستظهر هنا."));
       return;
     }
     LAST.forEach(function (x, i) {
@@ -751,7 +751,7 @@
         (x.x ? '<span class="tx">' + x.x.replace(/</g, "&lt;") + '</span>' : '') + '</span>' +
         '<span class="tm">' + ago(x.t) + '</span>';
       b.addEventListener("click", function () {
-        try { QR.openSurah(Number(x.s), Number(x.a)); } catch (e) { toast("مش عارف أفتح الآية"); }
+        try { QR.openSurah(Number(x.s), Number(x.a)); } catch (e) { toast("تعذّر فتح الآية"); }
       });
       host.appendChild(b);
     });
@@ -777,7 +777,7 @@
       box.appendChild(pre);
       var row = mk("div", "sx-row");
       var cp = mk("button", "btn", "نسخ الرابط");
-      cp.addEventListener("click", function () { copyText(appUrl(), "اتنسخ رابط التطبيق", "مش عارف أنسخ — حدد الرابط بإيدك"); });
+      cp.addEventListener("click", function () { copyText(appUrl(), "اتنسخ رابط التطبيق", "تعذّر النسخ — حدِّد الرابط يدويًا"); });
       var sh = mk("button", "btn gold", "مشاركة");
       sh.addEventListener("click", function () { shareApp(); });
       row.appendChild(cp); row.appendChild(sh);
@@ -791,7 +791,7 @@
       close.addEventListener("click", closeSheet);
       row2.appendChild(wa); row2.appendChild(close);
       box.appendChild(row2);
-      box.appendChild(mk("div", "sx-p", "لو المتصفح مش بيدعم المشاركة الأصلية، «مشاركة» بتنسخ الرابط وتبعته بنفسك."));
+      box.appendChild(mk("div", "sx-p", "إن كان المتصفح لا يدعم المشاركة الأصلية، فإن «مشاركة» تنسخ الرابط لترسله بنفسك."));
     });
   }
   function rateApp() {

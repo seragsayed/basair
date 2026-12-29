@@ -34,7 +34,7 @@
 
   var SCREENS = [
     { id: "about", t: "حول التطبيق", d: "الإصدار والمطوّر والمصادر والتراخيص", ic: "info" },
-    { id: "privacy", t: "سياسة الخصوصية", d: "إيه اللي بيتخزن على جهازك وإيه اللي مش موجود", ic: "shield" },
+    { id: "privacy", t: "سياسة الخصوصية", d: "ما يُخزَّن على جهازك وما لا يُخزَّن", ic: "shield" },
     { id: "faq", t: "الأسئلة الشائعة", d: "8 أسئلة من جوّه التطبيق", ic: "help" },
     { id: "how", t: "كيف تستخدم التطبيق", d: "5 خطوات من أول تشغيل", ic: "steps" },
     { id: "report", t: "الإبلاغ والمقترحات", d: "بلّغ عن مشكلة أو اقترح ميزة", ic: "flag" },
@@ -218,7 +218,7 @@
       var ok = false;
       try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      toast(ok ? okMsg : "النسخ مش متاح، حدّد النص وانسخه بإيدك");
+      toast(ok ? okMsg : "النسخ غير متاح. حدِّد النص وانسخه يدويًا");
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(function () { toast(okMsg); }, fallback);
@@ -349,7 +349,7 @@
     var out = [];
     var c = card();
     c.appendChild(head("بَصَائِر", "v" + version(), "qab-vertag"));
-    c.appendChild(para("كل حاجة عن التطبيق ومصادره، وإيه اللي بيتخزن على جهازك، وإزاي تبلّغ أو تقترح."));
+    c.appendChild(para("كل ما يخص التطبيق ومصادره، وما يُخزَّن على جهازك، وكيف تبلّغ أو تقترح."));
     var rows = mk("div", "qab-rows");
     SCREENS.forEach(function (s) {
       var b = mk("button", "qab-row");
@@ -369,7 +369,7 @@
     out.push(c);
 
     var foot = card();
-    foot.appendChild(para("التطبيق ويب بيشتغل من المتصفح أو مثبّت على الشاشة الرئيسية. مفيش حساب، ومفيش سيرفر بيستقبل بياناتك."));
+    foot.appendChild(para("التطبيق ويب يعمل من المتصفح أو مثبَّتًا على الشاشة الرئيسية. لا يوجد حساب، ولا سيرفر يستقبل بياناتك."));
     out.push(foot);
     return out;
   }
@@ -399,14 +399,14 @@
       onClick: function () { checkUpdates(upBtn, upMsg); }
     });
     upBtn.classList.add("qab-btn-flat");
-    var upMsg = mk("div", "qab-note", "التطبيق بيتحدّث لوحده لما تفتحه. الزرار ده بيسأل السيرفر لو فيه بناء أحدث من اللي شغال عندك.");
+    var upMsg = mk("div", "qab-note", "التطبيق يتحدّث تلقائيًا عند فتحه. وهذا الزر يسأل السيرفر إن كان هناك بناء أحدث من الذي يعمل عندك.");
     top.appendChild(upBtn);
     top.appendChild(upMsg);
     out.push(top);
 
     var src = card();
     src.appendChild(head("المصادر", "من الريبو"));
-    src.appendChild(para("دي المصادر اللي التطبيق بيستخدمها فعلًا، مأخوذة من ملفات المشروع نفسها."));
+    src.appendChild(para("هذه هي المصادر التي يستخدمها التطبيق فعلًا، مأخوذة من ملفات المشروع نفسه."));
     [
       ["النص القرآني", "مشروع تنزيل (Tanzil)، النص العثماني إصدار 1.1، منقول حرفيًا بدون تعديل.", "https://tanzil.net/"],
       ["التفسير", "التفسير الميسر من Quran.com (معرّف ١٦).", "https://quran.com"],
@@ -431,7 +431,7 @@
     lic.appendChild(head("التراخيص"));
     lic.appendChild(kv("النص القرآني", "CC BY 3.0"));
     lic.appendChild(kv("الخطوط", "SIL OFL 1.1"));
-    lic.appendChild(kv("كود التطبيق", "مفيش ملف ترخيص في الريبو"));
+    lic.appendChild(kv("كود التطبيق", "لا يوجد ملف ترخيص في المستودع"));
     var la = mk("a", null, "tanzil.net/docs/text_license");
     la.href = "https://tanzil.net/docs/text_license";
     la.target = "_blank";
@@ -439,9 +439,9 @@
     lic.appendChild(la);
     lic.appendChild(note("رخصة النص بتطلب ذكر المصدر، وهو مذكور هنا وفي إعدادات التطبيق. باقي المصادر بتُستخدم زي ما أصحابها نشروها، والترخيص التفصيلي لكل واحدة مش موثّق في الريبو."));
     lic.appendChild(mk("div", "qab-h qab-sub", "غير موثّق في الريبو"));
-    lic.appendChild(unRow("صور القرّاء: المصدر مش مكتوب في المشروع."));
-    lic.appendChild(unRow("الصوت في قصص الأنبياء: مصدره مش مكتوب في المشروع."));
-    lic.appendChild(unRow("ترخيص خطوط QCF: مش مكتوب في المشروع."));
+    lic.appendChild(unRow("صور القرّاء: المصدر غير مكتوب في المشروع."));
+    lic.appendChild(unRow("الصوت في قصص الأنبياء: مصدره غير مكتوب في المشروع."));
+    lic.appendChild(unRow("ترخيص خطوط QCF: غير مكتوب في المشروع."));
     out.push(lic);
 
     var thx = card();
@@ -477,12 +477,12 @@
         return;
       }
       if (state === "error") {
-        msg.textContent = "معرفتش أتأكد من السيرفر دلوقتي. جرّب تاني وانت متصل بالنت.";
+        msg.textContent = "معتعذّر التأكد من السيرفر الآن. جرّب مرة أخرى وأنت متصل بالإنترنت.";
         return;
       }
       var a = parseInt(serverV, 10), b = parseInt(running, 10);
       if (!isNaN(a) && !isNaN(b) && a > b) {
-        msg.innerHTML = "فيه بناء أحدث على السيرفر. اقفل التطبيق وافتحه تاني، أو اضغط «حدّث دلوقتي».";
+        msg.innerHTML = "فيه بناء أحدث على السيرفر. اقفل التطبيق وافتحه تاني، أو اضغط «حدِّث الآن».";
         addReload(msg);
       } else {
         msg.innerHTML = "إنت على آخر بناء. مفيش أحدث من كده على السيرفر.";
@@ -491,7 +491,7 @@
 
     function addReload(host) {
       if (host.querySelector(".qab-btn")) return;
-      host.appendChild(button("حدّث دلوقتي", {
+      host.appendChild(button("حدِّث الآن", {
         pri: true,
         onClick: function () { try { location.reload(); } catch (e) { } }
       }));

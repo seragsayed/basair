@@ -171,7 +171,7 @@ function renderFast(){
   if(!HIJ_OK){
     host.innerHTML = "";
     head.textContent = "التقويم الهجري";
-    if(stat) stat.innerHTML = "جهازك مش بيدعم التقويم الهجري، استخدم السجل السريع من تحت.";
+    if(stat) stat.innerHTML = "جهازك لا يدعم التقويم الهجري. استخدم السجل السريع من الأسفل.";
     var q = $("pxWFastQuick");
     if(q) q.style.display = "";
     return;
@@ -205,7 +205,7 @@ function renderFast(){
   }
   host.innerHTML = out.join("");
   head.textContent = HM[hp.month - 1] + " " + L(hp.year);
-  if(stat) stat.innerHTML = '<span>صمت الشهر ده</span><b>' + L(count) + ' من ' + L(len) + '</b>';
+  if(stat) stat.innerHTML = '<span>صيام هذا الشهر</span><b>' + L(count) + ' من ' + L(len) + '</b>';
   var q2 = $("pxWFastQuick");
   if(q2) q2.style.display = "none";
 }
@@ -306,12 +306,12 @@ function calcZakat(){
   if(ng > 0) rows.push('<div class="r"><span>نصاب الذهب (' + L(NISAB_GOLD) + ' جم)</span><b>' + money(ng) + '</b></div>');
   if(ns > 0) rows.push('<div class="r"><span>نصاب الفضة (' + L(NISAB_SILVER) + ' جم)</span><b>' + money(ns) + '</b></div>');
   if(!nisab){
-    rows.push('<div class="no">اكتب سعر جرام الذهب أو الفضة عشان نحسب النصاب. لو مش عارف السعر، النصاب بالوزن: ' +
+    rows.push('<div class="no">اكتب سعر جرام الذهب أو الفضة لحساب النصاب. وإن لم تعرف السعر، فالنصاب بالوزن: ' +
       L(NISAB_GOLD) + ' جم ذهب أو ' + L(NISAB_SILVER) + ' جم فضة.</div>');
   } else if(total >= nisab){
     rows.push('<div class="r big"><span>الزكاة <span dir="ltr">2.5%</span></span><b>' + money(total * 0.025) + '</b></div>');
   } else {
-    rows.push('<div class="no">المال أقل من النصاب، فمفيش زكاة عليه دلوقتي. الفرق للنصاب: ' + money(nisab - total) + '</div>');
+    rows.push('<div class="no">المال أقل من النصاب، فلا زكاة عليه الآن. الفرق إلى النصاب: ' + money(nisab - total) + '</div>');
   }
   box.innerHTML = rows.join("");
 }
@@ -397,7 +397,7 @@ function css(){
   /* الستايل في worship-extra.css — لو الملف مش محمّل لأي سبب، بنحمّله هنا */
   if($("pxWCss")) return;
   if(document.querySelector('link[href*="worship-extra.css"]')) return;
-  var l = el("link"); l.id = "pxWCss"; l.rel = "stylesheet"; l.href = "./worship-extra.css?v=1";
+  var l = el("link"); l.id = "pxWCss"; l.rel = "stylesheet"; l.href = "./worship-extra.css?v=2";
   document.head.appendChild(l);
 }
 
@@ -437,13 +437,13 @@ function build(){
     /* ---- صيام ---- */
     '<div class="px-wp on" id="pxWpFast">' +
       '<div class="px-wcalhead">' +
-        '<button class="px-wnav" id="pxWPrev" aria-label="الشهر اللي فات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+        '<button class="px-wnav" id="pxWPrev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
         '<b id="pxWMonth">—</b>' +
-        '<button class="px-wnav" id="pxWNext" aria-label="الشهر اللي جاي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+        '<button class="px-wnav" id="pxWNext" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
       '</div>' +
       '<div class="px-wcal" id="pxWCal"></div>' +
       '<div class="px-wstat" id="pxWStat">—</div>' +
-      '<div id="pxWFastQuick" style="display:none"><div class="srow2"><label for="pxWFQ">صمت النهارده؟</label>' +
+      '<div id="pxWFastQuick" style="display:none"><div class="srow2"><label for="pxWFQ">أصمت اليوم؟</label>' +
         '<button class="sw" id="pxWFQ" aria-pressed="false" aria-label="صمت النهارده"><i></i></button></div></div>' +
       '<div class="px-wnote">دوس على أي يوم علّم عليه إنك صمت فيه. التقويم الهجري محسوب من تقويم الجهاز (أم القرى)، ' +
         'وبداية الشهر ممكن تختلف يوم عن الرؤية عندكم.</div>' +
@@ -453,8 +453,8 @@ function build(){
     '<div class="px-wp" id="pxWpQiyam">' +
       '<div class="px-wstat" id="pxWQStat">—</div>' +
       '<div class="px-wlist" id="pxWQList"></div>' +
-      '<div class="px-wnote">الليلة في السجل دي هي اللي بتبدأ بعد مغرب اليوم المكتوب جنبها، ' +
-        'فلو قمت بعد الفجر تُحسب لليلة اللي قبلها.</div>' +
+      '<div class="px-wnote">الليلة في السجل هي التي تبدأ بعد مغرب اليوم المكتوب بجانبها، ' +
+        'فمن قام بعد الفجر تُحسب له الليلة السابقة.</div>' +
     '</div>' +
 
     /* ---- دعاء اليوم ---- */
@@ -479,9 +479,9 @@ function build(){
         zakatFields() +
         '<div class="px-wres" id="pxWZRes"></div>' +
       '</div>' +
-      '<div class="px-wfine">الحساب تقديري ومش بديل عن فتوى. اللي بيدخل في الحساب: الكاش والبنك، وقيمة الذهب والفضة، ' +
-        'وعروض التجارة والأسهم، وفلوسك اللي عند الناس، ناقص الديون اللي عليك. الزكاة بتجب بعد مرور حول (سنة قمرية) ' +
-        'على بلوغ النصاب. نصاب الفلوس بيتحسب بـ 85 جرام ذهب أو 595 جرام فضة، والحاسبة بتاخد الأقل فيهم ' +
+      '<div class="px-wfine">الحساب تقديري، وليس بديلًا عن فتوى. يدخل في الحساب: الكاش والبنك، وقيمة الذهب والفضة، ' +
+        'وعروض التجارة والأسهم، والأموال التي عند الناس، مخصومًا منها الديون التي عليك. وتجب الزكاة بعد مرور حول (سنة قمرية) ' +
+        'على بلوغ النصاب. ونصاب النقود يُحسب بـ 85 جرامًا من الذهب أو 595 جرامًا من الفضة، والحاسبة تأخذ الأقل منهما ' +
         '(مذهب من يرى نصاب الفضة للورق النقدي). الذهب المستعمل في اللبس والديون طويلة الأجل فيهم خلاف — اسأل أهل العلم.</div>' +
     '</div>' +
 
@@ -489,8 +489,8 @@ function build(){
     '<div class="px-wp" id="pxWpMirath">' +
       '<div class="card px-wmir">' +
         '<div class="shead"><div class="stitle">حاسبة الميراث</div><div class="smeta">تحت المراجعة الشرعية</div></div>' +
-        '<p>القسمة الشرعية للميراث مبنية على قواعد متشابكة، وأي حاسبة «بسيطة» بتطلع أرقام غلط في حالات كتير. ' +
-          'عشان كده الحاسبة نفسها لسه متعملتش: محتاجة مراجعة عالم فرائض قبل ما تتنشر.</p>' +
+        '<p>القسمة الشرعية للميراث مبنية على قواعد متشابكة، وأي حاسبة «بسيطة» تُخرج أرقامًا خاطئة في حالات كثيرة. ' +
+          'ولذلك لم تُنشأ الحاسبة بعد: فهي تحتاج مراجعة عالم فرائض قبل نشرها.</p>' +
         '<ul>' +
           '<li>الأنصبة المحددة في سورة النساء (الآية 11 والآية 12)، وآية الكلالة (الآية 176).</li>' +
           '<li>العول والرد.</li>' +
@@ -498,7 +498,7 @@ function build(){
           '<li>التعصيب وترتيب العصبة.</li>' +
           '<li>الجد مع الإخوة، والعمريتان، وذوو الأرحام.</li>' +
         '</ul>' +
-        '<p>اللي ينفع تعمله دلوقتي: تجهّز بيانات المسألة وتودّيها لعالم أو مختص فرائض.</p>' +
+        '<p>ما يمكن فعله الآن: تجهيز بيانات المسألة وتسليمها إلى عالم أو مختص فرائض.</p>' +
       '</div>' +
       '<div class="card">' +
         '<div class="stitle" style="margin-bottom:10px">جهّز بيانات المسألة</div>' +

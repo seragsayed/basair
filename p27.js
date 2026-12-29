@@ -77,7 +77,7 @@
   }
   function daysWord(n) {
     n = Number(n) || 0;
-    if (!n) return "لسه مفيش بيانات";
+    if (!n) return "لا توجد بيانات بعد";
     return plural(n, "يوم واحد", "يومين", "أيام", "يوم");
   }
   function filesWord(n) { return plural(n, "ملف واحد", "ملفين", "ملفات", "ملف"); }
@@ -203,22 +203,22 @@
       inp.checked = on;
       var m = mk("div", "m");
       m.appendChild(mk("b", null, "تشغيل الوضع البسيط"));
-      m.appendChild(mk("span", null, on ? "مفعّل دلوقتي" : "مقفول دلوقتي"));
+      m.appendChild(mk("span", null, on ? "مفعّل الآن" : "مقفول الآن"));
       row.appendChild(inp); row.appendChild(m);
       inp.addEventListener("change", function () {
         setSimple(inp.checked);
-        m.lastChild.textContent = inp.checked ? "مفعّل دلوقتي" : "مقفول دلوقتي";
+        m.lastChild.textContent = inp.checked ? "مفعّل الآن" : "مقفول الآن";
         toast(inp.checked ? "الوضع البسيط اتفعّل" : "الوضع البسيط اتقفل");
         paintCard();
       });
       box.appendChild(row);
       box.appendChild(mk("div", "p27-pre",
-        "اللي بيتغير:\n" +
+        "ما الذي يتغيّر:\n" +
         "• خط أكبر في القوائم والأزرار والشرح\n" +
         "• أزرار أعلى وأسهل في اللمس\n" +
         "• إخفاء المفضلة والبحث والقصص والأذكار والقبلة\n" +
         "• الإعدادات المتقدمة بتختفي ويفضل المفتاح ده بس"));
-      box.appendChild(mk("div", "p27-note", "المفتاح ده هو نفسه اللي في كارت «وضع بسيط» بتاع الإعدادات — الاتنين بيحرّكوا نفس الإعداد، فمش هتلاقي فرق بينهم."));
+      box.appendChild(mk("div", "p27-note", "هذا المفتاح هو نفسه الموجود في كارت «وضع بسيط» في الإعدادات — كلاهما يغيّر الإعداد نفسه، فلا فرق بينهما."));
       var b = btn("تمام", "pri", closeSheet);
       box.appendChild(row2(b));
     });
@@ -380,7 +380,7 @@
   function homeSheet() {
     var st = homeState();
     openSheet("تخصيص الشاشة الرئيسية", function (box) {
-      box.appendChild(mk("div", "p27-p", "شيل اللي مش محتاجه واسحب المقبض ⠿ ترتّب اللي تحبه فوق. الترتيب بيتحفظ على جهازك."));
+      box.appendChild(mk("div", "p27-p", "أزل ما لا تحتاجه، واسحب المقبض ⠿ لترتيب ما تحبه في الأعلى. الترتيب يُحفظ على جهازك."));
       var list = mk("div");
       list.id = "p27HomeList";
 
@@ -438,7 +438,7 @@
           row.appendChild(mv); row.appendChild(sw);
           list.appendChild(row);
         });
-        if (!order.length) list.appendChild(mk("div", "p27-empty", "مفيش عناصر ظاهرة في الرئيسية."));
+        if (!order.length) list.appendChild(mk("div", "p27-empty", "لا توجد عناصر ظاهرة في الرئيسية."));
       }
       function move(k, dir) {
         var arr = st.order.slice();
@@ -666,7 +666,7 @@
       var tot = { pages: 0, ayahs: 0, wird: 0, adhM: 0, adhE: 0, plays: 0, mins: 0 };
       rows.forEach(function (r) { for (var k in tot) tot[k] += r[k]; });
       var big = mk("div", "p27-big", rows.length ? num(tot.pages) : "—");
-      big.appendChild(mk("small", null, (tot.pages ? pagesWord(tot.pages) + " · " : "") + (rows.length ? daysWord(rows.length) + " فيه بيانات" : "لسه مفيش بيانات")));
+      big.appendChild(mk("small", null, (tot.pages ? pagesWord(tot.pages) + " · " : "") + (rows.length ? daysWord(rows.length) + " فيه بيانات" : "لا توجد بيانات بعد")));
       box.appendChild(big);
 
       if (rows.length) {
@@ -692,7 +692,7 @@
         box.appendChild(wrap);
         if (rows.length > 14) box.appendChild(mk("div", "p27-p", "معروض آخر 14 يوم — الملف فيه " + daysWord(rows.length) + "."));
       } else {
-        box.appendChild(mk("div", "p27-empty", "لسه مفيش بيانات. أول ما تفتح صفحة من المصحف أو تسمع حاجة، العدّاد يبدأ."));
+        box.appendChild(mk("div", "p27-empty", "لا توجد بيانات بعد. أول ما تفتح صفحة من المصحف أو تسمع حاجة، العدّاد يبدأ."));
       }
 
       box.appendChild(mk("div", "p27-note", "الأرقام كلها من جهازك — مفيش أي حاجة بتطلع لأي سيرفر. عدّاد الاستماع والأذكار بيتسجّل من يوم ما النسخة دي اشتغلت؛ القراءة والورد عندهم تاريخ من الأول."));

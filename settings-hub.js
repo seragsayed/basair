@@ -203,7 +203,7 @@
     { id: "sound", t: "الصوت", d: "جودة الصوت وسلوك التشغيل." },
     { id: "notify", t: "التنبيهات", d: "المدينة والمواقيت والتنبيه قبل الأذان." },
     { id: "data", t: "البيانات", d: "المحفوظات والتخزين والنسخة الاحتياطية." },
-    { id: "privacy", t: "الخصوصية", d: "إيه اللي بيتحفظ فين، ومين بيوصله." },
+    { id: "privacy", t: "الخصوصية", d: "ما يُحفظ وأين، ومن يصل إليه." },
     { id: "about", t: "حول", d: "النسخة والمشاركة والإبلاغ." }
   ];
   /* ترتيب أولوية المطابقة — أول قسم يطابق عنوان الكارت بياخده */
@@ -214,7 +214,7 @@
     { sec: "notify", m: ["المدينة وطريقة الحساب", "تنبيه قبل الأذان", "إشعارات من برّه"] },
     { sec: "data", m: ["إحصائيات القراءة", "القراءة", "التخزين", "نسخة احتياطية",
                        "علاماتي", "ملاحظاتي", "وضع الحفظ", "مسح البيانات", "البيانات"] },
-    { sec: "privacy", m: ["بياناتك فين", "قفل التطبيق", "وضع الخصوصية"] },
+    { sec: "privacy", m: ["أين بياناتك", "قفل التطبيق", "وضع الخصوصية"] },
     { sec: "about", m: ["حول ومشاركة", "النص القرآني", "الاختصارات", "الآيفون"] }
   ];
   /* كروت المستوى الأول — بعض الإضافات بتحط كروتها جوه div عادي */
@@ -346,7 +346,7 @@
     r.appendChild(lb);
     r.appendChild(sw);
     c.appendChild(r);
-    c.appendChild(desc("تلاوة الآيات بتشتغل بجودة 64 كيلوبت بدل 128 — نص استهلاك النت تقريبًا. الإذاعات المباشرة زي ما هي."));
+    c.appendChild(desc("تلاوة الآيات تعمل بجودة 64 كيلوبت بدل 128 — نصف استهلاك الإنترنت تقريبًا. أما الإذاعات المباشرة فتبقى كما هي."));
     return c;
   }
 
@@ -393,7 +393,7 @@
     var btn = mk("button", "btn", "مسح الكاش (الملفات المحفوظة)");
     btn.addEventListener("click", clearCache);
     c.appendChild(btn);
-    c.appendChild(desc("الكاش هو نسخة التطبيق المحفوظة للعمل بدون نت. مسحه مش بيمسح إعداداتك ولا المفضلة، بس التطبيق محتاج نت أول مرة بعد المسح."));
+    c.appendChild(desc("الكاش هو نسخة التطبيق المحفوظة للعمل بدون إنترنت. مسحه لا يمسح إعداداتك ولا المفضلة، لكن التطبيق يحتاج اتصالًا في أول مرة بعد المسح."));
     return c;
   }
   function renderStorage() {
@@ -430,21 +430,21 @@
   }
   function clearCache() {
     openSheet("مسح الكاش", function (box) {
-      box.appendChild(mk("div", "sx-p", "هيتشال نسخة التطبيق المحفوظة للعمل بدون نت. إعداداتك والمفضلة وآخر موضع مش هيتلمسوا."));
-      box.appendChild(mk("div", "sx-p", "بعد المسح، أول فتحة للتطبيق محتاجة نت عشان يحمّل الملفات من جديد."));
+      box.appendChild(mk("div", "sx-p", "ستُزال نسخة التطبيق المحفوظة للعمل بدون إنترنت. إعداداتك والمفضلة وآخر موضع لن تُمس."));
+      box.appendChild(mk("div", "sx-p", "بعد المسح، تحتاج أول فتحة للتطبيق اتصالًا لتحميل الملفات من جديد."));
       var row = mk("div", "sx-row");
       var no = mk("button", "btn", "إلغاء");
       no.addEventListener("click", closeSheet);
       var yes = mk("button", "btn gold", "امسح الكاش");
       yes.addEventListener("click", function () {
         closeSheet();
-        if (!window.caches || !caches.keys) { toast("المتصفح ده مش بيحفظ كاش"); return; }
+        if (!window.caches || !caches.keys) { toast("هذا المتصفح لا يحفظ كاش"); return; }
         caches.keys().then(function (ks) {
           return Promise.all(ks.map(function (k) { return caches.delete(k); }));
         }).then(function () {
           toast("الكاش اتمسح");
           renderStorage();
-        }).catch(function () { toast("مش عارف أمسح الكاش"); });
+        }).catch(function () { toast("تعذّر مسح الكاش"); });
       });
       row.appendChild(no); row.appendChild(yes);
       box.appendChild(row);
@@ -522,10 +522,10 @@
     try { return JSON.parse(raw); } catch (e) { return undefined; }
   }
   function checkBackup(obj) {
-    if (!obj || !isObj(obj)) return { ok: false, why: "الملف مش JSON صالح" };
+    if (!obj || !isObj(obj)) return { ok: false, why: "الملف ليس JSON صالحًا" };
     var hasData = isObj(obj.data), hasKeys = isObj(obj.keys);
-    if (!hasData && !hasKeys) return { ok: false, why: "الملف مش نسخة احتياطية من التطبيق" };
-    if (obj.app && obj.app !== APP) return { ok: false, why: "الملف بتاع تطبيق تاني" };
+    if (!hasData && !hasKeys) return { ok: false, why: "الملف ليس نسخة احتياطية من التطبيق" };
+    if (obj.app && obj.app !== APP) return { ok: false, why: "الملف يخص تطبيقًا آخر" };
     var d = hasData ? obj.data : {};
     var days = 0, pages = 0, k;
     if (isObj(d.stats) && isObj(d.stats.days)) {
@@ -770,7 +770,7 @@
 
   /* --- الخصوصية --- */
   function buildPrivacyCard() {
-    var c = card("بياناتك فين", "على جهازك بس");
+    var c = card("أين بياناتك", "على جهازك بس");
     c.setAttribute("data-sh-sec", "privacy");
     var rows = [
       ["محفوظ على الجهاز", "الإعدادات، المفضلة، إحصائيات القراءة، آخر موضع، المسبحة. كله في تخزين المتصفح — مفيش حساب ومفيش سيرفر للتطبيق."],

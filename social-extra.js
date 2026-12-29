@@ -553,7 +553,7 @@
     function blobOf(cb) { try { cv.toBlob(function (b) { cb(b); }, "image/png"); } catch (e) { cb(null); } }
     function download() {
       blobOf(function (b) {
-        if (!b) { toast("مش عارف أعمل الصورة على المتصفح ده"); return; }
+        if (!b) { toast("تعذّر إنشاء الصورة على هذا المتصفح"); return; }
         var url = URL.createObjectURL(b);
         var a = mk("a"); a.href = url; a.download = fileName();
         document.body.appendChild(a); a.click();
@@ -676,7 +676,7 @@
       '<div class="s-toggle"><div class="s-tl"><b>آية الصبح</b><span>إشعار فيه آية النهاردة مع مصدرها</span></div><div class="s-sw" id="sVerseSw" role="switch" aria-checked="false" tabindex="0"><i></i></div></div>' +
       '<div class="s-toggle"><div class="s-tl"><b>وقت الإشعار</b><span>بيظهر وانت فاتح التطبيق (زي تنبيه الأذان)</span></div><input class="s-time" id="sVerseTime" type="time" value="08:00" aria-label="وقت إشعار آية اليوم"></div>' +
       '<div class="s-note" id="sVersePerm" style="margin-top:10px"></div>' +
-      '<button class="s-btn" id="sVerseTry" style="margin-top:2px">جرّب الإشعار دلوقتي</button>';
+      '<button class="s-btn" id="sVerseTry" style="margin-top:2px">جرّب الإشعار الآن</button>';
     v.appendChild(setCard);
 
     document.querySelector(".wrap").appendChild(v);
@@ -698,7 +698,7 @@
       });
       verseText(ent.item.k, function (txt) {
         cur = { text: txt, ref: verseLabel(ent.item.k), k: ent.item.k };
-        if (vt) vt.textContent = txt || "مش عارف أحمّل نص المصحف — جرّب وانت متصل بالنت مرة واحدة.";
+        if (vt) vt.textContent = txt || "تعذّر تحميل نص المصحف — جرّب مرة واحدة وأنت متصل بالإنترنت.";
       });
       tafsirOf(ent.item.k, function (tx) {
         tafFull = tx || "";
@@ -737,21 +737,21 @@
       if (sw) { sw.classList.toggle("on", !!VST.on); sw.setAttribute("aria-checked", VST.on ? "true" : "false"); }
       if (tm) tm.value = VST.time || "08:00";
       if (perm) {
-        if (!notifSupported()) perm.innerHTML = "المتصفح ده مش بيدعم الإشعارات. الشاشة والآية شغالين عادي.";
+        if (!notifSupported()) perm.innerHTML = "هذا المتصفح لا يدعم الإشعارات. أما الشاشة والآية فتعملان عاديًا.";
         else if (Notification.permission === "denied") perm.innerHTML = "الإشعارات مرفوضة من إعدادات المتصفح — تفتحها من إعدادات الموقع.";
         else if (Notification.permission === "granted") perm.innerHTML = "الإشعارات مسموحة ✓ — <b>بيظهر وانت فاتح التطبيق</b>. على الآيفون لازم التطبيق يكون مضاف للشاشة الرئيسية.";
-        else perm.innerHTML = "لسه محتاج إذن الإشعارات — أول ما تشغّل الزرار هيطلبها.";
+        else perm.innerHTML = "ما زال إذن الإشعارات مطلوبًا — سيُطلب عند تشغيل الزر.";
       }
     }
     var sw = $("sVerseSw");
     if (sw) {
       var toggle = function () {
         if (!VST.on) {
-          if (!notifSupported()) { toast("المتصفح مش بيدعم الإشعارات"); return; }
+          if (!notifSupported()) { toast("المتصفح لا يدعم الإشعارات"); return; }
           if (Notification.permission === "default") {
             Notification.requestPermission().then(function (p) {
               if (p === "granted") { VST.on = true; saveVST(); syncSet(); toast("اتفعّل — آية كل يوم"); }
-              else { VST.on = false; saveVST(); syncSet(); toast("من غير إذن الإشعارات مش هيظهر"); }
+              else { VST.on = false; saveVST(); syncSet(); toast("بدون إذن الإشعارات لن يظهر"); }
             }).catch(function () { });
             return;
           }
@@ -769,7 +769,7 @@
     });
     var tryBtn = $("sVerseTry");
     if (tryBtn) tryBtn.addEventListener("click", function () {
-      if (!notifSupported()) { toast("المتصفح مش بيدعم الإشعارات"); return; }
+      if (!notifSupported()) { toast("المتصفح لا يدعم الإشعارات"); return; }
       if (Notification.permission === "default") {
         Notification.requestPermission().then(function (p) {
           syncSet();

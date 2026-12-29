@@ -1562,7 +1562,7 @@ function renderSurahList(){
       '<span class="qrosette"><i>' + it.k + '</i></span>';
     return el;
   }, {key:function(it){ return it.k; }});
-  if(!items.length) host.innerHTML = '<div class="empty">مفيش نتائج</div>';
+  if(!items.length) host.innerHTML = '<div class="empty">لا توجد نتائج</div>';
   var rail = $("qRail");
   if(rail){
     var marks = (qSeg === "juz") ? [1,5,10,15,20,25,30] : [1,10,20,30,40,50,60,70,80,90,100,114];
@@ -2226,7 +2226,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "318";
+var APPVER = "323";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -2295,11 +2295,25 @@ function reloadForNewBuild(v){
   setTimeout(function(){ location.reload(); }, 40);
   return true;
 }
+/* بصمة البناء: كل أصول الصفحة بإصداراتها (?v=) — أي ملف يتغيّر إصداره
+   بتبان البصمة مختلفة، فالتبويب المفتوح بياخد النسخة الجديدة لوحده. */
+function assetSigFrom(root){
+  var a = [], els = root.querySelectorAll("script[src],link[href]");
+  for(var i = 0; i < els.length; i++){
+    var u = els[i].getAttribute("src") || els[i].getAttribute("href") || "";
+    var m = u.match(/([A-Za-z0-9_.-]+\.(?:js|css))\?v=(\d+)/);
+    if(m) a.push(m[1] + "=" + m[2]);
+  }
+  a.sort();
+  return a.join("|");
+}
+var BOOT_SIG = assetSigFrom(document);
 function checkBuild(){
   fetch("./index.html?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(html){
-    var m = html.match(/app\.js\?v=(\d+)/);
-    if(!m || m[1] === APPVER) return;
-    reloadForNewBuild(m[1]);
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var sig = assetSigFrom(doc);
+    if(!sig || sig === BOOT_SIG) return;
+    reloadForNewBuild("sig" + sig.length + ":" + sig.slice(0, 100));
   }).catch(function(){});
 }
 if("serviceWorker" in navigator && navigator.serviceWorker.getRegistration){
@@ -2318,6 +2332,7 @@ if("serviceWorker" in navigator && navigator.serviceWorker.getRegistration){
 }
 setTimeout(checkBuild, 1500);
 window.addEventListener("focus", function(){ if(document.visibilityState === "visible") checkBuild(); });
+setInterval(function(){ if(document.visibilityState === "visible") checkBuild(); }, 300000);   /* كل ٥ دقايق */
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") checkBuild(); });
 
 /* no double-tap or pinch zoom: keeps it feeling like an app */
@@ -2868,7 +2883,7 @@ function storyAudio(){
 function stPaint(playing){
   if($("storyPlayIcon")) $("storyPlayIcon").style.display = playing ? "none" : "block";
   if($("storyPauseIcon")) $("storyPauseIcon").style.display = playing ? "block" : "none";
-  if($("storyState")) $("storyState").textContent = playing ? "بيتشغّل دلوقتي" : "اضغط تسمع القصة";
+  if($("storyState")) $("storyState").textContent = playing ? "يعمل الآن" : "اضغط تسمع القصة";
   var base = String(stCur).replace(/-\d+$/, "");
   var rows = document.querySelectorAll('#storyList .trow');
   for(var i=0;i<rows.length;i++) rows[i].classList.toggle("cur", rows[i].getAttribute("data-story") === base);
@@ -3356,7 +3371,7 @@ function openReciter(id){
   var fill = function(){
     var rows = $("recRows");
     if(!rows) return;
-    if(!surahList || !surahList.length){ rows.innerHTML = '<div class="dempty">مش قادر يجيب السور دلوقتي.</div>'; return; }
+    if(!surahList || !surahList.length){ rows.innerHTML = '<div class="dempty">تعذّر جلب السور الآن.</div>'; return; }
     var html = "";
     surahList.slice().forEach(function(su){
       html += '<div class="trow' + (S.station===st.id && Number(S.reciterSurah)===su.number ? ' on' : '') + '" data-surah="' + su.number + '">' +
@@ -3427,7 +3442,7 @@ var _sh = $("homeShare");
 if(_sh) _sh.addEventListener("click", function(){
   var data = {title:"إذاعة القرآن الكريم", text:"تطبيق إذاعة القرآن الكريم", url:location.href.split("?")[0]};
   if(navigator.share){ navigator.share(data).catch(function(){}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ toast("اتنسخ لينك التطبيق"); }).catch(function(){ toast("مش قادر يشارك دلوقتي"); }); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ toast("اتنسخ لينك التطبيق"); }).catch(function(){ toast("تعذّرت المشاركة الآن"); }); }
 });
 var _hb = $("homeBell");
 if(_hb) _hb.addEventListener("click", function(){ showView("settings"); toast("فعّل تنبيه الأذان من الإعدادات"); });
@@ -4996,7 +5011,7 @@ function runSearch(){
     waitIdx = items.length;
     items.push({t:"wait"});
   }
-  if(!items.length){ host.innerHTML = uniEmpty("مفيش نتائج لـ «" + raw + "».<br>جرّب كلمة أقصر أو من غير تشكيل."); return; }
+  if(!items.length){ host.innerHTML = uniEmpty("لا توجد نتائج لـ «" + raw + "».<br>جرّب كلمة أقصر أو من غير تشكيل."); return; }
   QRLazy.render(host, items, uniNode);
   if(!wantAyah) return;
 
@@ -5207,7 +5222,7 @@ function netUI(){
   var o = $("offbar");
   if(!o) return;
   var off = (navigator.onLine === false);
-  o.textContent = "مفيش نت — التطبيق شغال من النسخة المحفوظة على جهازك";
+  o.textContent = "لا يوجد اتصال — التطبيق يعمل من النسخة المحفوظة على جهازك";
   o.classList.toggle("on", off);
   document.body.classList.toggle("offline", off);
 }
