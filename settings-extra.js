@@ -692,7 +692,7 @@
   function ago(ts) {
     var d = Math.max(0, Date.now() - Number(ts || 0));
     var mn = Math.floor(d / 60000);
-    if (mn < 1) return "دلوقتي";
+    if (mn < 1) return "الآن";
     if (mn < 60) return "من " + mn + " د";
     var h = Math.floor(mn / 60);
     if (h < 24) return "من " + h + " س";
@@ -813,8 +813,8 @@
         box.appendChild(cp0);
         return;
       }
-      box.appendChild(mk("div", "sx-p", "التطبيق لسه مش على App Store ولا Google Play، فمفيش صفحة تقييم رسمية دلوقتي. أول ما ينزل، الزرار هنا بيفتح صفحة المتجر على طول."));
-      box.appendChild(mk("div", "sx-p", "لحد ما ينزل: شارك التطبيق مع حد يعرفه، وده أحسن تقييم دلوقتي."));
+      box.appendChild(mk("div", "sx-p", "التطبيق لسه مش على App Store ولا Google Play، فلا توجد صفحة تقييم رسمية الآن. أول ما ينزل، الزرار هنا بيفتح صفحة المتجر على طول."));
+      box.appendChild(mk("div", "sx-p", "لحد ما ينزل: شارك التطبيق مع حد يعرفه، وهذا أفضل تقييم الآن."));
       var row = mk("div", "sx-row");
       var close = mk("button", "btn", "إغلاق");
       close.addEventListener("click", closeSheet);

@@ -563,7 +563,7 @@
       });
       loadEn(function (en) {
         var el = $("dpEn"); if (!el) return;
-        el.textContent = (en && en[key]) ? en[key] : "الترجمة مش متاحة دلوقتي — محتاجة نت أول مرة.";
+        el.textContent = (en && en[key]) ? en[key] : "الترجمة غير متاحة الآن — تحتاج اتصالًا في أول مرة.";
       });
     });
   }

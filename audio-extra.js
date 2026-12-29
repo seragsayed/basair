@@ -194,7 +194,7 @@ function applyVol(){
 function playNow(it, noHist){
   if(!it) return;
   var src = itemSrc(it);
-  if(!src){ toast("المصدر ده مش متاح دلوقتي"); return; }
+  if(!src){ toast("هذا المصدر غير متاح الآن"); return; }
   if(Q.now && !noHist){ hist.push(Q.now); if(hist.length > 20) hist.shift(); }
   stopOthers();
   Q.now = it; saveQ();
@@ -651,7 +651,7 @@ function renderQueue(){
   if(card){
     var it = Q.now;
     if(!it || !itemSrc(it)){
-      card.innerHTML = '<div class="ax-empty">مفيش حاجة شغالة دلوقتي.<br>ضيف تلاوة أو قصة أو إذاعة من ＋ وابدأ.</div>';
+      card.innerHTML = '<div class="ax-empty">لا يوجد شيء يعمل الآن.<br>أضف تلاوة أو قصة أو إذاعة من ＋ وابدأ.</div>';
     } else {
       var live = it.k === "live";
       var img = itemImg(it);

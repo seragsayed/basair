@@ -129,7 +129,7 @@
         try { localStorage.setItem(CONSENT_KEY, "1"); } catch (e) {}
         closeAll(); done(true);
       });
-      var no = el("button", "radar-btn", "مش دلوقتي");
+      var no = el("button", "radar-btn", "ليس الآن");
       no.type = "button";
       no.addEventListener("click", function () { closeAll(); done(false); });
       row.appendChild(ok); row.appendChild(no);
@@ -153,7 +153,7 @@
       body.appendChild(lab);
       var row = el("div", "radar-row");
       var cancel = el("button", "radar-btn", "إلغاء");
-      body.appendChild(el("p", "radar-note", "الإلغاء بيوقف المحاولة بعد الجزء اللي بيتحمّل دلوقتي."));
+      body.appendChild(el("p", "radar-note", "الإلغاء يوقف المحاولة بعد الجزء الذي يُحمَّل الآن."));
       cancel.type = "button";
       cancel.addEventListener("click", function () {
         window.__radarCancelled = true;

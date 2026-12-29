@@ -228,7 +228,7 @@
         rec.onstart = function () {
           listening = true;
           btn.classList.add("on");
-          setState("<b>بسمع…</b> اتكلم دلوقتي وسمّي السورة أو الآية.");
+          setState("<b>بسمع…</b> تحدّث الآن وسمِّ السورة أو الآية.");
         };
         rec.onresult = function (e) {
           var txt = "", fin = false;

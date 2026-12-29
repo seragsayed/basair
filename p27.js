@@ -1163,7 +1163,7 @@
       m.appendChild(mk("b", null, "التلاوات (اختياري)"));
       m.appendChild(mk("span", null, p21
         ? ("منزّل " + surahsWord(p21.cached()) + " — التنزيل والتخزين في شاشة «التنزيلات»")
-        : "شاشة التنزيلات مش متاحة دلوقتي"));
+        : "شاشة التنزيلات غير متاحة الآن"));
       audioRow.appendChild(m);
       box.appendChild(mk("div", "p27-lbl", "الصوت"));
       box.appendChild(audioRow);

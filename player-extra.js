@@ -214,10 +214,10 @@
       try { navigator.share({ title: "إذاعة القرآن الكريم", text: txt }).catch(function () { }); return; } catch (e) { }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { toast("اتنسخ — الصقه في أي مكان"); }, function () { toast("مش قادر يشارك دلوقتي"); });
+      navigator.clipboard.writeText(txt).then(function () { toast("تم النسخ — ألصقه في أي مكان"); }, function () { toast("تعذّرت المشاركة الآن"); });
       return;
     }
-    toast("مش قادر يشارك دلوقتي");
+    toast("تعذّرت المشاركة الآن");
   }
 
   /* ---------------- «استمع لاحقاً» (audio-extra.js) ---------------- */
@@ -226,7 +226,7 @@
     var s = curStation();
     if (!s) { return; }
     var A = AXapi();
-    if (!A || !A.add) { toast("«استمع لاحقاً» مش متاح دلوقتي"); return; }
+    if (!A || !A.add) { toast("«استمع لاحقًا» غير متاح الآن"); return; }
     A.add(isRec(s) ? { k: "surah", rid: s.id, s: surahNo() } : { k: "live", id: s.id });
   }
 
@@ -341,7 +341,7 @@
       row.appendChild(tx);
 
       if (isNow) {
-        row.appendChild(mk("span", "smeta", "شغال دلوقتي"));
+        row.appendChild(mk("span", "smeta", "يعمل الآن"));
       } else {
         if (n > 1) {
           var up = mk("button", "rshare");

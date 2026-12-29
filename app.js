@@ -2226,7 +2226,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "323";
+var APPVER = "324";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -4746,7 +4746,7 @@ function stationById(id){
 function relTime(ts){
   if(!ts) return "";
   var m = Math.floor((Date.now() - ts) / 60000);
-  if(m < 1) return " · دلوقتي";
+  if(m < 1) return " · الآن";
   if(m < 60) return " · من " + toAr(m) + " دقيقة";
   var h = Math.floor(m/60);
   if(h < 24) return " · من " + toAr(h) + " ساعة";

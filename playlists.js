@@ -174,7 +174,7 @@
     } else {
       D.active = null;
       saveD();
-      toast("مش قادر يشغّل دلوقتي — جرّب تاني");
+      toast("تعذّر التشغيل الآن — جرّب مرة أخرى");
     }
     render();
   }
@@ -279,7 +279,7 @@
       var open = D.open === list.id;
       var first = list.items.length ? (surahName(list.items[0].s)) : "";
       var sub = list.items.length
-        ? (countTxt(list.items.length) + (on ? " · شغال دلوقتي" : "") + (first ? " · يبدأ بـ" + first : ""))
+        ? (countTxt(list.items.length) + (on ? " · يعمل الآن" : "") + (first ? " · يبدأ بـ" + first : ""))
         : "فاضية — ضيف تلاوة";
       html += '<div class="qpl-row' + (on ? " on" : "") + '">' +
         '<button type="button" class="qpl-play" data-play="' + esc(list.id) + '" aria-label="شغّل ' + esc(list.name) + '">' +
@@ -320,7 +320,7 @@
   /* ---------- تبويب الإضافة ---------- */
   function renderAdd() {
     var recs = reciters();
-    if (!recs.length) { return '<div class="qpl-empty"><b>مفيش قرّاء متاحين دلوقتي.</b></div>'; }
+    if (!recs.length) { return '<div class="qpl-empty"><b>لا يوجد قرّاء متاحون الآن.</b></div>'; }
     var cur = curItem();
     var html = '<div class="qpl-add">' +
       '<label class="qpl-lb" for="qplRec">القارئ</label>' +
@@ -343,7 +343,7 @@
       '<input id="qplNewName" type="text" maxlength="40" placeholder="اسم القائمة الجديدة" aria-label="اسم القائمة الجديدة">' +
       '</div>' +
       '<button type="button" class="qpl-btn qpl-primary" id="qplAddBtn">أضف للقائمة</button>' +
-      (cur ? '<button type="button" class="qpl-btn" id="qplAddNow">أضف اللي شغال دلوقتي (' + esc(surahTitle(cur.s)) + ')</button>' : "") +
+      (cur ? '<button type="button" class="qpl-btn" id="qplAddNow">أضف ما يعمل الآن (' + esc(surahTitle(cur.s)) + ')</button>' : "") +
       '<div class="qpl-hint">التلاوات محفوظة على جهازك بس، وبتفضل بعد ما تقفل التطبيق.</div>' +
       '</div>';
     return html;
@@ -557,7 +557,7 @@
 
   function addNow() {
     var c = curItem();
-    if (!c) { toast("مفيش تلاوة شغالة دلوقتي"); return; }
+    if (!c) { toast("لا توجد تلاوة تعمل الآن"); return; }
     var list = targetList();
     if (push(list, c)) {
       D.tab = "lists";

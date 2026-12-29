@@ -798,7 +798,7 @@
      الملف ده بيفتحها من كارت «حول» عشان مفيش نسختين لنفس الزرار. */
   function reportOpen() {
     if (window.SX && SX.report) { SX.report(); return; }
-    toast("الإبلاغ مش متاح دلوقتي — جرّبه من «المزيد»");
+    toast("الإبلاغ غير متاح الآن — جرّبه من «المزيد»");
   }
 
   /* --- مشاركة وتقييم --- */
@@ -814,7 +814,7 @@
   }
   function rateSheet() {
     openSheet("تقييم التطبيق — مؤقت", function (box) {
-      box.appendChild(mk("div", "sx-p", "التطبيق لسه مش على App Store ولا Google Play، فمفيش لينك تقييم رسمي دلوقتي."));
+      box.appendChild(mk("div", "sx-p", "التطبيق لسه مش على App Store ولا Google Play، فلا يوجد رابط تقييم رسمي الآن."));
       box.appendChild(mk("div", "sx-p", "لحد ما ينزل، التقييم بيتبعت كرسالة فيها لينك التطبيق. أول ما ينزل هيتغيّر الزر للينك المتجر الرسمي."));
       var row = mk("div", "sx-row");
       var close = mk("button", "btn", "إغلاق");

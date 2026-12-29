@@ -291,7 +291,7 @@
     });
     card.appendChild(list);
     if (IS_IOS && !standalone()) {
-      card.appendChild(mk("div", "tech-hint", "إنت فاتح التطبيق من المتصفح دلوقتي. ضيفه للشاشة الرئيسية عشان الإشعارات تشتغل والشكل يبقى أنضف."));
+      card.appendChild(mk("div", "tech-hint", "أنت تفتح التطبيق من المتصفح الآن. ضيفه للشاشة الرئيسية عشان الإشعارات تشتغل والشكل يبقى أنضف."));
     }
     var f = host.querySelector("footer");
     if (f) host.insertBefore(card, f); else host.appendChild(card);

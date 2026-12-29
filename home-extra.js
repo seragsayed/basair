@@ -101,7 +101,7 @@
   function relTime(ts) {
     if (!ts) return "";
     var m = Math.floor((Date.now() - ts) / 60000);
-    if (m < 1) return " · دلوقتي";
+    if (m < 1) return " · الآن";
     if (m < 60) return " · من " + m + " دقيقة";
     var h = Math.floor(m / 60);
     if (h < 24) return " · من " + h + " ساعة";

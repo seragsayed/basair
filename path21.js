@@ -534,7 +534,7 @@
       '<div class="srow2"><label for="p21WirdTime">الوقت</label><input type="time" id="p21WirdTime" value="' + esc(w.time) + '" step="60"></div>' +
       '<div class="p21-wrow"><span>الإشعار</span><button type="button" class="p21-sw' + (w.on ? ' on' : '') + '" data-act="wirdon" role="switch" aria-checked="' + (w.on ? 'true' : 'false') + '" aria-label="تشغيل إشعار الورد"><i></i></button></div>' +
       '<div class="p21-perm">الإذن: <b>' + pTxt + '</b>' + (p === "default" ? '<button type="button" class="p21-link" data-act="wirdperm">اطلب الإذن</button>' : '') + '</div>' +
-      '<button type="button" class="btn" data-act="wirdtest">جرّب الإشعار دلوقتي</button>' +
+      '<button type="button" class="btn" data-act="wirdtest">جرّب الإشعار الآن</button>' +
       '<div class="p21-note">' + (w.last ? 'آخر إشعار: ' + esc(w.last) + ' · ' : '') +
         'بيتبعت مرة واحدة في اليوم في الوقت اللي تختاره، وبيتجاهل لو وردك خلص خلاص. على الآيفون الإشعار بيوصل والتطبيق مفتوح أو في الخلفية القريبة — مفيش سيرفر بيدفع إشعارات.</div>' +
       '</div>';

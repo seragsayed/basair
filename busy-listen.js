@@ -46,7 +46,7 @@
 
   function start() {
     var list = rows().filter(function (r) { return /صوت/.test(r.textContent || ""); });
-    if (!list.length) { toast("مفيش قصص صوتية ظاهرة دلوقتي"); return; }
+    if (!list.length) { toast("لا توجد قصص صوتية ظاهرة الآن"); return; }
     list.sort(function (a, b) { return durOf(a.textContent) - durOf(b.textContent); });
 
     var before = qLen(), added = 0;

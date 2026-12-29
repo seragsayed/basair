@@ -166,7 +166,7 @@
     var t = info.text + (label ? "\n\n— " + label + " · تطبيق إذاعة القرآن الكريم" : "");
     var b = $("p25Copy"), lbl = $("p25CopyLbl");
     U.copy(t).then(function (ok) {
-      if (!ok) { U.toast("مش قادر أنسخ دلوقتي"); return; }
+      if (!ok) { U.toast("تعذّر النسخ الآن"); return; }
       if (lbl) lbl.textContent = "اتنسخ";
       if (b) b.classList.add("p25-on");
       setTimeout(function () {
@@ -221,7 +221,7 @@
         bCopy.addEventListener("click", function () {
           U.copy(txt).then(function (ok) {
             var sp = bCopy.querySelector("span");
-            if (!ok) { U.toast("مش قادر أنسخ دلوقتي"); return; }
+            if (!ok) { U.toast("تعذّر النسخ الآن"); return; }
             if (sp) sp.textContent = "اتنسخ";
             setTimeout(function () { if (sp) sp.textContent = "نسخ النص"; }, 1800);
           });
@@ -232,7 +232,7 @@
           if (navigator.share) {
             try { navigator.share({ title: "وردي", text: txt }).catch(function () { }); return; } catch (e) { }
           }
-          U.copy(txt).then(function (ok) { U.toast(ok ? "النص اتنسخ — الصقه في أي مكان" : "مش قادر يشارك دلوقتي"); });
+          U.copy(txt).then(function (ok) { U.toast(ok ? "تم نسخ النص — ألصقه في أي مكان" : "تعذّرت المشاركة الآن"); });
         });
         row.appendChild(bCopy);
         row.appendChild(bShare);

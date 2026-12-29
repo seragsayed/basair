@@ -23,7 +23,7 @@
 
   function playAll() {
     var list = rows().filter(function (r) { return /صوت/.test(r.textContent || ""); });
-    if (!list.length) { toast("مفيش قصص صوتية ظاهرة دلوقتي"); return; }
+    if (!list.length) { toast("لا توجد قصص صوتية ظاهرة الآن"); return; }
     var clicked = 0;
     list.forEach(function (r) {
       var bs = r.querySelectorAll("button");

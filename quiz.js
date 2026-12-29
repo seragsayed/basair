@@ -76,7 +76,7 @@
     }).catch(function () {
       loading = false;
       waiters = [];
-      toast("بنك الأسئلة مش بيتحمّل دلوقتي — جرّب تاني وانت متصل");
+      toast("بنك الأسئلة لا يُحمَّل الآن — جرّب مرة أخرى وأنت متصل");
     });
   }
 
@@ -360,7 +360,7 @@
     }
     round = buildRound(BANK);
     if (!round.length) {
-      stage.innerHTML = '<div class="qz-note">بنك الأسئلة مش مكتمل دلوقتي.</div>';
+      stage.innerHTML = '<div class="qz-note">بنك الأسئلة غير مكتمل الآن.</div>';
       return;
     }
     idx = 0; score = 0;
