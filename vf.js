@@ -1524,6 +1524,7 @@
     /* الصندوق مثبت بـ top/bottom، فـ scrollHeight بيقفل عند clientHeight لما المحتوى يبقى جوه.
        بنبدأ من كبير وبننزل نص درجة لحد ما يدخل — ده «مقاس الصفحة». */
     var fs = 23;
+    box.style.paddingTop = '';
     box.style.fontSize = fs + 'px';
     for (var k = 0; k < 26 && fs > 10.5; k++) {
       if (box.scrollHeight <= avail + 1) break;
@@ -1535,6 +1536,11 @@
     var f = Math.round(fs * tpScale() * 4) / 4;
     box.style.fontSize = f + 'px';
     box.classList.toggle('scroll', box.scrollHeight > avail + 1);
+    /* صفحة قصيرة (آخر سورة مثلًا): نقسّم الفراغ فوق وتحت بدل ما يبان فاضي من تحت */
+    if (!box.classList.contains('scroll')) {
+      var gap = avail - box.scrollHeight;
+      if (gap > 28) box.style.paddingTop = Math.round(gap * 0.42) + 'px';
+    }
     /* لو ارتفع الصندوق بعد كده (شريط علوي أطول مثلًا) نعيد الضبط */
     if (window.ResizeObserver && !box.__vfro) {
       var ro = new ResizeObserver(function () {
