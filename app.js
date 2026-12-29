@@ -2226,7 +2226,7 @@ if($("homeResume")) $("homeResume").addEventListener("click", function(){
 /* ---------------- self-update ----------------
    An installed copy must never stay on an old build. We compare the version the
    server serves with the one running, and reload once - never mid-playback. */
-var APPVER = "326";
+var APPVER = "327";
 window.__markAudit = function(){ var h = document.getElementById("qtext"); return h ? h.querySelectorAll(".cur").length : -1; };
 /* ===== جسر features.js — نقطة الربط الوحيدة ===== */
 /* ================= أرقام الواجهة عربي-هندي ================= */
@@ -2329,7 +2329,8 @@ function checkBuild(){
     var doc = new DOMParser().parseFromString(html, "text/html");
     var fresh = verMapFrom(doc), mine = verMapLoaded(), diff = null;
     for(var k in fresh){
-      if(mine[k] && mine[k] !== fresh[k]){ diff = k + ":" + mine[k] + ">" + fresh[k]; break; }
+      /* بس لو اللي على السيرفر أحدث — النسخة القديمة من حافة الـCDN مش سبب reload */
+      if(mine[k] && Number(fresh[k]) > Number(mine[k])){ diff = k + ":" + mine[k] + ">" + fresh[k]; break; }
     }
     if(!diff) return;
     reloadForNewBuild(diff);
