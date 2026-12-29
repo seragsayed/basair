@@ -528,15 +528,9 @@
     on(card, "click", function () { gotoPrayer(); });
   }
   function gotoPrayer() {
-    showView("radio", "prayer");
-    syncNav("prayer");
-    setTimeout(function () {
-      var mark = $("prayerPlace");
-      var card = mark && mark.closest ? mark.closest(".card") : null;
-      if (!card) return;
-      var y = card.getBoundingClientRect().top + (window.pageYOffset || 0) - 70;
-      window.scrollTo(0, y);
-    }, 240);
+    showView("prayer", "home");
+    syncNav("home");
+    window.scrollTo(0, 0);
   }
   var lastNav = "";
   function syncNav(force) {
