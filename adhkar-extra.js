@@ -17,7 +17,7 @@ var POST = [
   {"id": "p11", "n": 1, "t": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "src": "رواه أبو داود"}
 ];
 
-var AR = "٠١٢٣٤٥٦٧٨٩";
+var AR = "0123456789";
 function toAr(v){ return String(v).replace(/[0-9]/g, function(c){ return AR[Number(c)]; }); }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 function $(id){ return document.getElementById(id); }
