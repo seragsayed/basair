@@ -23,7 +23,7 @@
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return "0123456789"[+d]; }); }
   function qstate() { try { return (window.QR && QR.state) ? QR.state() : null; } catch (e) { return null; } }
   function toast(m) { try { if (window.QR && QR.toast) QR.toast(m); } catch (e) { } }
 
