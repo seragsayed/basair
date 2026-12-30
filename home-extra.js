@@ -147,7 +147,7 @@
     });
     for (var i = 0; i < seq.length - 1; i++) {
       var a = seq[i], b = seq[i + 1];
-      if (!a || !b || a === b || a.parentNode !== home) continue;
+      if (!a || !b || a === b || a.parentNode !== home || b.parentNode !== home) continue;
       if (!isBefore(a, b)) home.insertBefore(a, b);
     }
     /* أي حاجة معروفة اتشالت من الصفحة (زي آية اليوم لو النص مش موجود) */
