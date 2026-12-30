@@ -136,19 +136,10 @@
       all("button", wird).forEach(function (b) { if (/شارك|نسخ/.test(T(b))) hide(b); });
     }
 
-    /* آية اليوم + ذكر اليوم في صف واحد */
-    var verses = all(".s-home-verse", h);
+    /* آية اليوم + ذكر اليوم: بنسيبهم أبناء مباشرين للرئيسية
+       (نقلهم جوه حاوية كان بيكسر ترتيب home-extra.js) */
     var dhrow = $(".p25-dhrow", h);
-    var daily = $(".lx-daily", h);
-    if (verses.length && !daily) {
-      daily = document.createElement("div");
-      daily.className = "lx-daily";
-      h.appendChild(daily);
-    }
-    if (daily) {
-      verses.forEach(function (v) { daily.appendChild(v); });
-      if (dhrow) daily.appendChild(dhrow);
-    }
+    if (dhrow) dhrow.classList.add("lx-dhrow");
 
     /* اللي بيتخفي من الرئيسية وله مكان ظاهر في تاب تاني */
     var stlist = $(".stlist", h);
