@@ -201,14 +201,14 @@ function playNow(it, noHist){
   ax.src = src; ax.load();
   rateApply(ax); applyVol();
   var p = ax.play();
-  if(p && p.catch) p.catch(function(){ toast("مش قادر يشغّل الصوت — جرّب تاني"); });
+  if(p && p.catch) p.catch(function(){ toast("تعذّر تشغيل الصوت — حاول مرة أخرى"); });
   msOwn();
   renderAll();
 }
 function axPlay(){
   if(!Q.now){
     if(Q.queue.length){ var n = Q.queue.shift(); saveQ(); playNow(n); return; }
-    toast("قائمة الانتظار فاضية — ضيف حاجة الأول");
+    toast("قائمة الانتظار فارغة — أضف عنصرًا أولًا");
     return;
   }
   if(!ax.getAttribute("src")){ playNow(Q.now, true); return; }
@@ -391,7 +391,7 @@ var VIEWS_HTML =
   '</div>' +
   '<div class="view" id="view-compare">' +
     '<div class="vhead"><button class="vback" data-axgo="home" aria-label="رجوع">' + IC_BACK + '</button><b>قارن القرّاء</b><span class="vsp"></span></div>' +
-    '<div class="ax-note">نفس الآية بأكتر من قارئ. اختار السورة والآية، علّم على القرّاء اللي عايز تسمعهم، وبعدين اسمعهم ورا بعض.</div>' +
+    '<div class="ax-note">الآية نفسها بأكثر من قارئ. اختر السورة والآية، وعلّم على القرّاء الذين تريد سماعهم، ثم اسمعهم واحدًا بعد الآخر.</div>' +
     '<div class="card">' +
       '<div class="ax-cmp-picks"><select id="axCmpSurah" aria-label="السورة"></select><select id="axCmpAyah" aria-label="الآية"></select></div>' +
       '<div class="ax-quick" id="axCmpQuick"></div>' +
@@ -573,7 +573,7 @@ function renderRecList(){
   /* بند ١٣٣: القايمة بتترسم على دفعات (٢٠ + الباقي مع السكرول).
      البحث فوق بيفلتر على AR كلها قبل الرسم، مش على اللي اترسم بس. */
   var list = AR.filter(function(r){ return (!q || r.name.indexOf(q) > -1) && (!RARE_ONLY || r.rare); });
-  if(!list.length){ host.innerHTML = '<div class="ax-empty">مفيش قارئ بالاسم ده.</div>'; return; }
+  if(!list.length){ host.innerHTML = '<div class="ax-empty">لا يوجد قارئ بهذا الاسم.</div>'; return; }
   QRLazy.render(host, list, function(r){
     var card = document.createElement("div");
     card.className = "ax-rec";
@@ -622,10 +622,10 @@ function renderRecList(){
 function addItem(it){
   if(!it) return;
   var src = itemSrc(it);
-  if(!src){ toast("العنصر ده مش متاح"); return; }
+  if(!src){ toast("هذا العنصر غير متاح"); return; }
   var k = itemKey(it);
   for(var i=0;i<Q.queue.length;i++){
-    if(itemKey(Q.queue[i]) === k){ toast("العنصر ده موجود في القائمة"); return; }
+    if(itemKey(Q.queue[i]) === k){ toast("هذا العنصر موجود في القائمة"); return; }
   }
   Q.queue.push(it);
   saveQ();
@@ -676,7 +676,7 @@ function renderQueue(){
   if(host){
     host.innerHTML = "";
     if(!Q.queue.length){
-      host.innerHTML = '<div class="ax-empty">القائمة فاضية. اضغط ＋ جنب أي تلاوة أو قصة أو إذاعة عشان تنضاف هنا.</div>';
+      host.innerHTML = '<div class="ax-empty">القائمة فارغة. اضغط ＋ بجوار أي تلاوة أو قصة أو إذاعة لتُضاف هنا.</div>';
     } else {
       Q.queue.forEach(function(it, i){
         var row = document.createElement("div");
@@ -772,7 +772,7 @@ function renderSleepNote(){
   if(SL.mode === "min"){
     var r = slRemain();
     var m = Math.floor(r/60000), s = Math.floor((r%60000)/1000);
-    n.textContent = "المؤقت شغال — فاضل " + m + ":" + (s<10?"0":"") + s;
+    n.textContent = "المؤقت يعمل — المتبقي " + m + ":" + (s<10?"0":"") + s;
   } else if(SL.mode === "item"){
     n.textContent = "الصوت هيقف بعد آخر سورة أو حلقة";
   } else if(SL.mode === "ayah"){

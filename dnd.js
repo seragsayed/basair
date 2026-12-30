@@ -79,7 +79,7 @@
       '<div class="shead"><div class="stitle">عدم الإزعاج</div><div class="smeta" id="dndState">مقفول</div></div>' +
       '<div class="dndrow">' +
         '<div class="dndtx"><b>اقفل الإشعارات وأنا بقرأ</b>' +
-        '<span>وانت في شاشة المصحف، مفيش إشعار هيظهر لحد ما تخرج منها.</span></div>' +
+        '<span>وأنت في شاشة المصحف، لن يظهر أي إشعار حتى تخرج منها.</span></div>' +
         '<button class="dndsw" id="dndSw" role="switch" aria-checked="false" aria-label="عدم الإزعاج"><i></i></button>' +
       '</div>';
     var first = view.querySelector(".card");

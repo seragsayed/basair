@@ -146,7 +146,7 @@
     if (!info) return;
     var o = dkLoad();
     if (o.d !== dayKey() || o.k !== info.key) o = { d: dayKey(), k: info.key, n: 0 };
-    if (o.n >= info.n) { U.toast("الذكر كامل النهاردة — تصفير من الزرار اللي جنبه"); return; }
+    if (o.n >= info.n) { U.toast("الذكر مكتمل اليوم — التصفير من الزر المجاور"); return; }
     o.n = o.n + 1;
     dkSave(o);
     paintCount(info, o);
@@ -203,7 +203,7 @@
     var d = wirdData();
     surahTitle(d.surah, function (name) {
       var lines = [
-        "وردي النهاردة: " + d.n + " من " + d.target + " صفحة (" + d.pct + "%)",
+        "وردي اليوم: " + d.n + " من " + d.target + " صفحة (" + d.pct + "%)",
         "السورة: " + name.replace(/^سورة\s+/, "")
       ];
       if (d.streak > 0) lines.push("متواصل: " + d.streak + (d.streak === 1 ? " يوم" : " أيام"));
@@ -237,7 +237,7 @@
         row.appendChild(bCopy);
         row.appendChild(bShare);
         body.appendChild(row);
-        body.appendChild(mk("div", "p25-note", "النص من بيانات وردك على الجهاز. صورة الورد موجودة كمان في زرار «شارك تقدمك كصورة» اللي تحت."));
+        body.appendChild(mk("div", "p25-note", "النص من بيانات وردك على الجهاز. وصورة الورد موجودة أيضًا في زر «شارك تقدمك كصورة» أدناه."));
       });
     });
   }

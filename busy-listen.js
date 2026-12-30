@@ -58,7 +58,7 @@
       added = qLen() - before;
     });
 
-    toast(added ? ("اتضاف " + added + " قصة — بنشغّل القائمة") : "القائمة مليانة أو مفيش حاجة تتضاف");
+    toast(added ? ("اتضاف " + added + " قصة — بنشغّل القائمة") : "القائمة ممتلئة أو لا يوجد ما يُضاف");
     if (!added) return;
 
     setTimeout(function () {

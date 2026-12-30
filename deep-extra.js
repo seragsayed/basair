@@ -513,9 +513,9 @@
     sheet("المصحف أعمق", "أدوات القراءة", function (box) {
       var m = mk("div", "dp-menu");
       m.appendChild(mi("◧", "النص الملوّن والقراءة السريعة", "تجويد ووقف وترجمة تحت الآية — صفحة أو 3 أو 6 صفحات", function () { closeSheet(); openLayer(); }));
-      m.appendChild(mi("EN", "ترجمة معاني الآية", "Saheeh International للآية اللي انت واقف عليها", function () { closeSheet(); translateSheet(currentKey()); }));
+      m.appendChild(mi("EN", "ترجمة معاني الآية", "Saheeh International للآية التي أنت واقف عليها", function () { closeSheet(); translateSheet(currentKey()); }));
       m.appendChild(mi("▶", "تفسير صوتي للآية", "يقرا التفسير الميسر بصوت الجهاز", function () { closeSheet(); speakTafsir(currentKey()); }));
-      m.appendChild(mi("⌕", "بحث في التفسير", "دوّر على أي كلمة جوه التفسير الميسر", function () { closeSheet(); searchSheet(); }));
+      m.appendChild(mi("⌕", "بحث في التفسير", "ابحث عن أي كلمة داخل التفسير الميسر", function () { closeSheet(); searchSheet(); }));
       m.appendChild(mi("ۘ", "دليل علامات الوقف", "معنى كل علامة: م، لا، ج، صلى، قلى، تعانق، سكتة", function () { closeSheet(); legendSheet("waqf"); }));
       m.appendChild(mi("◐", "دليل ألوان التجويد", "كل لون وأي حكم بيغطيه", function () { closeSheet(); legendSheet("tajweed"); }));
       box.appendChild(m);
@@ -607,7 +607,7 @@
             total++;
             if (out.length < 40) out.push({ k: k, at: at, n: N[k].length, raw: String(taf[k] || "") });
           }
-          if (!total) { cnt.textContent = "مفيش نتيجة للكلمة دي في التفسير."; return; }
+          if (!total) { cnt.textContent = "لا نتيجة لهذه الكلمة في التفسير."; return; }
           cnt.textContent = total + " نتيجة" + (total > out.length ? " — بيظهر أول " + out.length : "");
           out.forEach(function (o) {
             var pos = Math.round(o.at / Math.max(1, o.n) * o.raw.length);
@@ -677,7 +677,7 @@
       sheet("علامة الوقف", it ? it.t : "", function (box) {
         var card = mk("div", "dp-card");
         card.innerHTML = '<div class="dp-ayah-ar" style="font-size:30px">' + esc(ch) + "</div>" +
-          "<div class=\"dp-en\" style=\"direction:rtl;text-align:right\">" + esc(it ? it.d : "مفيش شرح مسجل للعلامة دي.") + "</div>" +
+          "<div class=\"dp-en\" style=\"direction:rtl;text-align:right\">" + esc(it ? it.d : "لا يوجد شرح مسجّل لهذه العلامة.") + "</div>" +
           '<div class="dp-src">' + esc(it && it.n ? "الرمز: " + it.n : "") + "</div>";
         box.appendChild(card);
         var r = mk("div", "dp-rowbtns");
@@ -735,7 +735,7 @@
     hideBar();
   }
   function speak(text, label) {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast("الصوت مش مدعوم في المتصفح ده"); return; }
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast("الصوت غير مدعوم في هذا المتصفح"); return; }
     stopSpeech();
     var u = new SpeechSynthesisUtterance(String(text || ""));
     u.lang = "ar-SA";
@@ -753,12 +753,12 @@
   function speakTafsir(key) {
     key = key || currentKey();
     if (!key) { toast("افتح صفحة من المصحف الأول"); return; }
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast("الصوت مش مدعوم في المتصفح ده"); return; }
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { toast("الصوت غير مدعوم في هذا المتصفح"); return; }
     var pr = key.split(":");
     showBar("جارٍ تحميل التفسير…");
     loadTafsir(function (taf) {
       var t = taf && taf[key];
-      if (!t) { hideBar(); toast("مفيش تفسير مسجل للآية دي"); return; }
+      if (!t) { hideBar(); toast("لا يوجد تفسير مسجّل لهذه الآية"); return; }
       speak(t, sName(+pr[0]) + " — آية " + lat(pr[1]));
     });
   }
@@ -796,7 +796,7 @@
     card.appendChild(swRow("tafkheem", "تفخيم الحروف", "حروف الاستعلاء والراء بلون أزرق غامق (تفصيل إضافي)."));
     card.appendChild(swRow("waqf", "علامات الوقف بوضوح", "خلفية ذهبية للعلامة في طبقة النص، والضغط عليها يشرح معناها."));
     card.appendChild(swRow("trans", "الترجمة تحت الآية", "ترجمة إنجليزية لمعاني كل آية (Saheeh International)."));
-    card.appendChild(swRow("audio", "تفسير صوتي", "زرار سماع جوه نافذة التفسير وفي أدوات المصحف."));
+    card.appendChild(swRow("audio", "تفسير صوتي", "زر سماع داخل نافذة التفسير وفي أدوات المصحف."));
     var row = mk("div", "dp-rowbtns");
     var b1 = mk("button", null, "دليل الألوان"); b1.type = "button";
     b1.addEventListener("click", function () { legendSheet("tajweed"); });
@@ -839,7 +839,7 @@
     var body = $("tafBody");
     if (!body) return;
     var t = (body.textContent || "").trim();
-    if (t.length < 4) { toast("التفسير لسه بيتحمّل"); return; }
+    if (t.length < 4) { toast("التفسير قيد التحميل"); return; }
     var w = $("tafWhere");
     speak(t, w ? w.textContent : "التفسير");
   }

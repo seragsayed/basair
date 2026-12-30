@@ -195,7 +195,7 @@
 
   function simpleSheet() {
     openSheet("الوضع البسيط", function (box) {
-      box.appendChild(mk("div", "p27-p", "شاشة أهدى لكبير السن: خط أكبر، أزرار أوضح وأعلى، وأقل زحمة. الأساسيات بس اللي تفضل ظاهرة — البث، المصحف، ومواقيت الصلاة."));
+      box.appendChild(mk("div", "p27-p", "شاشة أهدأ لكبير السن: خط أكبر، وأزرار أوضح وأعلى، وأقل ازدحامًا. ولا تبقى ظاهرة إلا الأساسيات — البث، والمصحف، ومواقيت الصلاة."));
       var on = simpleOn();
       var row = mk("label", "p27-chk");
       var inp = mk("input");
@@ -217,7 +217,7 @@
         "• خط أكبر في القوائم والأزرار والشرح\n" +
         "• أزرار أعلى وأسهل في اللمس\n" +
         "• إخفاء المفضلة والبحث والقصص والأذكار والقبلة\n" +
-        "• الإعدادات المتقدمة بتختفي ويفضل المفتاح ده بس"));
+        "• تختفي الإعدادات المتقدمة ويبقى هذا المفتاح فقط"));
       box.appendChild(mk("div", "p27-note", "هذا المفتاح هو نفسه الموجود في كارت «وضع بسيط» في الإعدادات — كلاهما يغيّر الإعداد نفسه، فلا فرق بينهما."));
       var b = btn("تمام", "pri", closeSheet);
       box.appendChild(row2(b));
@@ -270,7 +270,7 @@
     pick("cont", "كمّل من حيث وقفت", "آخر موضع قراءة", function (e) {
       return e.id === "contCard";
     });
-    pick("duo", "مؤخرًا والمفضلة", "آخر اللي سمعته واللي حفظته", function (e) {
+    pick("duo", "مؤخرًا والمفضلة", "آخر ما سمعته وما حفظته", function (e) {
       return e.classList.contains("duo");
     });
     pick("tiles", "الأزرار السريعة", "أذكار · قبلة · رواد الإذاعة · المصحف", function (e) {
@@ -493,9 +493,9 @@
 
       render();
       box.appendChild(list);
-      box.appendChild(mk("div", "p27-note", "الإخفاء هنا مش بيمسح حاجة — بترجّع العنصر بنفس المفتاح. لو حبيت ترجّع كل حاجة زي الأول، اضغط «الافتراضي»."));
+      box.appendChild(mk("div", "p27-note", "الإخفاء هنا لا يمسح شيئًا — بل يعيد العنصر بالمفتاح نفسه. وإن أردت إعادة كل شيء كما كان، فاضغط «الافتراضي»."));
       var def = btn("الافتراضي", "", function () {
-        ask({ title: "رجوع للترتيب الأصلي؟", text: "هيرجع كل عنصر لمكانه وكل حاجة تظهر تاني.", ok: "رجّع" }).then(function (ok) {
+        ask({ title: "رجوع للترتيب الأصلي؟", text: "سيعود كل عنصر إلى مكانه وتظهر كل الأشياء مرة أخرى.", ok: "رجّع" }).then(function (ok) {
           if (!ok) return;
           lsDel(K_HOME);
           st = homeState();
@@ -637,7 +637,7 @@
       }, 1500);
       toast("ملف CSV اتنزّل");
       return true;
-    } catch (e) { toast("مش عارف أنزّل الملف"); return false; }
+    } catch (e) { toast("تعذّر تنزيل الملف"); return false; }
   }
   function copyText(txt, okMsg, badMsg) {
     function fallback() {
@@ -692,13 +692,13 @@
         box.appendChild(wrap);
         if (rows.length > 14) box.appendChild(mk("div", "p27-p", "معروض آخر 14 يوم — الملف فيه " + daysWord(rows.length) + "."));
       } else {
-        box.appendChild(mk("div", "p27-empty", "لا توجد بيانات بعد. أول ما تفتح صفحة من المصحف أو تسمع حاجة، العدّاد يبدأ."));
+        box.appendChild(mk("div", "p27-empty", "لا توجد بيانات بعد. بمجرد أن تفتح صفحة من المصحف أو تسمع شيئًا، يبدأ العدّاد."));
       }
 
       box.appendChild(mk("div", "p27-note", "الأرقام كلها من جهازك — مفيش أي حاجة بتطلع لأي سيرفر. عدّاد الاستماع والأذكار بيتسجّل من يوم ما النسخة دي اشتغلت؛ القراءة والورد عندهم تاريخ من الأول."));
       var dl = btn("تنزيل CSV", "pri", function () { downloadCsv(); });
       var cp = btn("نسخ", "", function () {
-        copyText(csvText(), "الجدول اتنسخ", "مش عارف أنسخ — جرّب التنزيل");
+        copyText(csvText(), "الجدول اتنسخ", "تعذّر النسخ — جرّب التنزيل");
       });
       box.appendChild(row2(cp, dl));
     });
@@ -869,7 +869,7 @@
     var picked = {};
     SYNC_GROUPS.forEach(function (g) { picked[g.id] = true; });
     openSheet("مزامنة الإعدادات", function (box) {
-      box.appendChild(mk("div", "p27-p", "اختار اللي تحبه في الملف. الملف بيطلع على جهازك بس — مفيش أي سيرفر ولا حساب، وتقدر تفتحه على موبايل تاني بنفس البند ده."));
+      box.appendChild(mk("div", "p27-p", "اختر ما تريده في الملف. الملف يُصدَّر إلى جهازك فقط — لا سيرفر ولا حساب، ويمكنك فتحه على هاتف آخر بالبند نفسه."));
       var rows = [];
       SYNC_GROUPS.forEach(function (g) {
         var c = groupCount(buildBundle([g.id]).groups[g.id] || {});
@@ -888,7 +888,7 @@
       var pre = mk("div", "p27-pre", "");
       function refreshPre() {
         var ids = Object.keys(picked).filter(function (k) { return picked[k]; });
-        if (!ids.length) { pre.textContent = "مفيش حاجة مختارة."; return; }
+        if (!ids.length) { pre.textContent = "لا شيء مختار."; return; }
         var t = bundleText(ids);
         var b = buildBundle(ids);
         var keys = 0, stt = 0;
@@ -900,13 +900,13 @@
       }
       refreshPre();
       box.addEventListener("change", refreshPre);
-      box.appendChild(mk("div", "p27-lbl", "الملف هيبقى فيه"));
+      box.appendChild(mk("div", "p27-lbl", "سيحتوي الملف على"));
       box.appendChild(pre);
-      box.appendChild(mk("div", "p27-note", "ده غير «نسخة احتياطية» اللي في الإعدادات: النسخة بتاخد كل حاجة مرة واحدة، والمزامنة هنا بتخليك تختار وتشوف اللي هيتغير قبل ما تستورد."));
+      box.appendChild(mk("div", "p27-note", "وهذا غير «نسخة احتياطية» في الإعدادات: النسخة تأخذ كل شيء مرة واحدة، والمزامنة هنا تتيح لك الاختيار ورؤية ما سيتغير قبل الاستيراد."));
       var cp = btn("نسخ JSON", "", function () {
         var ids = Object.keys(picked).filter(function (k) { return picked[k]; });
         if (!ids.length) { toast("اختار مجموعة على الأقل"); return; }
-        copyText(bundleText(ids), "الملف اتنسخ", "مش عارف أنسخ — جرّب التنزيل");
+        copyText(bundleText(ids), "الملف اتنسخ", "تعذّر النسخ — جرّب التنزيل");
       });
       var dl = btn("تنزيل الملف", "pri", function () {
         var ids = Object.keys(picked).filter(function (k) { return picked[k]; });
@@ -919,7 +919,7 @@
           document.body.appendChild(a); a.click();
           setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) { } }, 1500);
           toast("ملف المزامنة اتنزّل");
-        } catch (e) { toast("مش عارف أنزّل الملف"); }
+        } catch (e) { toast("تعذّر تنزيل الملف"); }
       });
       box.appendChild(row2(cp, dl));
       box.appendChild(row2(btn("استيراد ملف", "", importSyncSheet)));
@@ -927,7 +927,7 @@
   }
   function importSyncSheet() {
     openSheet("استيراد إعدادات", function (box) {
-      box.appendChild(mk("div", "p27-p", "اختار ملف المزامنة (JSON). مش هيتغيّر أي حاجة قبل ما تشوف اللي هيتغير وتوافق."));
+      box.appendChild(mk("div", "p27-p", "اختر ملف المزامنة (JSON). لن يتغير شيء قبل أن ترى ما سيتغير وتوافق."));
       var inp = mk("input", "p27-in");
       inp.type = "file";
       inp.accept = ".json,application/json";
@@ -968,7 +968,7 @@
           var go = btn("استورد المختار", "pri", function () {
             var ids = Object.keys(picked).filter(function (k) { return picked[k]; });
             if (!ids.length) { toast("اختار مجموعة على الأقل"); return; }
-            ask({ title: "تأكيد الاستيراد", text: "هيتدمج المختار مع اللي عندك (المفضلة والإحصائيات بتتضاف مش بتتمسح). التطبيق هيعيد تحميل نفسه بعدها.", ok: "استورد" })
+            ask({ title: "تأكيد الاستيراد", text: "سيُدمج المختار مع ما لديك (تُضاف المفضلة والإحصائيات ولا تُمسح). ثم يعيد التطبيق تحميل نفسه.", ok: "استورد" })
               .then(function (ok) {
                 if (!ok) return;
                 var n = applyBundle(parsed, ids);
@@ -978,9 +978,9 @@
               });
           });
           host.appendChild(row2(btn("إلغاء", "", closeSheet), go));
-          host.appendChild(mk("div", "p27-note", "الاستيراد دمج مش استبدال: أي إعداد مش في الملف بيفضل زي ما هو، والمفضلة وأيام القراءة بتتضاف."));
+          host.appendChild(mk("div", "p27-note", "الاستيراد دمج لا استبدال: أي إعداد غير موجود في الملف يبقى كما هو، وتُضاف المفضلة وأيام القراءة."));
         };
-        fr.onerror = function () { host.appendChild(mk("div", "p27-p", "مش عارف أقرا الملف")); };
+        fr.onerror = function () { host.appendChild(mk("div", "p27-p", "تعذّرت قراءة الملف")); };
         fr.readAsText(f);
       });
     });
@@ -1123,14 +1123,14 @@
             : "";
           paintSpace();
         }).catch(function () {
-          a1.textContent = "مش عارف أقرا قائمة الملفات — اتأكد من النت";
+          a1.textContent = "تعذّرت قراءة قائمة الملفات — تحقق من الاتصال";
         });
       }
       refresh();
 
-      var go = btn("نزّل كل حاجة", "pri", function () {
-        if (!navigator.onLine) { toast("محتاج نت أول مرة عشان التنزيل"); return; }
-        if (!info) { toast("لسه بيقرا قائمة الملفات — ثانية"); return; }
+      var go = btn("نزّل كل شيء", "pri", function () {
+        if (!navigator.onLine) { toast("يلزم اتصال أول مرة للتنزيل"); return; }
+        if (!info) { toast("جارٍ قراءة قائمة الملفات — لحظة"); return; }
         go.disabled = true;
         go.textContent = "بينزّل…";
         big.textContent = "0";
@@ -1151,7 +1151,7 @@
           refresh();
         }).catch(function () {
           go.disabled = false;
-          go.textContent = "نزّل كل حاجة";
+          go.textContent = "نزّل كل شيء";
           toast("التنزيل ما كملش — جرّب تاني");
         });
       });
@@ -1173,7 +1173,7 @@
           try { p21.open(""); } catch (e) { }
         })));
       }
-      box.appendChild(mk("div", "p27-note", "البث المباشر وتلاوة الآيات من النت محتاجين اتصال دايماً. اللي بيتنزّل هنا هو ملفات التطبيق نفسه: المصحف والتفسير والأذكار والقصص والخطوط."));
+      box.appendChild(mk("div", "p27-note", "البث المباشر وتلاوة الآيات من الإنترنت يحتاجان اتصالًا دائمًا. أما ما يُنزَّل هنا فهو ملفات التطبيق نفسه: المصحف والتفسير والأذكار والقصص والخطوط."));
     });
   }
 
@@ -1182,15 +1182,15 @@
      ================================================================ */
   function refreshSheet() {
     openSheet("إعادة تحميل المحتوى", function (box) {
-      box.appendChild(mk("div", "p27-p", "بيجبر التطبيق ينزّل النسخة الجديدة من الملفات والمحتوى من النت. الإعدادات وبياناتك مش بتتلمس خالص."));
+      box.appendChild(mk("div", "p27-p", "يجبر التطبيق على تنزيل النسخة الجديدة من الملفات والمحتوى من الإنترنت. أما الإعدادات وبياناتك فلا تُمسّ إطلاقًا."));
       box.appendChild(mk("div", "p27-pre",
         "بيتشال: نسخة التطبيق المحفوظة للعمل بدون نت (الكاش) بس\n" +
         "بيتحدّث: الشاشات · المصحف والتفسير · الأذكار · القصص · الخطوط\n" +
-        "مش بيتلمس: الإعدادات · المفضلة · الإحصائيات · الورد · الأذكار المحفوظة · التلاوات المنزّلة"));
+        "لا يُمسّ: الإعدادات · المفضلة · الإحصائيات · الورد · الأذكار المحفوظة · التلاوات المنزّلة"));
       var st = mk("div", "p27-p", "");
       box.appendChild(st);
       var go = btn("ابدأ التحديث", "pri", function () {
-        if (!navigator.onLine) { toast("محتاج نت عشان تحدّث المحتوى"); return; }
+        if (!navigator.onLine) { toast("يلزم اتصال لتحديث المحتوى"); return; }
         go.disabled = true;
         st.textContent = "بيقرا قائمة الملفات…";
         swInfo().then(function (info) {
@@ -1222,7 +1222,7 @@
         });
       });
       box.appendChild(row2(btn("إلغاء", "", closeSheet), go));
-      box.appendChild(mk("div", "p27-note", "ده مختلف عن «إعادة تعيين التطبيق» اللي بتمسح كل حاجة: هنا التحديث بس، من غير أي مسح لبياناتك."));
+      box.appendChild(mk("div", "p27-note", "وهذا مختلف عن «إعادة تعيين التطبيق» الذي يمسح كل شيء: هنا التحديث فقط، دون أي مسح لبياناتك."));
     });
   }
 
@@ -1240,7 +1240,7 @@
   };
   var ROWS = [
     { k: "simple", ic: IC.simple, t: "وضع بسيط", d: "خط أكبر وأزرار أوضح لكبير السن", open: simpleSheet },
-    { k: "home", ic: IC.home, t: "تخصيص الشاشة الرئيسية", d: "اختار اللي يظهر واسحب اللي تحبه فوق", open: homeSheet },
+    { k: "home", ic: IC.home, t: "تخصيص الشاشة الرئيسية", d: "اختر ما يظهر واسحب ما تريده إلى الأعلى", open: homeSheet },
     { k: "csv", ic: IC.csv, t: "تصدير الإحصائيات CSV", d: "الاستماع والورد والأذكار بالتواريخ", open: statsSheet },
     { k: "sync", ic: IC.sync, t: "مزامنة الإعدادات", d: "تصدير/استيراد ملف JSON على جهازك", open: exportSyncSheet },
     { k: "offline", ic: IC.offline, t: "عدم الاتصال الكامل", d: "نزّل كل ملفات التطبيق ومؤشر المساحة", open: offlineSheet },
@@ -1273,7 +1273,7 @@
       b.addEventListener("click", function () { buzz(6); r.open(); });
       c.appendChild(b);
     });
-    c.appendChild(mk("div", "noterow", "كل الأدوات دي بتشتغل على جهازك — مفيش سيرفر ومفيش حساب."));
+    c.appendChild(mk("div", "noterow", "كل هذه الأدوات تعمل على جهازك — لا سيرفر ولا حساب."));
     return c;
   }
 

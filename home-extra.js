@@ -106,7 +106,7 @@
     var h = Math.floor(m / 60);
     if (h < 24) return " · من " + h + " ساعة";
     var d = Math.floor(h / 24);
-    if (d === 1) return " · امبارح";
+    if (d === 1) return " · أمس";
     if (d < 30) return " · من " + d + " يوم";
     return "";
   }
@@ -203,7 +203,7 @@
       if (host) new MutationObserver(function () { storyRow(); labelContinue(); }).observe(host, { childList: true });
     }
     var head = box.querySelector(".conthd span");
-    if (head) head.textContent = "استكمل آخر حاجة";
+    if (head) head.textContent = "استكمل آخر شيء";
     storyRow();
     labelContinue();
   }

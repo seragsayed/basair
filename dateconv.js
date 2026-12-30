@@ -138,14 +138,14 @@
       if (y < 1200 || y > 1600){ err.textContent = "السنة الهجرية لازم تكون بين ١٢٠٠ و١٦٠٠."; return; }
       if (d < 1 || d > 30){ err.textContent = "اليوم لازم يكون من ١ لـ٣٠."; return; }
       var g = gregOfHijri(y, m, d);
-      if (!g){ err.textContent = "التاريخ ده مش موجود في تقويم أم القرى."; return; }
+      if (!g){ err.textContent = "هذا التاريخ غير موجود في تقويم أم القرى."; return; }
       out.innerHTML = "<b>" + ar(d) + " " + HM[m-1] + " " + ar(y) + " هـ</b> = " +
         ar(g.getUTCDate()) + " " + GM[g.getUTCMonth()] + " " + ar(g.getUTCFullYear()) + " م";
     } else {
-      if (y < 1900 || y > 2200){ err.textContent = "السنة الميلادية لازم تكون بين ١٩٠٠ و٢٢٠٠."; return; }
+      if (y < 1900 || y > 2200){ err.textContent = "يجب أن تكون السنة الميلادية بين ١٩٠٠ و٢٢٠٠."; return; }
       if (d < 1 || d > 31){ err.textContent = "اليوم لازم يكون من ١ لـ٣١."; return; }
       var dt = new Date(Date.UTC(y, m-1, d, 12));
-      if (dt.getUTCMonth() !== m-1){ err.textContent = "الشهر ده مفيهوش " + ar(d) + " يوم."; return; }
+      if (dt.getUTCMonth() !== m-1){ err.textContent = "هذا الشهر لا يتضمن " + ar(d) + " يوم."; return; }
       var hh = hijriOf(dt);
       out.innerHTML = "<b>" + ar(d) + " " + GM[m-1] + " " + ar(y) + " م</b> = " +
         ar(hh.d) + " " + HM[hh.m-1] + " " + ar(hh.y) + " هـ";

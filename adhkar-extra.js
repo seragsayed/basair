@@ -239,7 +239,7 @@ function buildReminder(){
     '<div class="srow2"><label for="pxRemE">وقت أذكار المساء</label>' +
       '<span class="px-rem-t"><b id="pxRemET"></b><input type="time" id="pxRemE" value="' + s.evening + '"></span></div>' +
     '<div class="srow2"><label for="pxRemSw">تنبيه في الوقت ده</label><button class="sw" id="pxRemSw" aria-label="تشغيل التنبيه"><i></i></button></div>' +
-    '<div class="px-rem-note">التنبيه بيشتغل والتطبيق مفتوح. لو قفلته مش هيوصلك.</div>';
+    '<div class="px-rem-note">التنبيه يعمل والتطبيق مفتوح. إن أغلقته لن يصلك.</div>';
   view.appendChild(box);
 
   var sw = $("pxRemSw");
@@ -375,7 +375,7 @@ function build(){
     var st = load("qr_x_post_auto", {on:true});
     st.on = !st.on; store("qr_x_post_auto", st);
     sw.classList.toggle("on", !!st.on);
-    toast(st.on ? "هيظهر بعد كل صلاة" : "مش هيظهر لوحده");
+    toast(st.on ? "هيظهر بعد كل صلاة" : "لن يظهر من تلقاء نفسه");
   });
 
   setInterval(checkReminder, 20000);

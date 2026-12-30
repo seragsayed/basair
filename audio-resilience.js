@@ -59,8 +59,8 @@
   /* ---------- رسائل الحالات ---------- */
   var MSG = {
     offline: { kind: "النت فصل", msg: "رجّع الاتصال وهنكمّل من نفس المكان." },
-    unreachable: { kind: "المصدر مش رادّ", msg: "مفيش رد من السيرفر. جرّب تاني." },
-    missing: { kind: "الملف مش موجود", msg: "السيرفر رد إن الملف مش موجود. جرّب تاني." }
+    unreachable: { kind: "المصدر لا يستجيب", msg: "لا يوجد رد من السيرفر. حاول مرة أخرى." },
+    missing: { kind: "الملف غير موجود", msg: "أفاد السيرفر بأن الملف غير موجود. حاول مرة أخرى." }
   };
   function bodyText(kind) {
     var m = (MSG[kind] || MSG.unreachable).msg;
@@ -154,7 +154,7 @@
     if (navigator.onLine === false) {
       q.hidden = false;
       q.setAttribute("data-lv", "off");
-      t.textContent = "مفيش اتصال";
+      t.textContent = "لا يوجد اتصال";
       return;
     }
     var lv = apiLevel() || playLevel();

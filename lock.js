@@ -128,11 +128,11 @@
     /* شيت الاسترجاع */
     var sh = document.createElement("div"); sh.className = "qlk-sheet"; sh.id = "qlkSheet"; sh.hidden = true;
     var shin = document.createElement("div"); shin.className = "qlk-sheetin";
-    shin.innerHTML = '<h3>نسيت الرقم؟</h3><p>الرقم ده بيحمي الجهاز ده بس — مفيش حساب على السيرفر ومفيش حد يقدر يرجّعه لك.</p>' +
-      '<p>لو مسحت بيانات التطبيق، هترجع تستخدمه من غير قفل، بس الستريك والإحصائيات والمفضلة هيتمسحوا.</p>';
-    var b1 = document.createElement("button"); b1.type = "button"; b1.className = "qlk-sbtn"; b1.textContent = "عندي كود الاسترجاع";
+    shin.innerHTML = '<h3>نسيت الرقم؟</h3><p>هذا الرقم يحمي هذا الجهاز فقط — لا حساب على السيرفر، ولا أحد يستطيع استرجاعه لك.</p>' +
+      '<p>إذا مسحت بيانات التطبيق، فستعود لاستخدامه دون قفل، لكن السلسلة والإحصائيات والمفضلة ستُمسح.</p>';
+    var b1 = document.createElement("button"); b1.type = "button"; b1.className = "qlk-sbtn"; b1.textContent = "لديّ رمز الاسترجاع";
     b1.addEventListener("click", function () {
-      if (!recHash()) { b1.textContent = "مفيش كود استرجاع محفوظ"; return; }
+      if (!recHash()) { b1.textContent = "لا يوجد رمز استرجاع محفوظ"; return; }
       if (shin.querySelector(".qlk-recin")) return;
       var inp = document.createElement("input");
       inp.className = "qlk-recin"; inp.type = "text"; inp.placeholder = "XXXX-XXXX";
@@ -230,7 +230,7 @@
       buf = ""; stage = 1; firstPin = "";
       var sb = back.querySelector(".qlk-sub"); if (sb) sb.textContent = "اكتب الرقم السري";
       paint();
-      showErr("الرقمين مش زي بعض، ابدأ من جديد");
+      showErr("الرقمان غير متطابقين، ابدأ من جديد");
       return;
     }
     var entered = buf;

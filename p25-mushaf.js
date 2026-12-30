@@ -118,7 +118,7 @@
         U.sheet("السجدات", function (body) {
           body.appendChild(mk("div", "p25-note", here.length
             ? ("في " + esc(nm) + " " + (here.length === 1 ? "سجدة واحدة" : (here.length === 2 ? "سجدتان" : here.length + " سجدات")) + ". دوس عليها تفتحها في الصفحة.")
-            : ("مفيش سجدة في " + esc(nm) + ".")));
+            : ("لا توجد سجدة في " + esc(nm) + ".")));
           function row(x, label) {
             var b = mk("button", "p25-rowbtn");
             b.type = "button";
@@ -443,7 +443,7 @@
       if (x) x.click();
       setTimeout(openCmp, 120);
     }));
-    body.appendChild(toolRow(IC_SJD, "الانتقال للسجدة", "سجدات السورة اللي انت فيها", function () {
+    body.appendChild(toolRow(IC_SJD, "الانتقال للسجدة", "سجدات السورة التي أنت فيها", function () {
       var x = document.querySelector(".m22-x");
       if (x) x.click();
       setTimeout(openSajdah, 120);
