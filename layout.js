@@ -262,17 +262,14 @@
   /* الأرقام والأسماء بتترسم من سكربتات تانية بعدنا، فبنعيد التطبيع باستمرار */
   setInterval(function () {
     try { fixDigits(); } catch (e) { }
-  }, 1500);
+  }, 1200);
 
   document.addEventListener("click", function (e) {
     if (e.target && e.target.closest && e.target.closest(".nav,.morelist,[data-view]")) setTimeout(soon, 60);
   }, true);
 
-  /* أي نص بيتغيّر (العدّاد مثلاً) بيترجع للأرقام اللاتينية فورًا */
-  try {
-    new MutationObserver(function () { try { fixDigits(); } catch (e) { } })
-      .observe(document.body, { characterData: true, subtree: true });
-  } catch (e) { }
+  /* مفيش مراقب على النصوص: التطبيع بيتم بالتايمر، عشان ما نحمّلش الصفحة
+     مراقب على كل تغيير نص في الصفحة. */
 
   /* مفيش مراقب على شجرة الرئيسية: بنعيد التطبيق بالتايمر والنقرات بس،
      عشان ما ندخلش في حلقة مع سكربتات التطبيق اللي بتعيد الرسم. */
