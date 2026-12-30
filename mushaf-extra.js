@@ -102,7 +102,7 @@
   }
   function randomAyah() {
     loadText(function (t) {
-      if (!t || !TOTAL) { toast("نص المصحف قيد التحميل — حاول مرة أخرى"); return; }
+      if (!t || !TOTAL) { toast("نص المصحف لسه بيتحمّل — جرّب تاني"); return; }
       var idx = Math.floor(Math.random() * TOTAL);
       var pick = null;
       for (var i = 0; i < CUM.length; i++) {
@@ -153,7 +153,7 @@
   }
   function goLastHeard() {
     var h = lastHeard() || heardFromPlayer();
-    if (!h) { toast("لم تسمع آية من المشغّل بعد"); return; }
+    if (!h) { toast("لسه ما سمعتش آية من المشغل"); return; }
     closeSheet();
     setTimeout(function () {
       openAyah(h.s, h.a);
@@ -224,7 +224,7 @@
     if (box && del) {
       /* الآية عليها علامة خلاص — «شيل العلامة» هو اللي بيبان في الشيت */
       closeFeatSheet(box);
-      toast("هذه الآية محفوظة في العلامات بالفعل");
+      toast("الآية دي محفوظة في العلامات بالفعل");
       out = true;
     } else if (box && save) {
       save.click();          /* features.js بيحفظ + بيحدّث القايمة والتزيين + بيقفل شيطه */
@@ -250,7 +250,7 @@
     try { arr = JSON.parse(localStorage.getItem("qr_f_marks") || "[]"); } catch (e) { arr = []; }
     if (!Array.isArray(arr)) arr = [];
     for (var i = 0; i < arr.length; i++) {
-      if (arr[i] && arr[i].key === key) { toast("هذه الآية محفوظة في العلامات بالفعل"); return true; }
+      if (arr[i] && arr[i].key === key) { toast("الآية دي محفوظة في العلامات بالفعل"); return true; }
     }
     arr.unshift({ key: key, name: "علامة " + num(arr.length + 1), ts: Date.now() });
     try { localStorage.setItem("qr_f_marks", JSON.stringify(arr)); } catch (e) { toast("مقدرتش أحفظ العلامة"); return false; }
@@ -449,7 +449,7 @@
       row.appendChild(zero);
       card.appendChild(row);
       body.appendChild(card);
-      body.appendChild(mk("div", "m22-note", "نفس عدّاد «المسبحة» في المزيد — يُحفظ تلقائيًا ويكمل من حيث توقفت."));
+      body.appendChild(mk("div", "m22-note", "نفس عدّاد «المسبحة» اللي في المزيد — بيتحفظ لوحده وبيكمّل من حيث وقفت."));
       paint();
     });
   }
@@ -482,7 +482,7 @@
     var h = Math.floor(mn / 60);
     if (h < 24) return "من " + q(h, "ساعة", "ساعتين", "ساعات");
     var dy = Math.floor(h / 24);
-    if (dy === 1) return "أمس";
+    if (dy === 1) return "امبارح";
     return "من " + q(dy, "يوم", "يومين", "أيام");
   }
   function ayahSnippet(s, a) {
@@ -495,7 +495,7 @@
       var list = mk("div", "m22-l5");
       var arr = lastList();
       if (!arr.length) {
-        list.appendChild(mk("div", "m22-l5-empty", "لا توجد مواضع محفوظة بعد. بمجرد أن تقرأ آية في المصحف ستظهر هنا تلقائيًا."));
+        list.appendChild(mk("div", "m22-l5-empty", "لسه مفيش مواضع محفوظة. أول ما تقرا آية في المصحف هتظهر هنا لوحدها."));
       } else {
         arr.forEach(function (x, i) {
           var b = mk("button", "m22-l5i");
@@ -523,7 +523,7 @@
       }
       body.appendChild(list);
       if (arr.length) body.appendChild(clearRow());
-      body.appendChild(mk("div", "m22-note", "يُسجَّل تلقائيًا كلما قرأت آية. اضغط على أي واحدة لتفتحها."));
+      body.appendChild(mk("div", "m22-note", "بيتسجّل لوحده كل ما تقرا آية. دوس على أي واحدة تفتحها."));
     });
   }
 
@@ -829,7 +829,7 @@
     } catch (e) { toast("مقدرتش أحفظ الصورة"); }
   }
   function shareShot() {
-    if (!shotBlob) { toast("الصورة قيد التجهيز"); return; }
+    if (!shotBlob) { toast("الصورة لسه بتتجهّز"); return; }
     var file = null;
     try { file = new File([shotBlob], shotName, { type: "image/png" }); } catch (e) { }
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -861,7 +861,7 @@
 
       bShare.addEventListener("click", shareShot);
       bSave.addEventListener("click", function () {
-        if (!shotBlob) { toast("الصورة قيد التجهيز"); return; }
+        if (!shotBlob) { toast("الصورة لسه بتتجهّز"); return; }
         downloadBlob(shotBlob, shotName);
       });
 
@@ -1295,9 +1295,9 @@
       toolRow(body, IC_RAND, "آية عشوائية", "تفتح آية من أي مكان في المصحف", function () { closeSheet(); randomAyah(); });
       toolRow(body, IC_LAST, "آخر ٥ آيات", (function () {
         var n = lastList().length;
-        return n ? (n + " مواضع محفوظة — ترجع لواحد منهم") : "لا توجد مواضع بعد — تُسجَّل تلقائيًا";
+        return n ? (n + " مواضع محفوظة — ترجع لواحد منهم") : "لسه مفيش مواضع — بتتسجّل لوحدها";
       })(), function () { openLast5(); });
-      toolRow(body, IC_FOCUS, "وضع التركيز", "لا يوجد شيء على الشاشة سوى الصفحة", function () { closeSheet(); focusToggle(); });
+      toolRow(body, IC_FOCUS, "وضع التركيز", "مفيش حاجة على الشاشة غير الصفحة", function () { closeSheet(); focusToggle(); });
       toggleRow(body, IC_MOON, "قراءة ليل", function () {
         return document.body.classList.contains("m24-night");
       }, function () {
