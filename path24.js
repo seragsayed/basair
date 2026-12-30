@@ -85,7 +85,7 @@
   function chalHTML() {
     var map = daysMap(), streak = streakNow(map), best = streakBest(map);
     var badge = streak >= CH ? "ختمت التحدي" :
-      streak ? (streak + " يوم من " + CH) : "لسه ما بدأتش";
+      streak ? (streak + " يوم من " + CH) : "لم تبدأ بعد";
     var ms = [7, 14, 30].map(function (n) {
       return '<span class="' + (streak >= n ? "on" : "") + '">' + n + " يوم</span>";
     }).join("");
@@ -281,7 +281,7 @@
     var p = s.juz[j], today = dayKey();
     if (!p) {
       s.juz[j] = { n: me, s: today, d: "" };
-      toast("الجزء " + j + " بقى معاك");
+      toast("الجزء " + j + " أصبح لديك");
     } else if (p.n !== me) {
       toast("الجزء " + j + " مع " + p.n);
       return;
@@ -316,7 +316,7 @@
       ta.value = link;
       ta.style.position = "fixed"; ta.style.top = "-1000px";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); ok(); } catch (e) { toast("مش قادر أنسخ — العلبة اللي تحت فيها الرابط"); }
+      try { document.execCommand("copy"); ok(); } catch (e) { toast("تعذّر النسخ — الصندوق أدناه يحتوي على الرابط"); }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -326,7 +326,7 @@
 
   function khImport(txt) {
     var s = khUnpack(txt);
-    if (!s) { toast("الرابط مش مفهوم"); return false; }
+    if (!s) { toast("الرابط غير مفهوم"); return false; }
     var cur = khGet();
     var merged = khMerge(cur, s);
     khSet(merged);
@@ -357,7 +357,7 @@
         '<b>ختمة جماعية</b><span class="vsp"></span></div>' +
       '<div class="card" id="q24KhEmpty" style="display:none">' +
         '<div class="shead"><div class="stitle">ابدأ ختمة</div></div>' +
-        '<div class="q24-note">المصحف 30 جزء. اقسمهم على اللي معاك، وكل واحد يعلّم جزئه أول ما يخلص. مفيش سيرفر ولا حساب — الحالة بتتنقل في رابط.</div>' +
+        '<div class="q24-note">المصحف ٣٠ جزءًا. اقسمها على من معك، وليعلّم كل واحد جزأه بمجرد أن يخلص. لا سيرفر ولا حساب — والحالة تنتقل في رابط.</div>' +
         '<div class="srow2"><label>اسم الختمة</label><input class="q24-in" id="q24KhNewName" placeholder="ختمة العيلة"></div>' +
         '<div class="srow2"><label>اسمك</label><input class="q24-in" id="q24KhNewMe" placeholder="اسمك"></div>' +
         '<button class="btn gold" id="q24KhNew">ابدأ الختمة</button>' +
@@ -366,7 +366,7 @@
         '<div class="card">' +
           '<div class="shead"><div class="stitle" id="q24KhTitle">—</div><div class="smeta" id="q24KhCnt">—</div></div>' +
           '<div class="q24-bar"><i id="q24KhBar"></i></div>' +
-          '<div class="q24-top"><div class="q24-big" id="q24KhBig">0</div><div class="q24-sub">اضغط على الجزء بتاعك، وبعد ما تخلص اضغطه تاني</div></div>' +
+          '<div class="q24-top"><div class="q24-big" id="q24KhBig">0</div><div class="q24-sub">اضغط على جزئك، وبعد أن تنتهي اضغطه مرة أخرى</div></div>' +
           '<div class="q24-juz" id="q24KhGrid"></div>' +
           '<div class="q24-mem" id="q24KhMem"></div>' +
           '<button class="btn gold" id="q24KhShare">ابعت رابط الدعوة</button>' +
@@ -375,13 +375,13 @@
             '<input class="q24-in" id="q24KhImpIn" placeholder="الصق الرابط هنا">' +
             '<button class="btn" id="q24KhImpGo">افتح</button>' +
           "</div>" +
-          '<div class="noterow">الرابط بيشيل حالة الختمة وقت ما تنسخه. اللي يفتحه يشوف الأجزاء وياخد جزئه، وبيرجعلك رابط محدّث — انسخه من عنده وكمّل بيه. لو خدتوا روابط في نفس الوقت، آخر تحديث هو اللي بيكسب.</div>' +
+          '<div class="noterow">يحمل الرابط حالة الختمة عند نسخه. ومن يفتحه يرى الأجزاء ويأخذ جزأه، ويعيد إليك رابطًا محدّثًا — انسخه من عنده وكمّل بيه. لو خدتوا روابط في نفس الوقت، آخر تحديث هو اللي بيكسب.</div>' +
         "</div>" +
         '<div class="card">' +
           '<div class="shead"><div class="stitle">اسمك في الختمة</div></div>' +
           '<div class="srow2"><label>الاسم</label><input class="q24-in" id="q24KhMe"></div>' +
           '<button class="btn" id="q24KhReset">مسح الختمة من الجهاز</button>' +
-          '<div class="noterow">الاسم ده هو اللي بيتكتب على الأجزاء اللي بتاخدها، وبيتنقل مع الرابط.</div>' +
+          '<div class="noterow">هذا الاسم هو ما يُكتب على الأجزاء التي تأخذها، وينتقل مع الرابط.</div>' +
         "</div>" +
       "</div>";
     more.parentNode.insertBefore(v, more.nextSibling);

@@ -795,7 +795,7 @@
       box.id = 'vfTintCard';
       box.innerHTML = '<div class="shead"><div class="stitle">ثيمات زيادة</div><div class="smeta">رمضان · ليل · نهاري</div></div>' +
         '<div class="vf-row" id="vfTintRow"></div>' +
-        '<div class="vf-note">الثيمات دي بتغيّر ألوان التطبيق كله. صفحة المصحف نفسها بتفضل بلون الورق المطبوع عشان القراءة.</div>';
+        '<div class="vf-note">هذه الثيمات تغيّر ألوان التطبيق كله. أما صفحة المصحف نفسها فتبقى بلون الورق المطبوع لأجل القراءة.</div>';
       card.parentNode.insertBefore(box, card.nextSibling);
       var row = box.querySelector('#vfTintRow');
       var off = document.createElement('button');
@@ -815,7 +815,7 @@
       fbox.className = 'card';
       fbox.innerHTML = '<div class="shead"><div class="stitle">خط المصحف</div><div class="smeta" id="vfFontName">عثماني</div></div>' +
         '<div class="vf-row" id="vfFontRow"></div>' +
-        '<div class="vf-note">«عثماني» هو خط صفحة المصحف المطبوعة (الحروف مرسومة صفحة صفحة). «أميري» و«نيروز» بيغيّروا خط الترويسة والتفسير والأذكار والنصوص — صفحة المصحف نفسها بتبقى بالخط العثماني لأن حروفها مرسومة مش مكتوبة.</div>';
+        '<div class="vf-note">«عثماني» هو خط صفحة المصحف المطبوعة (الحروف مرسومة صفحة صفحة). «أميري» و«نيروز» يغيّرون خط الترويسة والتفسير والأذكار والنصوص — صفحة المصحف نفسها بتبقى بالخط العثماني لأن حروفها مرسومة مش مكتوبة.</div>';
       box.parentNode.insertBefore(fbox, box.nextSibling);
       var frow = fbox.querySelector('#vfFontRow');
       [['uthmani', 'عثماني'], ['amiri', 'أميري'], ['nirooz', 'نيروز']].forEach(function (f) {
@@ -1007,13 +1007,13 @@
       var pages = 0, days = 0, k;
       if (d.stats && d.stats.days) { for (k in d.stats.days) { days++; pages += (((d.stats.days[k] || {}).pages) || []).length; } }
       var favs = (d.favs || []).length;
-      var pos = (d.quran && d.quran.page) ? ('صفحة ' + d.quran.page) : 'مش محدد';
-      ask('استرجاع النسخة', 'هيتم استبدال الإعدادات والإحصائيات والمفضلة وآخر موضع باللي في الملف:<br>' +
+      var pos = (d.quran && d.quran.page) ? ('صفحة ' + d.quran.page) : 'غير محدد';
+      ask('استرجاع النسخة', 'سيُستبدل الإعدادات والإحصائيات والمفضلة وآخر موضع بما في الملف:<br>' +
         '• إحصائيات: ' + days + ' يوم · ' + pages + ' صفحة<br>' +
         '• المفضلة: ' + favs + '<br>• آخر موضع: ' + pos +
         '<br><br>لن يتغيّر شيء إلا بعد الضغط على «استرجاع».', 'استرجاع', function () {
           if (setAppState(d)) location.reload();
-          else ask('مش قادر', 'التخزين ممتلئ أو مقفل في المتصفح. لم يتغيّر شيء.', 'تمام', null);
+          else ask('تعذّر', 'التخزين ممتلئ أو مقفل في المتصفح. لم يتغيّر شيء.', 'تمام', null);
         });
     };
     fr.onerror = function () { ask('تعذّرت قراءة الملف', 'جرّب تختار الملف تاني.', 'تمام', null); };
@@ -1168,10 +1168,10 @@
 
   /* ---- ٢٥) مسح ---- */
   function clearStats() {
-    ask('تصفير الإحصائيات', 'هيتمسح كل سجل القراءة (الصفحات والآيات والأيام). المفضلة وآخر موضع مش هيتأثروا.<br><br>مش هينفع ترجع بعد كده.', 'صفّر', function () {
+    ask('تصفير الإحصائيات', 'سيُمسح كل سجل القراءة (الصفحات والآيات والأيام). والمفضلة وآخر موضع لن يتأثرا.<br><br>لا يمكن التراجع بعد ذلك.', 'صفّر', function () {
       var st = appState();
       st.stats = { days: {} };
-      if (setAppState(st)) location.reload(); else ask('مش قادر', 'التخزين ممتلئ أو مقفول.', 'تمام', null);
+      if (setAppState(st)) location.reload(); else ask('تعذّر', 'التخزين ممتلئ أو مقفول.', 'تمام', null);
     }, true);
   }
   function clearPos() {
@@ -1179,7 +1179,7 @@
       var st = appState();
       if (!st.quran || typeof st.quran !== 'object') st.quran = {};
       st.quran.page = 1; st.quran.ayah = 0;
-      if (setAppState(st)) location.reload(); else ask('مش قادر', 'التخزين ممتلئ أو مقفول.', 'تمام', null);
+      if (setAppState(st)) location.reload(); else ask('تعذّر', 'التخزين ممتلئ أو مقفول.', 'تمام', null);
     }, true);
   }
 
@@ -1193,7 +1193,7 @@
     c1.innerHTML = '<div class="shead"><div class="stitle">نسخة احتياطية</div><div class="smeta">ملف على جهازك</div></div>' +
       '<div class="vf-row"><button type="button" id="vfExp">تصدير نسخة</button><button type="button" id="vfImp">استيراد نسخة</button></div>' +
       '<input type="file" id="vfImpFile" accept="application/json,.json" style="display:none">' +
-      '<div class="vf-mini">الملف فيه الإعدادات والإحصائيات والمفضلة وآخر موضع. بينزل على جهازك بس — مفيش أي حاجة بتترفع على نت.</div>';
+      '<div class="vf-mini">الملف يحتوي على الإعدادات والإحصائيات والمفضلة وآخر موضع. ينزل على جهازك فقط — ولا يُرفع أي شيء إلى نت.</div>';
 
     var c2 = document.createElement('div');
     c2.className = 'card vf-card';
@@ -1205,7 +1205,7 @@
     c3.className = 'card vf-card';
     c3.innerHTML = '<div class="shead"><div class="stitle">وضع الخصوصية</div><div class="smeta">إخفاء عند الخروج</div></div>' +
       '<div class="vf-row" id="vfPrivRow"><button type="button" data-p="off">مقفول</button><button type="button" data-p="on">مفعّل</button></div>' +
-      '<div class="vf-mini">بيخفي المحتوى لما تسيب التطبيق (معاينة التطبيقات). <b>بصراحة:</b> على الويب مفيش طريقة تمنع لقطة الشاشة نفسها — المتصفح مش قادر يمنعها. اللي بنعمله هو الإخفاء عند الخروج.</div>';
+      '<div class="vf-mini">يخفي المحتوى عند مغادرة التطبيق (معاينة التطبيقات). <b>بصراحة:</b> على الويب لا توجد طريقة لمنع لقطة الشاشة نفسها — المتصفح غير قادرر يمنعها. اللي بنعمله هو الإخفاء عند الخروج.</div>';
 
     var c4 = document.createElement('div');
     c4.className = 'card vf-card';
@@ -1647,7 +1647,7 @@
     var b = document.createElement('button');
     b.id = 'vfNightBtn'; b.type = 'button';
     b.textContent = nightIsOn() ? 'نهاري' : 'ليلي';
-    b.setAttribute('aria-label', 'وضع قراءة الليل');
+    b.setAttribute('aria-label', 'وضع القراءة الليلية');
     b.addEventListener('click', function () { applyNight(!nightIsOn()); });
     var tp = $('vfTpBtn');
     if (tp && tp.parentNode) tp.parentNode.insertBefore(b, tp); else qb.appendChild(b);

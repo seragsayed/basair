@@ -120,8 +120,8 @@
       body.appendChild(el("p", "radar-p",
         "هنشغّل المايك " + SECS + " ثانية، نسمع التلاوة، ونقول لك السورة والآية."));
       body.appendChild(el("p", "radar-p radar-note",
-        "محتاج ينزّل موديل التعرّف <b>" + MODEL_MB + " ميجا</b> أول مرة بس، وبعد كده بيفضل على جهازك. " +
-        "الصوت بيتعالج على جهازك — مفيش حاجة بتترفع لأي سيرفر."));
+        "محتاج ينزّل موديل التعرّف <b>" + MODEL_MB + " ميجا</b> أول مرة فقط، وبعد ذلك يبقى على جهازك. " +
+        "يُعالَج الصوت على جهازك — ولا يُرفع شيء إلى أي سيرفر."));
       var row = el("div", "radar-row");
       var ok = el("button", "radar-btn radar-on", "موافق، ابدأ");
       ok.type = "button";
@@ -143,8 +143,8 @@
       var net = "";
       try {
         var c = navigator.connection || {};
-        if (c.type === "cellular" || c.effectiveType === "2g" || c.effectiveType === "3g") net = "أنت على شبكة موبايل — التحميل ده كبير، الأفضل واي فاي.";
-        else if (c.type && c.type !== "wifi" && c.type !== "ethernet") net = "مش متأكد إنك على واي فاي — التحميل ده كبير.";
+        if (c.type === "cellular" || c.effectiveType === "2g" || c.effectiveType === "3g") net = "أنت على شبكة هاتف — هذا التحميل كبير، والأفضل استخدام واي فاي.";
+        else if (c.type && c.type !== "wifi" && c.type !== "ethernet") net = "لم أتأكد من اتصالك بشبكة واي فاي — هذا التحميل كبير.";
       } catch (e) {}
       if (net) body.appendChild(el("p", "radar-p radar-warn", net));
       var bar = el("div", "radar-barwrap", '<b class="radar-bar" style="width:0%"></b>');
@@ -198,7 +198,7 @@
     var pct = Math.round((r.confidence || 0) * 100);
     sheet(uncertain ? "نتيجة غير مؤكدة" : "النتيجة", function (body) {
       if (uncertain) body.appendChild(el("p", "radar-p radar-warn",
-        "مش متأكد من الآية. دي أقرب حاجة سمعتها — راجعها بنفسك قبل ما تعتمد عليها."));
+        "لست متأكدًا من الآية. هذه أقرب ما سمعته — راجعه بنفسك قبل الاعتماد عليه."));
       var card = el("div", "radar-res");
       card.appendChild(el("div", "radar-resname", "سورة " + name));
       card.appendChild(el("div", "radar-resmeta", (uncertain ? "غير مؤكدة" : "مؤكدة") + " · آية " + a + (m.page ? " · صفحة " + m.page : "")));
@@ -206,7 +206,7 @@
       if (m.text) card.appendChild(el("div", "radar-restext", m.text));
       body.appendChild(card);
       var row = el("div", "radar-row");
-      var open = el("button", "radar-btn radar-on", uncertain ? "افتح الصفحة دي وراجعها" : "افتح في المصحف");
+      var open = el("button", "radar-btn radar-on", uncertain ? "افتح هذه الصفحة وراجعها" : "افتح في المصحف");
       open.type = "button";
       open.addEventListener("click", function () {
         closeAll();
@@ -268,8 +268,8 @@
       .catch(function (err) {
         closeAll();
         var m = String((err && err.message) || err || "");
-        if (/Permission|NotAllowed|denied|NotFound|Requested device|no.*device/i.test(m)) toast("مفيش مايك متاح أو الإذن مقفول — اسمح بالمايك من إعدادات المتصفح وجرّب تاني");
-        else if (/import|fetch|network|Failed/i.test(m)) toast("مش قادر أحمّل مكتبة التعرّف — اتأكد من الإنترنت وجرّب تاني");
+        if (/Permission|NotAllowed|denied|NotFound|Requested device|no.*device/i.test(m)) toast("لا يوجد ميكروفون متاح أو الإذن مغلق — اسمح بالميكروفون من إعدادات المتصفح وحاول مرة أخرى");
+        else if (/import|fetch|network|Failed/i.test(m)) toast("تعذّر تحميل مكتبة التعرّف — تحقق من الاتصال وحاول مرة أخرى");
         else toast("حصلت مشكلة: " + m.slice(0, 60));
       })
       .then(function () { busy = false; });

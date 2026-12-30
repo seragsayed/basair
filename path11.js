@@ -43,7 +43,7 @@
   box.innerHTML =
     '<div class="p11-e-ic">' + ICON + "</div>" +
     '<div class="p11-e-t">اكتب اسم سورة، آية، قارئ، ذكر أو قصة</div>' +
-    '<div class="p11-e-s">أو جرّب واحدة من دول</div>' +
+    '<div class="p11-e-s">أو جرّب واحدة من هذه</div>' +
     '<div class="p11-e-chips">' + chips + "</div>";
 
   /* مكانه بين فلاتر البحث ونتايج البحث */

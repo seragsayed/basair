@@ -166,8 +166,8 @@
     if (!n) { return; }
     var wrap = (Q.kind === "live");
     var j = Q.i + d;
-    if (j < 0) { if (!wrap) { toast("دي أول حاجة في القائمة"); return; } j = n - 1; }
-    if (j > n - 1) { if (!wrap) { toast("دي آخر حاجة في القائمة"); return; } j = 0; }
+    if (j < 0) { if (!wrap) { toast("هذا أول عنصر في القائمة"); return; } j = n - 1; }
+    if (j > n - 1) { if (!wrap) { toast("هذا آخر عنصر في القائمة"); return; } j = 0; }
     var it = Q.list[j];
     if (!it) { return; }
     Q.i = j;
@@ -178,7 +178,7 @@
   function shuffleNow() {
     syncQueue();
     var n = Q.list.length;
-    if (n < 2) { toast("مفيش غير مصدر واحد في القسم ده"); return; }
+    if (n < 2) { toast("لا يوجد سوى مصدر واحد في هذا القسم"); return; }
     var j = -1, k, t;
     for (t = 0; t < 40; t++) { k = Math.floor(Math.random() * n); if (k !== Q.i) { j = k; break; } }
     if (j < 0) { j = (Q.i + 1) % n; }
@@ -243,10 +243,10 @@
     deck.id = "p3deck";
     deck.innerHTML =
       '<div class="skiprow p3-ctl">' +
-        '<button type="button" class="skipbtn" id="p3prev" aria-label="اللي قبله">' + IC.prev + '</button>' +
+        '<button type="button" class="skipbtn" id="p3prev" aria-label="السابق">' + IC.prev + '</button>' +
         '<button type="button" class="skipbtn" id="p3back" aria-label="رجوع 10 ثوان">' + IC.back10 + '<span>10</span></button>' +
         '<button type="button" class="skipbtn" id="p3fwd" aria-label="تقديم 10 ثوان"><span>10</span>' + IC.fwd10 + '</button>' +
-        '<button type="button" class="skipbtn" id="p3next" aria-label="اللي بعده">' + IC.next + '</button>' +
+        '<button type="button" class="skipbtn" id="p3next" aria-label="التالي">' + IC.next + '</button>' +
       '</div>' +
       '<div class="sleeprow p3-acts">' +
         '<button type="button" class="chip" id="p3shuffle">' + IC.shuffle + ' عشوائي</button>' +
@@ -319,7 +319,7 @@
 
     var s = curStation();
     body.appendChild(mk("div", "m22-note",
-      (isRec(s) ? ("سور " + s.name) : "الإذاعات") + " — اللي جاي بالترتيب، و«التالي» بيمشي عليه"));
+      (isRec(s) ? ("سور " + s.name) : "الإذاعات") + " — الذي يأتي بالترتيب، و«التالي» يسير عليه"));
 
     if (!Q.list.length) { body.appendChild(mk("div", "m22-note", "القائمة فاضية.")); }
 
@@ -373,9 +373,9 @@
 
     var rem = sleepRemain();
     if (rem > 0) {
-      body.appendChild(mk("div", "m22-note", "مؤقت النوم شغال — فاضل " + mmss(rem / 1000) + "، وهيوقف الصوت لوحده"));
+      body.appendChild(mk("div", "m22-note", "مؤقت النوم يعمل — المتبقي " + mmss(rem / 1000) + "، وهيوقف الصوت لوحده"));
     }
-    body.appendChild(mk("div", "m22-note", "الترتيب اللي فوق هو ترتيب التشغيل. «السابق» بيرجع في نفس القائمة."));
+    body.appendChild(mk("div", "m22-note", "الترتيب أعلاه هو ترتيب التشغيل. «السابق» يعود في القائمة نفسها."));
 
     sBack.classList.add("on");
     sSheet.classList.add("on");
@@ -421,14 +421,14 @@
       r.appendChild(t);
       body.appendChild(r);
     });
-    if (list.length > 4) { body.appendChild(mk("div", "m22-note", "و" + (list.length - 4) + " كمان في القائمة")); }
+    if (list.length > 4) { body.appendChild(mk("div", "m22-note", "و" + (list.length - 4) + " أيضًا في القائمة")); }
 
     var acts = mk("div", "sleeprow");
     if (list.length) {
       var play = mk("button", "chip", "شغّل «استمع لاحقاً»");
       play.type = "button";
       play.addEventListener("click", function () {
-        try { A.play(list[0]); closeSheet(); } catch (e) { toast("مش قادر يشغّل"); }
+        try { A.play(list[0]); closeSheet(); } catch (e) { toast("تعذّر التشغيل"); }
       });
       acts.appendChild(play);
     }
@@ -441,7 +441,7 @@
     body.appendChild(acts);
 
     if (!list.length && !now) {
-      body.appendChild(mk("div", "m22-note", "زرار «استمع لاحقاً» جنب التحكم بيضيف اللي شغال هنا."));
+      body.appendChild(mk("div", "m22-note", "زر «استمع لاحقًا» بجوار التحكم يضيف ما يعمل الآن هنا."));
     }
   }
 

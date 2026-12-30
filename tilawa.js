@@ -88,7 +88,7 @@
     var host = $("tlText");
     if(!host || !TXT || !TXT.surahs) return;
     var data = TXT.surahs[String(cur.surah)];
-    if(!data){ host.textContent = "النص مش متاح"; return; }
+    if(!data){ host.textContent = "النص غير متاح"; return; }
     host.innerHTML = "";
     nodes = {}; ayahs = {}; lastKey = ""; rendered = true;
     if(cur.surah !== 1 && TXT.basmala){
@@ -244,7 +244,7 @@
     if(!IDX) return;
     loadBundle(cur.rec, function(bundle){
       buildTimings(bundle);
-      if(!bundle || !bundle[String(cur.surah)]){ setStatus("توقيتات السورة دي مش متاحة للقارئ ده"); }
+      if(!bundle || !bundle[String(cur.surah)]){ setStatus("توقيتات هذه السورة غير متاحة لهذا القارئ"); }
       else setStatus("");
       a.play().then(function(){ setBtn(true); }).catch(function(){ setStatus("تعذّر تشغيل الصوت — جرّب قارئ تاني"); });
     });
@@ -273,7 +273,7 @@
   function init(){
     wire();
     loadIdx(function(j){
-      if(!j){ setStatus("بيانات التلاوة مش متاحة"); return; }
+      if(!j){ setStatus("بيانات التلاوة غير متاحة"); return; }
       if(!j.reciters){
         var NAMES = {afasy:"مشاري العفاسي",basit:"عبد الباسط عبد الصمد",husary:"محمود خليل الحصري",
           minshawi:"محمد صديق المنشاوي",maher:"ماهر المعيقلي",sudais:"عبد الرحمن السديس"};
@@ -287,7 +287,7 @@
         j.surahs = su;
       }
       loadTxt(function(t){
-        if(!t){ setStatus("النص مش متاح"); return; }
+        if(!t){ setStatus("النص غير متاح"); return; }
         if(!rendered || !$("tlText").firstChild){
           cur.surah = j.surahs[0] || 1;
           renderText();

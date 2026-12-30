@@ -312,7 +312,7 @@ function renderEvents(ahead){
   var html = "";
   for(var i = 0; i < Math.min(5, ahead.length); i++){
     var ev = ahead[i];
-    var when = ev.days === 0 ? "النهاردة" : (ev.days === 1 ? "بكرة" : "باقي " + ev.days + " يوم");
+    var when = ev.days === 0 ? "النهاردة" : (ev.days === 1 ? "غدًا" : "باقي " + ev.days + " يوم");
     var date = ev.hd + " " + HM[ev.hm - 1] + " " + ev.hy + " هـ";
     html += '<div class="px-ev' + (ev.days <= 3 ? " near" : "") + '">' +
       '<div class="px-ev-n">' + ev.name + '</div>' +
@@ -375,7 +375,7 @@ function buildCalendar(){
   }
 
   if(!HIJ_OK){
-    $("pxCalGrid").innerHTML = '<div class="px-ev-empty">التقويم الهجري مش مدعوم في المتصفح ده</div>';
+    $("pxCalGrid").innerHTML = '<div class="px-ev-empty">التقويم الهجري غير مدعوم في هذا المتصفح</div>';
     return;
   }
   $("pxCalPrev").addEventListener("click", function(){ calOff = Math.max(-4, calOff - 1); renderCal(); });

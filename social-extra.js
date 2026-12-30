@@ -238,7 +238,7 @@
 
   /* ================================================================
      بيانات ٢٩ — أدعية مختارة
-     كل دعاء قرآني بيتعرض بنص الآية كامل من ملف المصحف (مفيش نص مكتوب بإيد)
+     كل دعاء قرآني بيتعرض بنص الآية كامل من ملف المصحف (لا نص مكتوب بإيد)
      والأذكار بتتقرا من ADHKAR اللي جوه التطبيق.
      ================================================================ */
   var DUA_CATS = [
@@ -505,7 +505,7 @@
     v.appendChild(stats);
 
     var note = mk("div", "s-note");
-    note.innerHTML = "الأرقام دي <b>هي نفسها</b> اللي في الرئيسية: ورد اليوم، وعدد الأيام، وآيات الحفظ من المصحف. لو النت مقطوع الصورة بتطلع عادي — كلها من بيانات جهازك.";
+    note.innerHTML = "هذه الأرقام <b>هي نفسها</b> التي في الرئيسية: ورد اليوم، وعدد الأيام، وآيات الحفظ من المصحف. لو النت مقطوع الصورة بتطلع عادي — كلها من بيانات جهازك.";
     v.appendChild(note);
 
     var refresh = mk("button", "s-btn"); refresh.id = "sShareRefresh";
@@ -660,7 +660,7 @@
     var nav = mk("div", "s-row"); nav.style.marginBottom = "12px";
     var bPrev = mk("button", "s-btn ghost"); bPrev.innerHTML = "آية أمس";
     var bToday = mk("button", "s-btn gold"); bToday.innerHTML = "النهاردة";
-    var bNext = mk("button", "s-btn ghost"); bNext.innerHTML = "آية بكرة";
+    var bNext = mk("button", "s-btn ghost"); bNext.innerHTML = "آية الغد";
     nav.appendChild(bPrev); nav.appendChild(bToday); nav.appendChild(bNext);
     v.appendChild(nav);
 
@@ -686,7 +686,7 @@
       verseOff = off;
       var ent = verseEntryFor(off);
       var kicker = $("sVerseKicker"), tag = $("sVerseTag"), vt = $("sVerseText"), vr = $("sVerseRef"), taf = $("sVerseTaf");
-      if (kicker) kicker.textContent = off === 0 ? "آية النهاردة" : (off < 0 ? "آية أمس" : "آية بكرة");
+      if (kicker) kicker.textContent = off === 0 ? "آية النهاردة" : (off < 0 ? "آية أمس" : "آية الغد");
       if (tag) tag.textContent = ent.item.t;
       if (vt) vt.textContent = "…";
       if (vr) vr.textContent = "…";
@@ -722,8 +722,8 @@
       if (!cur) return;
       var txt = cur.text + " — " + cur.ref;
       try {
-        navigator.clipboard.writeText(txt).then(function () { toast("اتنستخت"); }, function () { toast("مش عارف أنسخ"); });
-      } catch (e) { toast("مش عارف أنسخ"); }
+        navigator.clipboard.writeText(txt).then(function () { toast("اتنستخت"); }, function () { toast("تعذّر النسخ"); });
+      } catch (e) { toast("تعذّر النسخ"); }
     });
     bShare.addEventListener("click", function () {
       if (!cur) return;
@@ -830,7 +830,7 @@
     v.appendChild(head);
 
     var hero = mk("div", "s-hero");
-    hero.innerHTML = '<h2>ثلاثين يوم على الورد</h2><p>كل يوم تسجّل وردك، والشبكة بتتعلّم لوحدها. التحدي بيقرا من «ورد اليوم» اللي في الرئيسية — نفس الرقم، مش حساب تاني.</p>';
+    hero.innerHTML = '<h2>ثلاثين يوم على الورد</h2><p>كل يوم تسجّل وردك، وتتعلم الشبكة تلقائيًا. ويقرأ التحدي من «ورد اليوم» الذي في الرئيسية — نفس الرقم، مش حساب تاني.</p>';
     v.appendChild(hero);
 
     var prog = mk("div", "card");
@@ -879,16 +879,16 @@
       var ring = $("sChalRing");
       if (ring) ring.style.setProperty("--p", pct);
       if ($("sChalPct")) $("sChalPct").innerHTML = num(pct) + "٪<small>من التحدي</small>";
-      if ($("sChalTitle")) $("sChalTitle").textContent = m.start ? ("يوم " + num(Math.max(1, m.dayNo)) + " من 30") : "التحدي لسه ما بدأش";
+      if ($("sChalTitle")) $("sChalTitle").textContent = m.start ? ("يوم " + num(Math.max(1, m.dayNo)) + " من 30") : "لم يبدأ التحدي بعد";
       var sub = "";
       if (!m.start) sub = "دوس «ابدأ التحدي» والعداد بيبدأ من النهاردة.";
-      else sub = "خلصت " + num(m.done) + " يوم · فاضل " + num(Math.max(0, 30 - m.done)) + " يوم" + (m.part ? " · " + num(m.part) + " يوم فيه ورد ناقص" : "");
+      else sub = "خلصت " + num(m.done) + " يوم · المتبقي " + num(Math.max(0, 30 - m.done)) + " يوم" + (m.part ? " · " + num(m.part) + " يوم فيه ورد ناقص" : "");
       if ($("sChalSub")) $("sChalSub").textContent = sub;
       if ($("sChalBar")) $("sChalBar").style.width = pct + "%";
       if ($("sChalFoot")) {
         $("sChalFoot").innerHTML = m.start
           ? ("بدأت في <b>" + arDate(m.start) + "</b> · الهدف <b>" + num(m.target) + "</b> صفحة في اليوم")
-          : "التحدي ٣٠ يوم متواصلين، وكل يوم بيتحسب لما وردك يوصل الهدف.";
+          : "التحدي ٣٠ يومًا متتالية، ويُحسب كل يوم عندما يبلغ وردك الهدف.";
       }
 
       var tp = m.todayPages;
@@ -935,7 +935,7 @@
             if (!S || !S.wird) return;
             S.wird.target = n; saveApp();
             var wt = $("wirdTarget"); if (wt) wt.textContent = String(n);
-            render(); toast("هدف اليوم بقى " + num(n) + " صفحة");
+            render(); toast("أصبح هدف اليوم " + num(n) + " صفحة");
           });
           tgt.appendChild(b);
         });
@@ -968,8 +968,8 @@
       CH.start = dateKey(); saveCH(); render(); toast("التحدي بدأ — بالتوفيق");
     });
     if ($("sChalReset")) $("sChalReset").addEventListener("click", function () {
-      if (!confirm("نبدأ التحدي من أول وجديد؟ الأيام اللي فاتت هتتشال من التحدي (وردك نفسه مش هيتغير).")) return;
-      CH.start = dateKey(); saveCH(); render(); toast("تحدي جديد من النهاردة");
+      if (!confirm("هل نبدأ التحدي من جديد؟ ستُحذف الأيام السابقة من التحدي (وردك نفسه لن يتغير).")) return;
+      CH.start = dateKey(); saveCH(); render(); toast("تحدي جديد من اليوم");
     });
     render();
     v.__render = render;
@@ -1005,7 +1005,7 @@
     v.appendChild(head);
 
     var hero = mk("div", "s-hero");
-    hero.innerHTML = '<h2>أدعية مصنّفة</h2><p>كل دعاء هنا مصدره مكتوب تحته: آية من المصحف بنصها الكامل، أو ذكر من أذكار التطبيق، أو دعاء نبوي من حصن المسلم. مفيش نص مكتوب بالتقريب.</p>';
+    hero.innerHTML = '<h2>أدعية مصنّفة</h2><p>كل دعاء هنا مصدره مكتوب تحته: آية من المصحف بنصها الكامل، أو ذكر من أذكار التطبيق، أو دعاء نبوي من حصن المسلم. لا نص مكتوب بالتقريب.</p>';
     v.appendChild(hero);
 
     var chips = mk("div", "s-chips"); chips.id = "sDuaChips";
@@ -1242,15 +1242,15 @@
     { q: "مين آدم؟", id: "adam", h: "مقدمة" },
     { q: "ليه إبليس رفض يسجد لآدم؟", id: "adam", h: "٤ — إبليس" },
     { q: "إيه حكاية الشجرة والوسوسة؟", id: "adam", h: "٥ — الجنة والشجرة" },
-    { q: "إزاي آدم تاب؟", id: "adam", h: "٨ — التوبة" },
+    { q: "كيف تاب آدم؟", id: "adam", h: "٨ — التوبة" },
     { q: "مين إدريس؟", id: "idris", h: "مقدمة" },
     { q: "قصة نوح والطوفان", id: "nuh", h: "٧ — القرار" },
     { q: "كام سنة دعا نوح قومه؟", id: "nuh", h: "١ — ألف سنة إلا خمسين" },
     { q: "ليه ربنا أغرق قوم نوح؟", id: "nuh", h: "٣ — الرد" },
     { q: "مين هود وقومه عاد؟", id: "hud", h: "مقدمة" },
-    { q: "إزاي كانت نهاية قوم عاد؟", id: "hud", h: "٨ — النجاة والهلاك" },
+    { q: "كيف كانت نهاية قوم عاد؟", id: "hud", h: "٨ — النجاة والهلاك" },
     { q: "قصة صالح والناقة", id: "salih", h: "٢ — التكبر" },
-    { q: "إيه اللي حصل في قوم ثمود؟", id: "salih", h: "٦ — العاقبة" },
+    { q: "ماذا حدث في قوم ثمود؟", id: "salih", h: "٦ — العاقبة" },
     { q: "مين إبراهيم عليه السلام؟", id: "ibrahim", h: "مقدمة" },
     { q: "إبراهيم والمواجهة مع أبوه", id: "ibrahim", h: "٣ — المواجهة مع الأب" },
     { q: "إبراهيم والقمر والشمس", id: "ibrahim", h: "٤ — القمر والشمس" },
@@ -1278,7 +1278,7 @@
     v.appendChild(head);
 
     var hero = mk("div", "s-hero");
-    hero.innerHTML = '<h2>اسأل عن القصص</h2><p>قاعدة شغالة من غير نت، مبنيّة على سلسلة «قصص الأنبياء» اللي جوه التطبيق — آيات من المصحف وتفسير الميسر. مفيش إجابة من برّه.</p>';
+    hero.innerHTML = '<h2>اسأل عن القصص</h2><p>قاعدة تعمل دون اتصال، مبنية على سلسلة «قصص الأنبياء» داخل التطبيق — آيات من المصحف وتفسير الميسر. لا إجابة من الخارج.</p>';
     v.appendChild(hero);
 
     var box = mk("div", "s-askbox");
@@ -1295,7 +1295,7 @@
     v.appendChild(ans);
 
     var note = mk("div", "s-note");
-    note.innerHTML = "الإجابات بتتجمّع من نص الحلقات نفسها. لو السؤال مش موجود في السلسلة، هقولك صريح إنه مش موجود وأقترح عليك أقرب حاجة.";
+    note.innerHTML = "تُجمَّع الإجابات من نص الحلقات نفسها. وإن لم يكن السؤال موجودًا في السلسلة، فسأخبرك صريحًا بأنه غير موجود وأقترح عليك أقرب شيء.";
     v.appendChild(note);
 
     document.querySelector(".wrap").appendChild(v);
@@ -1351,7 +1351,7 @@
       card.appendChild(qline);
 
       if (!res.blocks.length) {
-        card.appendChild(mk("div", "s-none", "مفيش إجابة للسؤال ده في سلسلة القصص اللي جوه التطبيق. جرّب تسأل باسم نبي أو بحدث: «قصة نوح»، «الطوفان»، «إبراهيم والنار»، «أخلاق النبي»."));
+        card.appendChild(mk("div", "s-none", "لا توجد إجابة لهذا السؤال في سلسلة القصص داخل التطبيق. جرّب أن تسأل باسم نبي أو بحدث: «قصة نوح»، «الطوفان»، «إبراهيم والنار»، «أخلاق النبي»."));
         ans.appendChild(card);
         return;
       }
@@ -1376,7 +1376,7 @@
             }
             var it = document.querySelector('#storyList [data-story="' + res.story.id + '"]');
             if (it) it.click();
-            else toast("الحلقة دي مش متاحة كاملة في السلسلة");
+            else toast("هذه الحلقة غير متاحة كاملة في السلسلة");
           }, 140);
         } catch (e) { }
       });

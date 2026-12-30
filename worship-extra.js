@@ -346,7 +346,7 @@ function toggleHeir(h){
 }
 function heirText(){
   var sel = heirsSel();
-  return "مسألة ميراث — الورثة: " + (sel.length ? sel.join("، ") : "(لسه مختارش)") +
+  return "مسألة ميراث — الورثة: " + (sel.length ? sel.join("، ") : "(لم يُختَر بعد)") +
     ". محتاجة قسمة شرعية من مختص فرائض.";
 }
 function copyText(t){

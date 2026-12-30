@@ -199,7 +199,7 @@
      الأقسام
      ================================================================ */
   var SECTIONS = [
-    { id: "look", t: "المظهر", d: "الشكل والوضع الليلي والأداء." },
+    { id: "look", t: "المظهر", d: "المظهر والوضع الليلي والأداء." },
     { id: "sound", t: "الصوت", d: "جودة الصوت وسلوك التشغيل." },
     { id: "notify", t: "التنبيهات", d: "المدينة والمواقيت والتنبيه قبل الأذان." },
     { id: "data", t: "البيانات", d: "المحفوظات والتخزين والنسخة الاحتياطية." },
@@ -540,7 +540,7 @@
       at: obj.at || obj.exportedAt || "", build: obj.build || "",
       days: days, pages: pages,
       favs: (d.favs || []).length,
-      pos: (d.quran && (d.quran.page || d.quran.surah)) ? (d.quran.page ? ("صفحة " + d.quran.page) : ("سورة " + d.quran.surah)) : "مش محدد"
+      pos: (d.quran && (d.quran.page || d.quran.surah)) ? (d.quran.page ? ("صفحة " + d.quran.page) : ("سورة " + d.quran.surah)) : "غير محدد"
     };
   }
   function applyBackup(obj) {
@@ -589,17 +589,17 @@
     var txt = exportJson();
     var info = buildExport();
     openSheet("تصدير الإعدادات", function (box) {
-      box.appendChild(mk("div", "sx-p", "الملف فيه كل حاجة محفوظة على الجهاز: الإعدادات، المفضلة، إحصائيات القراءة، آخر موضع، المسبحة، وضع الأطفال، وأي إعداد من الإضافات."));
+      box.appendChild(mk("div", "sx-p", "الملف يحتوي على كل ما هو محفوظ على الجهاز: الإعدادات، والمفضلة، وإحصائيات القراءة، وآخر موضع، والمسبحة، ووضع الأطفال، وأي إعداد من الإضافات."));
       var pre = mk("div", "sx-pre", "المفاتيح: " + info.count + "\nالنسخة: " + info.build + "\nالحجم: " + fmtBytes(txt.length * 2));
       box.appendChild(pre);
-      box.appendChild(mk("div", "sx-p", "الملف بيتحفظ على جهازك بس. مفيش أي بيانات بتطلع لأي سيرفر."));
+      box.appendChild(mk("div", "sx-p", "يُحفظ الملف على جهازك فقط. ولا تُرسل أي بيانات إلى أي سيرفر."));
       var row = mk("div", "sx-row");
       var copy = mk("button", "btn", "نسخ JSON");
-      copy.addEventListener("click", function () { copyText(txt, "اتنسخ الملف", "مش عارف أنسخ — جرّب التنزيل"); });
+      copy.addEventListener("click", function () { copyText(txt, "اتنسخ الملف", "تعذّر النسخ — جرّب التنزيل"); });
       var dl = mk("button", "btn gold", "تنزيل الملف");
       dl.addEventListener("click", function () {
         if (downloadText(txt, fileName())) toast("الملف اتنزّل");
-        else { copyText(txt, "اتنسخ بدل التنزيل", "مش عارف أنزّل الملف"); }
+        else { copyText(txt, "اتنسخ بدل التنزيل", "تعذّر تنزيل الملف"); }
       });
       row.appendChild(copy); row.appendChild(dl);
       box.appendChild(row);
@@ -607,12 +607,12 @@
   }
   function importSheet() {
     openSheet("استيراد الإعدادات", function (box) {
-      box.appendChild(mk("div", "sx-p", "اختار ملف النسخة الاحتياطية اللي صدّرته من التطبيق. اللي مش موجود في الملف هيفضل زي ما هو — الاستيراد مش بيدمر إعداداتك الحالية."));
+      box.appendChild(mk("div", "sx-p", "اختر ملف النسخة الاحتياطية الذي صدّرته من التطبيق. وما ليس موجودًا في الملف سيبقى كما هو — فالاستيراد لا يدمّر إعداداتك الحالية."));
       var inp = mk("input", "sx-in");
       inp.type = "file";
       inp.accept = ".json,application/json";
       box.appendChild(inp);
-      var pre = mk("div", "sx-pre", "لسه مفيش ملف");
+      var pre = mk("div", "sx-pre", "لا يوجد ملف بعد");
       box.appendChild(pre);
       var row = mk("div", "sx-row");
       var cancel = mk("button", "btn", "إلغاء");
@@ -622,7 +622,7 @@
       var picked = null;
       inp.addEventListener("change", function () {
         picked = inp.files && inp.files[0] ? inp.files[0] : null;
-        if (!picked) { pre.textContent = "لسه مفيش ملف"; ok.disabled = true; return; }
+        if (!picked) { pre.textContent = "لا يوجد ملف بعد"; ok.disabled = true; return; }
         readFile(picked, function (obj) {
           var info = checkBackup(obj);
           if (!info.ok) {
@@ -637,7 +637,7 @@
             "\nإحصائيات: " + info.days + " يوم · " + info.pages + " صفحة" +
             "\nالمفضلة: " + info.favs +
             "\nآخر موضع: " + info.pos +
-            "\n\nاللي مش موجود في الملف هيفضل زي ما هو.";
+            "\n\nما ليس موجودًا في الملف سيبقى كما هو.";
           ok.disabled = false;
         });
       });
@@ -645,7 +645,7 @@
         if (!picked) return;
         readFile(picked, function (obj) {
           var res = applyBackup(obj);
-          if (!res.ok) { toast(res.why || "الملف مش صالح"); return; }
+          if (!res.ok) { toast(res.why || "الملف غير صالح"); return; }
           closeSheet();
           toast("اتستورد " + res.wrote + " مفتاح — هيتحدّث التطبيق");
           setTimeout(function () { location.reload(); }, 900);
@@ -653,7 +653,7 @@
       });
       row.appendChild(cancel); row.appendChild(ok);
       box.appendChild(row);
-      box.appendChild(mk("div", "sx-p", "بعد الاستيراد التطبيق بيعيد تحميل نفسه عشان الإعدادات الجديدة تظهر."));
+      box.appendChild(mk("div", "sx-p", "بعد الاستيراد يعيد التطبيق تحميل نفسه لتظهر الإعدادات الجديدة."));
     });
   }
   /* --- النسخة الاحتياطية: بنستخدم كارت vf.js الموجود (#vfBackupCard) ---
@@ -680,7 +680,7 @@
   var RESETS = {
     look: {
       name: "المظهر",
-      what: "الثيم، الوضع الليلي، حجم خط المصحف، توفير الطاقة، والوضع البسيط",
+      what: "المظهر، الوضع الليلي، حجم خط المصحف، توفير الطاقة، والوضع البسيط",
       run: function (S) {
         S.theme = "teal"; S.dark = "auto";
         if (S.quran) S.quran.fontSize = 21;
@@ -731,7 +731,7 @@
     if (!r) return;
     openSheet("إعادة تعيين " + r.name, function (box) {
       box.appendChild(mk("div", "sx-p", "هيرجع لطبيعته: " + r.what + "."));
-      box.appendChild(mk("div", "sx-p", "باقي الأقسام مش هتتأثر."));
+      box.appendChild(mk("div", "sx-p", "لن تتأثر بقية الأقسام."));
       var row = mk("div", "sx-row");
       var no = mk("button", "btn", "إلغاء");
       no.addEventListener("click", closeSheet);
@@ -742,7 +742,7 @@
         var live = null;
         try { live = window.QR && QR.state ? QR.state().S : null; } catch (e) { live = null; }
         var target = live || parseMaybe(rawGet("qr_v2"));
-        if (!target) { toast("مش عارف أوصل للإعدادات"); return; }
+        if (!target) { toast("تعذّر الوصول إلى الإعدادات"); return; }
         r.run(target);
         if (live) saveApp(); else rawSet("qr_v2", JSON.stringify(target));
         closeSheet();
@@ -755,13 +755,13 @@
   }
   function buildResetCard(id) {
     var r = RESETS[id];
-    var c = card("إعادة تعيين " + r.name, "القسم ده بس");
+    var c = card("إعادة تعيين " + r.name, "هذا القسم فقط");
     c.setAttribute("data-sh-sec", id);
     c.setAttribute("data-sh-reset", id);
     var b = mk("button", "btn", "إعادة تعيين " + r.name);
     b.addEventListener("click", function () { resetSection(id); });
     c.appendChild(b);
-    c.appendChild(desc("بيرجّع " + r.what + " للحالة الأصلية. باقي الأقسام مش هتتأثر."));
+    c.appendChild(desc("بيرجّع " + r.what + " للحالة الأصلية. لن تتأثر بقية الأقسام."));
     return c;
   }
 
@@ -773,10 +773,10 @@
     var c = card("أين بياناتك", "على جهازك بس");
     c.setAttribute("data-sh-sec", "privacy");
     var rows = [
-      ["محفوظ على الجهاز", "الإعدادات، المفضلة، إحصائيات القراءة، آخر موضع، المسبحة. كله في تخزين المتصفح — مفيش حساب ومفيش سيرفر للتطبيق."],
-      ["مش بنجمعه", "مفيش تتبّع، مفيش إعلانات، مفيش تحليلات، ومفيش رفع لأي بيانات."],
-      ["بيطلع من الجهاز", "طلبات الصوت للمصدر (mp3quran و islamic.network) وطلبات المواقيت (aladhan.com). دي بتشوف عنوان الـIP زي أي موقع بتفتحه."],
-      ["النسخة الاحتياطية", "الملف اللي بتصدّره بيتحفظ على جهازك. مفيش أي حاجة بتترفع منه."]
+      ["محفوظ على الجهاز", "الإعدادات، والمفضلة، وإحصائيات القراءة، وآخر موضع، والمسبحة. كل ذلك في تخزين المتصفح — لا حساب ولا سيرفر للتطبيق."],
+      ["لا نجمعها", "لا تتبّع، ولا إعلانات، ولا تحليلات، ولا رفع لأي بيانات."],
+      ["بيطلع من الجهاز", "طلبات الصوت للمصدر (mp3quran و islamic.network) وطلبات المواقيت (aladhan.com). وهذه ترى عنوان الـIP كأي موقع تفتحه."],
+      ["النسخة الاحتياطية", "الملف الذي تصدّره يُحفظ على جهازك. ولا يُرفع منه شيء."]
     ];
     rows.forEach(function (r) {
       var d = mk("div", "srow2");
@@ -810,11 +810,11 @@
     };
     if (window.SX && SX.share) { SX.share(); return; }
     if (navigator.share) { navigator.share(data).catch(function () { }); return; }
-    copyText(data.url, "اتنسخ رابط التطبيق", "مش عارف أشارك من المتصفح ده");
+    copyText(data.url, "اتنسخ رابط التطبيق", "تعذّرت المشاركة من هذا المتصفح");
   }
   function rateSheet() {
     openSheet("تقييم التطبيق — مؤقت", function (box) {
-      box.appendChild(mk("div", "sx-p", "التطبيق لسه مش على App Store ولا Google Play، فلا يوجد رابط تقييم رسمي الآن."));
+      box.appendChild(mk("div", "sx-p", "التطبيق ليس على App Store ولا Google Play بعد، فلا يوجد رابط تقييم رسمي الآن."));
       box.appendChild(mk("div", "sx-p", "لحد ما ينزل، التقييم بيتبعت كرسالة فيها لينك التطبيق. أول ما ينزل هيتغيّر الزر للينك المتجر الرسمي."));
       var row = mk("div", "sx-row");
       var close = mk("button", "btn", "إغلاق");
@@ -823,11 +823,11 @@
       send.addEventListener("click", function () {
         var data = {
           title: "إذاعة القرآن الكريم",
-          text: "التطبيق ده بسمع عليه القرآن كل يوم: إذاعة مباشرة ومصحف وأذكار ومواقيت. جرّبه وقولّي رأيك.",
+          text: "أستمع إلى القرآن على هذا التطبيق كل يوم: إذاعة مباشرة ومصحف وأذكار ومواقيت. جرّبه وأخبرني برأيك.",
           url: appUrl()
         };
         if (navigator.share) { navigator.share(data).catch(function () { }); closeSheet(); return; }
-        copyText(data.text + "\n" + data.url, "اتنسخ نص التقييم", "مش عارف أنسخ");
+        copyText(data.text + "\n" + data.url, "اتنسخ نص التقييم", "تعذّر النسخ");
         closeSheet();
       });
       row.appendChild(close); row.appendChild(send);
@@ -839,7 +839,7 @@
     c.setAttribute("data-sh-sec", "about");
     var r2 = mk("div", "srow2");
     r2.appendChild(mk("label", null, "لينك المتجر"));
-    var badge = mk("b", null, "مؤقت — لسه مش منشور");
+    var badge = mk("b", null, "مؤقت — لم يُنشر بعد");
     badge.style.fontWeight = "400";
     r2.appendChild(badge);
     c.appendChild(r2);
@@ -855,7 +855,7 @@
     var ab = mk("button", "btn", "حول التطبيق والتراخيص");
     ab.addEventListener("click", function () { go("about"); });
     c.appendChild(ab);
-    c.appendChild(desc("التقييم مؤقت لحد ما التطبيق ينزل على متجر. المشاركة بتبعت لينك التطبيق زي ما هو."));
+    c.appendChild(desc("التقييم مؤقت حتى ينزل التطبيق على متجر. والمشاركة ترسل رابط التطبيق كما هو."));
     return c;
   }
 
@@ -879,7 +879,7 @@
   }
   function fullResetSheet() {
     openSheet("إعادة تعيين التطبيق", function (box) {
-      box.appendChild(mk("div", "sx-p", "الخطوة 1 من 2 — هيتشال كل حاجة:"));
+      box.appendChild(mk("div", "sx-p", "الخطوة 1 من 2 — سيُحذف كل شيء:"));
       box.appendChild(mk("div", "sx-pre",
         "• المظهر والوضع الليلي والوضع البسيط\n" +
         "• المدينة وطريقة الحساب والتنبيهات\n" +
@@ -899,7 +899,7 @@
       box.appendChild(step2);
       next.addEventListener("click", function () {
         step2.style.display = "";
-        box.appendChild(mk("div", "sx-p", "الخطوة 2 من 2 — للتأكيد اكتب كلمة «" + WIPE_WORD + "» في الخانة. مش هينفع ترجع اللي اتمسح."));
+        box.appendChild(mk("div", "sx-p", "الخطوة 2 من 2 — للتأكيد اكتب كلمة «" + WIPE_WORD + "» في الخانة. لا يمكن استرجاع ما مُسح."));
         var inp = mk("input", "sx-in");
         inp.setAttribute("placeholder", WIPE_WORD);
         inp.setAttribute("autocomplete", "off");
@@ -907,7 +907,7 @@
         var r2 = mk("div", "sx-row");
         var cancel2 = mk("button", "btn", "إلغاء");
         cancel2.addEventListener("click", closeSheet);
-        var yes = mk("button", "btn sx-warn", "امسح كل حاجة");
+        var yes = mk("button", "btn sx-warn", "امسح كل شيء");
         yes.disabled = true;
         yes.style.opacity = ".55";
         inp.addEventListener("input", function () {

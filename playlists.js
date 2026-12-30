@@ -269,7 +269,7 @@
       '</div>';
 
     if (!D.lists.length) {
-      html += '<div class="qpl-empty"><b>لسه مفيش قوائم.</b><span>اعمل قائمة، ضيف فيها تلاوات، وشغّلها بالترتيب.</span></div>';
+      html += '<div class="qpl-empty"><b>لا توجد قوائم بعد.</b><span>أنشئ قائمة، وأضف فيها تلاوات، وشغّلها بالترتيب.</span></div>';
       return html;
     }
 
@@ -293,7 +293,7 @@
       if (open) {
         html += '<div class="qpl-open">';
         if (!list.items.length) {
-          html += '<div class="qpl-open-empty">مفيش تلاوات في القائمة دي. افتح تبويب «إضافة تلاوة».</div>';
+          html += '<div class="qpl-open-empty">لا توجد تلاوات في هذه القائمة. افتح تبويب «إضافة تلاوة».</div>';
         } else {
           list.items.forEach(function (it, i) {
             var st = stationById(it.id);
@@ -465,7 +465,7 @@
     if (!list) { return; }
     if (delArm !== lid) {
       delArm = lid;
-      toast("اضغط ✕ تاني عشان تحذف «" + list.name + "»");
+      toast("اضغط ✕ مرة أخرى لحذف «" + list.name + "»");
       clearTimeout(delTimer);
       delTimer = setTimeout(function () { delArm = ""; }, 4000);
       return;
@@ -533,7 +533,7 @@
   function push(list, item) {
     var last = list.items[list.items.length - 1];
     if (last && last.id === item.id && Number(last.s) === Number(item.s)) {
-      toast("دي آخر حاجة في القائمة أصلًا");
+      toast("هذا آخر عنصر في القائمة أصلًا");
       return false;
     }
     list.items.push(item);

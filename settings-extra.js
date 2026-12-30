@@ -482,7 +482,7 @@
       });
       row.appendChild(cancel); row.appendChild(ok);
       box.appendChild(row);
-      box.appendChild(mk("div", "sx-p", "الرقم بيتحفظ على الجهاز بس، ومفيش سيرفر بيشوفه. لو نسيته، فيه مخرج جوه شاشة القفل نفسها."));
+      box.appendChild(mk("div", "sx-p", "يُحفظ الرقم على الجهاز فقط، ولا يراه أي سيرفر. وإن نسيته، فثمة مخرج داخل شاشة القفل نفسها."));
       setTimeout(function () { inp.focus(); }, 180);
     });
   }
@@ -539,7 +539,7 @@
 
   function kidsForgot() {
     openSheet("نسيت رقم وضع الأطفال", function (box) {
-      box.appendChild(mk("div", "sx-p", "مفيش طريقة نعرف بيها الرقم (بيتحفظ على جهازك بس). الحل إننا نقفل وضع الأطفال ونمسح رقمه، وكل حاجة تانية تفضل زي ما هي: المفضلة، الإحصائيات، الإعدادات."));
+      box.appendChild(mk("div", "sx-p", "لا توجد طريقة لمعرفة الرقم (يُحفظ على جهازك فقط). والحل أن نغلق وضع الأطفال ونمسح رقمه، ويبقى كل شيء آخر كما هو: المفضلة، الإحصائيات، الإعدادات."));
       box.appendChild(mk("label", "sx-lbl", "للتأكيد اكتب كلمة «مسح»"));
       var inp = mk("input", "sx-in");
       inp.setAttribute("placeholder", "مسح");
@@ -725,7 +725,7 @@
     var v = makeView("last5", "آخر ٥ آيات", "more");
     var card = mk("div", "card");
     var head = mk("div", "shead");
-    head.appendChild(mk("div", "stitle", "آخر المواضع اللي وقفت عندها"));
+    head.appendChild(mk("div", "stitle", "آخر المواضع التي توقفت عندها"));
     card.appendChild(head);
     var host = mk("div", "sx-l5");
     host.id = "sxLastList";
@@ -797,7 +797,7 @@
   function rateApp() {
     share({
       title: "إذاعة القرآن الكريم",
-      text: "التطبيق ده بسمع عليه القرآن كل يوم: إذاعة مباشرة ومصحف وأذكار ومواقيت. جرّبه وقولّي رأيك.",
+      text: "أستمع إلى القرآن على هذا التطبيق كل يوم: إذاعة مباشرة ومصحف وأذكار ومواقيت. جرّبه وأخبرني برأيك.",
       url: appUrl()
     }, "اتنسخ نص التقييم");
   }
@@ -809,11 +809,11 @@
         goStore.addEventListener("click", function () { window.open(STORE_URL, "_blank", "noopener"); });
         box.appendChild(goStore);
         var cp0 = mk("button", "btn", "نسخ رابط المتجر");
-        cp0.addEventListener("click", function () { copyText(STORE_URL, "اتنسخ رابط المتجر", "مش عارف أنسخ"); });
+        cp0.addEventListener("click", function () { copyText(STORE_URL, "اتنسخ رابط المتجر", "تعذّر النسخ"); });
         box.appendChild(cp0);
         return;
       }
-      box.appendChild(mk("div", "sx-p", "التطبيق لسه مش على App Store ولا Google Play، فلا توجد صفحة تقييم رسمية الآن. أول ما ينزل، الزرار هنا بيفتح صفحة المتجر على طول."));
+      box.appendChild(mk("div", "sx-p", "التطبيق ليس على App Store ولا Google Play بعد، فلا توجد صفحة تقييم رسمية الآن. وبمجرد نزوله، يفتح هذا الزر صفحة المتجر مباشرة."));
       box.appendChild(mk("div", "sx-p", "لحد ما ينزل: شارك التطبيق مع حد يعرفه، وهذا أفضل تقييم الآن."));
       var row = mk("div", "sx-row");
       var close = mk("button", "btn", "إغلاق");
@@ -830,7 +830,7 @@
   /* وجهة التقارير — غيّرها من هنا وبس. */
   var REPORT_TO = { mail: "seragsayed29@gmail.com", wa: "" };
   var KINDS = ["مشكلة في التشغيل أو الصوت", "مشكلة في المصحف أو القراءة", "مشكلة في المواقيت أو الأذان",
-    "مشكلة في الشكل أو الواجهة", "مشكلة في الإعدادات", "حاجة تانية"];
+    "مشكلة في الشكل أو الواجهة", "مشكلة في الإعدادات", "شيء آخر"];
 
   function diagBlock() {
     return [
@@ -845,7 +845,7 @@
       "المساحة المستخدمة: " + (DIAG.space || "—"),
       "الشاشة الحالية: " + viewAr(nowView()),
       "آخر الشاشات: " + (DIAG.views.length ? DIAG.views.map(viewAr).join(" ← ") : "—"),
-      "آخر خطأ: " + (DIAG.err || "مفيش"),
+      "آخر خطأ: " + (DIAG.err || "لا يوجد"),
       "الوقت: " + stamp(),
       "الرابط: " + appUrl().replace(/^https?:\/\//, "")
     ].join("\n");
@@ -857,7 +857,7 @@
   }
   function reportOpen() {
     openSheet("الإبلاغ عن مشكلة", function (box) {
-      box.appendChild(mk("div", "sx-p", "قول إيه اللي حصل. البيانات تحت بتتكتب لوحدها (النسخة، الجهاز، الشاشة اللي حصل فيها المشكلة، آخر خطأ)."));
+      box.appendChild(mk("div", "sx-p", "اذكر ما حدث. البيانات أدناه تُكتب تلقائيًا (النسخة، والجهاز، والشاشة التي حدثت فيها المشكلة، وآخر خطأ)."));
 
       box.appendChild(mk("label", "sx-lbl", "نوع المشكلة"));
       var sel = mk("select", "sx-sel");
@@ -873,7 +873,7 @@
       ta.setAttribute("placeholder", "مثال: الصوت بيفصل لما أفتح المصحف");
       box.appendChild(ta);
 
-      box.appendChild(mk("label", "sx-lbl", "الرسالة اللي هتتبعت"));
+      box.appendChild(mk("label", "sx-lbl", "الرسالة التي ستُرسل"));
       var pre = mk("div", "sx-pre");
       pre.id = "sxRepPre";
       box.appendChild(pre);
@@ -901,13 +901,13 @@
 
       var row2 = mk("div", "sx-row");
       var cp = mk("button", "btn", "نسخ الرسالة");
-      cp.addEventListener("click", function () { copyText(pre.textContent, "اتنسخت الرسالة", "مش عارف أنسخ — حدد النص وانسخه بإيدك"); });
+      cp.addEventListener("click", function () { copyText(pre.textContent, "اتنسخت الرسالة", "تعذّر النسخ — حدّد النص وانسخه يدويًا"); });
       var cpd = mk("button", "btn", "نسخ بيانات الجهاز");
-      cpd.addEventListener("click", function () { copyText(diagBlock(), "اتنسخت بيانات الجهاز", "مش عارف أنسخ"); });
+      cpd.addEventListener("click", function () { copyText(diagBlock(), "اتنسخت بيانات الجهاز", "تعذّر النسخ"); });
       row2.appendChild(cp); row2.appendChild(cpd);
       box.appendChild(row2);
 
-      box.appendChild(mk("div", "sx-p", "الإيميل بيفتح تطبيق البريد على جهازك ومعاه الرسالة جاهزة — مش بيتبعت لوحده. مفيش سيرفر بياخد بياناتك."));
+      box.appendChild(mk("div", "sx-p", "يفتح البريد تطبيق البريد على جهازك والرسالة جاهزة — ولا تُرسل وحدها. ولا يوجد سيرفر يأخذ بياناتك."));
     });
   }
 
@@ -936,7 +936,7 @@
 
     var store = mk("div", "sx-arow");
     store.appendChild(mk("span", null, "لينك المتجر"));
-    store.appendChild(mk("b", null, STORE_URL ? "متاح" : "مؤقت — لسه مش منشور"));
+    store.appendChild(mk("b", null, STORE_URL ? "متاح" : "مؤقت — لم يُنشر بعد"));
     card.appendChild(store);
     v.body.appendChild(card);
 
@@ -953,7 +953,7 @@
     var rp = mk("button", "btn", "الإبلاغ عن مشكلة");
     rp.addEventListener("click", reportOpen);
     acts.appendChild(rp);
-    acts.appendChild(mk("div", "noterow", "لو المتصفح مش بيدعم المشاركة، الرابط بيتنسخ وتبعته بنفسك."));
+    acts.appendChild(mk("div", "noterow", "إذا كان المتصفح لا يدعم المشاركة، يُنسخ الرابط وترسله بنفسك."));
     v.body.appendChild(acts);
     return v;
   }
@@ -962,7 +962,7 @@
      ================================================================ */
   function resetOpen() {
     openSheet("إعادة تعيين التطبيق", function (box) {
-      box.appendChild(mk("div", "sx-p", "هيتشال كل حاجة ويرجع التطبيق زي أول مرة:"));
+      box.appendChild(mk("div", "sx-p", "سيُحذف كل شيء ويعود التطبيق كما في أول مرة:"));
       var list = mk("div", "sx-pre",
         "• المظهر والوضع الليلي\n" +
         "• المدينة وطريقة الحساب\n" +
@@ -973,11 +973,11 @@
         "• أي بيانات محفوظة من الإضافات");
       list.style.whiteSpace = "pre-wrap";
       box.appendChild(list);
-      box.appendChild(mk("div", "sx-p", "مش هينفع ترجع اللي اتمسح. النسخة المحفوظة على الجهاز هتتشال كمان."));
+      box.appendChild(mk("div", "sx-p", "لا يمكن استرجاع ما مُسح. والنسخة المحفوظة على الجهاز ستُحذف أيضًا."));
       var row = mk("div", "sx-row");
       var cancel = mk("button", "btn gold", "إلغاء");
       cancel.addEventListener("click", closeSheet);
-      var ok = mk("button", "btn sx-warn", "امسح كل حاجة");
+      var ok = mk("button", "btn sx-warn", "امسح كل شيء");
       ok.addEventListener("click", function () {
         closeSheet();
         toast("جارٍ إعادة التعيين…");
@@ -1004,7 +1004,7 @@
     var old = $("resetBtn");
     if (!old || $("sxResetBtn")) return;
     var card = old.closest(".card") || old.parentNode;
-    var b = mk("button", "btn", "إعادة تعيين التطبيق (مسح كل حاجة)");
+    var b = mk("button", "btn", "إعادة تعيين التطبيق (مسح كل شيء)");
     b.id = "sxResetBtn";
     b.style.marginTop = "8px";
     b.addEventListener("click", resetOpen);
@@ -1031,7 +1031,7 @@
     c.appendChild(head);
 
     var row = mk("div", "srow2");
-    row.appendChild(mk("label", null, "الأساسيات بس + قفل بالرقم"));
+    row.appendChild(mk("label", null, "الأساسيات فقط + قفل بالرقم"));
     var sw = mk("button", "sw" + (KIDS.on ? " on" : ""));
     sw.id = "sxKidsSw";
     sw.type = "button";
@@ -1076,7 +1076,7 @@
       if (navigator.onLine === false) {
         e.preventDefault();
         e.stopPropagation();
-        toast("محتاج نت قبل المسح — بنمسح النسخة المحفوظة، والتطبيق مش هيفتح من غير نت");
+        toast("يلزم اتصال قبل المسح — يُمسح المخزَّن، ولن يفتح التطبيق دون اتصال");
       }
     }, true);
   }

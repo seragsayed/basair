@@ -227,11 +227,11 @@
     return {
       sig: "firstB:" + t.n,
       type: "first",
-      q: "السورة اللي بتفتتح بـ:",
+      q: "السورة التي تُفتتح بـ:",
       sub: t.text,
       subQuran: true,
       opts: shuffle(opts2),
-      note: "دي أول آية في سورة " + name + "."
+      note: "هذه أول آية في سورة " + name + "."
     };
   }
 
@@ -324,7 +324,7 @@
       '<button class="qz-btn qz-primary" id="qzStart" type="button">ابدأ المسابقة</button>' +
       '</div>' +
       medalsHTML(st) +
-      '<div class="qz-note"><b>الأسئلة من بيانات التطبيق.</b> كل سؤال بيتولّد من نص المصحف والتفسير الميسر الموجودين جوه التطبيق — مفيش سؤال مكتوب بالإيد. نتيجتك بتتخزن على جهازك بس، مفيش سيرفر ولا حساب.</div>';
+      '<div class="qz-note"><b>الأسئلة من بيانات التطبيق.</b> كل سؤال يُولَّد من نص المصحف والتفسير الميسر الموجودين داخل التطبيق — لا سؤال مكتوب بالإيد. نتيجتك بتتخزن على جهازك بس، مفيش سيرفر ولا حساب.</div>';
 
     var b = $("qzStart");
     if (b) { b.addEventListener("click", startRound); }
@@ -391,7 +391,7 @@
       '<div class="qz-fb-h" id="qzFbH">—</div>' +
       '<div class="qz-fb-n" id="qzFbN">—</div>' +
       '<button class="qz-btn qz-primary" id="qzNext" type="button">' +
-      (idx === round.length - 1 ? "شوف النتيجة" : "السؤال اللي بعده") + '</button>' +
+      (idx === round.length - 1 ? "شوف النتيجة" : "السؤال التالي") + '</button>' +
       '</div>' +
       '</div>';
     stage.innerHTML = html;
@@ -449,8 +449,8 @@
     var msg;
     if (right === total) { msg = "ما شاء الله — كل الأسئلة صح."; }
     else if (right >= 8) { msg = "ممتاز، قريب جدًا من العلامة الكاملة."; }
-    else if (right >= 5) { msg = "نتيجة كويسة، وفيها مجال تتحسن."; }
-    else if (right >= 3) { msg = "بداية كويسة — جرّب تاني."; }
+    else if (right >= 5) { msg = "نتيجة جيدة، وفيها مجال للتحسّن."; }
+    else if (right >= 3) { msg = "بداية جيدة — حاول مرة أخرى."; }
     else { msg = "متزعلش، الأسئلة بتيجي من نص المصحف — جرّب جولة تانية."; }
 
     stage.innerHTML =

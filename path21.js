@@ -451,7 +451,7 @@
       h += '<button type="button" class="p21-jz' + (have === list.length ? ' on' : '') + '" data-act="juzdo" data-rid="' + rid + '" data-j="' + j + '">' +
         '<b>' + num(j) + '</b><small>' + num(list.length) + ' سورة</small></button>';
     }
-    return h + '</div><div class="p21-note">الملفات بالسورة، فالجزء بينزّل السور اللي فيه كاملة.</div></div>';
+    return h + '</div><div class="p21-note">الملفات بالسورة، فينزّل الجزء السور التي فيه كاملة.</div></div>';
   }
 
   var JUZ = null;
@@ -528,7 +528,7 @@
   /* ----------------------------- تبويب الورد ----------------------------- */
   function paintWird() {
     var body = $("p21Body"), w = wirdCfg(), p = permState();
-    var pTxt = p === "granted" ? "مسموح" : p === "denied" ? "مرفوض من إعدادات الموبايل" : p === "default" ? "لسه مطلوب" : "المتصفح مش بيدعمه";
+    var pTxt = p === "granted" ? "مسموح" : p === "denied" ? "مرفوض من إعدادات الموبايل" : p === "default" ? "مطلوب بعد" : "المتصفح لا يدعمه";
     body.innerHTML = '<div class="card">' +
       '<div class="shead"><div class="stitle">إشعار «حان وقت وردك»</div><div class="smeta">' + (w.on ? 'شغال' : 'مقفول') + '</div></div>' +
       '<div class="srow2"><label for="p21WirdTime">الوقت</label><input type="time" id="p21WirdTime" value="' + esc(w.time) + '" step="60"></div>' +
@@ -536,7 +536,7 @@
       '<div class="p21-perm">الإذن: <b>' + pTxt + '</b>' + (p === "default" ? '<button type="button" class="p21-link" data-act="wirdperm">اطلب الإذن</button>' : '') + '</div>' +
       '<button type="button" class="btn" data-act="wirdtest">جرّب الإشعار الآن</button>' +
       '<div class="p21-note">' + (w.last ? 'آخر إشعار: ' + esc(w.last) + ' · ' : '') +
-        'بيتبعت مرة واحدة في اليوم في الوقت اللي تختاره، وبيتجاهل لو وردك خلص خلاص. على الآيفون الإشعار بيوصل والتطبيق مفتوح أو في الخلفية القريبة — مفيش سيرفر بيدفع إشعارات.</div>' +
+        'يُرسل مرة واحدة في اليوم في الوقت الذي تختاره، وبيتجاهل لو وردك خلص خلاص. على الآيفون الإشعار بيوصل والتطبيق مفتوح أو في الخلفية القريبة — مفيش سيرفر بيدفع إشعارات.</div>' +
       '</div>';
   }
 
@@ -554,7 +554,7 @@
 
   function fireWird(test) {
     var title = "حان وقت وردك";
-    var body = test ? "كده شكل الإشعار. بكرة هيجيلك في نفس الوقت." : "افتح المصحف واقرا صفحة على الأقل — وردك مستنيك.";
+    var body = test ? "هكذا يبدو الإشعار. سيصلك غدًا في الوقت نفسه." : "افتح المصحف واقرا صفحة على الأقل — وردك مستنيك.";
     var opts = { body: body, icon: "./icon-192.png", badge: "./icon-192.png", dir: "rtl", lang: "ar", tag: "p21-wird", renotify: false, data: { url: "./index.html" } };
     var done = false;
     function fallback() { if (!done) banner(title, body); }
@@ -614,7 +614,7 @@
       var on = !saver();
       setCfg({ saver: on ? 1 : 0 });
       paint();
-      toast(on ? "موفّر البيانات شغال — مفيش تحميل تلقائي أو جماعي" : "موفّر البيانات اتقفل", on ? "info" : "ok");
+      toast(on ? "موفّر البيانات يعمل — لا تحميل تلقائي أو جماعي" : "موفّر البيانات اتقفل", on ? "info" : "ok");
       return;
     }
     if (act === "rec") { sub = rid; loadJuz(function () { paint(); }); return; }
@@ -623,7 +623,7 @@
     if (act === "toggle") {
       var s = +t.getAttribute("data-s"), k = rid + ":" + s;
       if (idxHas(rid, s)) {
-        ask({ title: "تحذف «" + surahName(s) + "»؟", text: "هتتشال من الجهاز وهتحتاج نت تاني عشان تسمعها.", ok: "احذف", cancel: "سيبها" })
+        ask({ title: "تحذف «" + surahName(s) + "»؟", text: "ستُحذف من الجهاز وستحتاج اتصالًا مرة أخرى للاستماع إليها.", ok: "احذف", cancel: "سيبها" })
           .then(function (ok) { if (ok) delFile(rid, s).then(function () { toast("اتشالت", "ok"); if (tab === "rec") paint(); }); });
         return;
       }
@@ -631,7 +631,7 @@
       if (it && (it.state === "pause" || it.state === "err")) { resumeItem(k); paint(); return; }
       if (it) return;
       if (saver() && kbpsOf(rid) > CAP_KBPS) {
-        ask({ title: "جودة " + num(kbpsOf(rid)) + " ك.ب/ث", text: "موفّر البيانات شغال والسقف " + num(CAP_KBPS) + " ك.ب/ث. تنزّل السورة دي برضه؟", ok: "نزّلها", cancel: "بلاش" })
+        ask({ title: "جودة " + num(kbpsOf(rid)) + " ك.ب/ث", text: "موفّر البيانات شغال والسقف " + num(CAP_KBPS) + " ك.ب/ث. أتنزّل هذه السورة على أي حال؟", ok: "نزّلها", cancel: "بلاش" })
           .then(function (ok) { if (ok) { enqueue(rid, s); paint(); } });
         return;
       }
@@ -695,7 +695,7 @@
       toast(w.on ? "إشعار الورد شغال" : "إشعار الورد اتقفل", w.on ? "ok" : "info");
       return;
     }
-    if (act === "wirdperm") { try { Notification.requestPermission().then(function () { paint(); }); } catch (err) { toast("المتصفح مش بيدعم الإذن ده", "err"); } return; }
+    if (act === "wirdperm") { try { Notification.requestPermission().then(function () { paint(); }); } catch (err) { toast("المتصفح لا يدعم هذا الإذن", "err"); } return; }
     if (act === "wirdtest") { fireWird(true); toast("بعتنا إشعار تجريبي", "info"); return; }
   }
 
