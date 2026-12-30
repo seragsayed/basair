@@ -2273,6 +2273,7 @@ function locStart(){
   new MutationObserver(function(muts){
     for(var i=0;i<muts.length;i++){
       var m = muts[i];
+      if(m.target && m.target.closest && m.target.closest("#qtext")) continue;
       if(m.type === "characterData"){ try{ locText(m.target); }catch(e){} continue; }
       for(var j=0;j<m.addedNodes.length;j++){ try{ locTree(m.addedNodes[j]); }catch(e){} }
     }
@@ -3647,6 +3648,7 @@ function closeReader(){
   try{ renderResume(); }catch(e){}
 }
 function openSurah(n, startAyah){
+  try{ if(mtxOpen(n, startAyah)) return; }catch(e){}
   /* v379: حرس زمني — ممنوع التطبيق يعلّق */
   try{ window.__qOpenAt = Date.now(); }catch(e){}
   setTimeout(function(){
@@ -4198,6 +4200,128 @@ function paintPageImage(host, d, n){
   loadPageJuz(pno, function(j){});
   preloadPage(pno - 1); preloadPage(pno + 1);
   if(typeof window.__mfxFixPageno === "function") setTimeout(window.__mfxFixPageno, 250);
+}
+/* ===== v379: مسار النص المتدفق — HTML جاهز، صفر JS في التخطيط ===== */
+var MTX_AR = "٠١٢٣٤٥٦٧٨٩";
+function mtxNum(x){ return String(x).replace(/[0-9]/g, function(c){ return MTX_AR[+c]; }); }
+function mushafTextPage(d){
+  var out = '<div class="mtx-page">';
+  var lastS = 0;
+  d.ayahs.forEach(function(ay){
+    if(ay.s !== lastS){
+      lastS = ay.s;
+      if(ay.a === 1){
+        var nm = "";
+        (d.surahs || []).forEach(function(s){ if(s.n === ay.s) nm = s.name; });
+        out += '<div class="mtx-sura">سُورَةُ ' + nm + '</div>';
+        if(ay.s !== 1 && ay.s !== 9) out += '<div class="mtx-basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
+      }
+    }
+    out += '<span class="mtx-ay" data-s="' + ay.s + '" data-a="' + ay.a + '">' + ay.t +
+           '<span class="mtx-n">' + mtxNum(ay.a) + '</span></span> ';
+  });
+  out += '</div>';
+  return out;
+}
+function mushafTextCss(){
+  if(document.getElementById("mtxCss")) return;
+  var st = document.createElement("style");
+  st.id = "mtxCss";
+  st.textContent = [
+    '@font-face{font-family:"AmiriQuran";src:url("fonts/amiri-quran-arabic.woff2") format("woff2");font-display:swap;}',
+    '.mtx-page{height:100%;overflow:hidden;background:#FBF7EF;color:#141414;font-family:"AmiriQuran",serif;',
+    'font-size:clamp(17px,4.6vw,32px);line-height:1.85;text-align:justify;text-align-last:center;',
+    'word-spacing:.04em;padding:6px 14px;box-sizing:border-box;-webkit-user-select:text;user-select:text;}',
+    '.mtx-sura{text-align:center;font-family:"Noto Naskh Arabic",serif;font-size:.62em;color:#0a5c61;',
+    'border-top:1px solid #D9C9A3;border-bottom:1px solid #D9C9A3;padding:.18em 0;margin:.3em 0 .25em;}',
+    '.mtx-basm{text-align:center;font-size:.82em;margin:.1em 0 .3em;}',
+    '.mtx-ay{cursor:pointer;transition:background .12s;}',
+    '.mtx-ay.sel{background:#F3E7C8;}',
+    '.mtx-n{display:inline-block;min-width:1.28em;height:1.28em;line-height:1.28em;margin:0 .14em;',
+    'border:1.5px solid #B08A3E;border-radius:50%;color:#B08A3E;font-size:.5em;text-align:center;',
+    'vertical-align:middle;font-family:"Noto Naskh Arabic",serif;}'
+  ].join("");
+  document.head.appendChild(st);
+}
+function mtxWire(host){
+  if(host.__mtxWired) return;
+  host.__mtxWired = 1;
+  host.addEventListener("click", function(ev){
+    var a = ev.target.closest ? ev.target.closest(".mtx-ay") : null;
+    if(!a) return;
+    var on = a.classList.contains("sel");
+    var prev = host.querySelector(".mtx-ay.sel");
+    if(prev) prev.classList.remove("sel");
+    if(!on) a.classList.add("sel");
+  });
+}
+
+var MTX_B = null, MTX_P = null;
+function mtxBuild(src, starts){
+  var MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u06DF-\u06E8\u08F0-\u08F2\u0653-\u0655]/g;
+  function nm(x){ return String(x).replace(MARKS,"").replace(/\u0671/g,"\u0627").replace(/[\u0623\u0625\u0622]/g,"\u0627"); }
+  var BASE = "\u0628\u0633\u0645,\u0627\u0644\u0644\u0647,\u0627\u0644\u0631\u062d\u0645\u0646,\u0627\u0644\u0631\u062d\u064a\u0645";
+  var order = [], idx = {};
+  (src.surahs || []).forEach(function(s){
+    (s.ayahs || []).forEach(function(a){
+      var t = String(a[2] || "").replace(/^\uFEFF/, "");
+      if(a[0] === 1 && s.n !== 1){
+        var w = t.split(" ");
+        if(w.length > 4 && [nm(w[0]),nm(w[1]),nm(w[2]),nm(w[3])].join(",") === BASE) t = w.slice(4).join(" ");
+      }
+      idx[s.n + ":" + a[0]] = order.length;
+      order.push({s:s.n, a:a[0], t:t, name:String(s.name || "").replace(/^\u0633\u064f\u0648\u0631\u064e\u0629\u064f\s*/, "")});
+    });
+  });
+  var pages = {};
+  for(var p = 1; p <= 604; p++){
+    var f = idx[starts[p-1][0] + ":" + starts[p-1][1]];
+    var g = (p < 604) ? idx[starts[p][0] + ":" + starts[p][1]] : order.length;
+    var seg = order.slice(f, g);
+    var su = [];
+    seg.forEach(function(x){
+      var last = su[su.length-1];
+      if(!last || last.n !== x.s) su.push({n:x.s, name:x.name, first:x.a, last:x.a});
+      else last.last = x.a;
+    });
+    pages[p] = {p:p, juz:0, surahs:su, ayahs:seg.map(function(x){ return {s:x.s, a:x.a, t:x.t}; })};
+  }
+  return {pages:pages};
+}
+function mtxBundle(cb){
+  if(MTX_B) return cb(MTX_B);
+  if(MTX_P) return MTX_P.then(cb).catch(function(){ cb(null); });
+  MTX_P = Promise.all([
+    fetch("quran-uthmani.json").then(function(r){ if(!r.ok) throw new Error("no text"); return r.json(); }),
+    fetch("quran/pages.json").then(function(r){ if(!r.ok) throw new Error("no pages"); return r.json(); })
+  ]).then(function(a){ MTX_B = mtxBuild(a[0], a[1].starts); return MTX_B; });
+  MTX_P.then(cb).catch(function(){ MTX_P = null; cb(null); });
+}
+function mtxOpen(n, startAyah){
+  var host = $("qtext");
+  if(!host) return false;
+  showView("quran");
+  var lv = $("surahListView"); if(lv) lv.style.display = "none";
+  var rv = $("readerView"); if(rv) rv.style.display = "block";
+  mushafTextCss();
+  host.classList.add("mtx");
+  host.innerHTML = '<div class="empty">\u062c\u0627\u0631\u064d \u0641\u062a\u062d \u0627\u0644\u0635\u0641\u062d\u0629\u2026</div>';
+  loadPageData(function(){
+    var page = 1;
+    try{ page = pageOfAyah(n, (startAyah && startAyah > 0) ? startAyah : 1); }catch(e){ page = 1; }
+    mtxBundle(function(b){
+      var d = b && b.pages ? b.pages[String(page)] : null;
+      if(!d){ host.innerHTML = '<div class="empty">\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0635\u0641\u062d\u0629.</div>'; return; }
+      host.innerHTML = mushafTextPage(d);
+      mtxWire(host);
+      pageNo = page; S.quran.page = page;
+      try{ save(); }catch(e){}
+      var su = d.surahs && d.surahs[0];
+      var tEl = $("readerTitle"); if(tEl && su) tEl.textContent = su.name;
+      var subEl = $("readerSub"); if(subEl) subEl.textContent = "\u0635\u0641\u062d\u0629 " + page;
+    });
+  });
+  return true;
 }
 function paintQcf(d, n){
   var host = $("qtext");
