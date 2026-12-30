@@ -107,7 +107,7 @@ var NAMES = [
 ];
 
 /* ---------- أدوات ---------- */
-var AR = "٠١٢٣٤٥٦٧٨٩";
+var AR = "0123456789";
 function toAr(v){ return String(v); }   /* v133: أرقام الواجهة لاتينية */
 function bare(s){
   return String(s == null ? "" : s)
