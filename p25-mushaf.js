@@ -81,7 +81,7 @@
     if (!t || /^\d+$/.test(t)) t = "سورة " + n;
     cb(t.indexOf("سورة") === 0 ? t : "سورة " + t);
   }
-  function toAr(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function toAr(n) { return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "0123456789"[+d]; }); }
 
   /* ==========================================================================
      ٣) علامة السجدة على الآية في الصفحة
