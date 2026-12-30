@@ -666,7 +666,7 @@
      وكانفاس مش وارث اتجاه الصفحة (RTL) لأنه مش متحطوط في الـDOM، فبنحدد
      direction = rtl بنفسنا عشان ترتيب السطر يبقى من اليمين. */
   function toAr(n) {
-    var ar = "٠١٢٣٤٥٦٧٨٩";
+    var ar = "0123456789";
     return String(n).replace(/[0-9]/g, function (c) { return ar.charAt(+c); });
   }
   function lineText(ln) {
