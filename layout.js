@@ -55,6 +55,9 @@
     ".hsearch-stick.lx-hs-off{display:none!important}",
     /* ---------- مساحة تحت الشاشة فوق الشريط + المشغل ---------- */
     ".view{padding-bottom:118px!important}",
+    /* بانر التثبيت ما يغطيش الشريط السفلي */
+    "#iosInstall{bottom:132px!important}",
+    "#iosInstall.iosinst{bottom:132px!important}",
     /* ---------- الأذكار: سيلكتور واحد بدل اتنين ---------- */
     "#view-adhkar .seg{display:none!important}",
     /* ---------- المصحف: كروت أقل قبل قائمة السور ---------- */
@@ -281,10 +284,6 @@
   setTimeout(soon, 800);
   setTimeout(soon, 2500);
   setTimeout(soon, 6000);
-  /* الأرقام والأسماء بتترسم من سكربتات تانية بعدنا، فبنعيد التطبيع باستمرار */
-  setInterval(function () {
-    try { fixDigits(); } catch (e) { }
-  }, 1200);
 
   /* لو التطبيق أعاد بناء الرئيسية أو «المزيد» وضاع اللي ضفناه، بنعيده */
   setInterval(function () {
