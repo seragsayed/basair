@@ -5,7 +5,7 @@
 */
 (function () {
   "use strict";
-  var AR = "٠١٢٣٤٥٦٧٨٩";
+  var AR = "0123456789";
   function toAr(s) { return String(s).replace(/[0-9]/g, function (d) { return AR.charAt(+d); }); }
   function $(id) { return document.getElementById(id); }
 
