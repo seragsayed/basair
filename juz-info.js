@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 var JUZ = null, STARTS = null, Q = null, ok = false, last = -1;
-var AR = "٠١٢٣٤٥٦٧٨٩";
+var AR = "0123456789";
 function ar(v){ return String(v).replace(/[0-9]/g, function(c){ return AR[Number(c)]; }); }
 function $(id){ return document.getElementById(id); }
 function get(u){ return fetch(u).then(function(r){ return r.json(); }); }
