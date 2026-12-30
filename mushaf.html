@@ -34,6 +34,27 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHa
 #foot button.pri{background:var(--teal);color:var(--bg);border-color:var(--teal)}
 #msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);
   color:var(--dim);font-family:'Noto Naskh Arabic',serif;font-size:14px;text-align:center;padding:24px}
+
+#info{font-family:'Noto Naskh Arabic',serif;font-size:11px;color:var(--teal);background:var(--btn);
+  border:1px solid var(--line);border-radius:999px;padding:0 9px;height:26px;line-height:24px;flex:none}
+#tail{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:flex-end;z-index:50}
+#sheet.open{display:flex}
+#sheet .card{width:100%;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;
+  padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);font-family:'Noto Naskh Arabic',serif;
+  box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+#sheet h3{font-size:16px;color:var(--teal);margin-bottom:10px;font-weight:700}
+#sheet p{font-size:13.5px;line-height:1.85;margin-bottom:8px;color:var(--ink)}
+#sheet .ex{background:var(--hl);border-radius:10px;padding:8px 10px;font-size:13px}
+#sheet .row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:13.5px}
+#sheet .sw{width:50px;height:28px;border-radius:999px;border:1px solid var(--line);background:var(--btn);position:relative;flex:none}
+#sheet .sw::after{content:'';position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
+  background:var(--dim);transition:.16s}
+#sheet .sw[aria-checked="true"]{background:var(--teal);border-color:var(--teal)}
+#sheet .sw[aria-checked="true"]::after{right:25px;background:var(--bg)}
+#sheet .ok{width:100%;margin-top:16px;font:inherit;font-size:14px;color:var(--bg);background:var(--teal);
+  border:none;border-radius:12px;padding:12px}
 </style>
 </head>
 <body>
@@ -42,6 +63,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHa
     <span id="sizer"><button id="fmin" aria-label="تصغير الخط">−</button><button id="fplus" aria-label="تكبير الخط">+</button></span>
     <span id="tail"></span>
     <span><span id="juz">—</span> · <span id="pno">—</span></span>
+    <button id="info">علامات</button>
   </div>
   <div id="rule"></div>
   <div id="page"></div>
@@ -53,6 +75,16 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHa
     <button id="night">ليلي</button>
   </div>
 </div>
+<div id="sheet">
+  <div class="card">
+    <h3>علامات الضبط</h3>
+    <p>الصفر المستدير ۟ اللي بعد الحرف معناه إن الحرف ده <b>مش بيتنطق</b> في التلاوة.</p>
+    <p class="ex">مثال: كَفَرُوا۟ ← الألف مش بتتنطق، فبتتقرأ «كَفَرُو».</p>
+    <p>ولما تلاقي ۛ بين كلمتين، معناها إنك تقف على واحدة منهم بس.</p>
+    <div class="row"><span>إظهار العلامات في الصفحة</span><button id="marksw" class="sw" role="switch" aria-checked="false"></button></div>
+    <button id="ok" class="ok">تمام</button>
+  </div>
+</div>
 <div id="msg">جارٍ التحميل…</div>
 <script>
 var ARD=['\u0660','\u0661','\u0662','\u0663','\u0664','\u0665','\u0666','\u0667','\u0668','\u0669'];
@@ -60,10 +92,15 @@ function ar(n){return String(n).replace(/[0-9]/g,function(d){return ARD[+d]});}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function stripBasmala(t){var w=t.split(' ');return w.length>4?w.slice(4).join(' '):t;}
 /* الصفر المستدير ۟ علامة إن الحرف مش بيتنطق — مش حرف. شيلها زي ما التطبيقات بتعمل. */
-function clean(t){return t.replace(/\u06DF/g,'').replace(/\u06E0/g,'');}
+function clean(t){
+  if(MARKS) return t;
+  return t.replace(/\u06DF/g,'').replace(/\u06E0/g,'');
+}
 
 var Q=null,ST=null,FLAT=[],page=2,lastTap=null,ITEMS=[];
 var FSIZE=24,USERFS=false;var BASE=24;
+var MARKS=false;
+try{ MARKS = localStorage.getItem('mtxmarks')==='1'; }catch(e){}
 var audio=new Audio(), playing=false, pIdx=0;
 
 function setFs(v,manual){
@@ -187,6 +224,22 @@ document.getElementById('night').addEventListener('click',function(){
   document.body.classList.toggle('night');
   try{localStorage.setItem('mtxnight',document.body.classList.contains('night')?'1':'0')}catch(e){}
 });
+document.getElementById('info').addEventListener('click',function(){
+  document.getElementById('sheet').classList.add('open');
+});
+document.getElementById('ok').addEventListener('click',function(){
+  document.getElementById('sheet').classList.remove('open');
+});
+document.getElementById('sheet').addEventListener('click',function(e){
+  if(e.target.id==='sheet') this.classList.remove('open');
+});
+document.getElementById('marksw').addEventListener('click',function(){
+  MARKS=!MARKS;
+  this.setAttribute('aria-checked',MARKS?'true':'false');
+  try{localStorage.setItem('mtxmarks',MARKS?'1':'0')}catch(e){}
+  render();
+});
+document.getElementById('marksw').setAttribute('aria-checked',MARKS?'true':'false');
 document.getElementById('fplus').addEventListener('click',function(){setFs(FSIZE+2,true)});
 document.getElementById('fmin').addEventListener('click',function(){setFs(FSIZE-2,true)});
 try{ var sv=parseInt(localStorage.getItem('mtxfs'),10); if(sv){FSIZE=sv;USERFS=true;} }catch(e){}
