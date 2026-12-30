@@ -17,7 +17,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHa
 #sizer button{padding:0;width:30px}
 #tail{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}
 #rule{height:1px;background:var(--line)}
-#page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:var(--fs);line-height:1.9;
+#page{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:var(--fs);line-height:1.9;
   text-align:justify;text-align-last:center;word-spacing:.04em;user-select:text;-webkit-user-select:text;
   padding:12px 10px;border:1px solid var(--line);border-radius:14px;margin:8px 0 2px}
 #page .ay{padding:0 1px;border-radius:5px;transition:background .12s}
@@ -37,7 +37,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHa
 #foot button.pri{background:var(--teal);color:var(--bg);border-color:var(--teal)}
 #msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);
   color:var(--dim);font-family:'Noto Naskh Arabic',serif;font-size:14px;text-align:center;padding:24px}
-#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--teal);color:var(--bg);
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--teal);color:var(--bg);
   font-family:'Noto Naskh Arabic',serif;font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;
   pointer-events:none;transition:opacity .18s;z-index:80;white-space:nowrap}
 #toast.on{opacity:1}
@@ -253,9 +253,12 @@ function render(){
 function shrinkOnly(){
   var el=document.getElementById('page'), inner=document.getElementById('inner');
   if(!inner) return;
-  var W=document.getElementById('wrap'), H=el.clientHeight, s=BASE, guard=0;
+  var W=document.getElementById('wrap'), s=BASE, guard=0;
+  var top=document.getElementById('top'), rule=document.getElementById('rule'), foot=document.getElementById('foot');
+  var cs=getComputedStyle(W), padV=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+  var avail=W.clientHeight-padV-top.offsetHeight-rule.offsetHeight-foot.offsetHeight-10;
   W.style.setProperty('--fs',s+'px');
-  while(inner.offsetHeight>H-2 && s>14 && guard++<40){ s-=0.5; W.style.setProperty('--fs',s+'px'); }
+  while((inner.offsetHeight+26)>avail-2 && s>14 && guard++<40){ s-=0.5; W.style.setProperty('--fs',s+'px'); }
   FSIZE=s;
 }
 var BASE=30;
