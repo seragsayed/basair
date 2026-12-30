@@ -10,14 +10,14 @@
 :root{--bg:#FBF7EF;--ink:#141414;--gold:#B08A3E;--line:#D9C9A3;--teal:#0A5C61;--dim:#8A7A5C;--hl:#F6E3B8;--btn:#fff}
 body.night{--bg:#062226;--ink:#F1E6CD;--gold:#E1A82B;--line:#1E4448;--teal:#9FD3D6;--dim:#8FA9A6;--hl:#3B2E10;--btn:#0B2F33}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHafs','Noto Naskh Arabic',serif;overscroll-behavior:none}
-#wrap{height:100%;overflow:hidden;display:flex;flex-direction:column;--fs:24px;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 4px)}
+#wrap{height:100%;overflow:hidden;display:flex;flex-direction:column;--fs:30px;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 4px)}
 #top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-family:'Noto Naskh Arabic',serif;font-size:11.5px;color:var(--dim);padding:0 2px 7px}
 #sizer{display:flex;gap:5px;flex:none}
 #top button{font:inherit;font-family:'Noto Naskh Arabic',serif;font-size:11px;color:var(--teal);background:var(--btn);border:1px solid var(--line);border-radius:999px;height:26px;line-height:24px;padding:0 9px;flex:none}
 #sizer button{padding:0;width:30px}
 #tail{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}
 #rule{height:1px;background:var(--line)}
-#page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:var(--fs);line-height:1.56;
+#page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:var(--fs);line-height:1.9;
   text-align:justify;text-align-last:center;word-spacing:.04em;user-select:text;-webkit-user-select:text;
   padding:12px 10px;border:1px solid var(--line);border-radius:14px;margin:8px 0 2px}
 #page .ay{padding:0 1px;border-radius:5px;transition:background .12s}
@@ -173,7 +173,7 @@ var LS={
 };
 
 var MARKS = LS.get('mtxmarks','0')==='1';
-var FSIZE = parseInt(LS.get('mtxfs','24'),10)||24, USERFS = LS.get('mtxfsuser','0')==='1';
+var FSIZE = parseInt(LS.get('mtxfs','30'),10)||30, USERFS = LS.get('mtxfsuser','0')==='1';
 var RECITER = LS.get('mtxreciter','ar.alafasy');
 var REPEAT = parseInt(LS.get('mtxrepeat','0'),10)||0;
 var BOOKS = (LS.get('mtxbooks','')||'').split(',').filter(Boolean).map(Number);
@@ -258,7 +258,7 @@ function shrinkOnly(){
   while(inner.offsetHeight>H-2 && s>14 && guard++<40){ s-=0.5; W.style.setProperty('--fs',s+'px'); }
   FSIZE=s;
 }
-var BASE=24;
+var BASE=30;
 
 function setFs(v,manual){
   FSIZE=Math.max(16,Math.min(44,v));
