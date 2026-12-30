@@ -7,7 +7,7 @@
 (function(){
 "use strict";
 
-var AR = "٠١٢٣٤٥٦٧٨٩";
+var AR = "0123456789";
 /* أي رقم يظهر في الواجهة لاتيني — بنحوّل أي أرقام عربية-هندية للاتينية قبل العرض */
 function L(v){ return String(v == null ? "" : v).replace(/[٠-٩]/g, function(c){ return String(AR.indexOf(c)); }); }
 function $(id){ return document.getElementById(id); }
