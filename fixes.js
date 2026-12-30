@@ -6,7 +6,7 @@
    ========================================================================= */
 (function () {
   function arNum(v) {
-    return String(v == null ? "" : v).replace(/[0-9]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩"[+c]; });
+    return String(v == null ? "" : v).replace(/[0-9]/g, function (c) { return "0123456789"[+c]; });
   }
 
   /* ---------- ١) أرقام عربية-هندية في «10 ث» ---------- */
