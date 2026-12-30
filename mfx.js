@@ -181,10 +181,13 @@
             if (!mb || !mb.classList.contains('show')) return;
             var mr = mb.getBoundingClientRect();
             if (mr.height < 20) return;
-            var want = Math.round(window.innerHeight - mr.top) + 'px';
-            if (mpBox.style.getPropertyValue('bottom') !== want) {
-              mpBox.style.setProperty('bottom', want, 'important');
-            }
+            var want = Math.round(window.innerHeight - mr.top);
+            var cur = parseInt(mpBox.style.getPropertyValue('bottom'), 10);
+            if (cur === want) return;
+            if (mpBox.__mfxBusy) return;
+            mpBox.__mfxBusy = 1;
+            try { mpBox.style.setProperty('bottom', want + 'px', 'important'); } catch (e) {}
+            setTimeout(function () { mpBox.__mfxBusy = 0; }, 0);
           }).observe(mpBox, { attributes: true, attributeFilter: ['style'] });
         } catch (e) {}
       }
@@ -272,7 +275,7 @@
     window.addEventListener('orientationchange', function () { soon(320); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastPg = null; soon(60); });
     [0, 150, 500, 1100, 2000].forEach(function (ms) { setTimeout(run, ms); });
-    setInterval(run, 1200);       /* شبكة أمان: أي إعادة رسم أو تغيّر في الشرائط */
+    [3000, 6000].forEach(function (ms) { setTimeout(run, ms); });       /* شبكة أمان: أي إعادة رسم أو تغيّر في الشرائط */
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
