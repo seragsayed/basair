@@ -6,7 +6,7 @@
 
   var HM = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
   var GM = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-  var AR = "٠١٢٣٤٥٦٧٨٩";
+  var AR = "0123456789";
 
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
   function lat(s){ return String(s).replace(/[٠-٩]/g, function(d){ return String(AR.indexOf(d)); }).replace(/[^\d]/g,""); }
