@@ -230,7 +230,13 @@
     all(".card", v).forEach(function (c) { if (/اختصارات الكيبورد/.test(T(c))) hide(c); });
   }
 
+  var busy = false;
   function apply() {
+    if (busy) return;
+    busy = true;
+    try { _apply(); } finally { busy = false; }
+  }
+  function _apply() {
     try { once("lx-style", "style", CSS); } catch (e) { }
     try { fixNav(); } catch (e) { }
     try { fixHome(); } catch (e) { }
@@ -255,8 +261,8 @@
   setTimeout(soon, 6000);
   /* الأرقام والأسماء بتترسم من سكربتات تانية بعدنا، فبنعيد التطبيع باستمرار */
   setInterval(function () {
-    try { fixDigits(); fixNav(); fixSearch(); } catch (e) { }
-  }, 1000);
+    try { fixDigits(); } catch (e) { }
+  }, 1500);
 
   document.addEventListener("click", function (e) {
     if (e.target && e.target.closest && e.target.closest(".nav,.morelist,[data-view]")) setTimeout(soon, 60);
@@ -265,13 +271,9 @@
   /* أي نص بيتغيّر (العدّاد مثلاً) بيترجع للأرقام اللاتينية فورًا */
   try {
     new MutationObserver(function () { try { fixDigits(); } catch (e) { } })
-      .observe(document.body, { characterData: true, subtree: true, childList: true });
+      .observe(document.body, { characterData: true, subtree: true });
   } catch (e) { }
 
-  try {
-    var home = document.getElementById("view-home");
-    if (home && window.MutationObserver) {
-      new MutationObserver(soon).observe(home, { childList: true, subtree: true });
-    }
-  } catch (e) { }
+  /* مفيش مراقب على شجرة الرئيسية: بنعيد التطبيق بالتايمر والنقرات بس،
+     عشان ما ندخلش في حلقة مع سكربتات التطبيق اللي بتعيد الرسم. */
 })();
