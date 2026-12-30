@@ -199,7 +199,7 @@ function load(){
     Q=a[0].surahs; ST=a[1].starts;
     FLAT=[]; Q.forEach(function(s){ s.ayahs.forEach(function(a){
       IDX[s.n+':'+a[0]]=FLAT.length;
-      FLAT.push({s:s.n,a:a[0],g:a[1],t:a[2],sn:s.name}); }); });
+      FLAT.push({s:s.n,a:a[0],g:FLAT.length+1,t:a[2],sn:s.name}); }); });
     PAGEIDX=ST.map(function(x){return IDX[x[0]+':'+x[1]];});
     SPAGE=[0]; for(var i=1;i<=114;i++){ SPAGE[i]=pageOfFlat(IDX[i+':1']); }
     document.getElementById('msg').style.display='none';
