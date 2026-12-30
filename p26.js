@@ -324,7 +324,7 @@
   }
 
   var MONTHS_AR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-  function arDayNum(n){ return String(n).replace(/[0-9]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩"[Number(c)]; }); }
+  function arDayNum(n){ return String(n).replace(/[0-9]/g, function(c){ return "0123456789"[Number(c)]; }); }
   function dayAr(d){ return arDayNum(d.getDate())+" "+MONTHS_AR[d.getMonth()]; }
 
   function clock12(hhmm) {
