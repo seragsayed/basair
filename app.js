@@ -331,10 +331,14 @@ function apiDate(d){
 }
 function city(){
   var c = S.settings.city;
+  /* v377: «موقعي» — إحداثيات الجهاز نفسها، والاسم من عكس الترميز الجغرافي */
+  if(c === "geo" && S.settings.geo && isFinite(Number(S.settings.geo.lat))){
+    return {id:"geo", name:(S.settings.geo.name || "موقعي"), lat:Number(S.settings.geo.lat), lon:Number(S.settings.geo.lon)};
+  }
   for(var i=0;i<CITIES.length;i++) if(CITIES[i].id===c) return CITIES[i];
   return CITIES[0];
 }
-var OFFLINE_QURAN_MSG = "المصحف محتاج نت. التلاوات الكاملة اللي نزّلتها شغالة من غير نت.";
+var OFFLINE_QURAN_MSG = "المصحف يحتاج اتصالًا. التلاوات الكاملة التي نزّلتها تعمل دون اتصال.";
 /* v183: الرسالة تطلع في شريط «مفيش نت» فوق — مش عايم فوق صفحة المصحف */
 function offlineQuranMsg(){
   var b = document.getElementById("offbar");
@@ -465,7 +469,7 @@ function renderSleep(){
   if(!note) return;
   if(rem > 0){
     var mm = Math.floor(rem/60000), ss = Math.floor((rem%60000)/1000);
-    note.textContent = "المؤقت شغال — فاضل " + toAr(mm) + ":" + (ss<10?"0":"") + toAr(ss);
+    note.textContent = "المؤقت يعمل — المتبقي " + toAr(mm) + ":" + (ss<10?"0":"") + toAr(ss);
   } else {
     note.textContent = "";
   }
@@ -736,7 +740,7 @@ audio.addEventListener("error", function(){
     return;
   }
   if(radioState.idx < radioState.urls.length-1){
-    setRadioState("loading","البث الأول لم يستجب، جرّبنا بديلاً…");
+    setRadioState("loading","البث الأول لم يستجب، فجرّبنا بديلًا…");
     loadRadio(radioState.idx+1);
     var p = audio.play(); if(p && p.catch) p.catch(function(){});
   } else {
@@ -867,7 +871,7 @@ function tickCountdown(){
 /* ---------------- prayer reminders ---------------- */
 function notifySupported(){ return ("Notification" in window); }
 function requestNotify(){
-  if(!notifySupported()){ toast("التنبيهات مش مدعومة في المتصفح ده"); return; }
+  if(!notifySupported()){ toast("التنبيهات غير مدعومة في هذا المتصفح"); return; }
   Notification.requestPermission().then(function(p){
     if(p==="granted") toast("تم تشغيل التنبيهات");
     else toast("التنبيهات مرفوضة من إعدادات المتصفح");
@@ -1018,7 +1022,7 @@ function wirdAdd(delta){
   var fbtn = $("moreFatwas");
   if(fbtn) fbtn.addEventListener("click", function(){
     sheet("فتاوى", function(body){
-      if(!window.FATWAS){ body.appendChild(el("div","qmkempty","الفتاوى لسه بتتحمّل")); return; }
+      if(!window.FATWAS){ body.appendChild(el("div","qmkempty","الفتاوى قيد التحميل")); return; }
       var list = el("div","fwlist");
       window.FATWAS.items.forEach(function(f){
         var c = el("div","fwcard");
@@ -1041,7 +1045,7 @@ function wirdAdd(delta){
   var hbtn = $("moreHadith");
   if(hbtn) hbtn.addEventListener("click", function(){
     sheet("أحاديث مختارة", function(body){
-      if(!window.HADITHS){ body.appendChild(el("div","qmkempty","الأحاديث لسه بتتحمّل")); return; }
+      if(!window.HADITHS){ body.appendChild(el("div","qmkempty","الأحاديث قيد التحميل")); return; }
       var list = el("div","fwlist");
       window.HADITHS.topics.forEach(function(tp){
         var det = document.createElement("details");
@@ -1103,7 +1107,7 @@ function wirdAdd(delta){
     });
     var note = document.createElement("div");
     note.className = "qmkempty";
-    note.textContent = "التواريخ دي بتتغير لما المحتوى نفسه يتغير، مش لما التطبيق يتحدث.";
+    note.textContent = "هذه التواريخ تتغير عندما يتغير المحتوى نفسه، لا عند تحديث التطبيق.";
     host.appendChild(note);
     ov.querySelector(".dcx").addEventListener("click", function(){ ov.remove(); });
     ov.addEventListener("click", function(e){ if(e.target === ov) ov.remove(); });
@@ -1135,7 +1139,7 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
   }
   function start(){
     queue = build(); qi = 0; on = true;
-    if(!queue.length){ toast("مفيش حلقات جاهزة"); return; }
+    if(!queue.length){ toast("لا توجد حلقات جاهزة"); return; }
     playOne();
   }
   /* العنصر بيتعمل وقت أول تشغيل، فالاستماع على مستوى المستند مش على العنصر */
@@ -1230,13 +1234,13 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
       var m = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if(!m){ gout.textContent = "اختار تاريخ"; return; }
       var p = gregToHijri(Number(m[1]), Number(m[2]), Number(m[3]));
-      gout.textContent = p ? (toAr(p.d) + " " + MONTHS[p.m - 1] + " " + toAr(p.y) + " هـ") : "مش قادر أحوّل";
+      gout.textContent = p ? (toAr(p.d) + " " + MONTHS[p.m - 1] + " " + toAr(p.y) + " هـ") : "تعذّر التحويل";
     }
     function convH(){
       var d = digitsNum(hd.value), mo = Number(hm.value), y = digitsNum(hy.value);
       if(!d || !mo || !y){ hout.textContent = "اكمل اليوم والشهر والسنة"; return; }
       var dt = hijriToGreg(y, mo, d);
-      if(!dt){ hout.textContent = "مش قادر أحوّل"; return; }
+      if(!dt){ hout.textContent = "تعذّر التحويل"; return; }
       hout.textContent = toAr(dt.getUTCDate()) + " / " + toAr(dt.getUTCMonth() + 1) + " / " + toAr(dt.getUTCFullYear()) + " م  ·  " + iso(dt);
     }
     g.addEventListener("change", convG);
@@ -1260,9 +1264,9 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
   }
   function render(){
     var m = marks();
-    if(where) where.textContent = m.length ? toAr(m.length) + " علامة" : "مفيش علامات لسه";
+    if(where) where.textContent = m.length ? toAr(m.length) + " علامة" : "لا توجد علامات بعد";
     if(!list) return;
-    if(!m.length){ list.innerHTML = '<div class="qmkempty">لسه مفيش علامات. سمّي علامة واحفظها.</div>'; return; }
+    if(!m.length){ list.innerHTML = '<div class="qmkempty">لا توجد علامات بعد. سمِّ علامة واحفظها.</div>'; return; }
     list.innerHTML = m.map(function(x, i){
       return '<div class="qmkrow" data-i="' + i + '">' +
         '<button class="qmkgo" data-i="' + i + '">' +
@@ -1949,13 +1953,13 @@ function startCompass(){
     DeviceOrientationEvent.requestPermission().then(function(p){
       if(p === "granted"){ window.addEventListener("deviceorientation", onOrientation); toast("البوصلة شغالة"); }
       else toast("محتاج إذن البوصلة من إعدادات سفاري");
-    }).catch(function(){ toast("مش قادر أفتح البوصلة"); });
+    }).catch(function(){ toast("تعذّر فتح البوصلة"); });
   } else if(window.DeviceOrientationEvent){
     window.addEventListener("deviceorientationabsolute", onOrientation);
     window.addEventListener("deviceorientation", onOrientation);
     toast("البوصلة شغالة");
   } else {
-    toast("جهازك مش بيدعم البوصلة");
+    toast("جهازك لا يدعم البوصلة");
   }
 }
 $("compassBtn").addEventListener("click", startCompass);
@@ -2035,6 +2039,11 @@ function renderThemeRow(){
 /* ---------------- settings ---------------- */
 function fillSelects(){
   var cs = $("citySel"), ms = $("methodSel"), rs = $("reciterSel"), mb = $("minBefore");
+  if(S.settings.geo && isFinite(Number(S.settings.geo.lat))){
+    var og = document.createElement("option");
+    og.value = "geo"; og.textContent = "موقعي — " + (S.settings.geo.name || "إحداثيات جهازي");
+    cs.appendChild(og);
+  }
   CITIES.forEach(function(c){
     var o = document.createElement("option");
     o.value = c.id; o.textContent = c.name;
@@ -2052,7 +2061,7 @@ function fillSelects(){
   });
   [0,5,10,15].forEach(function(v){
     var o = document.createElement("option");
-    o.value = v; o.textContent = v===0 ? "وقت الأذان بالظبط" : v+" دقيقة قبل";
+    o.value = v; o.textContent = v===0 ? "وقت الأذان تمامًا" : v+" دقيقة قبل";
     mb.appendChild(o);
   });
 }
@@ -2083,7 +2092,7 @@ function renderSettings(){
   var perm = notifySupported() ? Notification.permission : "unsupported";
   $("notifyState").textContent = perm === "granted" ? "التنبيهات مفعّلة" :
     (perm === "denied" ? "التنبيهات مرفوضة — افتحها من إعدادات المتصفح" :
-    (perm === "unsupported" ? "المتصفح ده مش بيدعم التنبيهات" : "التنبيهات مش مفعّلة"));
+    (perm === "unsupported" ? "هذا المتصفح لا يدعم التنبيهات" : "التنبيهات غير مفعّلة"));
   $("notifyBtn").textContent = perm === "granted" ? "التنبيهات مفعّلة ✓" : "تشغيل التنبيهات";
 }
 $("citySel").addEventListener("change", function(e){
@@ -2278,7 +2287,37 @@ window.QR = {
   toast: function(m){ return toast(m); },
   save: function(){ return save(); },
   state: function(){ return { S: S, surah: curSurah, ayahs: curAyahs, page: pageNo }; },
-  playAyah: function(i){ return playAyah(i); }
+  playAyah: function(i){ return playAyah(i); },
+  setGeo: function(lat, lon, name, tz){
+    var la = Number(lat), lo = Number(lon);
+    if(!isFinite(la) || !isFinite(lo)) return false;
+    S.settings.geo = {lat:la, lon:lo, name:(name || "موقعي")};
+    S.settings.city = "geo";
+    if(tz) S.settings.tz = tz;
+    save();
+    var cs = $("citySel");
+    if(cs && !cs.querySelector('option[value="geo"]')){
+      var og = document.createElement("option");
+      og.value = "geo"; og.textContent = "موقعي — " + S.settings.geo.name;
+      cs.appendChild(og);
+    }
+    if(cs) cs.value = "geo";
+    loadPrayer();
+    if(typeof renderQibla === "function"){ try{ renderQibla(); }catch(e){} }
+    if(typeof renderHome === "function"){ try{ renderHome(); }catch(e){} }
+    return true;
+  },
+  clearGeo: function(){
+    S.settings.geo = null; S.settings.city = "benisuef"; S.settings.tz = null;
+    save();
+    var cs = $("citySel");
+    if(cs){ var og = cs.querySelector('option[value="geo"]'); if(og) og.remove(); cs.value = "benisuef"; }
+    loadPrayer();
+    if(typeof renderQibla === "function"){ try{ renderQibla(); }catch(e){} }
+    return true;
+  },
+  hasGeo: function(){ return !!(S.settings.geo && isFinite(Number(S.settings.geo.lat))); },
+  stations: function(){ return STATIONS.filter(function(s){ return s.type === "live"; }).map(function(s){ return {id:s.id, name:s.name, tag:s.tag}; }); }
 };   /* لازم يساوي رقم ?v= في index.html — نفس الرقم بالظبط */
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", locStart);
 else locStart();
@@ -2450,9 +2489,9 @@ function renderPushState(){
   var standalone = isStandalone(), ios = isIOS(), sup = pushSupported();
   var perm = ("Notification" in window) ? Notification.permission : "unsupported";
   if(!sup){
-    st.textContent = "المتصفح ده مش بيدعم الإشعارات من برّه التطبيق.";
+    st.textContent = "هذا المتصفح لا يدعم الإشعارات خارج التطبيق.";
     badge.textContent = "غير متاح";
-    if(why){ why.style.display = "block"; why.textContent = "لو ضفت التطبيق للشاشة الرئيسية وفتحته من الأيقونة على آيفون حديث، الإشعارات تبقى متاحة."; }
+    if(why){ why.style.display = "block"; why.textContent = "إذا أضفت التطبيق إلى الشاشة الرئيسية وفتحته من الأيقونة على آيفون حديث، تصبح الإشعارات متاحة."; }
     return;
   }
   if(ios && !standalone){
@@ -2462,7 +2501,7 @@ function renderPushState(){
     return;
   }
   if(!standalone && ios){
-    st.textContent = "افتح التطبيق من الأيقونة على الشاشة الرئيسية عشان الإشعارات تشتغل.";
+    st.textContent = "افتح التطبيق من الأيقونة على الشاشة الرئيسية لكي تعمل الإشعارات.";
     badge.textContent = "من الأيقونة";
     return;
   }
@@ -2960,7 +2999,7 @@ function stLoadAudio(play){
   if(play){
     plStopOthers("story");
     var pr = a.play();
-    if(pr && pr.catch) pr.catch(function(){ toast("الصوت مش جاهز — جرّب تاني"); });
+    if(pr && pr.catch) pr.catch(function(){ toast("الصوت غير جاهز — حاول مرة أخرى"); });
   }
   return a;
 }
@@ -3255,7 +3294,7 @@ function renderStories(){
       var q = null;
       for(var k=0;k<STORY_LIST.length;k++) if(STORY_LIST[k].id === id) q = STORY_LIST[k];
       if(q && q.live){ openStory(q.first, true); return; }
-      toast("القصة دي لسه — السلسلة بتكمل واحدة واحدة");
+      toast("هذه القصة لم تكتمل بعد — تستكمل السلسلة واحدة تلو الأخرى");
     });
     return el;
   }, {key:function(p){ return p.id; }});
@@ -3335,7 +3374,7 @@ function renderFavorites(){
   if(!host) return;
   var ids = S.favs || [];
   if(!ids.length){
-    host.innerHTML = '<div class="dempty">مفيش مفضلة لسه. افتح الإذاعات واضغط النجمة جنب أي إذاعة أو قارئ.</div>';
+    host.innerHTML = '<div class="dempty">لا توجد مفضلة بعد. افتح الإذاعات واضغط النجمة بجوار أي إذاعة أو قارئ.</div>';
     return;
   }
   var html = "";
@@ -3346,7 +3385,7 @@ function renderFavorites(){
     html += '<div class="trow" data-play="' + st.id + '"><div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg></div>' +
       '<div class="tt"><b>' + st.name + '</b><span>' + (st.tag||"") + '</span></div></div>';
   });
-  host.innerHTML = html || '<div class="dempty">مفيش مفضلة لسه.</div>';
+  host.innerHTML = html || '<div class="dempty">لا توجد مفضلة بعد.</div>';
   Array.prototype.forEach.call(host.querySelectorAll("[data-play]"), function(el){
     el.addEventListener("click", function(){
       S.station = el.getAttribute("data-play"); save(); renderStations(); startRadio(); toast("بيشغّل " + currentStation().name);
@@ -4480,8 +4519,8 @@ var flipAt = 0;
    طلب سراج: «التنقل أو السحب من صفحة لصفحة بدون أي تأثيرات، سحب جانبي عادي». */
 function flipPage(d, playAfter){
   var t = pageNo + d;
-  if(t < 1){ toast("دي أول صفحة"); return; }
-  if(t > 604){ toast("دي آخر صفحة"); return; }
+  if(t < 1){ toast("هذه أول صفحة"); return; }
+  if(t > 604){ toast("هذه آخر صفحة"); return; }
   var host = $("qtext");
   if(host) host.classList.remove("flip-out-next","flip-out-prev","flip-in-next","flip-in-prev");
   renderPage(t, 0);
@@ -4771,7 +4810,7 @@ function relTime(ts){
   var h = Math.floor(m/60);
   if(h < 24) return " · من " + toAr(h) + " ساعة";
   var d = Math.floor(h/24);
-  if(d === 1) return " · امبارح";
+  if(d === 1) return " · أمس";
   if(d < 30) return " · من " + toAr(d) + " يوم";
   return "";
 }
@@ -5059,7 +5098,7 @@ function runSearch(){
           if(idx[i3].sk.indexOf(skQ) > -1) addAyah(idx[i3]);
         }
       }
-      if(!n) out.push({t:"empty", html:"مفيش آية فيها «" + raw + "»."});
+      if(!n) out.push({t:"empty", html:"لا توجد آية فيها «" + raw + "»."});
     }
     if(waitIdx >= 0) QRLazy.replace(host, waitIdx, out);
   });
@@ -5190,9 +5229,9 @@ function renderStats(){
   if(c) c.textContent = String(tot.ayahs);
   if(e) e.textContent = String(st);
   var m = $("statsMeta");
-  if(m) m.textContent = tot.days ? (tot.days === 1 ? "يوم واحد فيه قراءة" : tot.days + " أيام فيها قراءة") : "لسه ما بدأتش";
+  if(m) m.textContent = tot.days ? (tot.days === 1 ? "يوم واحد فيه قراءة" : tot.days + " أيام فيها قراءة") : "لم تبدأ بعد";
   var f = $("statFoot");
-  if(f) f.textContent = st >= 2 ? ("متتابع " + st + " يوم — استمر كده.")
+  if(f) f.textContent = st >= 2 ? ("متتابع " + st + " يوم — استمر على هذا.")
     : (tot.pages ? "افتح صفحة كل يوم والعدّاد هيزيد." : "أول ما تفتح صفحة من المصحف، الحساب يبدأ من هنا.");
 }
 
@@ -5209,7 +5248,7 @@ function fallbackCopy(txt){
   document.body.appendChild(ta);
   ta.select();
   try{ document.execCommand("copy"); toast("اتنسخت — الصقها في أي مكان"); }
-  catch(e){ toast("مش قادر أنسخ على المتصفح ده"); }
+  catch(e){ toast("تعذّر النسخ في هذا المتصفح"); }
   document.body.removeChild(ta);
 }
 function copyText(txt){
@@ -5369,7 +5408,7 @@ setTimeout(function(){
     var key = a.surah + ":" + a.numberInSurah;
     $("tafAyah").textContent = a.text || "";
     var txt = TAF[key];
-    $("tafBody").textContent = txt ? txt : "مفيش تفسير مسجّل للآية دي.";
+    $("tafBody").textContent = txt ? txt : "لا يوجد تفسير مسجّل لهذه الآية.";
     $("tafWhere").textContent = surahName(a.surah) + " · آية " + a.numberInSurah;
     var p = $("tafPrev"), n = $("tafNext");
     if(p) p.disabled = (tafIdx <= 0);

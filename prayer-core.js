@@ -155,7 +155,7 @@
     return r;
   }
   function getToday(city, settings, date) {
-    var tz = TZ_BY_CITY[city && city.id] || "Africa/Cairo";
+    var tz = (settings && settings.tz) || TZ_BY_CITY[city && city.id] || "Africa/Cairo";
     var z = zoneInfo(tz, date || new Date());
     var key = z.y + "-" + pad(z.m) + "-" + pad(z.d);
     if (today && today.day === key && today.city === (city && city.id) &&

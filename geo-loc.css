@@ -1,0 +1,10 @@
+/* v377 — زر تحديد الموقع */
+.geo-box{margin:10px 0 4px;display:flex;flex-direction:column;gap:6px}
+.geo-btn{width:100%;padding:12px 14px;border:0;border-radius:12px;background:#0a5c61;color:#fff;
+  font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.geo-btn:active{opacity:.9}
+.geo-state{font-size:12.5px;line-height:1.7;color:#6b7280}
+.geo-state.ok{color:#0a5c61;font-weight:700}
+html[data-theme="navy"] .geo-btn{background:#12707a}
+html[data-theme="navy"] .geo-state{color:#9fb6b4}
+html[data-theme="navy"] .geo-state.ok{color:#d9c184}
