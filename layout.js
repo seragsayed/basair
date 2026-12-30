@@ -13,7 +13,7 @@
     /* ---------- عام ---------- */
     ".lx-hide{display:none!important}",
     /* ---------- الرئيسية: الترتيب بـCSS (بيصمد أمام إعادة رسم التطبيق) ---------- */
-    "#view-home{display:flex!important;flex-direction:column}",
+    "#view-home.active{display:flex!important;flex-direction:column}",
     "#view-home>*{order:9}",
     "#view-home>.v2-strip{order:1}",
     "#view-home>.hero{order:2}",
