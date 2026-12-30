@@ -22,6 +22,8 @@
     "#view-home>.contcard{order:5}",
     "#view-home>.lx-wird{order:6}",
     "#view-home>.lx-daily{order:7}",
+    "#view-home>.s-home-verse{order:7}",
+    "#view-home>.p25-dhrow{order:7}",
     "#view-home>.duo{order:8}",
     /* ---------- الرئيسية: بطاقة الصلاة ---------- */
     "#view-home .v2-row{display:none!important}",
@@ -287,7 +289,7 @@
   /* لو التطبيق أعاد بناء الرئيسية أو «المزيد» وضاع اللي ضفناه، بنعيده */
   setInterval(function () {
     try {
-      if (!document.getElementById("lxFavRow") || !$("#view-home .lx-daily")) apply();
+      if (!document.getElementById("lxFavRow") || !$("#view-home .lx-daily .s-home-verse")) apply();
     } catch (e) { }
   }, 3000);
 
