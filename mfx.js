@@ -251,14 +251,16 @@
   }
 
   /* ---------- ٤) التشغيل ---------- */
-  var lastPg = null, timer = 0;
+  var lastPg = null, timer = 0, __runBusy = false;
   function run() {
+    if (__runBusy) return;
+    __runBusy = true;
     try {
       var host = $('qtext');
       var pg = host && host.querySelector('.mpage');
       if (pg && pg !== lastPg) { lastPg = pg; design(); }
       apply();
-    } catch (e) { }
+    } catch (e) { } finally { __runBusy = false; }
   }
   function soon(ms) { clearTimeout(timer); timer = setTimeout(run, ms || 40); }
 
