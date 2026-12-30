@@ -268,7 +268,7 @@
     return n;
   }
   function toAr(s) {
-    return String(s == null ? '' : s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+    return String(s == null ? '' : s).replace(/[0-9]/g, function (d) { return '0123456789'[d]; });
   }
   /* رقم الصفحة اللي جوه الصفحة عربي زي المطبوع — بره الصفحة (سطر البطاقة) لاتيني */
   function fixPageNo(pg) {
@@ -1419,7 +1419,7 @@
     return Number(d) || 0;
   }
   function tpAr(n) {
-    return String(n).replace(/\d/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[Number(c)]; });
+    return String(n).replace(/\d/g, function (c) { return '0123456789'[Number(c)]; });
   }
   function tpLoad(cb) {
     if (TP.ready) { cb(); return; }
