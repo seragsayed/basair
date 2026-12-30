@@ -4,7 +4,7 @@
    التوقيتات بتوصل مضغوطة لكل قارئ (data/timings/<reciter>.json.gz) وبتتفك في المتصفح. */
 (function(){
   "use strict";
-  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  var ARD = "0123456789";
   function ar(n){ return String(n).replace(/[0-9]/g, function(c){ return ARD[+c]; }); }
   function $(id){ return document.getElementById(id); }
   function pad3(n){ return ("00" + n).slice(-3); }
