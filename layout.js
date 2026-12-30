@@ -55,9 +55,9 @@
     ".hsearch-stick.lx-hs-off{display:none!important}",
     /* ---------- مساحة تحت الشاشة فوق الشريط + المشغل ---------- */
     ".view{padding-bottom:118px!important}",
-    /* بانر التثبيت ما يغطيش الشريط السفلي */
-    "#iosInstall{bottom:132px!important}",
-    "#iosInstall.iosinst{bottom:132px!important}",
+    /* بانر التثبيت: شريط رفيع فوق الشريط السفلي بالظبط */
+    "#iosInstall.lx-banner{padding:5px 10px!important;font-size:12px!important;line-height:1.35!important;border-radius:12px!important;left:8px!important;right:8px!important;max-width:none!important}",
+    "#iosInstall.lx-banner .iosinst-t{font-size:12px!important}",
     /* ---------- الأذكار: سيلكتور واحد بدل اتنين ---------- */
     "#view-adhkar .seg{display:none!important}",
     /* ---------- المصحف: كروت أقل قبل قائمة السور ---------- */
@@ -256,6 +256,19 @@
   }
 
   var busy = false;
+  function fixBanner() {
+    var b = document.getElementById("iosInstall");
+    if (!b) return;
+    var n = document.querySelector("nav.nav");
+    var h = n ? Math.round(n.getBoundingClientRect().height) : 64;
+    b.style.setProperty("bottom", h + "px", "important");
+    b.classList.add("lx-banner");
+    if (!b.getAttribute("data-lx-t")) {
+      b.setAttribute("data-lx-t", "1");
+      setTimeout(function () { try { b.classList.add("lx-hide"); } catch (e) { } }, 4000);
+    }
+  }
+
   function apply() {
     if (busy) return;
     busy = true;
@@ -269,6 +282,7 @@
     try { fixSearch(); } catch (e) { }
     try { fixQuran(); } catch (e) { }
     try { fixSettings(); } catch (e) { }
+    try { fixBanner(); } catch (e) { }
     try { fixDigits(); } catch (e) { }
   }
 
