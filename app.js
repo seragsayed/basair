@@ -4456,19 +4456,23 @@ function audioCtx(){
   return AC;
 }
 /* iOS بيصمّت Web Audio مع سويتش الصامت؛ تشغيل عنصر <audio> بيفتح جلسة التشغيل */
+var audioUnlocked = false;
 function unlockAudio(){
+  if(audioUnlocked) return;
+  audioUnlocked = true;
   try{
     var ac = audioCtx();
     if(ac && ac.state === "suspended") ac.resume();
     if(!silentEl){
       silentEl = document.createElement("audio");
       silentEl.setAttribute("playsinline", "");
-      silentEl.loop = true;
+      silentEl.loop = false;
       silentEl.volume = 0.001;
       silentEl.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=";
     }
     var p = silentEl.play();
     if(p && p.catch) p.catch(function(){});
+    setTimeout(function(){ try{ if(silentEl) silentEl.pause(); }catch(e){} }, 400);
   }catch(e){}
 }
 /* صوت التقليب — متشال من مسار التقليب بقرار ٢٦ ديسمبر (التقليب بقى بدون أي تأثير).
@@ -4511,8 +4515,7 @@ function playFlipSound(){
     o.start(ac.currentTime + dur * 0.85); o.stop(ac.currentTime + dur + 0.06);
   }catch(e){}
 }
-document.addEventListener("touchend", unlockAudio, {passive:true});
-document.addEventListener("mousedown", unlockAudio, {passive:true});
+document.addEventListener("pointerdown", function _onceUnlock(){ document.removeEventListener("pointerdown", _onceUnlock, true); unlockAudio(); }, {capture:true, passive:true});
 
 var flipAt = 0;
 /* v188: تقليب فوري — مفيش أنيميشن ولا صوت ولا قفل بين تقليبتين.
