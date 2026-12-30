@@ -12,6 +12,17 @@
   var CSS = [
     /* ---------- عام ---------- */
     ".lx-hide{display:none!important}",
+    /* ---------- الرئيسية: الترتيب بـCSS (بيصمد أمام إعادة رسم التطبيق) ---------- */
+    "#view-home{display:flex!important;flex-direction:column}",
+    "#view-home>*{order:9}",
+    "#view-home>.v2-strip{order:1}",
+    "#view-home>.hero{order:2}",
+    "#view-home>.hsearch{order:3}",
+    "#view-home>.v2-tiles{order:4}",
+    "#view-home>.contcard{order:5}",
+    "#view-home>.lx-wird{order:6}",
+    "#view-home>.lx-daily{order:7}",
+    "#view-home>.duo{order:8}",
     /* ---------- الرئيسية: بطاقة الصلاة ---------- */
     "#view-home .v2-row{display:none!important}",
     "#view-home .v2-strip{padding:10px 12px!important;margin-bottom:6px!important}",
@@ -20,6 +31,8 @@
     "#view-home .lx-cnt [class*='num'],#view-home .lx-cnt b{font-size:15px!important}",
     /* ---------- الرئيسية: «استكمل آخر حاجة» ---------- */
     "#view-home .contcard .conthd{cursor:pointer}",
+    "#view-home .contcard #contRows > *:nth-child(n+2){display:none!important}",
+    "#view-home .contcard .lx-cont-more{display:inline-block!important}",
     "#view-home .lx-cont-more{display:inline-block;margin-top:8px;background:transparent;border:0;color:var(--gold,#c8a45c);font:inherit;font-size:12px;padding:4px 2px;cursor:pointer;text-decoration:underline}",
     /* ---------- الرئيسية: ورد اليوم مضغوط ---------- */
     "#view-home .lx-wird .ring{display:none!important}",
@@ -87,6 +100,7 @@
     var hero = $(".hero", h);
     var tiles = $(".v2-tiles", h);
     var cont = $(".contcard", h);
+    if (!cont) cont = all(":scope > *", h).filter(function (c) { return /استكمل/.test(T(c)) && /card/.test(c.className); })[0] || null;
     var duo = $(".duo", h);
     var search = $(".hsearch", h);
 
@@ -140,15 +154,7 @@
     }
     all(":scope > .dcard", h).forEach(hide); /* «الأكثر استماعاً» = نفس محتوى رواد الإذاعة */
 
-    /* الترتيب الجديد */
-    var seq = [strip, cnt, hero, search, tiles, cont, wird, daily, duo];
-    var anchor = null;
-    seq.forEach(function (el) {
-      if (!el) return;
-      if (anchor) { if (anchor.nextSibling !== el) h.insertBefore(el, anchor.nextSibling); }
-      else { if (h.firstChild !== el) h.insertBefore(el, h.firstChild); }
-      anchor = el;
-    });
+    /* الترتيب نفسه بـCSS (order) عشان ما نتصارعش مع إعادة رسم التطبيق */
   }
 
   /* ---------------- 3) المفضلة: مدخل ظاهر (كانت شاشة يتيمه) ---------------- */
@@ -193,8 +199,22 @@
     }
     return o;
   }
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, SVG: 1 };
+  function latScope(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!DIG.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentNode;
+        if (!p || SKIP[p.nodeName.toUpperCase()]) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n, k = 0;
+    while ((n = w.nextNode())) { n.nodeValue = lat(n.nodeValue); if (++k > 2000) break; }
+  }
   function fixDigits() {
-    var skip = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, SVG: 1 };
+    var skip = SKIP;
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         if (!DIG.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
@@ -264,12 +284,19 @@
     try { fixDigits(); } catch (e) { }
   }, 1200);
 
+  /* لو التطبيق أعاد بناء الرئيسية أو «المزيد» وضاع اللي ضفناه، بنعيده */
+  setInterval(function () {
+    try {
+      if (!document.getElementById("lxFavRow") || !$("#view-home .lx-daily")) apply();
+    } catch (e) { }
+  }, 3000);
+
   document.addEventListener("click", function (e) {
     if (e.target && e.target.closest && e.target.closest(".nav,.morelist,[data-view]")) setTimeout(soon, 60);
   }, true);
 
-  /* مفيش مراقب على النصوص: التطبيع بيتم بالتايمر، عشان ما نحمّلش الصفحة
-     مراقب على كل تغيير نص في الصفحة. */
+  /* مفيش أي MutationObserver على النصوص: بيسبب حلقة مع إعادة رسم التطبيق
+     وقفل الصفحة. التطبيع بالتايمر بس. */
 
   /* مفيش مراقب على شجرة الرئيسية: بنعيد التطبيق بالتايمر والنقرات بس،
      عشان ما ندخلش في حلقة مع سكربتات التطبيق اللي بتعيد الرسم. */
