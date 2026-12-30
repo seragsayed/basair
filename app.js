@@ -433,13 +433,13 @@ function fmtTimeAr(t){                       /* 05:15 -> 5:15 ص — أرقام 
   return h12 + ":" + m + " " + half;
 }
 function toArNum(n){
-  var d = "٠١٢٣٤٥٦٧٨٩";
+  var d = "0123456789";
   return String(n).replace(/[0-9]/g, function(c){ return d[Number(c)]; });
 }
 function toAr(n){ return String(n); }   /* أرقام لاتينية في كل الواجهة */
 /* أرقام لاتينية للأوقات والعدادات: ٥ و٠ في خط Cairo نفس الشكل، فالتوقيت كان بيتقرأ غلط */
 function toEn(v){
-  return String(v == null ? "" : v).replace(/[٠-٩]/g, function(c){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(c)); }).replace(/٫/g, ".");
+  return String(v == null ? "" : v).replace(/[٠-٩]/g, function(c){ return String("0123456789".indexOf(c)); }).replace(/٫/g, ".");
 }
 function sleepRemain(){
   if(!S.sleepEnd) return 0;
@@ -822,7 +822,7 @@ function applyPrayer(t, hijri, placeName){
   if(hijri){
     var mn = HIJRI_MONTHS[hijri.month.en] || hijri.month.ar || hijri.month.en;
     /* أرقام لاتينية دائمًا: بعض ردود الـAPI بترجع الأرقام عربية-هندية */
-    var _lat = function (v) { return String(v == null ? "" : v).replace(/[\u0660-\u0669]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); }); };
+    var _lat = function (v) { return String(v == null ? "" : v).replace(/[\u0660-\u0669]/g, function (c) { return "0123456789".indexOf(c); }); };
     $("hijri").textContent = _lat(hijri.day)+" "+mn+" "+_lat(hijri.year)+" هـ";
   }
   renderPrayerList();
