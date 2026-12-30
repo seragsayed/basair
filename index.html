@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بَصَائِر</title>
-<script>window.QR_BUILD="308";</script>
+<script>window.QR_BUILD="377";</script>
 <script>(function(){try{fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){if(!v||!v.build)return;if(String(v.build)===String(window.QR_BUILD))return;if(sessionStorage.getItem("qr_ver_rl")===String(v.build))return;sessionStorage.setItem("qr_ver_rl",String(v.build));location.reload();}).catch(function(){});}catch(e){}if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){});},1800000);}).catch(function(){});}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",function(){var n=Number(sessionStorage.getItem("qr_sw_rl")||0);if(n>=2)return;sessionStorage.setItem("qr_sw_rl",String(n+1));location.reload();});}catch(e){}}})();</script>
 <meta name="description" content="إذاعة القرآن الكريم من القاهرة، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة.">
 <!-- معاينة اللينك (og/twitter) — المسارات نسبية لحد ما الدومين النهائي يتأكد -->
@@ -47,16 +47,36 @@ _th=_want?((_th==="green")?"green":"navy"):"teal";
 document.documentElement.setAttribute("data-theme",_th);
 if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 }catch(e){}</script>
+<style id="bootCss">
+#splash{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a5c61;color:#f3ede0;transition:opacity .2s ease;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-align:center}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .splogo{font-size:44px;line-height:1;color:#c9a86a}
+#splash .spname{font-size:30px;font-weight:700;letter-spacing:3px;color:#f3ede0}
+#splash .spdot{width:26px;height:26px;border-radius:50%;border:3px solid rgba(243,237,224,.22);border-top-color:#c9a86a;animation:spSpin 1s linear infinite;margin-top:2px}
+#splash .spload{font-size:13px;letter-spacing:1px;color:rgba(243,237,224,.78)}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+</style>
 <link rel="stylesheet" href="./bundle.css?v=1">  <link rel="stylesheet" href="./geo-loc.css?v=1">
 <link rel="stylesheet" href="./mini-player.css?v=4">
 <script src="./geo-loc.js?v=1" defer></script>
 <script src="./mini-player.js?v=1" defer></script>
 </head>
 <body>
-<div id="splash" aria-hidden="true">
+<div id="splash">
   <div class="splogo">۩</div>
   <div class="spname">بَصَائِر</div>
+  <div class="spdot"></div>
+  <div class="spload">جارٍ التحميل…</div>
 </div>
+<script>(function(){var s=document.getElementById('splash');if(!s)return;var done=false,cssReady=false,dcl=false;
+function hide(){if(done)return;done=true;try{s.classList.add('hide');}catch(e){}
+  setTimeout(function(){try{s.style.display='none';s.setAttribute('aria-hidden','true');}catch(e){}},220);}
+function maybe(){if(cssReady&&dcl)hide();}
+var l=document.querySelector('link[href*="bundle.css"]');
+if(l&&l.sheet){cssReady=true;}else if(l){l.addEventListener('load',function(){cssReady=true;maybe();});l.addEventListener('error',function(){cssReady=true;maybe();});}
+document.addEventListener('DOMContentLoaded',function(){dcl=true;maybe();});
+window.addEventListener('load',hide);
+setTimeout(hide,3000);})();</script>
 
 <div class="wrap">
 
@@ -673,77 +693,77 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="qAudio" preload="none" playsinline></audio>
-<script src="./stories.js?v=5"></script>
-<script src="./tech-extra.js?v=2"></script>
-<script src="./prayer-core.js?v=1"></script>
-<script src="./app.js?v=327"></script>
-<script src="./features.js?v=11"></script>
-<script src="./vf.js?v=32"></script>
-<script src="./social-extra.js?v=4"></script>
-<script src="./reciters-data.js?v=2"></script>
-<script src="./audio-extra.js?v=7"></script>
-<script src="./prayer-extra.js?v=4"></script>
-<script src="./adhkar-extra.js?v=5"></script>
-<script src="./names-extra.js?v=3"></script>
-  <script src="./juz-info.js?v=1"></script>
-<script src="./mushaf-extra.js?v=5"></script>
-<script src="./settings-extra.js?v=5"></script>
-<script src="./tawashih-data.js?v=2"></script>
-<script src="./tawashih.js?v=6"></script>
-<script src="./fixes.js?v=1"></script>
-<script src="./settings-hub.js?v=4"></script>
-<script src="./design-system.js?v=1"></script>
-<script src="./home-extra.js?v=5"></script>
-<script src="./duas-data.js?v=1"></script>
-<script src="./path24.js?v=2"></script>
+<script src="./stories.js?v=5" defer></script>
+<script src="./tech-extra.js?v=2" defer></script>
+<script src="./prayer-core.js?v=1" defer></script>
+<script src="./app.js?v=327" defer></script>
+<script src="./features.js?v=11" defer></script>
+<script src="./vf.js?v=32" defer></script>
+<script src="./social-extra.js?v=4" defer></script>
+<script src="./reciters-data.js?v=2" defer></script>
+<script src="./audio-extra.js?v=7" defer></script>
+<script src="./prayer-extra.js?v=4" defer></script>
+<script src="./adhkar-extra.js?v=5" defer></script>
+<script src="./names-extra.js?v=3" defer></script>
+  <script src="./juz-info.js?v=1" defer></script>
+<script src="./mushaf-extra.js?v=5" defer></script>
+<script src="./settings-extra.js?v=5" defer></script>
+<script src="./tawashih-data.js?v=2" defer></script>
+<script src="./tawashih.js?v=6" defer></script>
+<script src="./fixes.js?v=1" defer></script>
+<script src="./settings-hub.js?v=4" defer></script>
+<script src="./design-system.js?v=1" defer></script>
+<script src="./home-extra.js?v=5" defer></script>
+<script src="./duas-data.js?v=1" defer></script>
+<script src="./path24.js?v=2" defer></script>
 <script defer src="./path21-data.js?v=1"></script>
 <script defer src="./path21.js?v=6"></script>
-<script src="./playlists.js?v=2"></script>
-<script src="./player-extra.js?v=2"></script>
-<script src="./aqsa-theme.js?v=1"></script>
+<script src="./playlists.js?v=2" defer></script>
+<script src="./player-extra.js?v=2" defer></script>
+<script src="./aqsa-theme.js?v=1" defer></script>
 <script defer src="./adhkar-hisn-data.js?v=5"></script>
 <script defer src="./fatwas-data.js?v=1"></script>
 <script defer src="./hadith-data.js?v=1"></script>
 <script defer src="./tilawa.js?v=1"></script>
 <script defer src="./worship-extra.js?v=6"></script>
 <script defer src="./deep-extra.js?v=3"></script>
-<script src="./p28-qibla-ar.js?v=1"></script>
-<script src="./radar-ui.js?v=8"></script>
-<script src="./p25-ui.js?v=1"></script>
-<script src="./p25-home.js?v=3"></script>
-<script src="./p25-mushaf.js?v=2"></script>
-<script src="./p26-data.js?v=1"></script>
-<script src="./p26.js?v=3"></script>
+<script src="./p28-qibla-ar.js?v=1" defer></script>
+<script src="./radar-ui.js?v=8" defer></script>
+<script src="./p25-ui.js?v=1" defer></script>
+<script src="./p25-home.js?v=3" defer></script>
+<script src="./p25-mushaf.js?v=2" defer></script>
+<script src="./p26-data.js?v=1" defer></script>
+<script src="./p26.js?v=3" defer></script>
 <script defer src="./p27.js?v=4"></script>
-<script src="./audio-resilience.js?v=2"></script>
-<script src="./about.js?v=5"></script>
-<script src="./whatsnew.js?v=11"></script>
-<script src="./lock.js?v=1"></script>
-<script src="./badges.js?v=3"></script>
-<script src="./quiz.js?v=2"></script>
-<script src="./sira.js?v=2"></script>
-<script src="./tajweed-data.js?v=1"></script>
-<script src="./tajweed.js?v=2"></script>
-<script src="./companions.js?v=1"></script>
+<script src="./audio-resilience.js?v=2" defer></script>
+<script src="./about.js?v=5" defer></script>
+<script src="./whatsnew.js?v=11" defer></script>
+<script src="./lock.js?v=1" defer></script>
+<script src="./badges.js?v=3" defer></script>
+<script src="./quiz.js?v=2" defer></script>
+<script src="./sira.js?v=2" defer></script>
+<script src="./tajweed-data.js?v=1" defer></script>
+<script src="./tajweed.js?v=2" defer></script>
+<script src="./companions.js?v=1" defer></script>
 <script defer src="./wudu-data.js?v=1"></script>
 <script defer src="./wudu.js?v=1"></script>
 <script defer src="./virtues-data.js?v=1"></script>
 <script defer src="./virtues.js?v=1"></script>
 <script defer src="./native-notify.js?v=1"></script>
-<script src="./dnd.js?v=1"></script>
-<script src="./kids.js?v=3"></script>
-<script src="./more-order.js?v=5"></script>
-<script src="./polish.js?v=4"></script>
-<script src="./identity.js?v=4"></script>
-<script src="./path11.js?v=1"></script>
-<script src="./v177.js?v=5"></script>
-<script src="./mfx.js?v=3"></script>
-<script src="./timings.js?v=8"></script>
-<script src="./busy-listen.js?v=3"></script>
-<script src="./qfont-extra.js?v=1"></script>
-<script src="./qword.js?v=1"></script>
-<script src="./dateconv.js?v=2"></script>
-<script src="./surah-search.js?v=2"></script>
+<script src="./dnd.js?v=1" defer></script>
+<script src="./kids.js?v=3" defer></script>
+<script src="./more-order.js?v=5" defer></script>
+<script src="./polish.js?v=4" defer></script>
+<script src="./identity.js?v=4" defer></script>
+<script src="./path11.js?v=1" defer></script>
+<script src="./v177.js?v=5" defer></script>
+<script src="./mfx.js?v=3" defer></script>
+<script src="./timings.js?v=8" defer></script>
+<script src="./busy-listen.js?v=3" defer></script>
+<script src="./qfont-extra.js?v=1" defer></script>
+<script src="./qword.js?v=1" defer></script>
+<script src="./dateconv.js?v=2" defer></script>
+<script src="./surah-search.js?v=2" defer></script>
 <div id="iosInstall" class="iosinst" role="dialog" aria-label="تثبيت التطبيق">
   <img class="iosinst-i" src="./icon-192.png" alt="">
   <div class="iosinst-tx">
