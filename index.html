@@ -56,8 +56,8 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 #splash .spload{font-size:13px;letter-spacing:1px;color:rgba(243,237,224,.78)}
 @keyframes spSpin{to{transform:rotate(360deg)}}
 </style>
-<link rel="stylesheet" href="./bundle.css?v=1">  <link rel="stylesheet" href="./geo-loc.css?v=1">
-<link rel="stylesheet" href="./mini-player.css?v=4">
+<link rel="stylesheet" href="./bundle.css?v=1" media="print" onload="this.media='all';this.onload=null"><link rel="stylesheet" href="./geo-loc.css?v=1" media="print" onload="this.media='all';this.onload=null"><link rel="stylesheet" href="./mini-player.css?v=4" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="./bundle.css?v=1"><link rel="stylesheet" href="./geo-loc.css?v=1"><link rel="stylesheet" href="./mini-player.css?v=4"></noscript>
 <script src="./geo-loc.js?v=1" defer></script>
 <script src="./mini-player.js?v=1" defer></script>
 </head>
@@ -76,7 +76,7 @@ var l=document.querySelector('link[href*="bundle.css"]');
 if(l&&l.sheet){cssReady=true;}else if(l){l.addEventListener('load',function(){cssReady=true;maybe();});l.addEventListener('error',function(){cssReady=true;maybe();});}
 document.addEventListener('DOMContentLoaded',function(){dcl=true;maybe();});
 window.addEventListener('load',hide);
-setTimeout(hide,3000);})();</script>
+setTimeout(hide,10000);})();</script>
 
 <div class="wrap">
 
