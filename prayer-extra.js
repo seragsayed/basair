@@ -12,7 +12,7 @@ var PRAYERS = [
   {key:"Isha",    name:"العشاء"}
 ];
 
-var AR = "٠١٢٣٤٥٦٧٨٩";   /* مش مستخدم: أرقام الواجهة كلها لاتينية */
+var AR = "0123456789";   /* مش مستخدم: أرقام الواجهة كلها لاتينية */
 function toAr(v){ return String(v).replace(/[0-9]/g, function(c){ return AR[Number(c)]; }); }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 function $(id){ return document.getElementById(id); }
