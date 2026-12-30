@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>المصحف — بصائر</title>
 <style>
-@font-face{font-family:'AmiriQuran';src:url('fonts/amiri-quran-arabic.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'QuranHafs';src:url('https://cdn.jsdelivr.net/npm/@quran.ws/text@0.1.1/data/UthmanicHafs-v-3.0.ttf') format('truetype');font-display:block}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#FBF7EF;--ink:#141414;--gold:#B08A3E;--line:#D9C9A3;--teal:#0A5C61;--dim:#8A7A5C;--hl:#F3E7C8;--btn:#fff}
-body.night{--bg:#062226;--ink:#F1E6CD;--gold:#E1A82B;--line:#1E4448;--teal:#9FD3D6;--dim:#8FA9A6;--hl:#123A3E;--btn:#0B2F33}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'AmiriQuran','Noto Naskh Arabic',serif;overscroll-behavior:none}
-#wrap{height:100%;display:flex;flex-direction:column;--fs:23px;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 4px)}
+:root{--bg:#FBF7EF;--ink:#141414;--gold:#B08A3E;--line:#D9C9A3;--teal:#0A5C61;--dim:#8A7A5C;--hl:#F6E3B8;--btn:#fff}
+body.night{--bg:#062226;--ink:#F1E6CD;--gold:#E1A82B;--line:#1E4448;--teal:#9FD3D6;--dim:#8FA9A6;--hl:#3B2E10;--btn:#0B2F33}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHafs','AmiriQuran','Noto Naskh Arabic',serif;overscroll-behavior:none}
+#wrap{height:100%;overflow:hidden;display:flex;flex-direction:column;--fs:24px;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 4px)}
 #top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:'Noto Naskh Arabic',serif;font-size:11.5px;color:var(--dim);padding:0 2px 7px}
 #sizer{display:flex;gap:5px}
 #sizer button{font:inherit;color:var(--teal);background:var(--btn);border:1px solid var(--line);border-radius:999px;width:30px;height:26px;line-height:1}
 #rule{height:1px;background:var(--line)}
-#page{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:var(--fs);line-height:1.95;
-  text-align:justify;text-align-last:center;word-spacing:.04em;user-select:text;-webkit-user-select:text;padding:2px 0}
+#page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:var(--fs);line-height:1.56;
+  text-align:justify;text-align-last:center;word-spacing:.04em;user-select:text;-webkit-user-select:text;padding:12px 10px;border:1px solid var(--line);border-radius:14px;margin:8px 0 2px}
 #page .ay{padding:0 1px;border-radius:5px;transition:background .12s}
-#page .ay.on{background:var(--hl)}
-#page .num{display:inline-block;min-width:1.3em;height:1.3em;line-height:1.3em;margin:0 .13em;
-  border:1.5px solid var(--teal);border-radius:50%;color:var(--teal);font-size:.52em;
-  text-align:center;vertical-align:middle;font-family:'Noto Naskh Arabic',serif;user-select:none}
-.shdr{text-align:center;font-family:'Noto Naskh Arabic',serif;font-size:.52em;color:var(--teal);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 0;margin:.3em 0 .1em;letter-spacing:.4px}
+#page .ay.on{background:var(--hl);box-shadow:0 0 0 1px rgba(176,138,62,.35)}
+#page .num{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:1.42em;height:1.42em;margin:0 .18em;color:var(--teal);font-size:.5em;
+  vertical-align:middle;font-family:'Noto Naskh Arabic',serif;user-select:none}
+#page .num::before{content:'';position:absolute;inset:0;border:1.2px solid var(--teal);border-radius:50%}
+#page .num::after{content:'';position:absolute;inset:-3px;border:1.2px dashed var(--teal);border-radius:50%;opacity:.55}
+.shdr{text-align:center;font-family:'Noto Naskh Arabic',serif;font-size:.54em;color:var(--bg);
+  background:var(--teal);border-radius:9px;padding:5px 0;margin:.45em 0 .18em;letter-spacing:.6px;font-weight:600}
 .bsm{text-align:center;font-size:.85em;line-height:1.7;margin:.05em 0}
 #foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
 #foot button{flex:1;font-family:'Noto Naskh Arabic',serif;font-size:13px;color:var(--teal);
@@ -59,7 +61,7 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g
 function stripBasmala(t){var w=t.split(' ');return w.length>4?w.slice(4).join(' '):t;}
 
 var Q=null,ST=null,FLAT=[],page=2,lastTap=null,ITEMS=[];
-var FSIZE=23,USERFS=false;
+var FSIZE=24,USERFS=false;var BASE=24;
 var audio=new Audio(), playing=false, pIdx=0;
 
 function setFs(v,manual){
@@ -106,27 +108,40 @@ function render(){
   ITEMS.forEach(function(x){
     var t=x.t;
     if(x.a===1&&x.s!==1&&x.s!==9) t=stripBasmala(t);
-    if(x.s!==lastS){
-      if(lastS!==null) html+='<div class="shdr">'+esc(x.sn)+'</div>';
-      if(x.a===1&&x.s!==1&&x.s!==9) html+='<div class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
-      lastS=x.s;
+    if(x.a===1){
+      html+='<div class="shdr">'+esc(x.sn)+'</div>';
+      if(x.s!==1&&x.s!==9) html+='<div class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';
     }
     html+='<span class="ay" data-k="'+x.s+':'+x.a+'">'+esc(t)+'<span class="num">'+ar(x.a)+'</span></span> ';
   });
   var pg=document.getElementById('page');
-  pg.innerHTML=html; pg.scrollTop=0;
+  pg.innerHTML='<div id="inner">'+html+'</div>'; pg.scrollTop=0;
   var names=suras.map(function(n){var f=ITEMS.filter(function(y){return y.s===n})[0];return f.sn.replace('سُورَةُ ','');});
   document.getElementById('tail').textContent=names.join(' · ');
   lastTap=null;
-  if(!USERFS) fitPage();
+  if(!USERFS){ shrinkOnly(); [80,220,500,900,1500].forEach(function(t){setTimeout(function(){ if(!USERFS) shrinkOnly(); },t); }); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(!USERFS) shrinkOnly(); });
 }
 
-function fitPage(){
-  var el=document.getElementById('page'), s=FSIZE, guard=0;
-  while(el.scrollHeight>el.clientHeight+2 && s>16 && guard++<14){
-    s--; document.getElementById('wrap').style.setProperty('--fs',s+'px');
-  }
+function shrinkOnly(){
+  var el=document.getElementById('page'), inner=document.getElementById('inner');
+  if(!inner) return;
+  var W=document.getElementById('wrap'), H=el.clientHeight, s=BASE, guard=0;
+  W.style.setProperty('--fs',s+'px');
+  while(inner.offsetHeight>H-2 && s>14 && guard++<40){ s-=0.5; W.style.setProperty('--fs',s+'px'); }
   FSIZE=s;
+}
+function fitPage(){
+  var el=document.getElementById('page'), inner=document.getElementById('inner');
+  if(!inner) return;
+  var W=document.getElementById('wrap'), H=el.clientHeight, lo=14, hi=40, best=14, mid, i;
+  for(i=0;i<8;i++){
+    mid=(lo+hi)/2;
+    W.style.setProperty('--fs',mid+'px');
+    if(inner.offsetHeight<=H-2){ best=mid; lo=mid; } else { hi=mid; }
+  }
+  W.style.setProperty('--fs',best+'px');
+  FSIZE=best;
 }
 
 /* ---------- تلاوة ---------- */
