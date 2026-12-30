@@ -126,7 +126,7 @@
   function $(id) { return document.getElementById(id); }
 
   /* 2026-12-26 → ٢٦ ديسمبر ٢٠٢٦ (أرقام عربية-هندية زي باقي التطبيق) */
-  function arN(v) { return String(v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function arN(v) { return String(v).replace(/[0-9]/g, function (d) { return "0123456789"[+d]; }); }
   function dateAr(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
     if (!m) return String(iso || "");
@@ -146,7 +146,7 @@
 
   /* v213: أرقام عربي-هندية للشاشة دي (تاريخ وعدد التحديثات) */
   function toArD(x) {
-    return String(x).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); });
+    return String(x).replace(/[0-9]/g, function (d) { return "0123456789".charAt(+d); });
   }
   function dateArA(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
