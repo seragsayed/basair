@@ -3647,6 +3647,17 @@ function closeReader(){
   try{ renderResume(); }catch(e){}
 }
 function openSurah(n, startAyah){
+  /* v379: حرس زمني — ممنوع التطبيق يعلّق */
+  try{ window.__qOpenAt = Date.now(); }catch(e){}
+  setTimeout(function(){
+    try{
+      var h = $("qtext");
+      if(!h) return;
+      if(h.querySelector(".mline") || h.querySelector(".mpimg") || document.getElementById("qrPageImg")) return;
+      if(Date.now() - (window.__qOpenAt||0) < 1800) return;
+      h.innerHTML = "<div class=empty>تعذّر رسم الصفحة. اقفل المصحف وافتحه تاني.</div>";
+    }catch(e){}
+  }, 2000);
   loadPageData(function(){
     var page = pageOfAyah(n, (startAyah && startAyah > 0) ? startAyah : 1);
     renderPage(page, (startAyah && startAyah > 0) ? startAyah : 0, n);
@@ -4220,11 +4231,8 @@ function paintQcf(d, n){
   pageNo = pno; S.quran.page = pno; save();          /* الحالة تتكتب من الصفحة المرسومة */
   loadPageJuz(pno, function(j){ var el = host.querySelector(".mjuz"); if(el) el.textContent = juzLabel(j); });
   sizePage(host);
-  var waits = usedNames.map(function(fn){
-    try { return document.fonts.load('16px "' + fn + '"', '\u0627'); } catch(e){ return Promise.resolve(); }
-  });
-  Promise.all(waits).then(function(){ if(document.fonts) return document.fonts.ready; })
-    .then(function(){ sizePage(host); });
+    /* v379: خطوط QCF مش بتتحمّل — الرسم بخط واحد */
+  setTimeout(function(){ sizePage(host); }, 120);
   setTimeout(function(){ sizePage(host); }, 400);
   wireMushafLines();
   /* v267: الوضع الأفقي — صفحتين في حاوية منفصلة بره محرّك mfx (المصحف العادي ما بيتلمسش) */
