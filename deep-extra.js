@@ -32,7 +32,7 @@
   function lat(n) { return String(n == null ? "" : n); }
   /* أرقام جوّه صفحة المصحف عربية */
   function arNum(n) {
-    return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+    return String(n == null ? "" : n).replace(/[0-9]/g, function (d) { return "0123456789"[+d]; });
   }
   function toast(m) { try { if (QR.toast) QR.toast(m); } catch (e) { } }
   function sName(n) {
