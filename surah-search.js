@@ -3,7 +3,7 @@
 (function(){
   "use strict";
   var LIST = null, PENDING = false;
-  var ARD = "٠١٢٣٤٥٦٧٨٩";
+  var ARD = "0123456789";
   function ar(n){ return String(n).replace(/\d/g, function(d){ return ARD[+d]; }); }
   function norm(s){
     s = String(s == null ? "" : s);
