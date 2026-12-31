@@ -256,16 +256,14 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   }
   function boot(){
     once();
-    ['hmPrayers','pxPostProg','pxPostList','hmStreak','view-adhkar','plist','nextprayer','view-prayer'].forEach(watch);
+    ['hmPrayers','pxPostProg','pxPostList','hmStreak'].forEach(watch);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
   else setTimeout(boot,400);
   document.addEventListener('click',function(e){
-    var b=e.target&&e.target.closest?e.target.closest('.hm-btn[data-view], #view-home [data-view]'):null;
-    if(!b) return; var v=b.getAttribute('data-view'); if(!v) return;
-    if(window.QR&&QR.showView){ try{QR.showView(v);}catch(x){} }
-    setTimeout(once,300);
+    setTimeout(once,120); setTimeout(once,700);
   },true);
+  setInterval(function(){ if(!document.hidden) once(); },1500);
   window.__fix415=1;
 })();
 
