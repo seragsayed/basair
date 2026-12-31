@@ -219,3 +219,9 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 .rxknob{width:64px!important;height:64px!important;border-radius:50%!important;background:#0E2133!important;color:#D9A85C!important;border:0!important;position:relative!important}
 .rxknob::before{content:""!important;position:absolute!important;top:9px!important;left:50%!important;transform:translateX(-50%)!important;width:2px!important;height:12px!important;background:#D9A85C!important;border-radius:1px!important}
 #view-radio .card.player{padding-bottom:96px!important}
+
+/* ===== build 408: المزيد + الكروت + تنسيق عام ===== */
+#view-more .vhead::after{display:none!important;content:none!important;background:none!important}
+#view-more .morelist{gap:16px!important}
+#view-more .morelist>button,#view-more .morelist>a{border:1px solid rgba(14,33,51,.08)!important;box-shadow:0 1px 3px rgba(14,33,51,.06)!important;border-radius:14px!important}
+#view-azkar .card{border:1px solid rgba(14,33,51,.08)!important;box-shadow:0 1px 3px rgba(14,33,51,.06)!important;border-radius:16px!important;padding:20px!important}
