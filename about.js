@@ -34,6 +34,7 @@
 
   var SCREENS = [
     { id: "about", t: "حول التطبيق", d: "الإصدار والمطوّر والمصادر والتراخيص", ic: "info" },
+    { id: "sources", t: "مصادر المحتوى", d: "المصحف والتفسير والتلاوات والأحاديث والفتاوى", ic: "info" },
     { id: "privacy", t: "سياسة الخصوصية", d: "ما يُخزَّن على جهازك وما لا يُخزَّن", ic: "shield" },
     { id: "faq", t: "الأسئلة الشائعة", d: "8 أسئلة من داخل التطبيق", ic: "help" },
     { id: "how", t: "كيف تستخدم التطبيق", d: "5 خطوات من أول تشغيل", ic: "steps" },
@@ -522,6 +523,36 @@
     } catch (e) { askServer(); }
   }
 
+  /* مصادر المحتوى — أضيفت بناء على طلب الكابتن: كل مصدر باسمه ورخصته */
+  function pageSources() {
+    var out = [];
+    var c = card();
+    c.appendChild(head("مصادر المحتوى", "٧ مصادر"));
+    [
+      ["نص المصحف", "المصحف العثماني كما هو منشور على quran.com — النص من إصدار مجمع الملك فهد لطباعة المصحف الشريف."],
+      ["صور صفحات المصحف", "صور صفحات مصحف المدينة النبوية (طبعة ١٤٤١هـ) الصادرة عن مجمع الملك فهد لطباعة المصحف الشريف."],
+      ["التفسير", "«التفسير الميسر» الصادر عن مجمع الملك فهد لطباعة المصحف الشريف."],
+      ["التلاوات", "ملفات التلاوات المنشورة على mp3quran."],
+      ["صوت الآيات", "أرشيف الصوت في islamic.network."],
+      ["المواقيت", "حساب المواقيت عبر واجهة aladhan، وطريقة الحساب المختارة لكل محافظة."],
+      ["الأحاديث والفتاوى", "الدرر السنية (dorar.net) وموقع الشيخ ابن باز (binbaz.org.sa)، منقولة بنصّها مع رابط المصدر."]
+    ].forEach(function (r) {
+      var row = mk("div", "qab-src");
+      row.appendChild(mk("b", null, r[0]));
+      row.appendChild(mk("span", null, r[1]));
+      c.appendChild(row);
+    });
+    c.appendChild(note("قصص الأنبياء: الآيات منقولة حرفيًا من نص المصحف، والتفسير من «التفسير الميسر»، ولا يوجد في القصص أي تفصيل خارج القرآن والتفسير، ولا أي تصوير للأنبياء."));
+    out.push(c);
+
+    var lic = card();
+    lic.appendChild(head("التراخيص"));
+    lic.appendChild(para("نص المصحف المستخدم هنا هو نص مجمع الملك فهد كما ينشره quran.com، ويُستخدم دون تعديل. صور المصحف والتفسير الميسر من إصدارات المجمع. التلاوات تُبَثّ من مصادرها المعلنة (mp3quran). الأحاديث والفتاوى تُنسب لأصحابها مع رابط كل نص."));
+    lic.appendChild(note("لو رأيت نصًا منسوبًا لمصدره خطأً، أبلغنا من «أبلغ عن مشكلة» وسيُصحَّح."));
+    out.push(lic);
+    return out;
+  }
+
   function pagePrivacy() {
     var out = [];
 
@@ -707,7 +738,7 @@
     return out;
   }
 
-  var PAGES = { about: pageAbout, privacy: pagePrivacy, faq: pageFaq, how: pageHow, report: pageReport, share: pageShare };
+  var PAGES = { about: pageAbout, sources: pageSources, privacy: pagePrivacy, faq: pageFaq, how: pageHow, report: pageReport, share: pageShare };
 
   function show(id) {
     build();

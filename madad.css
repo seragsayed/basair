@@ -435,3 +435,10 @@ html body .s-today-card{background:#F4F0E8!important;border:1px solid rgba(224,1
 html body .s-today-card,html body .s-today-card *{color:#142848!important}
 html body .tj-open{background:#F4F0E8!important;border:1px solid rgba(20,40,72,.20)!important;color:#142848!important}
 html body .tj-open svg{stroke:#142848!important;fill:none!important}
+
+
+/* ٧٤) صفحة المصادر: صفوف مقروءة */
+html body .qab-src{display:block;padding:10px 0;border-bottom:1px solid rgba(20,40,72,.12)}
+html body .qab-src:last-of-type{border-bottom:0}
+html body .qab-src b{display:block;font-size:13px;color:#142848;margin-bottom:3px}
+html body .qab-src span{display:block;font-size:12px;line-height:1.7;color:rgba(20,40,72,.75)}

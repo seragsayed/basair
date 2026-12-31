@@ -46,13 +46,20 @@
 
   function start() {
     var list = rows().filter(function (r) { return /صوت/.test(r.textContent || ""); });
+    /* لو شاشة القصص لسه ما اترسمتش (بنفتح من الرئيسية) نفتحها ونستنى رسمها */
+    if (!list.length && !window.__blWait) {
+      window.__blWait = 1;
+      try { QR.showView("stories"); } catch (e) { }
+      setTimeout(function () { window.__blWait = 0; start(); }, 700);
+      return;
+    }
     if (!list.length) { toast("لا توجد قصص صوتية ظاهرة الآن"); return; }
     list.sort(function (a, b) { return durOf(a.textContent) - durOf(b.textContent); });
 
     var before = qLen(), added = 0;
     list.slice(0, TRY).forEach(function (r) {
       if (added >= MAX) return;
-      var b = addOf(r);
+      var b = r.querySelector(".ax-add") || addOf(r);
       if (!b) return;
       b.click();
       added = qLen() - before;
