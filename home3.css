@@ -1,6 +1,6 @@
 
-@font-face{font-family:'Alexandria';src:url('./fonts/alexandria-arabic.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'AmiriApp';src:url('./fonts/amiri-bold-arabic.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Alexandria';src:url('./alexandria-arabic.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'AmiriApp';src:url('./amiri-bold-arabic.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
 html[data-mt="teal"]{--mt-paper:#FAF5EC;--mt-card:#FFFDF8;--mt-ink:#0E2133;--mt-muted:#6E817E;--mt-main:#0E2133;--mt-acc:#D9A85C;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#0E2133 58%,#081624 100%);--mt-ambrand:"AmiriApp",serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
 html[data-mt="fajr"]{--mt-paper:#FBF7F1;--mt-card:#FFFFFF;--mt-ink:#1A1F33;--mt-muted:#6E7488;--mt-main:#1A1F33;--mt-acc:#E9A05A;--mt-hair:rgba(26,31,51,.12);--mt-r:24px;--mt-hero:linear-gradient(165deg,#101A38 0%,#2A2140 30%,#6B3F45 58%,#C97A3A 82%,#E9A05A 100%);--mt-ambrand:"AmiriApp",serif;--mt-shadow:0 8px 22px -16px rgba(26,31,51,.5)}
