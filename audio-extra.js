@@ -687,8 +687,8 @@ function renderQueue(){
         row.className = "ax-qrow";
         row.innerHTML =
           '<div class="ax-qt"><div class="ax-qh"><span class="ax-qi">' + (i+1) + '</span><b>' + esc(itemTitle(it)) + '</b></div><span>' + esc(itemSub(it)) + '</span></div>' +
-          '<button class="ax-mv" data-mv="-1" aria-label="اطلع فوق">▲</button>' +
-          '<button class="ax-mv" data-mv="1" aria-label="انزل تحت">▼</button>' +
+          '<button class="ax-mv" data-mv="-1" aria-label="اطلع فوق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>' +
+          '<button class="ax-mv" data-mv="1" aria-label="انزل تحت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
           '<button class="ax-x" aria-label="شيل من القائمة">✕</button>';
         row.querySelector(".ax-qt").addEventListener("click", function(){
           var item = Q.queue.splice(i, 1)[0];
