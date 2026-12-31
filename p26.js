@@ -357,7 +357,7 @@
     if (h > 0) parts.push(arUnit(h, "ساعة", "ساعتين", "ساعات", "ساعة"));
     if (mm > 0) parts.push(arUnit(mm, "دقيقة", "دقيقتين", "دقائق", "دقيقة"));
     if (!parts.length) parts.push("أقل من دقيقة");
-    return "باقي " + parts.join(" و");
+    return "المتبقي " + parts.join(" و");
   }
 
   function paintJumu() {

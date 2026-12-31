@@ -409,7 +409,7 @@
     src.appendChild(head("المصادر", "من الريبو"));
     src.appendChild(para("هذه هي المصادر التي يستخدمها التطبيق فعلًا، مأخوذة من ملفات المشروع نفسه."));
     [
-      ["النص القرآني", "مشروع تنزيل (Tanzil)، النص العثماني إصدار 1.1، منقول حرفيًا بدون تعديل.", "https://tanzil.net/"],
+      ["النص القرآني", "مشروع تنزيل (Tanzil)، النص العثماني إصدار 1.1، منقول حرفيًا دون تعديل.", "https://tanzil.net/"],
       ["التفسير", "التفسير الميسر من Quran.com (معرّف 16).", "https://quran.com"],
       ["الترجمة الإنجليزية", "Saheeh International عن طريق alquran.cloud.", "https://alquran.cloud"],
       ["التلاوات", "mp3quran.net، خادمات cdn.mp3quran.net.", "https://mp3quran.net"],

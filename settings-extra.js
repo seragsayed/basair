@@ -100,7 +100,7 @@
   function modeLine() {
     var S = appState();
     var th = document.documentElement.getAttribute("data-theme") || S.theme || "—";
-    var names = { teal: "تيل نهاري", navy: "تيل ليلي", green: "أخضر وتيل", amber: "عسلي", ink: "حبر", wine: "عنّابي", sand: "رملي" };
+    var names = { teal: "فيروزي فاتح", navy: "كحلي", green: "أخضر وتيل", amber: "عسلي", ink: "حبر", wine: "عنّابي", sand: "رملي" };
     var dark = S.dark === "on" ? "مفعّل" : S.dark === "off" ? "مُعطَّل" : "تلقائي";
     return (names[th] || th) + " · الوضع الليلي: " + dark;
   }

@@ -255,11 +255,11 @@ var METHODS = [
 var THEMES = [
   {id:"teal",  name:"تيل",        base:"light", bg:"#F5F0E6", accent:"#142848", meta:"#F5F0E6"},
   {id:"sand",  name:"رملي",       base:"light", bg:"#f3ece0", accent:"#4e6b52", meta:"#f3ece0"},
-  {id:"navy",  name:"تيل غامق",   base:"dark",  bg:"#142848", accent:"#142848", meta:"#07211F"},
+  {id:"navy",  name:"كحلي",   base:"dark",  bg:"#142848", accent:"#142848", meta:"#07211F"},
   {id:"green", name:"أخضر وتيل",  base:"dark",  bg:"#05170f", accent:"#142848", meta:"#05170f"},
   {id:"amber", name:"عنبري",      base:"dark",  bg:"#0e1822", accent:"#e9a64a", meta:"#0e1822"},
   {id:"ink",   name:"حِبري",      base:"dark",  bg:"#0a0a0b", accent:"#c07a4a", meta:"#0a0a0b"},
-  {id:"wine",  name:"نبيتي",      base:"dark",  bg:"#1a0710", accent:"#d0a95e", meta:"#1a0710"}
+  {id:"wine",  name:"عنابي",      base:"dark",  bg:"#1a0710", accent:"#d0a95e", meta:"#1a0710"}
 ];
 function themeExists(id){
   for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===id) return true;
@@ -864,7 +864,7 @@ function tickCountdown(){
   if(_pl) _pl.textContent = city().name;
   $("nextName").textContent = obj.name;
   $("nextTime").textContent = fmtTimeAr(tstr);
-  $("countdown").textContent = "باقي " + arDur(leftMin);
+  $("countdown").textContent = "المتبقي " + arDur(leftMin);
 }
 
 /* ---------------- prayer reminders ---------------- */
@@ -887,7 +887,7 @@ function checkReminders(){
     var tmin = minutesOf(cleanTime(timings[p.key])) - Number(S.settings.minutesBefore||0);
     if(nowMin >= tmin && nowMin <= tmin+2 && !S.notified[today][p.key]){
       S.notified[today][p.key] = 1; save();
-      var body = "باقي " + (S.settings.minutesBefore>0 ? S.settings.minutesBefore+" دقيقة على " : "") + p.name + " — " + cleanTime(timings[p.key]);
+      var body = "المتبقي " + (S.settings.minutesBefore>0 ? (S.settings.minutesBefore>=3&&S.settings.minutesBefore<=10?S.settings.minutesBefore+" دقائق على ":S.settings.minutesBefore+" دقيقة على ") : "") + p.name + " — " + cleanTime(timings[p.key]);
       try{ new Notification("مواقيت الصلاة", {body:body, tag:"prayer-"+p.key, dir:"rtl", lang:"ar"}); }catch(e){}
       toast(body);
     }
@@ -2068,7 +2068,7 @@ function fillSelects(){
   });
   [0,5,10,15].forEach(function(v){
     var o = document.createElement("option");
-    o.value = v; o.textContent = v===0 ? "وقت الأذان تمامًا" : v+" دقيقة قبل";
+    o.value = v; o.textContent = v===0 ? "وقت الأذان تمامًا" : ((v>=3&&v<=10)?v+" دقائق قبل":v+" دقيقة قبل");
     mb.appendChild(o);
   });
 }
