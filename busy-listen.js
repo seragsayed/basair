@@ -44,10 +44,24 @@
     return null;
   }
 
+  /* إضافة قصة: زر الصف لو موجود، وإلا ننده addItem مباشرة (الزر بيتحط بعد الرسم) */
+  function addStory(r) {
+    var b = r.querySelector(".ax-add") || addOf(r);
+    if (b) { b.click(); return true; }
+    if (window.AX && window.AX.add) {
+      var id = r.getAttribute("data-story") || "";
+      if (!id) return false;
+      var before = qLen();
+      try { window.AX.add({ k: "story", id: id }); } catch (e) { return false; }
+      return qLen() > before;
+    }
+    return false;
+  }
+
   function start() {
     var list = rows().filter(function (r) { return /صوت/.test(r.textContent || ""); });
     /* لو شاشة القصص لسه ما اترسمتش (بنفتح من الرئيسية) نفتحها ونستنى رسمها */
-    if (!list.length && !window.__blWait) {
+    if (!list.length && !(window.__blWait > 0)) {
       window.__blWait = 1;
       try { QR.showView("stories"); } catch (e) { }
       setTimeout(function () { window.__blWait = 0; start(); }, 700);
@@ -56,12 +70,22 @@
     if (!list.length) { toast("لا توجد قصص صوتية ظاهرة الآن"); return; }
     list.sort(function (a, b) { return durOf(a.textContent) - durOf(b.textContent); });
 
+    /* أزرار «＋» بتتحط بعد الرسم — بنطلبها ونستنى شوية قبل ما نحكم إن مفيش إضافة */
+    if (!list[0].querySelector(".ax-add") && window.AX && window.AX.decorate) {
+      try { window.AX.decorate(); } catch (e) { }
+    }
+    var ready = !!(window.AX || list[0].querySelector(".ax-add") || addOf(list[0]));
+    if (!ready && !(window.__blT > 9)) {
+      window.__blT = (window.__blT || 0) + 1;
+      setTimeout(start, 400);
+      return;
+    }
+    window.__blT = 0;
+
     var before = qLen(), added = 0;
     list.slice(0, TRY).forEach(function (r) {
       if (added >= MAX) return;
-      var b = r.querySelector(".ax-add") || addOf(r);
-      if (!b) return;
-      b.click();
+      if (!addStory(r)) return;
       added = qLen() - before;
     });
 
@@ -73,7 +97,7 @@
       setTimeout(function () {
         var p = $("axQPlay");
         if (p) p.click();
-      }, 500);
+      }, 600);
     }, 500);
   }
 

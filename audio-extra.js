@@ -77,7 +77,8 @@ function globalAyah(s, a){ var m = surahMeta(s); return m ? ((m.start || 1) + a 
 /* ---------------- بيانات ---------------- */
 function recById(id){ for(var i=0;i<AR.length;i++) if(AR[i].id === id) return AR[i]; return null; }
 function ayById(id){ for(var i=0;i<AY.length;i++) if(AY[i].id === id) return AY[i]; return null; }
-function storyById(id){ for(var i=0;i<STORIES.length;i++) if(STORIES[i].id === id) return STORIES[i]; return null; }
+/* القصص بتوصل بعد تحميل الملف ده — بنقراها وقت الاستخدام مش وقت التحميل */
+function storyById(id){ var L = window.STORIES || []; for(var i=0;i<L.length;i++) if(L[i] && L[i].id === id) return L[i]; return null; }
 function storyWithAudio(id){
   var s = storyById(id);
   if(s && s.audio) return s;
