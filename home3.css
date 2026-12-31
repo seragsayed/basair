@@ -10,12 +10,12 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 #view-home .hm-hide{display:none!important}
 /* الهيدر */
 #view-home .hm-head{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 20px 0}
-#view-home .hm-b{font-family:var(--mt-ambrand);font-size:25px;font-weight:700;color:var(--mt-ink);line-height:1.2}
+#view-home .hm-b{font-family:'El Messiri',sans-serif;font-size:24px;letter-spacing:0;font-weight:700;color:var(--mt-ink);line-height:1.2}
 #view-home .hm-sub{font-size:10.5px;color:var(--mt-muted);margin-top:2px}
 #view-home .hm-loc{display:flex;align-items:center;gap:5px;border:1px solid var(--mt-hair);background:var(--mt-card);border-radius:99px;padding:7px 14px;font-size:12px;color:var(--mt-ink)}
 /* التحية */
-#view-home .hm-hello{text-align:center;padding:18px 22px 0}
-#view-home .hm-hello h1{font-family:var(--mt-ambrand);font-size:33px;font-weight:700;color:var(--mt-ink);margin:0;line-height:1.4}
+#view-home .hm-hello{text-align:center;padding:26px 18px 4px}
+#view-home .hm-hello h1{font-family:var(--mt-ambrand);font-size:44px;font-weight:700;color:var(--mt-ink);margin:0;line-height:1.4}
 #view-home .hm-tag{font-size:12.5px;color:var(--mt-muted);margin-top:6px}
 #view-home .hm-orn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
 #view-home .hm-orn i{display:block;width:46px;height:1px;background:var(--mt-acc);opacity:.7}
@@ -38,7 +38,7 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 #view-home .hm-tm{font-size:16px;font-weight:600;color:rgba(255,255,255,.9);margin-top:2px}
 #view-home .hm-prow{display:flex;margin-top:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
 #view-home .hm-pc{flex:1 1 0;min-width:0;text-align:center;padding:6px 1px;border-radius:10px;border:1px solid transparent}
-#view-home .hm-pc .ic{font-size:12px;color:rgba(255,255,255,.6);line-height:1}
+#view-home .hm-pc .ic{width:16px;height:16px;margin:0 auto;display:block;color:rgba(255,255,255,.6);line-height:1}
 #view-home .hm-pc .n{font-size:9px;color:rgba(255,255,255,.66);margin-top:4px}
 #view-home .hm-pc .v{font-size:10.5px;color:rgba(255,255,255,.95);font-weight:700;margin-top:1px;white-space:nowrap}
 #view-home .hm-pc.on{background:rgba(255,255,255,.12);border-color:var(--mt-acc)}
@@ -65,3 +65,4 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 .rf-line{display:none!important}
 
 html.mt-home body > .wrap > .top{display:none!important}
+#view-home .hm-pc .ic svg{width:16px;height:16px;display:block;margin:0 auto}
