@@ -196,3 +196,14 @@ html body.paper #p26Wrap .p26-back,html body #p26Wrap .p26-back{
   font-size:13px!important;font-weight:600!important;display:inline-flex!important;align-items:center!important;gap:6px!important;width:auto!important}
 html body #p26Wrap .p26-back svg{width:16px!important;height:16px!important;stroke:#142848!important;fill:none!important}
 html body.paper #p26Wrap .p26-top,html body #p26Wrap .p26-top{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 10px!important}
+
+
+/* ٣١) كروت «أذكار أخرى»: مسافة ثابتة ٨px بين الأيقونة والنص، والأيقونة ٢٠px */
+html body #p26Wrap .p26-tab{padding-left:42px!important;padding-right:14px!important}
+html body #p26Wrap .p26-tab:before{left:14px!important;width:20px!important;height:20px!important;background-size:20px 20px!important}
+
+/* ٣٢) نص ثانوي في بوابة الأذكار: من البالِت (كحلي بشفافية) بدل #55655d */
+html body #p26Portal .p26-portal-s,html body #p26Portal .p26-portal-t{color:rgba(20,40,72,.78)!important}
+
+/* ٣٣) أي زر/تاب مختار: كحلي على الذهبي، مش كريمي على الذهبي */
+html body .vf-row button.on{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}

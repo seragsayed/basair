@@ -113,7 +113,7 @@
         '</div>'+
         '<div class="rxs-foot">'+
           '<button class="rxs-star" id="rxsStar" aria-label="مفضلة">&#9733;</button>'+
-          '<span class="rxs-mid" id="rxsMid">بث إنترنت · 24 ساعة</span>'+
+          '<span class="rxs-mid" id="rxsMid">بث إنترنت · ٢٤ ساعة</span>'+
           '<b class="rxs-pct" id="rxsPct" data-latin="1">100%</b>'+
         '</div>'+
       '</div>';
@@ -179,14 +179,22 @@
     var tagEl=rows[i]?rows[i].querySelector('.tag'):null;
     var eS=document.getElementById('rxsSub'); if(eS) eS.textContent=tagEl?tagEl.textContent.trim():'بث إنترنت مباشر';
     var eF=document.getElementById('rxsFreq'); if(eF) eF.textContent=freqFor(i,n);
-    var nd=document.getElementById('rxsNeedle'); if(nd) nd.style.left=(n>1?(i/(n-1))*100:28).toFixed(1)+'%';
+    /* المؤشر على التردد الحقيقي المعروض (88–108)، مش على ترتيب المحطة في القايمة */
+    var nd=document.getElementById('rxsNeedle');
+    if(nd){
+      var fTxt=((eF&&eF.textContent)||'').replace(/[^\d.]/g,'');
+      var fNum=parseFloat(fTxt);
+      var pct=isFinite(fNum)?((fNum-88)/20)*100:(n>1?(i/(n-1))*100:28);
+      pct=Math.max(2,Math.min(98,pct));
+      nd.style.left=pct.toFixed(1)+'%';
+    }
     var kk=document.querySelector('#rxsSt i'); if(kk) kk.style.transform='translate(-50%,0) rotate('+(-135+(n>1?i/(n-1):0)*270)+'deg)';
     var chip=document.getElementById('rxsChip'), ct=document.getElementById('rxsChipT');
     if(chip&&ct){
       var cls='', txt='متوقف';
       var pb=document.getElementById('playBtn');
       if(pb&&pb.classList.contains('loading')){cls='warn';txt='يتصل…';}
-      else if(a&&!a.paused){cls='ok';txt='يعمل';}
+      else if(a&&!a.paused){cls='ok';txt='شغّال';}
       else if(document.getElementById('retryBtn')&&document.getElementById('retryBtn').classList.contains('show')){cls='bad';txt='تعذّر التشغيل';}
       chip.className='rxs-chip '+cls; ct.textContent=txt;
     }
