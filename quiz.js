@@ -497,8 +497,26 @@
     return true;
   }
 
+  function ensureStart() {
+    if (!stage) buildView();
+    if (!stage) return;
+    if (stage.childElementCount) return;
+    if (bankReady()) { renderStart(); }
+    else { stage.innerHTML = '<div class="qz-note">بيجهّز الأسئلة…</div>'; loadBank(renderStart); }
+  }
+  /* أي فتحة للشاشة (مش من سطر «المزيد» بس) لازم ترسم شاشة البداية */
+  function watchQuizView() {
+    var v = $("view-quiz");
+    if (!v) { setTimeout(watchQuizView, 500); return; }
+    var mo = new MutationObserver(function () {
+      if (v.classList.contains("active") || v.classList.contains("on")) ensureStart();
+    });
+    mo.observe(v, { attributes: true, attributeFilter: ["class"] });
+    if (v.classList.contains("active") || v.classList.contains("on")) ensureStart();
+  }
   function boot() {
     buildView();
+    watchQuizView();
     if (!injectEntry()) {
       /* «المزيد» بيتعمل بعدنا في بعض الحالات — بنجرّب تاني بعد لحظة */
       setTimeout(injectEntry, 600);

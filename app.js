@@ -1020,7 +1020,8 @@ function wirdAdd(delta){
   var fbtn = $("moreFatwas");
   if(fbtn) fbtn.addEventListener("click", function(){
     sheet("فتاوى", function(body){
-      if(!window.FATWAS){ body.appendChild(el("div","qmkempty","الفتاوى قيد التحميل")); return; }
+      if(!window.FATWAS){ var w1=el("div","qmkempty","الفتاوى قيد التحميل"); body.appendChild(w1);
+        var t1=0, iv1=setInterval(function(){ if(window.FATWAS){ clearInterval(iv1); w1.remove(); if(fbtn) fbtn.click(); } else if(++t1>40){ clearInterval(iv1); w1.textContent="تعذّر تحميل الفتاوى"; } }, 300); return; }
       var list = el("div","fwlist");
       window.FATWAS.items.forEach(function(f){
         var c = el("div","fwcard");
@@ -1043,7 +1044,8 @@ function wirdAdd(delta){
   var hbtn = $("moreHadith");
   if(hbtn) hbtn.addEventListener("click", function(){
     sheet("أحاديث مختارة", function(body){
-      if(!window.HADITHS){ body.appendChild(el("div","qmkempty","الأحاديث قيد التحميل")); return; }
+      if(!window.HADITHS){ var w2=el("div","qmkempty","الأحاديث قيد التحميل"); body.appendChild(w2);
+        var t2=0, iv2=setInterval(function(){ if(window.HADITHS){ clearInterval(iv2); w2.remove(); if(hbtn) hbtn.click(); } else if(++t2>40){ clearInterval(iv2); w2.textContent="تعذّر تحميل الأحاديث"; } }, 300); return; }
       var list = el("div","fwlist");
       window.HADITHS.topics.forEach(function(tp){
         var det = document.createElement("details");
