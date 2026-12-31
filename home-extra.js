@@ -114,7 +114,7 @@
   var IC = {
     play: '<svg viewBox="0 0 24 24"><path d="M8 5.6v12.8L19 12z"/></svg>',
     book: '<svg viewBox="0 0 24 24"><path d="M4 5.6c3-1 6-1 8 .8 2-1.8 5-1.8 8-.8V19c-3-1-6-1-8 .8-2-1.8-5-1.8-8-.8z"/><path d="M12 6.4v13.4"/></svg>',
-    radio: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>',
+    radio: '<svg viewBox="0 0 24 24"><path d="M8 5.4v13.2l11.2-6.6z"/></svg>',
     story: '<svg viewBox="0 0 24 24"><path d="M4 6.4h16v9.2H13l-4 3.4v-3.4H4z"/></svg>'
   };
 
