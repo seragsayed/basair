@@ -6,7 +6,9 @@
   var SEC = [
     { key: "morning", t: "أذكار الصباح", d: "من الفجر إلى الضحى" },
     { key: "evening", t: "أذكار المساء", d: "من العصر إلى المغرب" },
-    { key: "sleep", t: "أذكار النوم", d: "قبل ما تنام" }
+    { key: "sleep", t: "أذكار النوم", d: "قبل ما تنام" },
+    { key: "post", t: "أذكار بعد الصلاة", d: "بعد كل صلاة مفروضة", panel: "pxPostWrap" },
+    { key: "more", t: "أذكار أخرى", d: "حج وعمرة · طعام ونوم · سفر · ختم القرآن", panel: "p26Wrap" }
   ];
   var open = null;
 
@@ -22,12 +24,12 @@
     var head = v.querySelector(".v2-phead");
     open = sec || null;
     v.classList.toggle("adh-open", !!sec);
-    /* قايمة بيضاء: كل عنصر في الشاشة يتحدد يظهر ولا لأ حسب الحالة */
+    var panel = sec && sec.panel ? $(sec.panel) : null;
     Array.prototype.forEach.call(v.children, function (el) {
       if (el === head) { el.hidden = false; return; }
       if (el === secs) { el.hidden = !!sec; return; }
+      if (panel) { el.hidden = el !== panel; return; }
       if (el === list || el === src || el === pc) { el.hidden = !sec; return; }
-      /* أي حاجة تانية (شرائح، بطاقات أقسام قديمة، كارت التذكير) تختفي في الحالتين */
       el.hidden = true;
     });
     var tt = v.querySelector(".v2-phead b");
@@ -53,10 +55,9 @@
       b.setAttribute("data-sec", s.key);
       b.innerHTML = '<b>' + s.t + '</b><span>' + s.d + '</span><i class="adh-sec-go">‹</i>';
       b.addEventListener("click", function () {
-        var seg = v.querySelector('.seg button[data-period="' + s.key + '"]');
-        if (seg) seg.click();
-        setState(s);
-        try { window.scrollTo(0, 0); } catch (e) { }
+        if (s.key === "more") { var po = $("p26Portal"); if (po) po.click(); }
+        else { var seg = v.querySelector('.seg button[data-period="' + s.key + '"]'); if (seg) seg.click(); }
+        setTimeout(function () { setState(s); try { window.scrollTo(0, 0); } catch (e) { } }, 60);
       });
       box.appendChild(b);
     });
