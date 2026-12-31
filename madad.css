@@ -174,3 +174,23 @@ html body #p26Wrap .p26-tab.on{background:#142848!important;color:#F4F0E8!import
 @media (max-width:360px){
   html body #p26Wrap .p26-tab{min-height:78px!important;font-size:14px!important;padding:12px!important}
 }
+
+/* ٢٩) أيقونات كروت «أذكار أخرى» (كحلي على ورق، وذهبي على الكحلي المختار) */
+html body #p26Wrap .p26-tab{position:relative!important;padding-inline-start:52px!important}
+html body #p26Wrap .p26-tab:before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;background-repeat:no-repeat;background-size:24px 24px;opacity:.95}
+html body #p26Wrap .p26-tab[data-tab="hajj"]:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523142848%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l7%204v10l-7%204-7-4V7z%22/%3E%3Cpath%20d%3D%22M5%207l7%204%207-4M12%2011v10%22/%3E%3C/svg%3E")}
+html body #p26Wrap .p26-tab[data-tab="hajj"].on:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523E0B024%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l7%204v10l-7%204-7-4V7z%22/%3E%3Cpath%20d%3D%22M5%207l7%204%207-4M12%2011v10%22/%3E%3C/svg%3E")}
+html body #p26Wrap .p26-tab[data-tab="food"]:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523142848%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%2011h16a8%208%200%200%201-16%200z%22/%3E%3Cpath%20d%3D%22M7%2011V8M12%2011V7M17%2011V8%22/%3E%3C/svg%3E")}
+html body #p26Wrap .p26-tab[data-tab="food"].on:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523E0B024%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%2011h16a8%208%200%200%201-16%200z%22/%3E%3Cpath%20d%3D%22M7%2011V8M12%2011V7M17%2011V8%22/%3E%3C/svg%3E")}
+html body #p26Wrap .p26-tab[data-tab="travel"]:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523142848%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2013l18-7-7%2018-2.5-7z%22/%3E%3C/svg%3E")}
+html body #p26Wrap .p26-tab[data-tab="travel"].on:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523E0B024%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2013l18-7-7%2018-2.5-7z%22/%3E%3C/svg%3E")}
+html body #p26Wrap .p26-tab[data-tab="khatm"]:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523142848%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205.5c3-1%206-1%208%20.8%202-1.8%205-1.8%208-.8V19c-3-1-6-1-8%20.8-2-1.8-5-1.8-8-.8z%22/%3E%3Cpath%20d%3D%22M12%206.3v13.4%22/%3E%3C/svg%3E")}
+html body #p26Wrap .p26-tab[data-tab="khatm"].on:before{background-image:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2523E0B024%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205.5c3-1%206-1%208%20.8%202-1.8%205-1.8%208-.8V19c-3-1-6-1-8%20.8-2-1.8-5-1.8-8-.8z%22/%3E%3Cpath%20d%3D%22M12%206.3v13.4%22/%3E%3C/svg%3E")}
+
+/* ٣٠) زر «الأذكار» فوق الشبكة: شكل رجوع مش تاب مختار */
+html body #p26Wrap .p26-back{background:transparent!important;border:0!important;border-radius:0!important;
+  padding:6px 0!important;min-height:0!important;color:#142848!important;box-shadow:none!important;
+  font-size:13px!important;font-weight:600!important;display:inline-flex!important;align-items:center!important;gap:6px!important}
+html body #p26Wrap .p26-back svg{width:16px!important;height:16px!important;stroke:#142848!important;fill:none!important}
+html body #p26Wrap .p26-top{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 0 10px!important}
