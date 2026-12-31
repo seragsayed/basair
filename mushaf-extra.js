@@ -491,7 +491,7 @@
     return v ? String(v.text_uthmani || "") : "";
   }
   function openLast5() {
-    openSheet("آخر 5 آيات", function (body) {
+    openSheet("آخر خمس آيات", function (body) {
       var list = mk("div", "m22-l5");
       var arr = lastList();
       if (!arr.length) {
@@ -546,7 +546,7 @@
     var row = mk("div", "m22-btnrow m22-clr-no");
     var bClr = mk("button", "m22-btn m22-clr-b");
     bClr.type = "button";
-    bClr.setAttribute("aria-label", "مسح قائمة آخر 5 آيات");
+    bClr.setAttribute("aria-label", "مسح قائمة آخر خمس آيات");
     bClr.innerHTML = IC_TRASH + '<span>مسح القائمة</span>';
     var row2 = mk("div", "m22-btnrow m22-clr-yes");
     var bYes = mk("button", "m22-btn gold", "امسح");
@@ -1293,7 +1293,7 @@
     openSheet("أدوات المصحف", function (body) {
       toolRow(body, IC_TAS, "المسبحة", "عدّاد التسبيح — نفس عدّاد المزيد", function () { openTasbih(); });
       toolRow(body, IC_RAND, "آية عشوائية", "تفتح آية من أي مكان في المصحف", function () { closeSheet(); randomAyah(); });
-      toolRow(body, IC_LAST, "آخر 5 آيات", (function () {
+      toolRow(body, IC_LAST, "آخر خمس آيات", (function () {
         var n = lastList().length;
         return n ? (n + " مواضع محفوظة — ترجع لواحد منهم") : "لا توجد مواضع بعد — تُسجَّل تلقائيًا";
       })(), function () { openLast5(); });

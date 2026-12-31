@@ -441,7 +441,7 @@ function injectUI(){
     strip.className = "ax-nav";
     strip.innerHTML =
       '<button data-axgo="recitations">تلاوات كاملة<span class="n">' + toAr(AR.length) + ' قارئ</span></button>' +
-      '<button data-axgo="queue">استمع لاحقاً<span class="badge" id="axNavBadge" hidden>0</span></button>' +
+      '<button data-axgo="queue">استمع لاحقًا<span class="badge" id="axNavBadge" hidden>0</span></button>' +
       '<button data-axgo="compare">قارن القرّاء<span class="n">نفس الآية</span></button>';
     if(head && head.nextSibling) radio.insertBefore(strip, head.nextSibling);
     else radio.insertBefore(strip, radio.firstChild);
@@ -498,7 +498,7 @@ function injectUI(){
       more.appendChild(b);
     };
     add("تلاوات كاملة", "recitations");
-    add("استمع لاحقاً", "queue");
+    add("استمع لاحقًا", "queue");
     add("قارن القرّاء", "compare");
   }
 
@@ -999,14 +999,14 @@ function wire(){
   var mx = $("axMiniClose");
   if(mx) mx.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); axStop(); });
   /* «شغّل القائمة» = ابدأ من أول عنصر في القائمة (مش تبديل تشغيل/إيقاف).
-     لو القائمة فاضية وفيه حاجة شغالة، بنكمّلها بدل ما نعمل حاجة غريبة. */
+     لو القائمة فارغة وفيه حاجة شغالة، بنكمّلها بدل ما نعمل حاجة غريبة. */
   if(qp) qp.addEventListener("click", function(){
     if(Q.queue.length){ var n = Q.queue.shift(); saveQ(); playNow(n); return; }
     if(Q.now){ if(ax.paused) axPlay(); return; }
-    toast("القائمة فاضية");
+    toast("القائمة فارغة");
   });
   if(qc) qc.addEventListener("click", function(){
-    if(!Q.queue.length && !Q.now){ toast("القائمة فاضية"); return; }
+    if(!Q.queue.length && !Q.now){ toast("القائمة فارغة"); return; }
     Q.queue = []; Q.now = null; saveQ();
     try{ ax.pause(); }catch(e){}
     try{ ax.removeAttribute("src"); ax.load(); }catch(e){}
