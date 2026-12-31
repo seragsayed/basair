@@ -133,3 +133,22 @@ html[data-mt="fajr"] #view-home .hm-b{font-family:"ElMessiri"!important;font-siz
 #view-radio .rxknob span{bottom:-22px!important;left:-10px!important;right:-10px!important;font-size:10px!important;white-space:nowrap!important;color:#0E2133!important}
 #view-radio #playBtn{width:72px!important;height:72px!important;margin:0!important}
 #view-radio .card{margin-bottom:14px!important}
+
+/* ===== build 400 ===== */
+/* العدّاد: أصغر جوه حلقة أكبر، مسافة أوضح */
+html[data-mt] #view-home .hm-ring{width:120px!important;height:120px!important}
+html[data-mt] #view-home .hm-ring svg{width:120px!important;height:120px!important}
+html[data-mt] #view-home .hm-rt{gap:6px!important}
+html[data-mt] #view-home .hm-rt b{font-size:16px!important;line-height:1!important;letter-spacing:-.01em!important}
+html[data-mt] #view-home .hm-rt span{font-size:8.5px!important;line-height:1!important}
+/* تحية بحجم ثابت مهما كان الثيم */
+html[data-mt] #view-home .hm-hello h1{font-family:"ElMessiri",sans-serif!important;font-size:40px!important;line-height:1.45!important}
+html[data-mt] #view-home .hm-b{font-family:"ElMessiri",sans-serif!important;font-size:23px!important}
+/* شريط offbar الرمادي فوق الهيدر */
+html[data-mt] #offbar{background:var(--mt-paper)!important;color:var(--mt-ink)!important;border-color:transparent!important}
+/* الشريط السفلي: كحلي/ذهبي بس، مفيش فيروزي */
+html[data-mt] .nav button{color:var(--mt-ink)!important;opacity:.72}
+html[data-mt] .nav button.on,html[data-mt] .nav .on{color:#fff!important;opacity:1}
+html[data-mt] .nav svg,html[data-mt] .nav svg *,html[data-mt] .nav svg path,html[data-mt] .nav svg circle{fill:currentColor!important;stroke:currentColor!important;color:inherit!important}
+html[data-mt] .nav .fab,html[data-mt] .nav .navfab,html[data-mt] .nav button[data-view="live"],html[data-mt] .nav .fabbtn{background:var(--mt-main)!important;color:var(--mt-acc)!important;box-shadow:0 6px 16px -8px rgba(14,33,51,.6)!important}
+html[data-mt] .nav .fab svg,html[data-mt] .nav .fab svg *,html[data-mt] .nav button[data-view="live"] svg,html[data-mt] .nav button[data-view="live"] svg *{fill:var(--mt-acc)!important;stroke:var(--mt-acc)!important}
