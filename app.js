@@ -3259,7 +3259,6 @@ function stHeroRender(){
     '<div class="stbar"><div class="stfill" id="storyFill"></div></div>' +
     '<div class="strow2"><span id="storyCur">0:00</span>' +
       '<button class="stbtn" id="storyBack">'+IC_CCW+' 10 ث</button>' +
-      '<button class="stbtn" id="storyTxt">النص</button>' +
       '<button class="stbtn" id="storyFwd">10 ث '+IC_CW+'</button>' +
       '<span id="storyDur">' + toEn(s.duration || "—") + '</span></div>' +
     '</section>';
