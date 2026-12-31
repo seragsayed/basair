@@ -1,52 +1,42 @@
-/* بصائر — راديو 545: مشغل واحد، فتح الشيت من «الاستماع»، اسم متغيّر، وإغلاق بيحافظ على الصوت */
+/* بصائر — راديو 548: بناء عناصر الموك (رقم كبير + كارت الحالة + شريط الأزرار) */
 (function(){
-  var $ = function(s){ return document.querySelector(s); };
-  function others(e){
-    var all = document.querySelectorAll('audio,video');
-    for (var i=0;i<all.length;i++){
-      var m = all[i];
-      if (m === e || m.paused) continue;
-      try { m.pause(); } catch(_) {}
+  function build(){
+    var s=document.getElementById('rxs'); if(!s) return;
+    var fm=s.querySelector('.rxs-fm'); if(!fm) return;
+    if(!fm.querySelector('.rxs-bigfreq')){
+      var big=document.createElement('div'); big.className='rxs-bigfreq'; big.textContent='93.6';
+      var u=document.createElement('div'); u.className='rxs-fmunit'; u.textContent='FM';
+      var rg=document.createElement('div'); rg.className='rxs-range'; rg.textContent='88 – 108';
+      var dv=document.createElement('div'); dv.className='rxs-div';
+      fm.appendChild(big); fm.appendChild(u); fm.appendChild(rg); fm.appendChild(dv);
+    }
+    var knobs=s.querySelector('.rxs-knobs');
+    if(knobs && !s.querySelector('.rxs-status')){
+      var st=document.createElement('div'); st.className='rxs-status';
+      var b=document.createElement('b'); b.className='rxs-st-state'; b.textContent='متوقف';
+      var sp=document.createElement('span'); sp.className='rxs-st-net'; sp.textContent='الاتصال متوسط · بث إنترنت · 24 ساعة';
+      st.appendChild(b); st.appendChild(sp);
+      knobs.parentNode.insertBefore(st, knobs.nextSibling);
+    }
+    if(!s.querySelector('.rxs-actions')){
+      var names=[['المفضلة','♥'],['القائمة','☰'],['عشوائي','⤢'],['مشاركة','⤴'],['استمع لاحقًا','⏱']];
+      var bar=document.createElement('div'); bar.className='rxs-actions';
+      names.forEach(function(p){
+        var bt=document.createElement('button'); bt.type='button';
+        bt.innerHTML='<span style="font-size:15px">'+p[1]+'</span><span>'+p[0]+'</span>';
+        bar.appendChild(bt);
+      });
+      (s.querySelector('.rxs-status')||knobs||s).appendChild(bar);
     }
   }
-  document.addEventListener('play', function(ev){
-    var m = ev.target;
-    if (m && (m.tagName === 'AUDIO' || m.tagName === 'VIDEO')) others(m);
-  }, true);
-
-  function hookNav(){
-    var btns = document.querySelectorAll('nav.nav button');
-    for (var i=0;i<btns.length;i++){
-      var b = btns[i];
-      if (b.__rx545) continue;
-      if ((b.innerText||'').trim() !== 'الاستماع') continue;
-      b.__rx545 = 1;
-      b.addEventListener('click', function(e){
-        if (window.__rxSheet && window.__rxSheet.open){
-          e.preventDefault(); e.stopPropagation();
-          window.__rxSheet.open();
-        }
-      }, true);
-    }
-  }
-
-  function nameNow(){
-    var r = document.getElementById('readerTitle');
-    if (r){ var t=(r.innerText||'').trim(); if (t && t!=='—') return t; }
-    var s = document.getElementById('stationName');
-    if (s){ var t2=(s.innerText||'').trim(); if (t2) return t2; }
-    var h = document.getElementById('homeNowName');
-    if (h){ var t3=(h.innerText||'').trim(); if (t3 && t3!=='متوقف') return t3; }
-    return '';
-  }
-  function syncName(){
-    var n = document.getElementById('rxsName');
-    if (!n) return;
-    var t = nameNow();
-    if (t && n.textContent.trim() !== t) n.textContent = t;
+  function sync(){
+    var s=document.getElementById('rxs'); if(!s) return;
+    var au=document.getElementById('audio');
+    var st=s.querySelector('.rxs-st-state');
+    if(st && au) st.textContent = au.paused ? 'متوقف' : 'يعمل الآن';
+    var chip=document.getElementById('rxsChip'); if(chip && au) chip.textContent = au.paused ? 'متوقف' : 'يعمل الآن';
   }
   var n=0;
-  var iv = setInterval(function(){ hookNav(); syncName(); if (++n > 1200) clearInterval(iv); }, 1500);
-  if (document.readyState !== 'loading') { hookNav(); syncName(); }
-  document.addEventListener('DOMContentLoaded', function(){ hookNav(); syncName(); });
+  var iv=setInterval(function(){ build(); sync(); if(++n>2400) clearInterval(iv); }, 1000);
+  document.addEventListener('DOMContentLoaded', build);
 })();
