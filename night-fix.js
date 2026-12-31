@@ -12,33 +12,47 @@
   function mark(el,prop,val){ if(!el.__nf) el.__nf={}; if(el.__nf[prop]===undefined) el.__nf[prop]=el.style.getPropertyValue(prop); el.style.setProperty(prop,val,'important'); }
   function unmark(el){ if(!el.__nf) return; for(var k in el.__nf){ if(el.__nf[k]) el.style.setProperty(k,el.__nf[k]); else el.style.removeProperty(k); } el.__nf=null; }
   function area(el){ var r=el.getBoundingClientRect(); return r.width*r.height; }
-  function run(){
-    var night=document.body.classList.contains('mfx-night');
+  function surfaces(){
     var els=document.querySelectorAll('body *');
     for(var i=0;i<els.length;i++){
       var el=els[i];
-      if(el.tagName==='SVG'||el.closest('svg')) continue;
-      if(!night){ if(el.__nf) unmark(el); continue; }
-      var cs=getComputedStyle(el);
-      if(cs.display==='none'||cs.visibility==='hidden') continue;
-      var bg=pc(cs.backgroundColor), bi=cs.backgroundImage||'none';
-      var goldEl = isGold(bg) || GOLDIMG.test(bi);
-      if(isLightNeutral(bg)) mark(el,'background-color',NAVY);
-      else if(bi!=='none' && /gradient/i.test(bi) && !goldEl && area(el)>9000 && el.children.length<12){
-        mark(el,'background-image','none'); mark(el,'background-color',NAVY);
-      }
-      var hasText=false;
-      for(var n=0;n<el.childNodes.length;n++){ if(el.childNodes[n].nodeType===3 && el.childNodes[n].textContent.trim()){ hasText=true; break; } }
-      if(hasText){
-        var eb=effBg(el);
-        mark(el,'color', (eb.gold || isGold(eb.c)) ? INK : CREAM);
-      }
-      if(el.tagName==='path'||el.tagName==='circle'||el.tagName==='rect'){
-        var st=pc(cs.stroke);
-        if(cs.stroke && cs.stroke!=='none' && st && lum(st)<0.3) mark(el,'stroke',CREAM);
-      }
+      try{
+        if(el.tagName==='SVG'||el.closest('svg')) continue;
+        var cs=getComputedStyle(el);
+        if(cs.display==='none'||cs.visibility==='hidden') continue;
+        var bg=pc(cs.backgroundColor), bi=cs.backgroundImage||'none';
+        var goldEl = isGold(bg) || GOLDIMG.test(bi);
+        if(isLightNeutral(bg)) mark(el,'background-color',NAVY);
+        else if(bi!=='none' && /gradient/i.test(bi) && !goldEl && area(el)>9000 && el.children.length<12){
+          mark(el,'background-image','none'); mark(el,'background-color',NAVY);
+        }
+      }catch(e){}
     }
-    mark(document.body,'background-color',PAGE);
+    try{ mark(document.body,'background-color',PAGE); }catch(e){}
+  }
+  function inks(){
+    var els=document.querySelectorAll('body *');
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      try{
+        if(el.tagName==='SVG'||el.closest('svg')) continue;
+        var cs=getComputedStyle(el);
+        if(cs.display==='none'||cs.visibility==='hidden') continue;
+        var hasText=false;
+        for(var n=0;n<el.childNodes.length;n++){ if(el.childNodes[n].nodeType===3 && el.childNodes[n].textContent.trim()){ hasText=true; break; } }
+        if(hasText){ var eb=effBg(el); mark(el,'color',(eb.gold||isGold(eb.c))?INK:CREAM); }
+        if(el.tagName==='path'||el.tagName==='circle'||el.tagName==='rect'){
+          var st=pc(cs.stroke);
+          if(cs.stroke && cs.stroke!=='none' && st && lum(st)<0.3) mark(el,'stroke',CREAM);
+        }
+      }catch(e){}
+    }
+  }
+  function run(){
+    var night=document.body.classList.contains('mfx-night');
+    if(!night){ var all=document.querySelectorAll('body *'); for(var i=0;i<all.length;i++){ if(all[i].__nf) unmark(all[i]); } return; }
+    surfaces();
+    inks();
   }
   var t=null;
   function schedule(){ if(t) clearTimeout(t); t=setTimeout(function(){ try{ run(); }catch(e){} }, 300); }
