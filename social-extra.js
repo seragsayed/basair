@@ -420,7 +420,7 @@
     ctx.fillText(num(d.today), rx, ry + 18);
     ctx.fillStyle = "rgba(242,236,224,.66)";
     ctx.font = '600 27px Cairo, "Segoe UI", Tahoma, sans-serif';
-    ctx.fillText("من " + num(d.target) + " صفحة النهاردة", rx, ry + 68);
+    ctx.fillText("من " + num(d.target) + " صفحة اليوم", rx, ry + 68);
     ctx.fillStyle = "#e3d3ae";
     ctx.font = '700 24px Cairo, "Segoe UI", Tahoma, sans-serif';
     ctx.fillText(num(Math.round(pct * 100)) + "%", rx, ry - 70);
@@ -430,7 +430,7 @@
       { v: num(d.streak), l: "يوم متواصل" },
       { v: num(d.days), l: "يوم فيه ورد" },
       { v: num(d.memo), l: "آية محفوظة" },
-      { v: num(d.adhDone) + "/" + num(d.adhTotal || 0), l: "أذكار النهاردة" }
+      { v: num(d.adhDone) + "/" + num(d.adhTotal || 0), l: "أذكار اليوم" }
     ];
     var bw = 226, bh = 132, gap = 18, startX = (W - (bw * 2 + gap)) / 2, startY = 736;
     for (var i = 0; i < stats.length; i++) {
@@ -473,7 +473,7 @@
   function fontsReady(cb) {
     var jobs = [];
     try {
-      jobs.push(document.fonts.load('700 44px Cairo', 'إذاعة القرآن الكريم حصيلة الورد ٠١٢٣'));
+      jobs.push(document.fonts.load('700 44px Cairo', 'إذاعة القرآن الكريم حصيلة الورد 0123'));
       jobs.push(document.fonts.load('600 24px Cairo', 'من صفحة النهاردة يوم متواصل آية محفوظة أذكار'));
       jobs.push(document.fonts.load('400 33px "Amiri Quran"', 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ'));
     } catch (e) { }
@@ -487,7 +487,7 @@
     v.appendChild(head);
 
     var hero = mk("div", "s-hero");
-    hero.innerHTML = '<h2>صورة حصيلتك</h2><p>صورة جاهزة فيها ورد النهاردة والمواظبة وعدد الأيام وآياتك المحفوظة — تنزلها أو تبعتها من غير ما تفتح أي برنامج تاني.</p>';
+    hero.innerHTML = '<h2>صورة حصيلتك</h2><p>صورة جاهزة فيها ورد اليوم والمواظبة وعدد الأيام وآياتك المحفوظة — تنزلها أو ترسلها دون فتح أي برنامج آخر.</p>';
     v.appendChild(hero);
 
     var wrap = mk("div", "s-canvas-wrap");
@@ -505,7 +505,7 @@
     v.appendChild(stats);
 
     var note = mk("div", "s-note");
-    note.innerHTML = "هذه الأرقام <b>هي نفسها</b> التي في الرئيسية: ورد اليوم، وعدد الأيام، وآيات الحفظ من المصحف. لو النت مقطوع الصورة بتطلع عادي — كلها من بيانات جهازك.";
+    note.innerHTML = "هذه الأرقام <b>هي نفسها</b> التي في الرئيسية: ورد اليوم، وعدد الأيام، وآيات الحفظ من المصحف. إذا كان الاتصال مقطوعًا فالصورة تُنتج عاديًا — كلها من بيانات جهازك.";
     v.appendChild(note);
 
     var refresh = mk("button", "s-btn"); refresh.id = "sShareRefresh";
@@ -523,7 +523,7 @@
         if (st) {
           st.innerHTML = "";
           [
-            { v: num(d.today) + " / " + num(d.target), l: "ورد النهاردة" },
+            { v: num(d.today) + " / " + num(d.target), l: "ورد اليوم" },
             { v: num(d.streak) + " يوم", l: "مواظبة متواصلة" },
             { v: num(d.days), l: "يوم فيه ورد" },
             { v: num(d.memo), l: "آية محفوظة" }
@@ -558,7 +558,7 @@
         var a = mk("a"); a.href = url; a.download = fileName();
         document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
-        toast("الصورة اتنزلت");
+        toast("تم تنزيل الصورة");
       });
     }
     bDown.addEventListener("click", download);
@@ -572,13 +572,13 @@
             .catch(function () { download(); });
         } else if (navigator.share) {
           download();
-          toast("الصورة اتنزلت — ابعتها من معرض الصور");
+          toast("تم تنزيل الصورة — أرسلها من معرض الصور");
         } else {
           download();
         }
       });
     });
-    refresh.addEventListener("click", function () { paint(); toast("اتحدثت"); });
+    refresh.addEventListener("click", function () { paint(); toast("تم التحديث"); });
     /* التاريخ الهجري بيوصل بعد مواقيت الصلاة — أول ما يوصل نعيد رسم الصورة */
     try {
       var hijriEl = $("hijri");
@@ -606,7 +606,7 @@
   function notifGranted() { return notifSupported() && Notification.permission === "granted"; }
 
   function showVerseNotif(item, text, ref) {
-    var body = text ? text.slice(0, 150) + (text.length > 150 ? "…" : "") : "افتح التطبيق تشوف آية النهاردة وتفسيرها.";
+    var body = text ? text.slice(0, 150) + (text.length > 150 ? "…" : "") : "افتح التطبيق لترى آية اليوم وتفسيرها.";
     var opts = {
       body: body + "\n" + (ref || ""),
       icon: "./icon-192.png",
@@ -651,7 +651,7 @@
 
     var card = mk("div", "s-verse-card"); card.id = "sVerseCard";
     card.innerHTML =
-      '<div class="s-vtop"><b id="sVerseKicker">آية النهاردة</b><span class="s-tag" id="sVerseTag">—</span></div>' +
+      '<div class="s-vtop"><b id="sVerseKicker">آية اليوم</b><span class="s-tag" id="sVerseTag">—</span></div>' +
       '<div class="s-verse-text" id="sVerseText">…</div>' +
       '<div class="s-verse-ref" id="sVerseRef">—</div>' +
       '<div class="s-taf" id="sVerseTaf" style="display:none"><h4>التفسير الميسر</h4><p id="sTafText"></p><button class="s-more" id="sTafMore" style="display:none">اقرأ التفسير كامل</button></div>';
@@ -659,7 +659,7 @@
 
     var nav = mk("div", "s-row"); nav.style.marginBottom = "12px";
     var bPrev = mk("button", "s-btn ghost"); bPrev.innerHTML = "آية أمس";
-    var bToday = mk("button", "s-btn gold"); bToday.innerHTML = "النهاردة";
+    var bToday = mk("button", "s-btn gold"); bToday.innerHTML = "اليوم";
     var bNext = mk("button", "s-btn ghost"); bNext.innerHTML = "آية الغد";
     nav.appendChild(bPrev); nav.appendChild(bToday); nav.appendChild(bNext);
     v.appendChild(nav);
@@ -674,7 +674,7 @@
     setCard.innerHTML =
       '<div class="shead"><div class="stitle">إشعار يومي</div></div>' +
       '<div class="s-toggle"><div class="s-tl"><b>آية الصبح</b><span>إشعار فيه آية النهاردة مع مصدرها</span></div><div class="s-sw" id="sVerseSw" role="switch" aria-checked="false" tabindex="0"><i></i></div></div>' +
-      '<div class="s-toggle"><div class="s-tl"><b>وقت الإشعار</b><span>بيظهر وانت فاتح التطبيق (زي تنبيه الأذان)</span></div><input class="s-time" id="sVerseTime" type="time" value="08:00" aria-label="وقت إشعار آية اليوم"></div>' +
+      '<div class="s-toggle"><div class="s-tl"><b>وقت الإشعار</b><span>يظهر وأنت فاتح التطبيق (مثل تنبيه الأذان)</span></div><input class="s-time" id="sVerseTime" type="time" value="08:00" aria-label="وقت إشعار آية اليوم"></div>' +
       '<div class="s-note" id="sVersePerm" style="margin-top:10px"></div>' +
       '<button class="s-btn" id="sVerseTry" style="margin-top:2px">جرّب الإشعار الآن</button>';
     v.appendChild(setCard);
@@ -686,7 +686,7 @@
       verseOff = off;
       var ent = verseEntryFor(off);
       var kicker = $("sVerseKicker"), tag = $("sVerseTag"), vt = $("sVerseText"), vr = $("sVerseRef"), taf = $("sVerseTaf");
-      if (kicker) kicker.textContent = off === 0 ? "آية النهاردة" : (off < 0 ? "آية أمس" : "آية الغد");
+      if (kicker) kicker.textContent = off === 0 ? "آية اليوم" : (off < 0 ? "آية أمس" : "آية الغد");
       if (tag) tag.textContent = ent.item.t;
       if (vt) vt.textContent = "…";
       if (vr) vr.textContent = "…";
@@ -722,14 +722,14 @@
       if (!cur) return;
       var txt = cur.text + " — " + cur.ref;
       try {
-        navigator.clipboard.writeText(txt).then(function () { toast("اتنستخت"); }, function () { toast("تعذّر النسخ"); });
+        navigator.clipboard.writeText(txt).then(function () { toast("تم النسخ"); }, function () { toast("تعذّر النسخ"); });
       } catch (e) { toast("تعذّر النسخ"); }
     });
     bShare.addEventListener("click", function () {
       if (!cur) return;
       var txt = cur.text + "\n— " + cur.ref + "\nمن تطبيق إذاعة القرآن الكريم";
       if (navigator.share) navigator.share({ text: txt }).catch(function () { });
-      else { try { navigator.clipboard.writeText(txt); toast("اتنستخت — الصقها في أي مكان"); } catch (e) { } }
+      else { try { navigator.clipboard.writeText(txt); toast("تم النسخ — الصقها في أي مكان"); } catch (e) { } }
     });
 
     function syncSet() {
@@ -737,9 +737,9 @@
       if (sw) { sw.classList.toggle("on", !!VST.on); sw.setAttribute("aria-checked", VST.on ? "true" : "false"); }
       if (tm) tm.value = VST.time || "08:00";
       if (perm) {
-        if (!notifSupported()) perm.innerHTML = "هذا المتصفح لا يدعم الإشعارات. أما الشاشة والآية فتعملان عاديًا.";
-        else if (Notification.permission === "denied") perm.innerHTML = "الإشعارات مرفوضة من إعدادات المتصفح — تفتحها من إعدادات الموقع.";
-        else if (Notification.permission === "granted") perm.innerHTML = "الإشعارات مسموحة ✓ — <b>بيظهر وانت فاتح التطبيق</b>. على الآيفون لازم التطبيق يكون مضاف للشاشة الرئيسية.";
+        if (!notifSupported()) perm.innerHTML = "هذا المتصفح لا يدعم الإشعارات. أما الشاشة والآية فتعملان بشكل طبيعي.";
+        else if (Notification.permission === "denied") perm.innerHTML = "الإشعارات مرفوضة من إعدادات المتصفح — افتحها من إعدادات الموقع.";
+        else if (Notification.permission === "granted") perm.innerHTML = "الإشعارات مسموحة ✓ — <b>يظهر وأنت فاتح التطبيق</b>. على الآيفون يجب أن يكون التطبيق مضافًا إلى الشاشة الرئيسية.";
         else perm.innerHTML = "ما زال إذن الإشعارات مطلوبًا — سيُطلب عند تشغيل الزر.";
       }
     }
@@ -750,7 +750,7 @@
           if (!notifSupported()) { toast("المتصفح لا يدعم الإشعارات"); return; }
           if (Notification.permission === "default") {
             Notification.requestPermission().then(function (p) {
-              if (p === "granted") { VST.on = true; saveVST(); syncSet(); toast("اتفعّل — آية كل يوم"); }
+              if (p === "granted") { VST.on = true; saveVST(); syncSet(); toast("تم التفعيل — آية كل يوم"); }
               else { VST.on = false; saveVST(); syncSet(); toast("بدون إذن الإشعارات لن يظهر"); }
             }).catch(function () { });
             return;
@@ -758,14 +758,14 @@
           if (Notification.permission !== "granted") { toast("الإشعارات مرفوضة من المتصفح"); return; }
         }
         VST.on = !VST.on; saveVST(); syncSet();
-        toast(VST.on ? "الإشعار اليومي اتفعّل" : "الإشعار اليومي اتوقف");
+        toast(VST.on ? "تم تفعيل الإشعار اليومي" : "تم إيقاف الإشعار اليومي");
       };
       sw.addEventListener("click", toggle);
       sw.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     }
     var tm = $("sVerseTime");
     if (tm) tm.addEventListener("change", function () {
-      VST.time = tm.value || "08:00"; saveVST(); toast("الوقت اتظبط على " + num(VST.time));
+      VST.time = tm.value || "08:00"; saveVST(); toast("تم ضبط الوقت على " + num(VST.time));
     });
     var tryBtn = $("sVerseTry");
     if (tryBtn) tryBtn.addEventListener("click", function () {
@@ -826,11 +826,11 @@
   function buildChallengeView() {
     var v = mk("div", "view"); v.id = "view-challenge";
     var head = mk("div", "vhead");
-    head.innerHTML = '<button class="vback" data-sback="home" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>تحدي ٣٠ يوم</b><span class="vsp"></span>';
+    head.innerHTML = '<button class="vback" data-sback="home" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>تحدي 30 يوم</b><span class="vsp"></span>';
     v.appendChild(head);
 
     var hero = mk("div", "s-hero");
-    hero.innerHTML = '<h2>ثلاثين يوم على الورد</h2><p>كل يوم تسجّل وردك، وتتعلم الشبكة تلقائيًا. ويقرأ التحدي من «ورد اليوم» الذي في الرئيسية — نفس الرقم، مش حساب تاني.</p>';
+    hero.innerHTML = '<h2>ثلاثون يومًا على الورد</h2><p>كل يوم تسجّل وردك، وتتعلم الشبكة تلقائيًا. ويقرأ التحدي من «ورد اليوم» الذي في الرئيسية — نفس الرقم، وليس حسابًا آخر.</p>';
     v.appendChild(hero);
 
     var prog = mk("div", "card");
@@ -845,7 +845,7 @@
 
     var todayCard = mk("div", "s-today-card"); todayCard.id = "sChalToday";
     todayCard.innerHTML =
-      '<div class="s-tc-hd"><b id="sChalTodayTitle">ورد النهاردة</b><span class="s-tag" id="sChalTodayTag">—</span></div>' +
+      '<div class="s-tc-hd"><b id="sChalTodayTitle">ورد اليوم</b><span class="s-tag" id="sChalTodayTag">—</span></div>' +
       '<div class="s-big" id="sChalTodayNum">0<small>صفحة</small></div>' +
       '<div class="s-bar"><i id="sChalTodayBar"></i></div>' +
       '<div class="s-pages" id="sChalTodayPages"></div>' +
@@ -862,7 +862,7 @@
     var tgtCard = mk("div", "card");
     tgtCard.innerHTML = '<div class="shead"><div class="stitle">هدف اليوم</div><span class="s-tag" id="sChalTgtTag">—</span></div>' +
       '<div class="s-chips" id="sChalTargets" style="padding-bottom:2px"></div>' +
-      '<div class="s-note" style="margin:0">الهدف هو نفس هدف «ورد اليوم» في الرئيسية — تغييره هنا بيغيّره هناك.</div>';
+      '<div class="s-note" style="margin:0">الهدف هو نفس هدف «ورد اليوم» في الرئيسية — تغييره هنا يغيّره هناك.</div>';
     v.appendChild(tgtCard);
 
     var actions = mk("div", "s-row");
@@ -878,17 +878,17 @@
       var pct = Math.round(m.done / 30 * 100);
       var ring = $("sChalRing");
       if (ring) ring.style.setProperty("--p", pct);
-      if ($("sChalPct")) $("sChalPct").innerHTML = num(pct) + "٪<small>من التحدي</small>";
+      if ($("sChalPct")) $("sChalPct").innerHTML = num(pct) + "%<small>من التحدي</small>";
       if ($("sChalTitle")) $("sChalTitle").textContent = m.start ? ("يوم " + num(Math.max(1, m.dayNo)) + " من 30") : "لم يبدأ التحدي بعد";
       var sub = "";
-      if (!m.start) sub = "دوس «ابدأ التحدي» والعداد بيبدأ من النهاردة.";
-      else sub = "خلصت " + num(m.done) + " يوم · المتبقي " + num(Math.max(0, 30 - m.done)) + " يوم" + (m.part ? " · " + num(m.part) + " يوم فيه ورد ناقص" : "");
+      if (!m.start) sub = "اضغط «ابدأ التحدي» والعدّاد يبدأ من اليوم.";
+      else sub = " أكملت " + num(m.done) + " يوم · المتبقي " + num(Math.max(0, 30 - m.done)) + " يوم" + (m.part ? " · " + num(m.part) + " يوم فيه ورد ناقص" : "");
       if ($("sChalSub")) $("sChalSub").textContent = sub;
       if ($("sChalBar")) $("sChalBar").style.width = pct + "%";
       if ($("sChalFoot")) {
         $("sChalFoot").innerHTML = m.start
           ? ("بدأت في <b>" + arDate(m.start) + "</b> · الهدف <b>" + num(m.target) + "</b> صفحة في اليوم")
-          : "التحدي ٣٠ يومًا متتالية، ويُحسب كل يوم عندما يبلغ وردك الهدف.";
+          : "التحدي 30 يومًا متتالية، ويُحسب كل يوم عندما يبلغ وردك الهدف.";
       }
 
       var tp = m.todayPages;
@@ -896,14 +896,14 @@
       if ($("sChalTodayBar")) $("sChalTodayBar").style.width = Math.min(100, Math.round(tp / m.target * 100)) + "%";
       if ($("sChalTodayTag")) {
         var doneToday = tp >= m.target;
-        $("sChalTodayTag").textContent = doneToday ? "خلصت وردك ✓" : (tp > 0 ? "كمّل" : "لسه");
+        $("sChalTodayTag").textContent = doneToday ? "أكملت وردك ✓" : (tp > 0 ? "أكمل" : "لم يكتمل");
       }
       if ($("sChalTodayPages")) {
         var dIdx = m.dayNo > 0 ? m.dayNo - 1 : 0;
         var pFrom = Math.floor(dIdx * 600 / 30) + 1, pTo = Math.floor((dIdx + 1) * 600 / 30);
         $("sChalTodayPages").textContent = m.start
-          ? ("لو ماشي على ختمة في 30 يوم: صفحة " + num(pFrom) + " إلى " + num(pTo) + " من المصحف.")
-          : "بعد ما تبدأ، هنا بيظهر لك اقتراح صفحات المصحف لليوم.";
+          ? ("إذا كنت تسير على ختمة في 30 يوم: صفحة " + num(pFrom) + " إلى " + num(pTo) + " من المصحف.")
+          : "بعد أن تبدأ، هنا يظهر لك اقتراح صفحات المصحف لليوم.";
       }
 
       var grid = $("sChalGrid");
@@ -1005,7 +1005,7 @@
     v.appendChild(head);
 
     var hero = mk("div", "s-hero");
-    hero.innerHTML = '<h2>أدعية مصنّفة</h2><p>كل دعاء هنا مصدره مكتوب تحته: آية من المصحف بنصها الكامل، أو ذكر من أذكار التطبيق، أو دعاء نبوي من حصن المسلم. لا نص مكتوب بالتقريب.</p>';
+    hero.innerHTML = '<h2>أدعية مصنّفة</h2><p>كل دعاء هنا مصدره مكتوب أسفله: آية من المصحف بنصها الكامل، أو ذكر من أذكار التطبيق، أو دعاء نبوي من حصن المسلم. لا نص مكتوب بالتقريب.</p>';
     v.appendChild(hero);
 
     var chips = mk("div", "s-chips"); chips.id = "sDuaChips";
@@ -1054,7 +1054,7 @@
             txt.textContent = ad.t;
             src.textContent = "من أذكار التطبيق";
             bCopy.addEventListener("click", function () {
-              try { navigator.clipboard.writeText(ad.t); toast("اتنستخ"); } catch (e) { }
+              try { navigator.clipboard.writeText(ad.t); toast("تم النسخ"); } catch (e) { }
             });
           } else { txt.textContent = "—"; }
           return;
@@ -1065,7 +1065,7 @@
           bCopy.addEventListener("click", function () {
             try {
               navigator.clipboard.writeText(it.t + (it.s ? "\n— " + it.s : ""));
-              toast("اتنستخ");
+              toast("تم النسخ");
             } catch (e) { }
           });
           return;
@@ -1086,7 +1086,7 @@
           var t = DUA_CACHE[key] ? DUA_CACHE[key].t : "";
           if (!t) return;
           var label = DUA_CACHE[key].s;
-          try { navigator.clipboard.writeText(t + "\n— " + label); toast("اتنستخ"); } catch (e) { }
+          try { navigator.clipboard.writeText(t + "\n— " + label); toast("تم النسخ"); } catch (e) { }
         });
       });
     }
@@ -1239,29 +1239,29 @@
   }
 
   var ASK_Q = [
-    { q: "مين آدم؟", id: "adam", h: "مقدمة" },
-    { q: "ليه إبليس رفض يسجد لآدم؟", id: "adam", h: "٤ — إبليس" },
-    { q: "إيه حكاية الشجرة والوسوسة؟", id: "adam", h: "٥ — الجنة والشجرة" },
+    { q: "من آدم؟", id: "adam", h: "مقدمة" },
+    { q: "لماذا رفض إبليس السجود لآدم؟", id: "adam", h: "٤ — إبليس" },
+    { q: "ما حكاية الشجرة والوسوسة؟", id: "adam", h: "٥ — الجنة والشجرة" },
     { q: "كيف تاب آدم؟", id: "adam", h: "٨ — التوبة" },
-    { q: "مين إدريس؟", id: "idris", h: "مقدمة" },
+    { q: "من إدريس؟", id: "idris", h: "مقدمة" },
     { q: "قصة نوح والطوفان", id: "nuh", h: "٧ — القرار" },
-    { q: "كام سنة دعا نوح قومه؟", id: "nuh", h: "١ — ألف سنة إلا خمسين" },
-    { q: "ليه ربنا أغرق قوم نوح؟", id: "nuh", h: "٣ — الرد" },
-    { q: "مين هود وقومه عاد؟", id: "hud", h: "مقدمة" },
+    { q: "كم سنة دعا نوح قومه؟", id: "nuh", h: "١ — ألف سنة إلا خمسين" },
+    { q: "لماذا أغرق الله قوم نوح؟", id: "nuh", h: "٣ — الرد" },
+    { q: "من هود وقومه عاد؟", id: "hud", h: "مقدمة" },
     { q: "كيف كانت نهاية قوم عاد؟", id: "hud", h: "٨ — النجاة والهلاك" },
     { q: "قصة صالح والناقة", id: "salih", h: "٢ — التكبر" },
     { q: "ماذا حدث في قوم ثمود؟", id: "salih", h: "٦ — العاقبة" },
-    { q: "مين إبراهيم عليه السلام؟", id: "ibrahim", h: "مقدمة" },
-    { q: "إبراهيم والمواجهة مع أبوه", id: "ibrahim", h: "٣ — المواجهة مع الأب" },
+    { q: "من إبراهيم عليه السلام؟", id: "ibrahim", h: "مقدمة" },
+    { q: "إبراهيم والمواجهة مع أبيه", id: "ibrahim", h: "٣ — المواجهة مع الأب" },
     { q: "إبراهيم والقمر والشمس", id: "ibrahim", h: "٤ — القمر والشمس" },
     { q: "قصة قوم لوط", id: "lut", h: "٢ — الفاحشة" },
-    { q: "مين شعيب وأهل مدين؟", id: "shuaib", h: "١ — اعبُدوا الله وأوفوا الكيل" },
+    { q: "من شعيب وأهل مدين؟", id: "shuaib", h: "١ — اعبُدوا الله وأوفوا الكيل" },
     { q: "إسماعيل في وادي غير زرع", id: "ismail", h: "١ — وادٍ بغير زرع" },
     { q: "قصة الذبيح والفداء", id: "ismail", h: "٤ — الفداء" },
     { q: "بشرى إسحاق", id: "ishaq", h: "١ — الضيف" },
     { q: "قصة يعقوب والقميص", id: "yaqub", h: "٣ — القميص" },
-    { q: "مين إلياس؟", id: "ilyas", h: "مقدمة" },
-    { q: "مين اليسع؟", id: "alyasa", h: "مقدمة" },
+    { q: "من إلياس؟", id: "ilyas", h: "مقدمة" },
+    { q: "من اليسع؟", id: "alyasa", h: "مقدمة" },
     { q: "دعاء زكريا في المحراب", id: "zakariya", h: "٢ — الدعاء الخفي" },
     { q: "قصة يحيى واسمه", id: "yahya", h: "١ — الاسم من الله" },
     { q: "معجزات عيسى عليه السلام", id: "isa", h: "٢ — الرسالة" },
@@ -1282,7 +1282,7 @@
     v.appendChild(hero);
 
     var box = mk("div", "s-askbox");
-    var inp = mk("input"); inp.id = "sAskInput"; inp.type = "search"; inp.setAttribute("placeholder", "اسأل: مين نوح؟ / قصة الطوفان / أخلاق النبي"); inp.setAttribute("aria-label", "سؤال عن القصص");
+    var inp = mk("input"); inp.id = "sAskInput"; inp.type = "search"; inp.setAttribute("placeholder", "اسأل: من نوح؟ / قصة الطوفان / أخلاق النبي"); inp.setAttribute("aria-label", "سؤال عن القصص");
     var bGo = mk("button"); bGo.id = "sAskGo"; bGo.setAttribute("aria-label", "اسأل");
     bGo.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>';
     box.appendChild(inp); box.appendChild(bGo);
@@ -1435,7 +1435,7 @@
       var settingsBtn = list.querySelector('[data-view="settings"]');
       var rows = [
         entryRow("آية اليوم", "verse"),
-        entryRow("تحدي ٣٠ يوم", "challenge"),
+        entryRow("تحدي 30 يوم", "challenge"),
         entryRow("أدعية مختارة", "duas"),
         entryRow("اسأل", "ask"),
         entryRow("شارك تقدمك", "share")

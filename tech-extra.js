@@ -81,7 +81,7 @@
       ["audio", "qAudio"].forEach(function (id) { var a = $(id); if (a) { a.pause(); } });
       var s = qrState();
       if (s && s.S) { s.S.sleepEnd = 0; s.S.sleepMin = 0; if (window.QR.save) QR.save(); }
-      toast("خلص المؤقت — الصوت وقف");
+      toast("انتهى المؤقت — توقف الصوت");
     } catch (e) { }
   }
   function armHiddenTicker() {
@@ -243,7 +243,7 @@
     if (!b) return;
     if (!("Notification" in window)) {
       e.stopPropagation(); e.preventDefault();
-      toast(IS_IOS ? "على الآيفون: ضيف التطبيق للشاشة الرئيسية وافتحه من الأيقونة — بعدها الإشعارات تشتغل (iOS 16.4+)" : "هذا المتصفح لا يدعم الإشعارات");
+      toast(IS_IOS ? "على الآيفون: أضف التطبيق إلى الشاشة الرئيسية وافتحه من الأيقونة — بعدها تعمل الإشعارات (iOS 16.4+)" : "هذا المتصفح لا يدعم الإشعارات");
       iosCard(true);
       return;
     }
@@ -256,12 +256,12 @@
 
   /* --- كارت حدود الويب على الآيفون --- */
   var LIMITS = [
-    ["قفل الشاشة ومركز التحكم", "تعمل: تشغيل/إيقاف، والتالي، والسابق، وتقديم/تأخير ١٠ ثوانٍ، واسم السورة والقارئ على الشاشة. من iOS 15 وطالع.", 1],
+    ["قفل الشاشة ومركز التحكم", "تعمل: تشغيل/إيقاف، والتالي، والسابق، وتقديم/تأخير 10 ثوانٍ، واسم السورة والقارئ على الشاشة. من iOS 15 وطالع.", 1],
     ["الإشعارات", "متصفح الآيفون لا يرسل إشعارات إطلاقًا. يجب إضافة التطبيق إلى الشاشة الرئيسية وفتحه من الأيقونة، وعندها فقط (iOS 16.4+) تصبح الإشعارات متاحة."],
-    ["تنبيه قبل الأذان", "يعمل والتطبيق مفتوح — أمامك أو في الخلفية طالما الصفحة ما زالت حيّة. إذا كان التطبيق مغلقًا تمامًا فلا تنبيه: الويب مش بيصحّي نفسه."],
+    ["تنبيه قبل الأذان", "يعمل والتطبيق مفتوح — أمامك أو في الخلفية طالما الصفحة ما زالت حيّة. إذا كان التطبيق مغلقًا تمامًا فلا تنبيه: الويب لا يوقظ نفسه."],
     ["مفتاح الصامت", "لو المفتاح الجانبي على الصامت، يُكتم صوت الويب على الآيفون. وهذا من النظام لا من التطبيق."],
-    ["التشغيل في الخلفية", "الصوت بيكمل والشاشة مقفولة طالما البث شغال. لو iOS قتل الصفحة (ذاكرة ضيقة) بيتوقف، وأول ما تفتح التطبيق تاني بيرجع."],
-    ["إضافة للشاشة الرئيسية", "زر المشاركة ← «إضافة إلى الشاشة الرئيسية». بعدها بيفتح ملء الشاشة زي أي تطبيق."]
+    ["التشغيل في الخلفية", "يستمر الصوت والشاشة مغلقة ما دام البث يعمل. وإذا أوقف iOS الصفحة (ذاكرة ضيقة) يتوقف الصوت، ويعود بمجرد فتح التطبيق مرة أخرى."],
+    ["إضافة للشاشة الرئيسية", "زر المشاركة ← «إضافة إلى الشاشة الرئيسية». بعد ذلك يفتح بملء الشاشة مثل أي تطبيق."]
   ];
   function iosCard(highlight) {
     var card = $("techIosCard");
@@ -281,7 +281,7 @@
     head.appendChild(mk("div", "stitle", "الآيفون — ما الذي يعمل وما الذي لا يعمل"));
     head.appendChild(mk("div", "smeta", IS_IOS ? (standalone() ? "مثبّت" : "من المتصفح") : "ليس آيفون"));
     card.appendChild(head);
-    card.appendChild(mk("div", "slead", "التطبيق ويب، فالنظام بيسمح للمتصفح بحاجات ويمنع حاجات. دي القائمة الصريحة:"));
+    card.appendChild(mk("div", "slead", "التطبيق ويب، فالنظام يسمح للمتصفح ببعض الأمور ويمنع أخرى. وهذه القائمة الصريحة:"));
     var list = mk("div", "tech-limits");
     LIMITS.forEach(function (row) {
       var it = mk("div", "tech-limit" + (row[2] ? " good" : ""));
@@ -362,13 +362,13 @@
         playRadio();
         setTimeout(function () {
           var a = $("audio");
-          if (a && a.paused) toast("اضغط زر التشغيل — الآيفون بيمنع التشغيل التلقائي من لينك");
+          if (a && a.paused) toast("اضغط زر التشغيل — الآيفون يمنع التشغيل التلقائي من رابط");
         }, 1400);
       }, 800);
     }
   }
   function copy(txt) {
-    var done = function () { toast("اتنسخ الرابط"); };
+    var done = function () { toast("تم نسخ الرابط"); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
     } else fallbackCopy(txt, done);
@@ -393,7 +393,7 @@
     close.addEventListener("click", function () { wrap.classList.remove("show"); });
     head.appendChild(close);
     box.appendChild(head);
-    box.appendChild(mk("div", "tech-sheet-sub", "روابط تفتح على الشاشة المطلوبة من برّه التطبيق. اضغط أي واحد ينسخ، وحطه في تطبيق «الاختصارات»."));
+    box.appendChild(mk("div", "tech-sheet-sub", "روابط تفتح على الشاشة المطلوبة من خارج التطبيق. اضغط أي واحد ليُنسخ، وضعه في تطبيق «الاختصارات»."));
     var grid = mk("div", "tech-sc-grid");
     SHORTCUTS.forEach(function (s) {
       var row = mk("button", "tech-sc");
@@ -417,7 +417,7 @@
     kb.appendChild(keys);
     box.appendChild(kb);
     box.appendChild(mk("div", "tech-sheet-note", IS_IOS
-      ? "على الآيفون: تطبيق «الاختصارات» ← اختصار جديد ← إضافة إجراء ← «فتح روابط في Safari» ← الصق الرابط. وتقدر تناديه بصوتك: «يا سيري، القبلة»."
+      ? "على الآيفون: تطبيق «الاختصارات» ← اختصار جديد ← إضافة إجراء ← «فتح روابط في Safari» ← الصق الرابط. ويمكنك نداؤه بصوتك: «يا سيري، القبلة»."
       : "على أندرويد: هذه الاختصارات تظهر تحت أيقونة التطبيق بعد التثبيت."));
     wrap.appendChild(box);
     wrap.addEventListener("click", function (e) { if (e.target === wrap) wrap.classList.remove("show"); });
@@ -459,7 +459,7 @@
     var btn = mk("button", "btn gold", "افتح قائمة الاختصارات");
     btn.addEventListener("click", openSheet);
     card.appendChild(btn);
-    card.appendChild(mk("div", "noterow", "على الآيفون أيقونة الشاشة الرئيسية مابتاخدش اختصارات من الويب، فبنستخدم تطبيق «الاختصارات» مع الروابط دي. على أندرويد بتظهر تحت الأيقونة بعد التثبيت."));
+    card.appendChild(mk("div", "noterow", "على الآيفون لا تأخذ أيقونة الشاشة الرئيسية اختصارات من الويب، فنستخدم تطبيق «الاختصارات» مع هذه الروابط. وعلى أندرويد تظهر تحت الأيقونة بعد التثبيت."));
     var f = host.querySelector("footer");
     if (f) host.insertBefore(card, f); else host.appendChild(card);
   }
@@ -472,9 +472,9 @@
     document.documentElement.classList.toggle("tech-lite", !!on);
     write("qr_tech_lite", !!on);
     var b = $("techLiteBtn");
-    if (b) b.textContent = "توفير الطاقة: " + (on ? "مفعّل" : "مقفول");
+    if (b) b.textContent = "توفير الطاقة: " + (on ? "مفعّل" : "مُعطَّل");
     var m = $("techPowerMeta");
-    if (m) m.textContent = on ? "مفعّل" : "مقفول";
+    if (m) m.textContent = on ? "مفعّل" : "مُعطَّل";
   }
   function buildPowerCard() {
     var host = $("view-settings");
@@ -486,15 +486,15 @@
     var meta = mk("div", "smeta", "—"); meta.id = "techPowerMeta";
     head.appendChild(meta);
     card.appendChild(head);
-    var btn = mk("button", "btn", "توفير الطاقة: مقفول");
+    var btn = mk("button", "btn", "توفير الطاقة: مُعطَّل");
     btn.id = "techLiteBtn";
     btn.addEventListener("click", function () {
       var on = !liteOn();
       applyLite(on);
-      toast(on ? "وضع توفير الطاقة اتفعّل" : "وضع توفير الطاقة اتقفل");
+      toast(on ? "تم تفعيل وضع توفير الطاقة" : "تم إيقاف وضع توفير الطاقة");
     });
     card.appendChild(btn);
-    card.appendChild(mk("div", "noterow", "بيشيل البلور والظلال والحركات — شغل أقل للبروسيسور وصرف أقل للبطارية، والشكل يفضل زي ما هو."));
+    card.appendChild(mk("div", "noterow", "يزيل البلور والظلال والحركات — عبء أقل على المعالج واستهلاك أقل للبطارية، ويبقى الشكل كما هو."));
     var st = mk("div", "tech-stats");
     st.id = "techStats";
     card.appendChild(st);
@@ -503,7 +503,7 @@
     applyLite(liteOn());
     setInterval(function () {
       var t = TECH.timers();
-      st.textContent = "مؤقتات شغالة: " + arN(t.live) + " من " + arN(t.total) +
+      st.textContent = "مؤقتات تعمل: " + arN(t.live) + " من " + arN(t.total) +
         (t.paused ? " · موقوفة في الخلفية: " + arN(t.paused) : "") +
         " · نداءات المؤقتات: " + arN(t.calls);
     }, 2000);

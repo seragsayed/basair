@@ -118,10 +118,10 @@
   function consent(done) {
     sheet("رادار التلاوة", function (body) {
       body.appendChild(el("p", "radar-p",
-        "هنشغّل المايك " + SECS + " ثانية، نسمع التلاوة، ونقول لك السورة والآية."));
+        "سنشغّل الميكروفون " + SECS + " ثانية، نسمع التلاوة، ونخبرك بالسورة والآية."));
       body.appendChild(el("p", "radar-p radar-note",
-        "محتاج ينزّل موديل التعرّف <b>" + MODEL_MB + " ميجا</b> أول مرة فقط، وبعد ذلك يبقى على جهازك. " +
-        "يُعالَج الصوت على جهازك — ولا يُرفع شيء إلى أي سيرفر."));
+        "يحتاج تنزيل نموذج التعرّف <b>" + MODEL_MB + " ميجابايت</b> أول مرة فقط، وبعد ذلك يبقى على جهازك. " +
+        "يُعالَج الصوت على جهازك — ولا يُرفع شيء إلى أي خادم."));
       var row = el("div", "radar-row");
       var ok = el("button", "radar-btn radar-on", "موافق، ابدأ");
       ok.type = "button";
@@ -138,8 +138,8 @@
   }
 
   function progressScreen() {
-    return sheet("بننزّل موديل التعرّف", function (body) {
-      body.appendChild(el("p", "radar-p", "أول مرة بس — حوالي <b>" + MODEL_MB + " ميجا</b>. سيب الصفحة مفتوحة."));
+    return sheet("جارٍ تنزيل نموذج التعرّف", function (body) {
+      body.appendChild(el("p", "radar-p", "أول مرة فقط — حوالي <b>" + MODEL_MB + " ميجا</b>. سيب الصفحة مفتوحة."));
       var net = "";
       try {
         var c = navigator.connection || {};
@@ -158,7 +158,7 @@
       cancel.addEventListener("click", function () {
         window.__radarCancelled = true;
         closeAll();
-        toast("هيتوقف بعد الجزء الحالي");
+        toast("سيتوقف بعد الجزء الحالي");
       });
       row.appendChild(cancel);
       body.appendChild(row);
@@ -173,14 +173,14 @@
   }
 
   function listenScreen() {
-    return sheet("بسمع…", function (body) {
-      body.appendChild(el("p", "radar-p", "اسمع التلاوة " + SECS + " ثانية. الأفضل تقرّب الموبايل من الصوت."));
+    return sheet("أستمع…", function (body) {
+      body.appendChild(el("p", "radar-p", "اسمع التلاوة " + SECS + " ثانية. الأفضل تقريب الهاتف من الصوت."));
       var meter = el("div", "radar-meter", '<b style="width:0%"></b>');
       body.appendChild(meter);
       var lab = el("div", "radar-plab", "0 / " + SECS);
       body.appendChild(lab);
       var row = el("div", "radar-row");
-      var stop = el("button", "radar-btn radar-on", "خلاص");
+      var stop = el("button", "radar-btn radar-on", "تم");
       stop.type = "button";
       stop.addEventListener("click", function () { if (window.__radarStop) window.__radarStop(); });
       row.appendChild(stop);
@@ -212,7 +212,7 @@
         closeAll();
         try { QR.openSurah(n, a); } catch (e) {}
       });
-      var again = el("button", "radar-btn", "اسمع تاني");
+      var again = el("button", "radar-btn", "اسمع مرة أخرى");
       again.type = "button";
       again.addEventListener("click", function () { closeAll(); start(); });
       row.appendChild(open); row.appendChild(again);
@@ -221,12 +221,12 @@
   }
 
   function noMatchScreen(r) {
-    sheet("مفتعرفتش على التلاوة", function (body) {
+    sheet("تعذّر التعرف على التلاوة", function (body) {
       body.appendChild(el("p", "radar-p",
-        "مفتعرفتش على التلاوة. جرّب تقرّب الموبايل من الصوت، أو اختار مكان أهدى."));
+        "تعذّر التعرف على التلاوة. جرّب تقريب الهاتف من الصوت، أو اختر مكانًا أهدأ."));
       if (r && r.text) body.appendChild(el("div", "radar-restext", r.text));
       var row = el("div", "radar-row");
-      var again = el("button", "radar-btn radar-on", "جرّب تاني");
+      var again = el("button", "radar-btn radar-on", "جرّب مرة أخرى");
       again.type = "button";
       again.addEventListener("click", function () { closeAll(); start(); });
       row.appendChild(again);
@@ -252,7 +252,7 @@
                           function (s) { if (window.__radarTick) window.__radarTick(s); })
           .then(function (rec) {
             closeAll();
-            var wait = sheet("بلاقي الآية…", function (body) {
+            var wait = sheet("جارٍ البحث عن الآية…", function (body) {
               body.appendChild(el("p", "radar-p", "ثانية واحدة…"));
             });
             return rd.fromAudio(rec.audio, rec.sampleRate).then(function (res) {
@@ -268,9 +268,9 @@
       .catch(function (err) {
         closeAll();
         var m = String((err && err.message) || err || "");
-        if (/Permission|NotAllowed|denied|NotFound|Requested device|no.*device/i.test(m)) toast("لا يوجد ميكروفون متاح أو الإذن مغلق — اسمح بالميكروفون من إعدادات المتصفح وحاول مرة أخرى");
+        if (/Permission|NotAllowed|denied|NotFound|Requested device|no.*device/i.test(m)) toast("لا يوجد ميكروفون متاح أو الإذن غير ممنوح — اسمح بالميكروفون من إعدادات المتصفح وحاول مرة أخرى");
         else if (/import|fetch|network|Failed/i.test(m)) toast("تعذّر تحميل مكتبة التعرّف — تحقق من الاتصال وحاول مرة أخرى");
-        else toast("حصلت مشكلة: " + m.slice(0, 60));
+        else toast("حدثت مشكلة: " + m.slice(0, 60));
       })
       .then(function () { busy = false; });
   }

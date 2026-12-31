@@ -208,7 +208,7 @@
   ];
   /* ترتيب أولوية المطابقة — أول قسم يطابق عنوان الكارت بياخده */
   var RULES = [
-    { sec: "look", m: ["وضع بسيط", "المظهر", "الوضع الليلي", "ثيمات زيادة", "خط المصحف",
+    { sec: "look", m: ["وضع بسيط", "المظهر", "الوضع الليلي", "سمات إضافية", "خط المصحف",
                        "خلفية زخرفية", "البطارية والأداء"] },
     { sec: "sound", m: ["توفير البيانات", "صوت التقليب"] },
     { sec: "notify", m: ["المدينة وطريقة الحساب", "تنبيه قبل الأذان", "إشعارات من برّه"] },
@@ -263,7 +263,7 @@
       wr(K_SIMPLE, on);
       applySimple();
       badge.textContent = on ? "مفعّل" : "مقفول";
-      toast(on ? "الوضع البسيط اتفعّل — الأساسيات بس" : "الوضع البسيط اتقفل");
+      toast(on ? "تم تفعيل الوضع البسيط — الأساسيات فقط" : "تم إغلاق الوضع البسيط");
     });
     var lb = mk("label", null, "الأساسيات بس");
     lb.appendChild(badge);
@@ -271,7 +271,7 @@
     r.appendChild(lb);
     r.appendChild(sw);
     c.appendChild(r);
-    c.appendChild(desc("بيخفي المفضلة والبحث والقصص والأذكار والقبلة والإعدادات المتقدمة. بيسيب: مواقيت الصلاة، البث، والمصحف."));
+    c.appendChild(desc("يخفي المفضلة والبحث والقصص والأذكار والقبلة والإعدادات المتقدمة. ويترك: مواقيت الصلاة، والبث، والمصحف."));
     return c;
   }
 
@@ -332,13 +332,13 @@
   function buildSaverCard() {
     var c = card("توفير البيانات");
     c.setAttribute("data-sh-sec", "sound");
-    var badge = mk("span", "sx-chipst", SAVER ? "مفعّل" : "مقفول");
+    var badge = mk("span", "sx-chipst", SAVER ? "مفعّل" : "مُعطَّل");
     var sw = switchEl(SAVER, function (on) {
       SAVER = on;
       wr(K_SAVE, on);
       applySaver();
-      badge.textContent = on ? "مفعّل" : "مقفول";
-      toast(on ? "توفير البيانات اتفعّل — جودة الآيات 64" : "توفير البيانات اتقفل — جودة الآيات 128");
+      badge.textContent = on ? "مفعّل" : "مُعطَّل";
+      toast(on ? "تم تفعيل توفير البيانات — جودة الآيات 64" : "تم إيقاف توفير البيانات — جودة الآيات 128");
     });
     var lb = mk("label", null, "جودة أقل للصوت");
     lb.appendChild(badge);
@@ -438,11 +438,11 @@
       var yes = mk("button", "btn gold", "امسح الكاش");
       yes.addEventListener("click", function () {
         closeSheet();
-        if (!window.caches || !caches.keys) { toast("هذا المتصفح لا يحفظ كاش"); return; }
+        if (!window.caches || !caches.keys) { toast("هذا المتصفح لا يحفظ تخزينًا مؤقتًا"); return; }
         caches.keys().then(function (ks) {
           return Promise.all(ks.map(function (k) { return caches.delete(k); }));
         }).then(function () {
-          toast("الكاش اتمسح");
+          toast("تم مسح التخزين المؤقت");
           renderStorage();
         }).catch(function () { toast("تعذّر مسح الكاش"); });
       });
@@ -573,7 +573,7 @@
       }
       wrote++;
     });
-    return { ok: wrote > 0, wrote: wrote, merged: merged, why: wrote ? "" : "الملف مفيهوش أي مفتاح يخص التطبيق" };
+    return { ok: wrote > 0, wrote: wrote, merged: merged, why: wrote ? "" : "الملف لا يحتوي أي مفتاح يخص التطبيق" };
   }
   function readFile(file, cb) {
     var fr = new FileReader();
@@ -592,14 +592,14 @@
       box.appendChild(mk("div", "sx-p", "الملف يحتوي على كل ما هو محفوظ على الجهاز: الإعدادات، والمفضلة، وإحصائيات القراءة، وآخر موضع، والمسبحة، ووضع الأطفال، وأي إعداد من الإضافات."));
       var pre = mk("div", "sx-pre", "المفاتيح: " + info.count + "\nالنسخة: " + info.build + "\nالحجم: " + fmtBytes(txt.length * 2));
       box.appendChild(pre);
-      box.appendChild(mk("div", "sx-p", "يُحفظ الملف على جهازك فقط. ولا تُرسل أي بيانات إلى أي سيرفر."));
+      box.appendChild(mk("div", "sx-p", "يُحفظ الملف على جهازك فقط. ولا تُرسل أي بيانات إلى أي خادم."));
       var row = mk("div", "sx-row");
       var copy = mk("button", "btn", "نسخ JSON");
-      copy.addEventListener("click", function () { copyText(txt, "اتنسخ الملف", "تعذّر النسخ — جرّب التنزيل"); });
+      copy.addEventListener("click", function () { copyText(txt, "تم نسخ الملف", "تعذّر النسخ — جرّب التنزيل"); });
       var dl = mk("button", "btn gold", "تنزيل الملف");
       dl.addEventListener("click", function () {
-        if (downloadText(txt, fileName())) toast("الملف اتنزّل");
-        else { copyText(txt, "اتنسخ بدل التنزيل", "تعذّر تنزيل الملف"); }
+        if (downloadText(txt, fileName())) toast("تم تنزيل الملف");
+        else { copyText(txt, "تم النسخ بدلًا من التنزيل", "تعذّر تنزيل الملف"); }
       });
       row.appendChild(copy); row.appendChild(dl);
       box.appendChild(row);
@@ -647,7 +647,7 @@
           var res = applyBackup(obj);
           if (!res.ok) { toast(res.why || "الملف غير صالح"); return; }
           closeSheet();
-          toast("اتستورد " + res.wrote + " مفتاح — هيتحدّث التطبيق");
+          toast(" تم استيراد " + res.wrote + " مفتاح — سيعيد التطبيق التحديث");
           setTimeout(function () { location.reload(); }, 900);
         });
       });
@@ -730,7 +730,7 @@
     var r = RESETS[id];
     if (!r) return;
     openSheet("إعادة تعيين " + r.name, function (box) {
-      box.appendChild(mk("div", "sx-p", "هيرجع لطبيعته: " + r.what + "."));
+      box.appendChild(mk("div", "sx-p", "سيعود إلى حالته الأصلية: " + r.what + "."));
       box.appendChild(mk("div", "sx-p", "لن تتأثر بقية الأقسام."));
       var row = mk("div", "sx-row");
       var no = mk("button", "btn", "إلغاء");
@@ -746,7 +746,7 @@
         r.run(target);
         if (live) saveApp(); else rawSet("qr_v2", JSON.stringify(target));
         closeSheet();
-        toast("اتعملت إعادة تعيين " + r.name + " — هيتحدّث التطبيق");
+        toast(" تمت إعادة تعيين " + r.name + " — سيعيد التطبيق التحديث");
         setTimeout(function () { location.reload(); }, 900);
       });
       row.appendChild(no); row.appendChild(yes);
@@ -761,7 +761,7 @@
     var b = mk("button", "btn", "إعادة تعيين " + r.name);
     b.addEventListener("click", function () { resetSection(id); });
     c.appendChild(b);
-    c.appendChild(desc("بيرجّع " + r.what + " للحالة الأصلية. لن تتأثر بقية الأقسام."));
+    c.appendChild(desc(" يُعيد " + r.what + " للحالة الأصلية. لن تتأثر بقية الأقسام."));
     return c;
   }
 
@@ -770,10 +770,10 @@
 
   /* --- الخصوصية --- */
   function buildPrivacyCard() {
-    var c = card("أين بياناتك", "على جهازك بس");
+    var c = card("أين بياناتك", "على جهازك فقط");
     c.setAttribute("data-sh-sec", "privacy");
     var rows = [
-      ["محفوظ على الجهاز", "الإعدادات، والمفضلة، وإحصائيات القراءة، وآخر موضع، والمسبحة. كل ذلك في تخزين المتصفح — لا حساب ولا سيرفر للتطبيق."],
+      ["محفوظ على الجهاز", "الإعدادات، والمفضلة، وإحصائيات القراءة، وآخر موضع، والمسبحة. كل ذلك في تخزين المتصفح — لا حساب ولا خادم للتطبيق."],
       ["لا نجمعها", "لا تتبّع، ولا إعلانات، ولا تحليلات، ولا رفع لأي بيانات."],
       ["بيطلع من الجهاز", "طلبات الصوت للمصدر (mp3quran و islamic.network) وطلبات المواقيت (aladhan.com). وهذه ترى عنوان الـIP كأي موقع تفتحه."],
       ["النسخة الاحتياطية", "الملف الذي تصدّره يُحفظ على جهازك. ولا يُرفع منه شيء."]
@@ -805,21 +805,21 @@
   function shareApp() {
     var data = {
       title: "إذاعة القرآن الكريم",
-      text: "إذاعة القرآن الكريم — بث مباشر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. بيشتغل من غير حساب.",
+      text: "إذاعة القرآن الكريم — بث مباشر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. يعمل دون حساب.",
       url: appUrl()
     };
     if (window.SX && SX.share) { SX.share(); return; }
     if (navigator.share) { navigator.share(data).catch(function () { }); return; }
-    copyText(data.url, "اتنسخ رابط التطبيق", "تعذّرت المشاركة من هذا المتصفح");
+    copyText(data.url, "تم نسخ رابط التطبيق", "تعذّرت المشاركة من هذا المتصفح");
   }
   function rateSheet() {
     openSheet("تقييم التطبيق — مؤقت", function (box) {
       box.appendChild(mk("div", "sx-p", "التطبيق ليس على App Store ولا Google Play بعد، فلا يوجد رابط تقييم رسمي الآن."));
-      box.appendChild(mk("div", "sx-p", "لحد ما ينزل، التقييم بيتبعت كرسالة فيها لينك التطبيق. أول ما ينزل هيتغيّر الزر للينك المتجر الرسمي."));
+      box.appendChild(mk("div", "sx-p", "إلى أن ينزل، يُرسل التقييم كرسالة فيها رابط التطبيق. وأول ما ينزل يتغيّر الزر إلى رابط المتجر الرسمي."));
       var row = mk("div", "sx-row");
       var close = mk("button", "btn", "إغلاق");
       close.addEventListener("click", closeSheet);
-      var send = mk("button", "btn gold", "ابعت تقييمك");
+      var send = mk("button", "btn gold", "أرسل تقييمك");
       send.addEventListener("click", function () {
         var data = {
           title: "إذاعة القرآن الكريم",
@@ -827,7 +827,7 @@
           url: appUrl()
         };
         if (navigator.share) { navigator.share(data).catch(function () { }); closeSheet(); return; }
-        copyText(data.text + "\n" + data.url, "اتنسخ نص التقييم", "تعذّر النسخ");
+        copyText(data.text + "\n" + data.url, "تم نسخ نص التقييم", "تعذّر النسخ");
         closeSheet();
       });
       row.appendChild(close); row.appendChild(send);
@@ -838,7 +838,7 @@
     var c = card("حول ومشاركة", "v" + appVersion());
     c.setAttribute("data-sh-sec", "about");
     var r2 = mk("div", "srow2");
-    r2.appendChild(mk("label", null, "لينك المتجر"));
+    r2.appendChild(mk("label", null, "رابط المتجر"));
     var badge = mk("b", null, "مؤقت — لم يُنشر بعد");
     badge.style.fontWeight = "400";
     r2.appendChild(badge);
@@ -884,9 +884,9 @@
         "• المظهر والوضع الليلي والوضع البسيط\n" +
         "• المدينة وطريقة الحساب والتنبيهات\n" +
         "• المفضلة وإحصائيات القراءة وآخر موضع\n" +
-        "• المسبحة وآخر ٥ آيات والملاحظات\n" +
+        "• المسبحة وآخر 5 آيات والملاحظات\n" +
         "• وضع الأطفال والرقم السري\n" +
-        "• الكاش والنسخة المحفوظة"));
+        "• التخزين المؤقت والنسخة المحفوظة"));
       var r1 = mk("div", "sx-row");
       var no = mk("button", "btn", "إلغاء");
       no.addEventListener("click", closeSheet);

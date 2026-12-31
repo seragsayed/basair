@@ -113,7 +113,7 @@
         '</div>'+
         '<div class="rxs-foot">'+
           '<button class="rxs-star" id="rxsStar" aria-label="مفضلة">&#9733;</button>'+
-          '<span class="rxs-mid" id="rxsMid">بث إنترنت · ٢٤ ساعة</span>'+
+          '<span class="rxs-mid" id="rxsMid">بث إنترنت · 24 ساعة</span>'+
           '<b class="rxs-pct" id="rxsPct" data-latin="1">100%</b>'+
         '</div>'+
       '</div>';
@@ -186,7 +186,7 @@
       var cls='', txt='متوقف';
       var pb=document.getElementById('playBtn');
       if(pb&&pb.classList.contains('loading')){cls='warn';txt='يتصل…';}
-      else if(a&&!a.paused){cls='ok';txt='شغّال';}
+      else if(a&&!a.paused){cls='ok';txt='يعمل';}
       else if(document.getElementById('retryBtn')&&document.getElementById('retryBtn').classList.contains('show')){cls='bad';txt='تعذّر التشغيل';}
       chip.className='rxs-chip '+cls; ct.textContent=txt;
     }
