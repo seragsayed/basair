@@ -309,7 +309,7 @@ function slSetMin(m){
   slSave();
   try{ B.cancelSleep(); }catch(e){}          /* مؤقت واحد بس في التطبيق */
   renderSleep();
-  toast("سيتوقف الصوت بعد " + toAr(m) + " دقيقة");
+  toast("سيتوقف الصوت بعد " + toAr(m) + (m <= 10 ? " دقائق" : " دقيقة"));
 }
 function slSetEnd(mode){
   SL = {mode: mode || "item", end:0, min:0, pending:false};

@@ -815,7 +815,7 @@
   function rateSheet() {
     openSheet("تقييم التطبيق — مؤقت", function (box) {
       box.appendChild(mk("div", "sx-p", "التطبيق ليس على App Store ولا Google Play بعد، فلا يوجد رابط تقييم رسمي الآن."));
-      box.appendChild(mk("div", "sx-p", "إلى أن ينزل، يُرسل التقييم كرسالة فيها رابط التطبيق. وأول ما ينزل يتغيّر الزر إلى رابط المتجر الرسمي."));
+      box.appendChild(mk("div", "sx-p", "إلى أن يصدر، يُرسل التقييم كرسالة فيها رابط التطبيق. وبمجرد أن يصدر يتغيّر الزر إلى رابط المتجر الرسمي."));
       var row = mk("div", "sx-row");
       var close = mk("button", "btn", "إغلاق");
       close.addEventListener("click", closeSheet);

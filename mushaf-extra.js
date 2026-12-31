@@ -495,7 +495,7 @@
       var list = mk("div", "m22-l5");
       var arr = lastList();
       if (!arr.length) {
-        list.appendChild(mk("div", "m22-l5-empty", "لا توجد مواضع محفوظة بعد. أول ما تقرأ آية في المصحف ستظهر هنا تلقائيًا."));
+        list.appendChild(mk("div", "m22-l5-empty", "لا توجد مواضع محفوظة بعد. بمجرد أن تقرأ آية في المصحف ستظهر هنا تلقائيًا."));
       } else {
         arr.forEach(function (x, i) {
           var b = mk("button", "m22-l5i");
