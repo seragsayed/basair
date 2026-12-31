@@ -220,3 +220,24 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   }
   setInterval(fix,200); setTimeout(fix,900);
 })();
+
+/* ===== build 407 — أرقام لاتينية في المواقيت والعدّاد ===== */
+(function(){
+  var IDS=['hmPrayers','hmCount','homeNextTime','homeNextName'];
+  function lat(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});}
+  function tag(){
+    var i,e;
+    for(i=0;i<IDS.length;i++){ e=document.getElementById(IDS[i]); if(e&&!e.hasAttribute('data-latin')) e.setAttribute('data-latin','1'); }
+    var cs=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmPrayers .hm-pc b, #hmPrayers .hm-pc span');
+    for(i=0;i<cs.length;i++){
+      if(!cs[i].hasAttribute('data-latin')) cs[i].setAttribute('data-latin','1');
+      if(/[\u0660-\u0669]/.test(cs[i].textContent)) cs[i].textContent=lat(cs[i].textContent);
+    }
+    var c=document.getElementById('hmCount');
+    if(c&&/[\u0660-\u0669]/.test(c.textContent)) c.textContent=lat(c.textContent);
+    var n=document.getElementById('homeNextTime');
+    if(n&&/[\u0660-\u0669]/.test(n.textContent)) n.textContent=lat(n.textContent);
+  }
+  tag(); setInterval(tag,150);
+  window.__lat407=1;
+})();
