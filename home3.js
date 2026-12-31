@@ -164,7 +164,7 @@ function setSky(){
   if(h){ var col = avg<0.45 ? "#F7EFE1" : "#1C1A17"; if(h.style.color!==col) h.style.color=col; }
 }
 
-setSky(); setInterval(setSky,30000);
+window.__sky=setSky; setSky(); setTimeout(setSky,1200); setTimeout(setSky,3000); setInterval(setSky,3000);
 
 var hostEl=document.getElementById('view-home');
 function reorderHome(){
