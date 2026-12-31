@@ -1,4 +1,34 @@
 (function(){
+
+function rxBuild(){
+  var card=document.querySelector('#view-radio .card.player');
+  if(!card||document.getElementById('rxScreen')) return;
+  var screen=document.createElement('div'); screen.id='rxScreen';
+  var dial=document.createElement('div'); dial.id='rxDial';
+  var tk='';
+  for(var i=0;i<=28;i++){ tk+='<i class="tk'+(i%4===0?' b':'')+'" style="left:'+(i/28*100).toFixed(2)+'%"></i>'; }
+  dial.innerHTML=tk+'<i class="nd" id="rxNeedle" style="left:50%"></i>';
+  screen.appendChild(dial);
+  var nm=document.createElement('div'); nm.id='rxName'; nm.textContent='إذاعة القرآن الكريم من القاهرة'; screen.appendChild(nm);
+  var sb=document.createElement('div'); sb.id='rxSub'; sb.textContent='بث إنترنت · ٢٤ ساعة'; screen.appendChild(sb);
+  var gr=document.createElement('div'); gr.id='rxGrille';
+  card.insertBefore(screen, card.firstChild);
+  var play=document.getElementById('playBtn');
+  if(play){ play.setAttribute('aria-label','تشغيل'); if(!play.querySelector('svg')){ play.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'; } }
+  var row=document.createElement('div'); row.className='rxrow';
+  var kSt=document.createElement('button'); kSt.type='button'; kSt.className='rxknob'; kSt.id='rxStation'; kSt.innerHTML='<span>المحطة</span>';
+  var kVol=document.createElement('button'); kVol.type='button'; kVol.className='rxknob'; kVol.id='rxVolume'; kVol.innerHTML='<span>الصوت</span>';
+  row.appendChild(kSt);
+  if(play&&play.parentNode){ play.parentNode.insertBefore(row, play); row.appendChild(play); }
+  row.appendChild(kVol);
+  card.appendChild(gr);
+  kSt.addEventListener('click',function(){ var n=document.getElementById('surahNext')||document.getElementById('nextStation'); if(n) n.click(); });
+  var au=document.querySelector('audio');
+  kVol.addEventListener('click',function(){ var a=document.querySelector('audio'); if(!a) return; a.volume=(a.volume>=0.99)?0.5:Math.min(1,a.volume+0.25); });
+  var nd=document.getElementById('rxNeedle');
+  setInterval(function(){ var a=document.querySelector('audio'); if(!a||!nd) return; var p=a.duration?a.currentTime/a.duration:0; nd.style.left=(6+p*88).toFixed(1)+'%'; },800);
+}
+
 var KEY='mt_theme';
 function $(id){return document.getElementById(id);}
 function mtApply(t){
@@ -138,6 +168,6 @@ function syncHead(){
   var isHome = !!(v && v.id==='view-home');
   document.documentElement.classList.toggle('mt-home', isHome);
 }
-function all(){ mtBuild(); paint(); syncHead(); }
-all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){paint();syncHead();},1000);
+function all(){ mtBuild(); paint(); syncHead(); rxBuild(); }
+all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){paint();syncHead();rxBuild();},1000);
 })();
