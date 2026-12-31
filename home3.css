@@ -100,3 +100,36 @@ html[data-mt] #view-radio{background:var(--mt-main,#0E2133)!important;min-height
 
 body,.view,#view-home,.nav,button,input,select{font-family:'Alexandria','Segoe UI',Tahoma,sans-serif!important}
 #view-home .hm-b,#view-home .hm-hello h1,.brand,.brand b{font-family:var(--mt-ambrand)!important}
+
+.nav{background:var(--mt-card,#FFFDF8)!important;border-top:1px solid var(--mt-hair)!important}
+.nav button.on,.nav .on,.nav button.active{background:var(--mt-main,#0E2133)!important;color:#fff!important;border-radius:12px!important}
+.nav button{color:var(--mt-muted,#6E817E)!important}
+.nav svg{color:inherit!important;fill:currentColor!important}
+#view-home .hm-rt b{font-size:10.5px!important;letter-spacing:0!important}
+#view-home .hm-pc .ic svg{width:15px!important;height:15px!important;opacity:.85}
+
+/* ===== build 398: إصلاحات ===== */
+/* 1) العدّاد: رقم فوق، كلمة تحت، مسافة واضحة، حلقة أكبر */
+#view-home .hm-ring{width:112px!important;height:112px!important}
+#view-home .hm-ring svg{width:112px!important;height:112px!important}
+#view-home .hm-rt{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:0!important;line-height:1!important}
+#view-home .hm-rt b{font-size:18px!important;line-height:1!important;letter-spacing:0!important;direction:ltr!important;display:block!important;margin:0!important}
+#view-home .hm-rt span{font-size:9px!important;line-height:1!important;white-space:nowrap!important;margin:0!important;display:block!important;color:rgba(255,255,255,.8)!important}
+#view-home .hm-main{gap:12px!important}
+/* 4) تحية الفجر بنفس حجم الأساسي */
+html[data-mt="fajr"] #view-home .hm-hello h1{font-family:var(--mt-ambrand)!important;font-size:44px!important;font-weight:700!important;line-height:1.4!important;color:var(--mt-ink)!important}
+html[data-mt="fajr"] #view-home .hm-b{font-family:var(--mt-ambrand)!important;font-size:24px!important}
+/* 3+5) شاشة الراديو: بانل أطول، حواف باينة، سماعة ظاهرة، مفيش تراكب */
+#view-radio{padding-bottom:96px!important}
+#view-radio .card.player{margin:24px 14px 0!important;padding:18px 16px 22px!important;border-radius:30px!important;overflow:visible!important}
+#view-radio #rxScreen{padding:18px 14px 20px!important;border-radius:18px!important;margin:0 0 16px!important}
+#view-radio #rxDial{height:40px!important;margin-bottom:12px!important}
+#view-radio #rxName{font-size:15px!important;line-height:1.6!important;margin:0!important;padding:0 2px!important}
+#view-radio #rxSub{font-size:10.5px!important;margin-top:6px!important}
+#view-radio #rxGrille{height:58px!important;margin:0 2px 16px!important;border-radius:10px!important;background-image:radial-gradient(circle,rgba(14,33,51,.6) 1.4px,transparent 1.6px)!important;background-size:11px 11px!important}
+#view-radio .rxrow{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-top:6px!important;padding-bottom:20px!important}
+#view-radio .rxknob{width:62px!important;height:62px!important;margin:0!important}
+#view-radio .rxknob:after{top:9px!important;height:15px!important}
+#view-radio .rxknob span{bottom:-22px!important;left:-10px!important;right:-10px!important;font-size:10px!important;white-space:nowrap!important;color:#0E2133!important}
+#view-radio #playBtn{width:72px!important;height:72px!important;margin:0!important}
+#view-radio .card{margin-bottom:14px!important}
