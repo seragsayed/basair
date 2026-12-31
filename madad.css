@@ -382,3 +382,11 @@ html body .feat .stbar{background:rgba(244,240,232,.24)!important;height:8px!imp
   overflow:hidden!important;box-shadow:none!important}
 html body .feat .stbar:after{display:none!important}
 html body .feat .stfill{background:#E0B024!important;border-radius:999px!important;height:100%!important}
+
+
+/* ٦٩) أزرار «10» في مشغل القصة: تباين واضح ونص مش متلخبط */
+html body .feat .stbtn{background:rgba(244,240,232,.10)!important;border:1px solid rgba(244,240,232,.40)!important;
+  color:#F4F0E8!important;font-size:11.5px!important;font-weight:700!important;gap:6px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important}
+html body .feat .stbtn bdi{color:#F4F0E8!important;font-variant-numeric:tabular-nums}
+html body .feat .stbtn svg{stroke:#F4F0E8!important;width:13px!important;height:13px!important;flex:0 0 auto}

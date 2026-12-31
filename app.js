@@ -2167,8 +2167,8 @@ function arDur(mins){
   mins = Math.floor(mins);
   if(mins < 1) return "أقل من دقيقة";
   var h = Math.floor(mins / 60), m = mins % 60, parts = [];
-  if(h > 0) parts.push(arCount(h, "ساعة واحدة", "ساعتين", "ساعات", "ساعة"));
-  if(m > 0) parts.push(arCount(m, "دقيقة واحدة", "دقيقتين", "دقائق", "دقيقة"));
+  if(h > 0) parts.push(arCount(h, "ساعة", "ساعتين", "ساعات", "ساعة"));
+  if(m > 0) parts.push(arCount(m, "دقيقة", "دقيقتين", "دقائق", "دقيقة"));
   return parts.join(" و ");   /* مسافة بعد الواو: تمنع التصاقها بالرقم */
 }
 function arTime(hhmm){
@@ -3258,8 +3258,8 @@ function stHeroRender(){
     '<i id="storyState">اضغط لتسمع القصة</i></div></div>' + chips +
     '<div class="stbar"><div class="stfill" id="storyFill"></div></div>' +
     '<div class="strow2"><span id="storyCur">0:00</span>' +
-      '<button class="stbtn" id="storyBack">'+IC_CCW+' 10 ث</button>' +
-      '<button class="stbtn" id="storyFwd">10 ث '+IC_CW+'</button>' +
+      '<button class="stbtn" id="storyBack" aria-label="رجوع 10 ثوانٍ">'+IC_CCW+'<bdi>10</bdi></button>' +
+      '<button class="stbtn" id="storyFwd" aria-label="تقدّم 10 ثوانٍ"><bdi>10</bdi>'+IC_CW+'</button>' +
       '<span id="storyDur">' + toEn(/^\.+$/.test(String(s.duration || "")) ? "—" : (s.duration || "—")) + '</span></div>' +
     '</section>';
   var sp = $("storyPlay");
