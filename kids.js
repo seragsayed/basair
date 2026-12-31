@@ -59,7 +59,7 @@
     if (!v || $("kidsBar")) return;
     var b = document.createElement("div");
     b.id = "kidsBar";
-    b.innerHTML = '<button class="main" id="kidsPlayAll">شغّل القصص ورا بعض</button>' +
+    b.innerHTML = '<button class="main" id="kidsPlayAll">شغّل القصص متتابعة</button>' +
                   '<button id="kidsOff">قفل وضع الأطفال</button>';
     v.insertBefore(b, v.firstChild);
     $("kidsPlayAll").addEventListener("click", playAll);

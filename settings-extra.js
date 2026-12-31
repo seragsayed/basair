@@ -1059,7 +1059,7 @@
 
     var open = mk("button", "btn", "افتح شاشة الأطفال");
     open.addEventListener("click", function () {
-      if (!KIDS.on) { toast("فعّل وضع الأطفال الأول"); return; }
+      if (!KIDS.on) { toast("فعّل وضع الأطفال أولًا"); return; }
       go("kids");
     });
     c.appendChild(open);

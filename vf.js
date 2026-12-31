@@ -1119,7 +1119,7 @@
     promptPin();
   }
   function removePin() {
-    ask('قفل التطبيق', 'سيُزال القفل، وأي شخص يفتح التطبيق يدخله مباشرة.', 'شيل القفل', function () {
+    ask('قفل التطبيق', 'سيُزال القفل، وأي شخص يفتح التطبيق يدخله مباشرة.', 'أزل القفل', function () {
       var p = prefs();
       delete p[PIN_KEY];
       try { localStorage.setItem(VFK, JSON.stringify(p)); } catch (e) { }

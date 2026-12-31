@@ -11,10 +11,10 @@
      ٢) إعادة تعيين لكل قسم لوحده.
      ٣) إدارة التخزين: حجم المحفوظات والكاش + مسح الكاش.
      ٤) وضع توفير البيانات (جودة آيات 64 بدل 128).
-     ٥) تصدير/استيراد الإعدادات كملف JSON — محلي بالكامل، مفيش أي سيرفر.
+     ٥) تصدير/استيراد الإعدادات كملف JSON — محلي بالكامل، مفيش أي خادم.
      ٦) مشاركة التطبيق · الإبلاغ عن مشكلة (واتساب/إيميل) · تقييم مؤقت.
      ٧) إعادة تعيين التطبيق كله بتأكيد مزدوج.
-     ٨) وضع بسيط: الأساسيات بس (البث، المصحف، المواقيت).
+     ٨) وضع بسيط: الأساسيات فقط (البث، المصحف، المواقيت).
 
    ستايل: مفيش أي ستايل بصري جديد. الكلاسّات كلها موجودة أصلاً
    (.card .shead .stitle .smeta .slead .srow2 .sw .btn .btn.gold .chip
@@ -75,7 +75,7 @@
     var ua = navigator.userAgent || "";
     var os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" :
       /Android/.test(ua) ? "Android" : /Macintosh/.test(ua) ? "Mac" :
-        /Windows/.test(ua) ? "Windows" : "جهاز تاني";
+        /Windows/.test(ua) ? "Windows" : "جهاز آخر";
     var br = /EdgiOS|Edg\//.test(ua) ? "Edge" : /CriOS|Chrome\//.test(ua) ? "Chrome" :
       /FxiOS|Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "متصفح";
     var inst = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
@@ -211,7 +211,7 @@
     { sec: "look", m: ["وضع بسيط", "المظهر", "الوضع الليلي", "سمات إضافية", "خط المصحف",
                        "خلفية زخرفية", "البطارية والأداء"] },
     { sec: "sound", m: ["توفير البيانات", "صوت التقليب"] },
-    { sec: "notify", m: ["المدينة وطريقة الحساب", "تنبيه قبل الأذان", "إشعارات من برّه"] },
+    { sec: "notify", m: ["المدينة وطريقة الحساب", "تنبيه قبل الأذان", "إشعارات من خارج التطبيق"] },
     { sec: "data", m: ["إحصائيات القراءة", "القراءة", "التخزين", "نسخة احتياطية",
                        "علاماتي", "ملاحظاتي", "وضع الحفظ", "مسح البيانات", "البيانات"] },
     { sec: "privacy", m: ["أين بياناتك", "قفل التطبيق", "وضع الخصوصية"] },
@@ -265,7 +265,7 @@
       badge.textContent = on ? "مفعّل" : "مقفول";
       toast(on ? "تم تفعيل الوضع البسيط — الأساسيات فقط" : "تم إغلاق الوضع البسيط");
     });
-    var lb = mk("label", null, "الأساسيات بس");
+    var lb = mk("label", null, "الأساسيات فقط");
     lb.appendChild(badge);
     var r = mk("div", "srow2");
     r.appendChild(lb);
@@ -998,7 +998,7 @@
     var look = [mine.simple, pull(buckets.look, "المظهر"), pull(buckets.look, "الوضع الليلي"), pull(buckets.look, "البطارية والأداء")]
       .filter(Boolean).concat(buckets.look);
     var sound = [mine.saver].filter(Boolean).concat(buckets.sound);
-    var notify = [pull(buckets.notify, "المدينة وطريقة الحساب"), pull(buckets.notify, "تنبيه قبل الأذان"), pull(buckets.notify, "إشعارات من برّه")]
+    var notify = [pull(buckets.notify, "المدينة وطريقة الحساب"), pull(buckets.notify, "تنبيه قبل الأذان"), pull(buckets.notify, "إشعارات من خارج التطبيق")]
       .filter(Boolean).concat(buckets.notify);
     var data = [pull(buckets.data, "إحصائيات القراءة"), pull(buckets.data, "القراءة"), mine.storage,
       pull(buckets.data, "نسخة احتياطية"), pull(buckets.data, "علاماتي"), pull(buckets.data, "ملاحظاتي"),
