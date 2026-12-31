@@ -2,9 +2,9 @@
 @font-face{font-family:'ElMessiri';src:url('./elmessiri-arabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 
 
-html[data-mt="teal"]{--mt-paper:#FAF5EC;--mt-card:#FFFDF8;--mt-ink:#0E2133;--mt-muted:#6E817E;--mt-main:#0E2133;--mt-acc:#D9A85C;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#0E2133 58%,#081624 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
+html[data-mt="teal"]{--mt-paper:#F4F0E8;--mt-card:#FFFFFF;--mt-ink:#142848;--mt-muted:rgba(20,40,72,.72);--mt-main:#142848;--mt-acc:#E0B024;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#142848 58%,#081624 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
 html[data-mt="fajr"]{--mt-paper:#FBF7F1;--mt-card:#FFFFFF;--mt-ink:#1A1F33;--mt-muted:#6E7488;--mt-main:#1A1F33;--mt-acc:#E9A05A;--mt-hair:rgba(26,31,51,.12);--mt-r:24px;--mt-hero:linear-gradient(165deg,#101A38 0%,#2A2140 30%,#6B3F45 58%,#C97A3A 82%,#E9A05A 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 8px 22px -16px rgba(26,31,51,.5)}
-html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302F)}
+html,body{background:var(--mt-paper,#F4F0E8)!important;color:var(--mt-ink,#142848)}
 .brand,.brand b{font-family:"ElMessiri"!important;font-weight:700!important}
 #view-home{background:var(--mt-paper)!important;padding:0!important}
 #view-home>*:not(.v3){display:none!important}
@@ -36,7 +36,7 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 #view-home .hm-dots i.done{background:var(--mt-acc)}
 #view-home .hm-dots i.next{width:8px;height:8px;background:#fff;box-shadow:0 0 0 2px var(--mt-acc)}
 #view-home .hm-next{text-align:left;flex:1;min-width:0}
-#view-home .hm-lb{display:inline-block;background:var(--mt-acc);color:#0E2133;font-size:10px;font-weight:700;border-radius:99px;padding:3px 10px}
+#view-home .hm-lb{display:inline-block;background:var(--mt-acc);color:#142848;font-size:10px;font-weight:700;border-radius:99px;padding:3px 10px}
 #view-home .hm-nm{font-size:27px;font-weight:700;color:#fff;line-height:1.2;margin-top:6px}
 #view-home .hm-tm{font-size:16px;font-weight:600;color:rgba(255,255,255,.9);margin-top:2px}
 #view-home .hm-prow{display:flex;margin-top:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
@@ -47,7 +47,7 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 #view-home .hm-pc.on{background:rgba(255,255,255,.12);border-color:var(--mt-acc)}
 #view-home .hm-pc.on .ic,#view-home .hm-pc.on .n{color:var(--mt-acc)}
 #view-home .hm-meth{text-align:center;font-size:10px;color:rgba(255,255,255,.6);margin-top:10px}
-#view-home .hm-btn{width:100%;margin-top:10px;background:var(--mt-acc);color:#0E2133;border:0;border-radius:14px;padding:12px;font-family:inherit;font-size:14px;font-weight:700}
+#view-home .hm-btn{width:100%;margin-top:10px;background:var(--mt-acc);color:#142848;border:0;border-radius:14px;padding:12px;font-family:inherit;font-size:14px;font-weight:700}
 /* الكروت */
 #view-home .hm-cards{margin:12px 16px 0;display:flex;flex-direction:column;gap:10px}
 #view-home .hm-card{background:var(--mt-card);border:1px solid var(--mt-hair);border-radius:var(--mt-r);padding:14px 16px;box-shadow:var(--mt-shadow)}
@@ -73,37 +73,37 @@ html.mt-home body > .wrap > .top{display:none!important}
 #view-home .hm-pc.on .ic svg{color:var(--mt-acc)}
 
 /* ===== شاشة الراديو ===== */
-html[data-mt] #view-radio{background:var(--mt-main,#0E2133)!important;min-height:100vh}
+html[data-mt] #view-radio{background:var(--mt-main,#142848)!important;min-height:100vh}
 #view-radio .viewhead,#view-radio .hsearch,#view-radio .radar-btn-main{display:none!important}
-#view-radio .card.player{background:#F3EAD8!important;border:0!important;border-radius:26px!important;margin:14px 14px 0!important;padding:14px!important;box-shadow:0 18px 40px -22px rgba(0,0,0,.65)!important;color:#0E2133}
+#view-radio .card.player{background:#F3EAD8!important;border:0!important;border-radius:26px!important;margin:14px 14px 0!important;padding:14px!important;box-shadow:0 18px 40px -22px rgba(0,0,0,.65)!important;color:#142848}
 #view-radio .card.player>*{background:transparent!important}
-#view-radio #rxScreen{background:var(--mt-main,#0E2133)!important;border-radius:16px;padding:14px;color:#F3EAD8;margin-bottom:12px}
+#view-radio #rxScreen{background:var(--mt-main,#142848)!important;border-radius:16px;padding:14px;color:#F3EAD8;margin-bottom:12px}
 #view-radio #rxDial{position:relative;height:34px;margin-bottom:8px}
 #view-radio #rxDial .tk{position:absolute;top:0;width:1px;height:9px;background:rgba(243,234,216,.45)}
 #view-radio #rxDial .tk.b{height:15px;background:rgba(243,234,216,.8)}
-#view-radio #rxDial .nd{position:absolute;top:-3px;width:3px;height:26px;background:var(--mt-acc,#D9A85C);border-radius:2px;box-shadow:0 0 8px rgba(217,168,92,.8)}
+#view-radio #rxDial .nd{position:absolute;top:-3px;width:3px;height:26px;background:var(--mt-acc,#E0B024);border-radius:2px;box-shadow:0 0 8px rgba(217,168,92,.8)}
 #view-radio #rxName{font-size:16px;font-weight:700;color:#F3EAD8;text-align:center}
 #view-radio #rxSub{font-size:11px;color:rgba(243,234,216,.6);text-align:center;margin-top:3px}
-#view-radio #scrub{width:100%!important;margin:8px 0 0!important;accent-color:#D9A85C!important}
+#view-radio #scrub{width:100%!important;margin:8px 0 0!important;accent-color:#E0B024!important}
 #view-radio #rxGrille{height:44px;margin:10px 2px;border-radius:8px;background-image:radial-gradient(circle,rgba(14,33,51,.55) 1.1px,transparent 1.3px);background-size:9px 9px}
 #view-radio .rxrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
-#view-radio .rxknob{width:74px;height:74px;border-radius:50%;background:var(--mt-main,#0E2133);border:0;position:relative;flex:none;box-shadow:inset 0 -3px 8px rgba(0,0,0,.5)}
-#view-radio .rxknob:after{content:'';position:absolute;left:50%;top:10px;width:2px;height:18px;background:#D9A85C;transform:translateX(-50%);border-radius:2px}
-#view-radio .rxknob span{position:absolute;bottom:-18px;left:0;right:0;font-size:10px;color:#0E2133;font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif}
-#view-radio #playBtn{width:76px!important;height:76px!important;border-radius:50%!important;background:var(--mt-acc,#D9A85C)!important;border:0!important;color:#0E2133!important;font-size:0!important;box-shadow:0 8px 18px -10px rgba(217,168,92,.9)!important;display:flex!important;align-items:center!important;justify-content:center!important}
-#view-radio #playBtn svg{width:26px;height:26px;fill:#0E2133!important}
-#view-radio .skipbtn,#view-radio .retry{background:transparent!important;border:1px solid rgba(14,33,51,.22)!important;color:#0E2133!important;border-radius:12px!important}
-#view-radio .card{background:#F3EAD8!important;border:0!important;border-radius:22px!important;margin:10px 14px 0!important;color:#0E2133}
-#view-radio .spchip{border:1px solid rgba(14,33,51,.2)!important;background:transparent!important;color:#0E2133!important;border-radius:10px!important}
-#view-radio .spchip.sel{background:var(--mt-acc,#D9A85C)!important;border-color:var(--mt-acc,#D9A85C)!important;color:#0E2133!important}
-#view-radio .strow,#view-radio .card .strow{background:transparent!important;color:#0E2133!important}
+#view-radio .rxknob{width:74px;height:74px;border-radius:50%;background:var(--mt-main,#142848);border:0;position:relative;flex:none;box-shadow:inset 0 -3px 8px rgba(0,0,0,.5)}
+#view-radio .rxknob:after{content:'';position:absolute;left:50%;top:10px;width:2px;height:18px;background:#E0B024;transform:translateX(-50%);border-radius:2px}
+#view-radio .rxknob span{position:absolute;bottom:-18px;left:0;right:0;font-size:10px;color:#142848;font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif}
+#view-radio #playBtn{width:76px!important;height:76px!important;border-radius:50%!important;background:var(--mt-acc,#E0B024)!important;border:0!important;color:#142848!important;font-size:0!important;box-shadow:0 8px 18px -10px rgba(217,168,92,.9)!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#view-radio #playBtn svg{width:26px;height:26px;fill:#142848!important}
+#view-radio .skipbtn,#view-radio .retry{background:transparent!important;border:1px solid rgba(14,33,51,.22)!important;color:#142848!important;border-radius:12px!important}
+#view-radio .card{background:#F3EAD8!important;border:0!important;border-radius:22px!important;margin:10px 14px 0!important;color:#142848}
+#view-radio .spchip{border:1px solid rgba(14,33,51,.2)!important;background:transparent!important;color:#142848!important;border-radius:10px!important}
+#view-radio .spchip.sel{background:var(--mt-acc,#E0B024)!important;border-color:var(--mt-acc,#E0B024)!important;color:#142848!important}
+#view-radio .strow,#view-radio .card .strow{background:transparent!important;color:#142848!important}
 
 body,.view,#view-home,.nav,button,input,select{font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif!important}
 #view-home .hm-b,#view-home .hm-hello h1,.brand,.brand b{font-family:"ElMessiri"!important}
 
-.nav{background:var(--mt-card,#FFFDF8)!important;border-top:1px solid var(--mt-hair)!important}
-.nav button.on,.nav .on,.nav button.active{background:var(--mt-main,#0E2133)!important;color:#fff!important;border-radius:12px!important}
-.nav button{color:var(--mt-muted,#6E817E)!important}
+.nav{background:var(--mt-card,#FFFFFF)!important;border-top:1px solid var(--mt-hair)!important}
+.nav button.on,.nav .on,.nav button.active{background:var(--mt-main,#142848)!important;color:#fff!important;border-radius:12px!important}
+.nav button{color:var(--mt-muted,rgba(20,40,72,.72))!important}
 .nav svg{color:inherit!important;fill:currentColor!important}
 #view-home .hm-rt b{font-size:10.5px!important;letter-spacing:0!important}
 #view-home .hm-pc .ic svg{width:15px!important;height:15px!important;opacity:.85}
@@ -130,7 +130,7 @@ html[data-mt="fajr"] #view-home .hm-b{font-family:"ElMessiri"!important;font-siz
 #view-radio .rxrow{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-top:6px!important;padding-bottom:20px!important}
 #view-radio .rxknob{width:62px!important;height:62px!important;margin:0!important}
 #view-radio .rxknob:after{top:9px!important;height:15px!important}
-#view-radio .rxknob span{bottom:-22px!important;left:-10px!important;right:-10px!important;font-size:10px!important;white-space:nowrap!important;color:#0E2133!important}
+#view-radio .rxknob span{bottom:-22px!important;left:-10px!important;right:-10px!important;font-size:10px!important;white-space:nowrap!important;color:#142848!important}
 #view-radio #playBtn{width:72px!important;height:72px!important;margin:0!important}
 #view-radio .card{margin-bottom:14px!important}
 
@@ -178,11 +178,11 @@ html[data-mt] #view-radio{width:100%!important;max-width:none!important;padding:
 html[data-mt] #view-radio #rxGrille{opacity:1!important;visibility:visible!important;position:relative!important;z-index:2!important;border:0!important;box-shadow:none!important}
 
 /* ===== build 404 ===== */
-html[data-mt] .nav .cfc{background:#0E2133!important;color:#D9A85C!important;box-shadow:0 6px 16px -8px rgba(14,33,51,.65)!important}
-html[data-mt] .nav .cfc svg,html[data-mt] .nav .cfc svg *{fill:#D9A85C!important;stroke:#D9A85C!important;color:#D9A85C!important}
-html[data-mt] .nav .lbl{color:#0E2133!important;opacity:.7}
+html[data-mt] .nav .cfc{background:#142848!important;color:#E0B024!important;box-shadow:0 6px 16px -8px rgba(14,33,51,.65)!important}
+html[data-mt] .nav .cfc svg,html[data-mt] .nav .cfc svg *{fill:#E0B024!important;stroke:#E0B024!important;color:#E0B024!important}
+html[data-mt] .nav .lbl{color:#142848!important;opacity:.7}
 html[data-mt] .nav button.on .lbl{color:#fff!important;opacity:1}
-html[data-mt] .nav button{color:#0E2133!important}
+html[data-mt] .nav button{color:#142848!important}
 html[data-mt] .nav button svg,html[data-mt] .nav button svg *{fill:currentColor!important;stroke:currentColor!important}
 html[data-mt] #view-radio{background:var(--mt-paper)!important}
 html[data-mt] #view-radio .card.player{margin-left:2px!important;margin-right:2px!important;padding-bottom:96px!important;border:0!important;box-shadow:0 10px 26px -18px rgba(14,33,51,.5)!important}
@@ -201,23 +201,23 @@ html[data-mt] #view-radio #rxScreen{height:150px!important;padding:14px 12px!imp
 html[data-mt] #view-radio #rxDial{height:40px!important;width:100%!important;margin:0 0 8px!important}
 html[data-mt] #view-radio #rxName{display:block!important;font-size:17px!important;font-weight:700!important;color:#F3EAD8!important;text-align:center!important;line-height:1.4!important}
 html[data-mt] #view-radio #rxSub{display:block!important;font-size:11px!important;color:rgba(243,234,216,.55)!important;margin-top:6px!important;text-align:center!important}
-html[data-mt] #view-radio #rxGrille{width:60%!important;height:26px!important;margin:12px auto!important;opacity:.25!important;background:radial-gradient(circle,#0E2133 1px,transparent 1.2px)!important;background-size:8px 8px!important;background-blend-mode:normal!important}
+html[data-mt] #view-radio #rxGrille{width:60%!important;height:26px!important;margin:12px auto!important;opacity:.25!important;background:radial-gradient(circle,#142848 1px,transparent 1.2px)!important;background-size:8px 8px!important;background-blend-mode:normal!important}
 html[data-mt] #view-radio .rxknob{width:64px!important;height:64px!important}
 html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 
 /* ===== build 407: radio exact spec ===== */
-#rxScreen{background:#0E2133!important;border-radius:18px!important;padding:16px 16px 18px!important;margin:0 0 14px!important;height:auto!important;min-height:0!important;overflow:visible!important}
+#rxScreen{background:#142848!important;border-radius:18px!important;padding:16px 16px 18px!important;margin:0 0 14px!important;height:auto!important;min-height:0!important;overflow:visible!important}
 #rxDial{position:relative!important;height:34px!important;margin:0 0 12px!important;background:none!important;border:0!important}
 #rxDial .tk{position:absolute!important;top:0!important;width:2px!important;height:14px!important;background:rgba(255,255,255,.5)!important;border-radius:1px!important}
 #rxDial .tk.b{height:20px!important;background:rgba(255,255,255,.8)!important}
-#rxDial .nd{position:absolute!important;top:-2px!important;width:3px!important;height:24px!important;background:#D9A85C!important;border-radius:2px!important;display:block!important}
+#rxDial .nd{position:absolute!important;top:-2px!important;width:3px!important;height:24px!important;background:#E0B024!important;border-radius:2px!important;display:block!important}
 #rxName{color:#F3EBDD!important;font-size:17px!important;font-weight:700!important;text-align:center!important;margin:0 0 4px!important;line-height:1.4!important;display:block!important}
 #rxSub{color:rgba(243,235,221,.65)!important;font-size:11px!important;text-align:center!important;margin:0!important;display:block!important}
-#rxGrille{width:60%!important;height:26px!important;margin:14px auto!important;background-image:radial-gradient(circle,#0E2133 1.2px,transparent 1.3px)!important;background-size:8px 8px!important;opacity:.25!important;border-radius:6px!important;display:block!important}
+#rxGrille{width:60%!important;height:26px!important;margin:14px auto!important;background-image:radial-gradient(circle,#142848 1.2px,transparent 1.3px)!important;background-size:8px 8px!important;opacity:.25!important;border-radius:6px!important;display:block!important}
 #view-radio .station-name{display:none!important}
 .rxrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:18px!important;margin:10px 0 6px!important}
-.rxknob{width:64px!important;height:64px!important;border-radius:50%!important;background:#0E2133!important;color:#D9A85C!important;border:0!important;position:relative!important}
-.rxknob::before{content:""!important;position:absolute!important;top:9px!important;left:50%!important;transform:translateX(-50%)!important;width:2px!important;height:12px!important;background:#D9A85C!important;border-radius:1px!important}
+.rxknob{width:64px!important;height:64px!important;border-radius:50%!important;background:#142848!important;color:#E0B024!important;border:0!important;position:relative!important}
+.rxknob::before{content:""!important;position:absolute!important;top:9px!important;left:50%!important;transform:translateX(-50%)!important;width:2px!important;height:12px!important;background:#E0B024!important;border-radius:1px!important}
 #view-radio .card.player{padding-bottom:96px!important}
 
 /* ===== build 408: المزيد + الكروت + تنسيق عام ===== */
@@ -232,24 +232,24 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 #view-radio .volrow svg,#view-radio .volrow .ico{flex:0 0 auto!important}
 
 /* ===== build 413: قصص + أذكار + شيب ===== */
-#stFilterChips button{border-color:rgba(14,33,51,.12)!important;color:#0E2133!important}
-#stFilterChips button.on{background:#D9A85C!important;color:#0E2133!important;border-color:transparent!important;font-weight:800!important}
+#stFilterChips button{border-color:rgba(14,33,51,.12)!important;color:#142848!important}
+#stFilterChips button.on{background:#E0B024!important;color:#142848!important;border-color:transparent!important;font-weight:800!important}
 .trow .pb{background:rgba(14,33,51,.06)!important;border:1px solid rgba(14,33,51,.10)!important}
-.trow .pb svg{fill:#D9A85C!important;width:13px!important;height:13px!important}
+.trow .pb svg{fill:#E0B024!important;width:13px!important;height:13px!important}
 .trow.on{border-color:rgba(217,168,92,.55)!important}
-#moreBusyListen{background:#FBF7F1!important;color:#0E2133!important;border:1px solid rgba(14,33,51,.08)!important}
-#moreBusyListen .chev svg{stroke:#0E2133!important}
+#moreBusyListen{background:#FBF7F1!important;color:#142848!important;border:1px solid rgba(14,33,51,.08)!important}
+#moreBusyListen .chev svg{stroke:#142848!important}
 #pxPostWrap .shead{border-bottom:1px solid rgba(14,33,51,.08)!important}
 #pxPostWrap .px-track{background:rgba(14,33,51,.08)!important;height:5px!important}
-.st-hero .pb,.sthero .pb{background:#0E2133!important}
+.st-hero .pb,.sthero .pb{background:#142848!important}
 
 /* ===== build 414: ألوان الحبر القديم + الشيب ===== */
-.snote{background:#0E2133!important;color:#F3EBDD!important;border-radius:12px!important;padding:10px 12px!important}
-.snote svg{stroke:#D9A85C!important;fill:none!important}
+.snote{background:#142848!important;color:#F3EBDD!important;border-radius:12px!important;padding:10px 12px!important}
+.snote svg{stroke:#E0B024!important;fill:none!important}
 .snote *{color:#F3EBDD!important}
 #view-adhkar .shead,#pxPostWrap .shead{border-bottom:1px solid rgba(14,33,51,.10)!important}
-#busyBtn{background:rgba(217,168,92,.16)!important;color:#0E2133!important;border:1px solid rgba(217,168,92,.35)!important}
-#busyBtn svg{stroke:#0E2133!important;fill:#0E2133!important}
+#busyBtn{background:rgba(217,168,92,.16)!important;color:#142848!important;border:1px solid rgba(217,168,92,.35)!important}
+#busyBtn svg{stroke:#142848!important;fill:#142848!important}
 
 /* ===== build 417: حدود الحبر القديم ===== */
 .secttl,.shead,#view-home .shead,.viewhead{border-bottom-color:rgba(14,33,51,.10)!important}
@@ -257,10 +257,10 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 
 /* ===== build 420: عناصر الحبر القديم ===== */
 #placeLabel.hijri,.hijri{border-color:rgba(14,33,51,.10)!important}
-button.vback{border-color:rgba(14,33,51,.10)!important;color:#0E2133!important}
+button.vback{border-color:rgba(14,33,51,.10)!important;color:#142848!important}
 .sx-chipst{border-color:rgba(14,33,51,.10)!important;color:rgba(14,33,51,.65)!important}
-#toTop{background:#0E2133!important;border-color:rgba(14,33,51,.10)!important;color:#D9A85C!important}
-#toast,.toast{background:#0E2133!important;color:#F3EBDD!important;border-color:rgba(217,168,92,.35)!important}
+#toTop{background:#142848!important;border-color:rgba(14,33,51,.10)!important;color:#E0B024!important}
+#toast,.toast{background:#142848!important;color:#F3EBDD!important;border-color:rgba(217,168,92,.35)!important}
 
 /* ===== build 423: بانر iOS مش بياكل اللمس + إخفاء تلقائي ===== */
 #iosInstall{pointer-events:none!important}

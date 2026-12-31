@@ -297,7 +297,7 @@
     ".onbov{pointer-events:none!important}",
     ".onbov .onbcard{pointer-events:auto!important}",
     /* «تخطي» واضح من أول خطوة */
-    ".onbskip{opacity:1!important;color:#0a5c61!important;background:#fff!important;"
+    ".onbskip{opacity:1!important;color:#142848!important;background:#fff!important;"
       + "border:1px solid rgba(10,92,97,.35)!important;border-radius:999px!important;"
       + "padding:8px 16px!important;min-height:40px!important;font-weight:700!important;"
       + "font-size:13px!important;box-shadow:0 2px 6px rgba(0,0,0,.12)!important;z-index:2!important}",

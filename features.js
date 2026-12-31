@@ -85,7 +85,7 @@
     /* --- زرار المايك في شريط البحث --- */
     ".f-mic{width:34px;height:34px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--accentsoft2);color:var(--gold-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".f-mic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}",
-    ".f-mic.on{background:var(--gold);color:#0b1524;animation:fPulse 1.25s ease-out infinite}",
+    ".f-mic.on{background:var(--gold);color:#142848;animation:fPulse 1.25s ease-out infinite}",
     "@keyframes fPulse{0%{box-shadow:0 0 0 0 rgba(194,173,120,.55)}70%{box-shadow:0 0 0 9px rgba(194,173,120,0)}100%{box-shadow:0 0 0 0 rgba(194,173,120,0)}}",
     ".f-micstate{display:none;margin:-4px 2px 10px;padding:9px 12px;border-radius:12px;background:var(--accentsoft2);border:1px solid var(--line2);font-size:12px;line-height:1.7;color:var(--muted)}",
     ".f-micstate.on{display:block}",
@@ -103,12 +103,12 @@
     ".f-x{width:34px;height:34px;flex:0 0 auto;border:0;border-radius:50%;background:var(--accentsoft2);color:var(--text);font-size:15px;line-height:1;cursor:pointer}",
     ".f-tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--fieldbg);border:1px solid var(--line2);margin-bottom:12px}",
     ".f-tabs button{flex:1;min-height:42px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}",
-    ".f-tabs button.on{background:var(--gold);color:#0b1524}",
+    ".f-tabs button.on{background:var(--gold);color:#142848}",
     ".f-hint{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0 2px 10px}",
     ".f-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}",
     ".f-cell{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--fieldbg);color:var(--text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}",
     ".f-cell:active{transform:scale(.96)}",
-    ".f-cell.f-on{background:var(--gold);color:#0b1524;border-color:var(--gold)}",
+    ".f-cell.f-on{background:var(--gold);color:#142848;border-color:var(--gold)}",
 
     /* --- زراير عائمة في المصحف --- */
     ".f-fabs{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:44;display:none;flex-direction:row;justify-content:center;gap:4px;padding:0 5px;pointer-events:none;overflow:visible}",

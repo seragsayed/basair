@@ -253,10 +253,10 @@ var METHODS = [
 ];
 
 var THEMES = [
-  {id:"teal",  name:"تيل",        base:"light", bg:"#F5F0E6", accent:"#14706A", meta:"#F5F0E6"},
+  {id:"teal",  name:"تيل",        base:"light", bg:"#F5F0E6", accent:"#142848", meta:"#F5F0E6"},
   {id:"sand",  name:"رملي",       base:"light", bg:"#f3ece0", accent:"#4e6b52", meta:"#f3ece0"},
-  {id:"navy",  name:"تيل غامق",   base:"dark",  bg:"#0B3D3A", accent:"#2E9A90", meta:"#07211F"},
-  {id:"green", name:"أخضر وتيل",  base:"dark",  bg:"#05170f", accent:"#2E9A90", meta:"#05170f"},
+  {id:"navy",  name:"تيل غامق",   base:"dark",  bg:"#142848", accent:"#142848", meta:"#07211F"},
+  {id:"green", name:"أخضر وتيل",  base:"dark",  bg:"#05170f", accent:"#142848", meta:"#05170f"},
   {id:"amber", name:"عنبري",      base:"dark",  bg:"#0e1822", accent:"#e9a64a", meta:"#0e1822"},
   {id:"ink",   name:"حِبري",      base:"dark",  bg:"#0a0a0b", accent:"#c07a4a", meta:"#0a0a0b"},
   {id:"wine",  name:"نبيتي",      base:"dark",  bg:"#1a0710", accent:"#d0a95e", meta:"#1a0710"}
@@ -1116,7 +1116,7 @@ function wirdAdd(delta){
 })();
 
 function stSec(d){ var s = String(d || "").replace(/[\u0660-\u0669]/g, function(c){ return String("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669".indexOf(c)); }); var p = s.split(":"); if(p.length < 2) return 99999; return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0); }
-function stChips(list){ var id = "stFilterChips", box = document.getElementById(id); if(!document.getElementById("stfchipsCss")){ var st = document.createElement("style"); st.id = "stfchipsCss"; st.textContent = "#stFilterChips{display:flex;gap:8px;padding:6px 0 10px;flex-wrap:wrap;justify-content:flex-start}#stFilterChips button{padding:8px 14px;border-radius:999px;border:1px solid var(--line,rgba(46,154,144,.22));background:transparent;color:inherit;font:inherit;font-size:12.5px;cursor:pointer}#stFilterChips button.on{background:var(--gold,#D9A85C);color:#0E2133;font-weight:800;border-color:transparent}"; document.head.appendChild(st); } if(!box){ box = document.createElement("div"); box.id = id; list.parentNode.insertBefore(box, list); } var mk = function(txt, on, val){ return "<button type=\"button\" class=\"" + (on ? "on" : "") + "\" data-stshort=\"" + val + "\">" + txt + "</button>"; }; box.innerHTML = mk("الكل", !window.__stShort, "0") + mk("قصص قصيرة", !!window.__stShort, "1"); Array.prototype.forEach.call(box.querySelectorAll("[data-stshort]"), function(b){ b.onclick = function(){ window.__stShort = b.getAttribute("data-stshort") === "1"; renderStories(); }; }); }
+function stChips(list){ var id = "stFilterChips", box = document.getElementById(id); if(!document.getElementById("stfchipsCss")){ var st = document.createElement("style"); st.id = "stfchipsCss"; st.textContent = "#stFilterChips{display:flex;gap:8px;padding:6px 0 10px;flex-wrap:wrap;justify-content:flex-start}#stFilterChips button{padding:8px 14px;border-radius:999px;border:1px solid var(--line,rgba(46,154,144,.22));background:transparent;color:inherit;font:inherit;font-size:12.5px;cursor:pointer}#stFilterChips button.on{background:var(--gold,#E0B024);color:#142848;font-weight:800;border-color:transparent}"; document.head.appendChild(st); } if(!box){ box = document.createElement("div"); box.id = id; list.parentNode.insertBefore(box, list); } var mk = function(txt, on, val){ return "<button type=\"button\" class=\"" + (on ? "on" : "") + "\" data-stshort=\"" + val + "\">" + txt + "</button>"; }; box.innerHTML = mk("الكل", !window.__stShort, "0") + mk("قصص قصيرة", !!window.__stShort, "1"); Array.prototype.forEach.call(box.querySelectorAll("[data-stshort]"), function(b){ b.onclick = function(){ window.__stShort = b.getAttribute("data-stshort") === "1"; renderStories(); }; }); }
 /* ===== v223: اسمع وأنت مشغول — طابور قصص قصيرة ورا بعض ===== */
 (function busyListen(){
   var btn = $("moreBusyListen");

@@ -63,7 +63,7 @@
       "background:rgba(10,92,97,.08);position:relative;transition:background .18s}" +
       "#dndCard .dndsw i{position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;" +
       "background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .18s}" +
-      "#dndCard .dndsw.on{background:#0a5c61;border-color:#0a5c61}" +
+      "#dndCard .dndsw.on{background:#142848;border-color:#142848}" +
       "#dndCard .dndsw.on i{inset-inline-start:23px}";
     (document.head || document.documentElement).appendChild(st);
   }

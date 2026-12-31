@@ -153,7 +153,7 @@ function duaToday(){
     "border:1px solid var(--line,rgba(10,92,97,.22));background:transparent;color:inherit;font:inherit;" +
     "font-size:13px;padding:0;position:relative}" +
     ".px-wday.blank{border-color:transparent;background:transparent;pointer-events:none}" +
-    ".px-wday.on{background:#0a5c61;color:#fff;border-color:#0a5c61;font-weight:700}" +
+    ".px-wday.on{background:#142848;color:#fff;border-color:#142848;font-weight:700}" +
     ".px-wday.on::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);" +
     "width:4px;height:4px;border-radius:50%;background:var(--gold,#c9a86a)}" +
     ".px-wday.today{box-shadow:inset 0 0 0 2px var(--gold,#c9a86a)}" +
