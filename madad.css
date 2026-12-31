@@ -786,3 +786,6 @@ html[data-mt="fajr"] .viewhead .vhshade:not(#zz):not(#zy):not(#zx){background:li
 html[data-mt="fajr"] .viewhead .vhtitle:not(#zz):not(#zy):not(#zx){color:#FBF7F1!important}
 html[data-mt="fajr"] .viewhead .vhkicker:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .viewhead .vhsub:not(#zz):not(#zy):not(#zx){color:#EDE7DC!important}
+
+/* 603: أيقونة رأس الشاشة — خلفية كحلية وحبر كريمي في كل الشاشات */
+html[data-mt="fajr"] .viewhead .vhglyph:not(#zz):not(#zy):not(#zx){background:#142848!important;color:#F4F0E8!important;border-color:rgba(224,176,36,.45)!important}
