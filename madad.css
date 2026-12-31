@@ -359,3 +359,9 @@ html body #toTop.tt-off{opacity:0!important;visibility:hidden!important;pointer-
 html body #vfTintRow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 html body #vfTintRow button{width:100%!important;justify-content:center!important;min-height:58px!important;
   border-radius:14px!important;font-size:14px!important}
+
+
+/* ٦٧) المواقيت: الخط المتقطع تحت شرائح الصلوات بقى خط رفيع ساكن */
+html body .vf-prayer-stamp{border-top-style:solid!important;border-top-width:1px!important;
+  border-top-color:rgba(20,40,72,.14)!important}
+html[data-theme="navy"] body .vf-prayer-stamp,html[data-dark] body .vf-prayer-stamp{border-top-color:rgba(244,238,223,.16)!important}
