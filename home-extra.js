@@ -585,6 +585,7 @@
     return "t:" + (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 24);
   }
   function sortMore() {
+    return; /* cleanup-owners: settings-extra.js هو مالك ترتيب «المزيد» */
     var list = document.querySelector("#view-more .morelist");
     if (!list) return;
     /* «المزيد» متقسّم أقسام من settings-extra.js (مسار ٢٣): عناوين .secttl
@@ -621,9 +622,7 @@
       saveD();
       setTimeout(sortMore, 260);
     }, true);
-    if (window.MutationObserver) {
-      new MutationObserver(function () { if (!moreGuard) sortMore(); }).observe(list, { childList: true });
-    }
+    /* cleanup-owners: مراقب القايمة اتشال */
     sortMore();
   }
 

@@ -375,7 +375,7 @@
     document.addEventListener("click", function (e) {
       var t = e.target;
       if (t && t.closest && t.closest("[data-view]") && !$("view-cmpab")) return;
-      if (t && t.closest && t.closest(".morelist")) setTimeout(buildEntries, 60);
+      /* cleanup: إعادة بناء القايمة بعد كل ضغطة اتشالت — buildEntries بتشتغل مرة عند التحميل */
     }, true);
     setTimeout(buildEntries, 1200);
     setTimeout(buildEntries, 4000);
