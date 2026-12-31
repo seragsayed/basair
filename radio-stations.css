@@ -2,9 +2,9 @@
    إعادة بناء على موك سراج IMG_6512 — قوس مدبّب متساوي الأضلاع + صف محطات واحد بيتزحلق. */
 html #rxs.r3 .rxs-bd{background:rgba(8,16,32,.62)!important}
 html #rxs.r3 .rxs-sheet{
-  width:100%!important;max-width:390px!important;height:844px!important;max-height:844px!important;
-  margin:0 auto!important;padding:0!important;
-  border-radius:36px 36px 0 0!important;
+  width:100%!important;max-width:390px!important;height:calc(100% - 44px)!important;max-height:calc(100% - 44px)!important;
+  margin:44px auto 0!important;padding:0!important;
+  border-radius:28px 28px 0 0!important;
   background:#142848!important;overflow:hidden!important;
   display:flex!important;flex-direction:column!important;box-sizing:border-box!important;
 }
@@ -22,16 +22,16 @@ html #rxs.r3 .r3-brand{color:#F4F0E8;font-size:20px;font-weight:700;letter-spaci
 
 /* العنوان */
 html #rxs.r3 .r3-title{flex:none;text-align:center;color:#F4F0E8;font-size:16px;font-weight:500;
-  margin:40px 0 22px;padding:0;line-height:1.3}
+  margin:16px 0 12px;padding:0;line-height:1.3}
 
 /* القوس المدبّب المتساوي الأضلاع — ٣١٥ عرض × ٣٦٣ ارتفاع */
-html #rxs.r3 .r3-stage{flex:none;position:relative;width:390px;height:392px;margin:21px auto 0;box-sizing:border-box;
+html #rxs.r3 .r3-stage{flex:none;position:relative;width:390px;height:352px;margin:6px auto 0;box-sizing:border-box;
   border:none!important;background:none!important;border-radius:0!important;
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-  padding:44px 60px 24px}
-html #rxs.r3 .r3-arch{position:absolute;left:0;top:0;width:390px;height:392px;display:block;pointer-events:none;z-index:0;overflow:visible}
+  padding:26px 60px 10px}
+html #rxs.r3 .r3-arch{position:absolute;left:19.5px;top:0;width:351px;height:352.8px;display:block;pointer-events:none;z-index:0;overflow:visible}
 html #rxs.r3 .r3-stage>*:not(.r3-arch){position:relative;z-index:1}
-html #rxs.r3 .r3-arch path{filter:drop-shadow(0 0 6px rgba(233,196,106,.35))}
+html #rxs.r3 .r3-arch path{filter:drop-shadow(0 0 4px rgba(233,196,106,.22))}
 
 html #rxs.r3 .r3-bc{width:22px;height:22px;margin:0;flex:none}
 html #rxs.r3 .r3-bc svg{width:22px;height:22px;fill:none;stroke:#E0B024;stroke-width:1.6;stroke-linecap:round}
@@ -48,7 +48,7 @@ html #rxs.r3 .r3-ticks{display:flex;align-items:flex-end;justify-content:space-b
 html #rxs.r3 .r3-ticks i{width:1px;height:10px;background:rgba(244,240,232,.40);border-radius:1px;flex:none}
 html #rxs.r3 .r3-ticks i:nth-child(5n+1){height:18px;background:rgba(244,240,232,.75)}
 html #rxs.r3 .r3-needle{position:absolute;top:6px;bottom:6px;width:3px;border-radius:2px;background:#E0B024;
-  filter:drop-shadow(0 0 6px rgba(240,194,75,.8))}
+  filter:drop-shadow(0 0 6px rgba(240,194,75,.55))}
 
 /* اسم المحطة */
 html #rxs.r3 .r3-now{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0}
@@ -64,37 +64,36 @@ html #rxs.r3 .r3-player.on .r3-wave i{animation:r3w .9s ease-in-out infinite alt
 html #rxs.r3 .rxs-play{position:static!important;display:flex!important;visibility:visible!important;opacity:1!important;
   margin:0!important;flex:none!important;width:64px!important;height:64px!important;border-radius:50%!important;
   background:linear-gradient(180deg,#F7D178 0%,#D9A63C 100%)!important;border:none!important;
-  box-shadow:0 0 40px rgba(240,194,75,.35),0 0 80px rgba(240,194,75,.15)!important;
+  box-shadow:0 0 24px rgba(240,194,75,.22),0 0 48px rgba(240,194,75,.10)!important;
   align-items:center!important;justify-content:center!important;padding:0!important}
 html #rxs.r3 .rxs-play svg{width:23px!important;height:23px!important;fill:#142848!important;stroke:none!important;
   margin-inline-start:3px!important}
 
-/* المحطات — صف واحد بيتزحلق */
+/* المحطات — شبكة ٣×٢ ثابتة، مفيش تمرير أفقي */
 html #rxs.r3 .r3-stations{flex:none;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;
-  padding:4px 0 0;box-sizing:border-box}
-html #rxs.r3 .r3-slbl{font-size:13px;font-weight:500;color:#F4F0E8;margin:0 0 9px;padding:0 18px 0 0;line-height:1.2;text-align:right}
-html #rxs.r3 .r3-cards{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:11px 0 0 18px;
-  scrollbar-width:none;-ms-overflow-style:none;flex:none}
-html #rxs.r3 .r3-cards::-webkit-scrollbar{display:none}
-html #rxs.r3 .r3-card{position:relative;flex:0 0 88px;width:88px;height:108px;padding:0;box-sizing:border-box;border-radius:16px;
+  padding:2px 0 0;box-sizing:border-box}
+html #rxs.r3 .r3-slbl{font-size:13px;font-weight:500;color:#F4F0E8;margin:0 0 8px;padding:0 18px 0 0;line-height:1.2;text-align:right}
+html #rxs.r3 .r3-cards{display:grid;grid-template-columns:repeat(3,88px);grid-auto-rows:92px;gap:10px;
+  justify-content:center;align-items:stretch;padding:0;margin:0;overflow:visible!important;flex:none}
+html #rxs.r3 .r3-card{position:relative;flex:none;width:88px;height:92px;padding:0;box-sizing:border-box;border-radius:16px;
   background:#23344E;border:1px solid rgba(255,255,255,.08);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 html #rxs.r3 .r3-card .r3-ico{display:flex;align-items:center;justify-content:center;opacity:.7}
-html #rxs.r3 .r3-card .r3-ico svg{width:32px;height:32px;fill:none;stroke:#C9A961;stroke-width:1.8;
+html #rxs.r3 .r3-card .r3-ico svg{width:30px;height:30px;fill:none;stroke:#C9A961;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-html #rxs.r3 .r3-card span{font-size:13px;font-weight:500;color:#E8EDF5;text-align:center;line-height:1.25;padding:0 4px}
+html #rxs.r3 .r3-card span{font-size:12.5px;font-weight:500;color:#E8EDF5;text-align:center;line-height:1.2;padding:0 4px}
 html #rxs.r3 .r3-card.is-on{border:2px solid #E9C46A;
   background:linear-gradient(180deg,rgba(224,176,36,.24),rgba(224,176,36,.10)),#23344E;
-  box-shadow:0 0 18px rgba(233,196,106,.40),inset 0 0 22px rgba(233,196,106,.12)}
+  box-shadow:0 0 12px rgba(233,196,106,.22),inset 0 0 22px rgba(233,196,106,.07)}
 html #rxs.r3 .r3-card.is-on .r3-ico{opacity:1}
-html #rxs.r3 .r3-card.is-on .r3-ico svg{width:36px;height:36px;stroke:#F2CE7A;stroke-width:2.2}
-html #rxs.r3 .r3-card.is-on span{font-size:14px;font-weight:700;color:#FFFFFF}
+html #rxs.r3 .r3-card.is-on .r3-ico svg{width:34px;height:34px;stroke:#F2CE7A;stroke-width:2.2}
+html #rxs.r3 .r3-card.is-on span{font-size:13.5px;font-weight:700;color:#FFFFFF}
 html #rxs.r3 .r3-badge{position:absolute;top:-8px;right:-5px;left:auto;display:none;background:#E23B33;color:#FFFFFF;
   font-size:10px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:9px}
 html #rxs.r3 .r3-card.is-on .r3-badge{display:block}
 
 /* الصوت */
-html #rxs.r3 .r3-vol{flex:none;margin-top:auto!important;display:flex;align-items:center;gap:12px;padding:0 22px 28px;box-sizing:border-box;margin:0}
+html #rxs.r3 .r3-vol{flex:none;margin-top:auto!important;display:flex;align-items:center;gap:12px;padding:0 22px 14px;box-sizing:border-box;margin:0}
 html #rxs.r3 .r3-vol svg{width:20px;height:20px;flex:none;fill:none;stroke:#F4F0E8;stroke-width:1.6;
   stroke-linecap:round;stroke-linejoin:round}
 html #rxs.r3 .r3-vol input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:4px!important;
@@ -110,7 +109,7 @@ html #rxs.r3 .r3-vol input[type=range]::-moz-range-thumb{width:14px;height:14px;
   border-radius:50%;background:#DBDCE0;box-sizing:border-box}
 
 /* الشريط السفلي — الأرشيف · البث المباشر · المفصلة */
-html #rxs.r3 .r3-tabs{flex:none;height:76px;margin:0!important;padding:0!important;
+html #rxs.r3 .r3-tabs{flex:none;height:72px;margin:0!important;padding:0!important;
   display:grid;grid-template-columns:repeat(3,1fr);align-items:center;
   background:#0F1F3A;border-top:1px solid rgba(224,176,36,.20);box-sizing:border-box}
 html #rxs.r3 .r3-tabs button{background:none!important;border:none!important;box-shadow:none!important;
@@ -121,3 +120,6 @@ html #rxs.r3 .r3-tabs button svg{width:22px;height:22px;fill:none;stroke:current
 html #rxs.r3 .r3-tabs button span{font-size:11px;font-weight:500;line-height:1.2}
 html #rxs.r3 .r3-tabs button.on{color:#E0B024!important}
 html #rxs.r3 .r3-tabs button.on span{font-weight:700}
+
+/* الشيت مفتوح = شريط تنقل التطبيق الرئيسي يختفي (مفيش شريطين فوق بعض) */
+body.r3-open nav.nav{display:none!important}

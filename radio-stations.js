@@ -122,7 +122,7 @@
     var vol=document.createElement('div'); vol.className='r3-vol';
     vol.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6.2v11.6L7.2 14.5H4z"/><path d="M15 9.4a4.2 4.2 0 0 1 0 5.2"/><path d="M17.6 7a7.6 7.6 0 0 1 0 10"/></svg>'+
       '<input type="range" min="0" max="100" value="68" aria-label="الصوت">'+
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6.2v11.6L7.2 14.5H4z"/><path d="M15.2 9.2a4.6 4.6 0 0 1 0 5.6"/><path d="M18 6.8a8.2 8.2 0 0 1 0 10.4"/></svg>';
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6.2v11.6L7.2 14.5H4z"/><path d="M15 9.4a4.2 4.2 0 0 1 0 5.2"/><path d="M17.6 7a7.6 7.6 0 0 1 0 10"/></svg>';
     sheet.appendChild(vol);
 
     /* الشريط السفلي */
@@ -184,7 +184,7 @@
 (function(){
   if(!document.getElementById('rstationCss')){
     var l=document.createElement('link'); l.id='rstationCss'; l.rel='stylesheet';
-    l.href='./radio-stations.css?v=1'; document.head.appendChild(l);
+    l.href='./radio-stations.css?v=2'; document.head.appendChild(l);
   }
   function hook(){
     if(!window.__rxSheet || window.__rxSheet.__stationSkin) return;
@@ -200,8 +200,10 @@
   setInterval(function(){
     hook();
     var r=document.getElementById('rxs');
-    if(r && getComputedStyle(r).display!=='none' && !r.querySelector('.r3-stage')){
+    var open=!!(r && getComputedStyle(r).display!=='none');
+    if(document.body.classList.contains('r3-open')!==open) document.body.classList.toggle('r3-open',open);
+    if(open && !r.querySelector('.r3-stage')){
       try{ window.__radio3.build(); }catch(e){}
     }
-  },700);
+  },300);
 })();

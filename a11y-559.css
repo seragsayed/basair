@@ -1,0 +1,53 @@
+/* بصائر 559 — إصلاحات التباين (يوم + ليل). المصدر: قياس بكسل على اللايف 390×844. */
+
+/* ١) الرئيسية */
+.hm-tag{color:rgba(20,40,72,.78)!important}
+.hm-lb{color:#142848!important;font-weight:700!important}
+
+/* ٢) وضع الأطفال — الشارة والأيقونات كانت كحلي على كحلي */
+.sx-badge{color:#F4F0E8!important}
+.sx-badge i{background:#E0B024!important}
+.sx-kid .g svg{stroke:#F4F0E8!important}
+
+/* ٣) الإعدادات — شارات كحلي على كحلي */
+.p27-badge{color:#F4F0E8!important}
+.q24-chal-b{color:#F4F0E8!important}
+
+/* ٤) المواقيت — ذهبي على أبيض ونصوص باهتة */
+.px-ev-h{color:#8A6A12!important}
+#p26JumuSrc,#p26JumuCd,#p26JumuState,.p26-j-note,.p26-j-src,.p26-j-state,.p26-j-cd{color:rgba(20,40,72,.85)!important}
+
+/* ٥) العبادات — تفتيح أيام التقويم */
+#view-worship .px-wd{opacity:.9!important}
+#view-worship .px-wday.future{opacity:.85!important}
+
+/* ٦) الوضع الليلي — النص الكحلي على الصفحة الغامقة يتحوّل كريمي */
+body.mfx-night :is(.vhead,.viewhead){background:#142848!important}
+body.mfx-night :is(.vhead,.viewhead) :is(b,span,div,h1,h2,button){color:#F4F0E8!important}
+body.mfx-night .view :is(.secttl,.slead,.v2-ncnt,.ax-note,.rnote,.dempty,.cp-note,.wd-note,.fv-note,
+  .si-sum,.si-foot,.px-note,.px-wnote,.px-nm-m,.px-nm-i,.px-wd,.px-wday,.tlW,.tlNum,.tllbl,.tlfoot,
+  #tlSrc,#p21Title,.p21-note,.p21-cnt,.lb,.hm-cs,.hm-more,.px-juz,#pxJuzBar,#pxWMonth,
+  .p11-e-s,.p11-e-t,.f-navlabel,#busyBtn,.stitle):not(.card *){color:rgba(244,240,232,.86)!important}
+body.mfx-night #busyBtn small{color:rgba(244,240,232,.75)!important}
+
+/* ٧) شاشة التحديثات — آخر كارت مش بيتقطع تحت شريط النسخة/الزرار */
+.wn-log{padding-bottom:96px!important}
+.wn-ok,#wnLogBtn{color:#F4F0E8!important}
+.wn-x,.wn-x svg{color:#142848!important;stroke:#142848!important}
+
+/* ===== الوضع الليلي من الأصل: كل سطح كحلي، وكل حبر كريمي ===== */
+body.mfx-night,body.mfx-night .wrap,body.mfx-night .view{background:#0F1D36!important;color:#F4F0E8!important}
+body.mfx-night [class*="card"],body.mfx-night [class*="sheet"],body.mfx-night [class*="panel"],
+body.mfx-night [class*="tile"],body.mfx-night [class*="box"],body.mfx-night .p27-row,
+body.mfx-night .q24-chal,body.mfx-night .wn-sheetbox,body.mfx-night .wn-sheethd,
+body.mfx-night .rcard,body.mfx-night .srow,body.mfx-night .trow,body.mfx-night .qrow{
+  background:#1B2F4F!important;color:#F4F0E8!important;border-color:rgba(244,240,232,.14)!important}
+body.mfx-night [class*="card"] :is(b,span,div,p,small,h1,h2,h3,button,a,li,label,strong,em,i:not([class*=ico])),
+body.mfx-night .rcard :is(b,span,div,p,small,strong),body.mfx-night .srow :is(b,span,div,p,small),
+body.mfx-night .trow :is(b,span,div,p,small){color:#F4F0E8!important}
+body.mfx-night [class*="card"] svg,body.mfx-night .srow svg,body.mfx-night .trow svg{stroke:#F4F0E8!important}
+body.mfx-night :is(input,textarea,select){background:#142848!important;color:#F4F0E8!important;border-color:rgba(244,240,232,.18)!important}
+body.mfx-night :is(input,textarea)::placeholder{color:rgba(244,240,232,.6)!important}
+body.mfx-night .card :is(.stitle,.slead),body.mfx-night .stitle{color:#F4F0E8!important}
+/* أي عنصر ليه نفس لون الخط والخلفية = غير مقروء، نرفعه */
+body.mfx-night .hm-tag,body.mfx-night .dempty{color:rgba(244,240,232,.82)!important}
