@@ -523,3 +523,13 @@ html body #view-more .morelist button:not([data-mt]){min-height:44px !important;
  font-size:10.5px !important;line-height:1.1 !important;border-radius:11px !important;overflow:hidden;white-space:normal}
 html body #view-more .morelist button .chev{display:none !important}
 html body #view-more .morelist button *{font-size:10.5px !important;line-height:1.1 !important}
+
+/* ===== ٨٣ — «المزيد»: تقفيل السكرول ===== */
+html body #view-more{padding-bottom:0 !important}
+html body #view-more .morelist{gap:4px !important;padding:0 6px 0 !important;margin:0 !important}
+html body #view-more .morelist .secttl{margin:2px 0 0 !important;padding:0 !important;min-height:0 !important;height:16px !important;font-size:11px !important;line-height:16px !important}
+html body #view-more .morelist button:not([data-mt]){height:44px !important;min-height:44px !important;font-size:10px !important;line-height:1.05 !important;border-radius:10px !important}
+html body #view-more .morelist button *{font-size:10px !important;line-height:1.05 !important}
+html body #view-more .mt-switch{margin:0 6px 3px !important;height:48px !important;padding:2px 6px !important}
+html body #view-more .mt-switch button{min-height:44px !important;font-size:12px !important}
+html body #view-more .hsearch{height:42px !important;min-height:42px !important;margin:0 6px 3px !important}
