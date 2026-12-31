@@ -23,7 +23,7 @@
         var bg=pc(cs.backgroundColor), bi=cs.backgroundImage||'none';
         var goldEl = isGold(bg) || GOLDIMG.test(bi);
         if(isLightNeutral(bg)) mark(el,'background-color',NAVY);
-        else if(bi!=='none' && /gradient/i.test(bi) && !goldEl && area(el)>9000 && el.children.length<12){
+        else if(bi!=='none' && /gradient/i.test(bi) && !goldEl && area(el)>4000){
           mark(el,'background-image','none'); mark(el,'background-color',NAVY);
         }
       }catch(e){}
@@ -41,6 +41,7 @@
         var hasText=false;
         for(var n=0;n<el.childNodes.length;n++){ if(el.childNodes[n].nodeType===3 && el.childNodes[n].textContent.trim()){ hasText=true; break; } }
         if(hasText){ var eb=effBg(el); mark(el,'color',(eb.gold||isGold(eb.c))?INK:CREAM); }
+        else if(!el.children.length && (el.textContent||'').trim()){ var eb2=effBg(el); mark(el,'color',(eb2.gold||isGold(eb2.c))?INK:CREAM); }
         if(el.tagName==='path'||el.tagName==='circle'||el.tagName==='rect'){
           var st=pc(cs.stroke);
           if(cs.stroke && cs.stroke!=='none' && st && lum(st)<0.3) mark(el,'stroke',CREAM);
