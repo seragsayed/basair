@@ -634,3 +634,17 @@ html[data-theme="teal"] body #view-stories .trow .td,html[data-theme="sand"] bod
 html[data-theme="teal"] .tj-note,html[data-theme="teal"] .tj-note *,html[data-theme="teal"] body #view-tajweed .tj-note div,html[data-theme="sand"] .tj-note,html[data-theme="sand"] .tj-note *,html[data-theme="sand"] body #view-tajweed .tj-note div{color:#F4F0E8!important}
 html[data-theme="teal"] #view-qibla .noterow,html[data-theme="teal"] #view-qibla .noterow *,html[data-theme="teal"] #view-tasbih .noterow,html[data-theme="teal"] #view-tasbih .noterow *,html[data-theme="sand"] #view-qibla .noterow,html[data-theme="sand"] #view-qibla .noterow *,html[data-theme="sand"] #view-tasbih .noterow,html[data-theme="sand"] #view-tasbih .noterow *{color:#142848!important;opacity:1!important}
 html[data-theme="teal"] .px-wday.future,html[data-theme="sand"] .px-wday.future{opacity:.62!important}
+
+/* ===== build 540: fajr (dark) theme background + cream-surface text ===== */
+html[data-mt="fajr"] body,html[data-mt="fajr"] body.paper{background:#142848!important}
+html[data-mt="fajr"] .vhshade{background:#142848!important}
+html[data-mt="fajr"] .card{border:1px solid rgba(224,176,36,.34)!important}
+html[data-mt="fajr"] #pxJuzBar,html[data-mt="fajr"] #pxJuzBar *{color:#142848!important}
+html[data-mt="fajr"] .seg,html[data-mt="fajr"] .seg *{color:#142848!important}
+html[data-mt="fajr"] .seg button.on,html[data-mt="fajr"] .seg button.on *{color:#F4F0E8!important}
+html[data-mt="fajr"] .f-tabs,html[data-mt="fajr"] .f-tabs *{color:#142848!important}
+html[data-mt="fajr"] .f-tabs button.on,html[data-mt="fajr"] .f-tabs button.on *{color:#FFFFFF!important}
+html[data-mt="fajr"] input,html[data-mt="fajr"] select,html[data-mt="fajr"] textarea,html[data-mt="fajr"] option{color:#142848!important}
+html[data-mt="fajr"] .qseg,html[data-mt="fajr"] .qseg *{color:#142848!important}
+html[data-mt="fajr"] #fNavRow,html[data-mt="fajr"] #fNavRow *{color:#142848!important}
+html[data-mt="fajr"] #qRail,html[data-mt="fajr"] #qRail *{color:#142848!important}
