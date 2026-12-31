@@ -61,6 +61,9 @@
     document.head.appendChild(s);
   }
   var au=null, rows=[], isOpen=false, tick=null, prevView=null;
+  var VOL_KEY='mt_radio_vol';
+  function volOK(){ var a=audio(); if(!a) return false; var x=a.volume; try{ a.volume=0.5; var ok=Math.abs(a.volume-0.5)<0.02; a.volume=x; return ok; }catch(e){ return false; } }
+  function applySavedVol(){ var a=audio(); if(!a||!volOK()) return; var v=parseFloat(localStorage.getItem(VOL_KEY)); if(isFinite(v)) a.volume=Math.max(0,Math.min(1,v)); }
   function audio(){ if(!au) au=document.getElementById('audio'); return au; }
   function stationRows(){
     rows=[].slice.call(document.querySelectorAll('#stationList .srow'));
@@ -134,11 +137,60 @@
     });
     wireKnob(d.querySelector('#rxsVol'), setVolume);
     wireKnob(d.querySelector('#rxsSt'), setStation);
+    if(!volOK()) muteMode(d.querySelector('#rxsVol'));
     ['playing','pause','waiting','error','loadedmetadata'].forEach(function(ev){
       var a=audio(); if(a) a.addEventListener(ev,function(){ if(isOpen) sync(); });
     });
   }
 
+  /* ÙÙ Ø§ÙØ¬ÙØ§Ø² ÙØ´ Ø¨ÙØ³ÙØ­ Ø¨ØªØºÙÙØ± Ø§ÙØµÙØª Ø¨Ø±ÙØ¬ÙÙØ§ (iOS) Ø§ÙÙØ±Øµ ÙØ¨ÙÙ ÙØªÙ/Ø¥ÙØºØ§Ø¡ ÙØªÙ Ø¨Ø¯Ù ÙØ§ ÙØ¨ÙÙ ÙÙØª */
+  function muteMode(el){
+    if(!el) return; el.__mute=1;
+    el.addEventListener('pointerup',function(){
+      var a=audio(); if(!a) return;
+      a.muted=!a.muted;
+      var k=el.querySelector('i'); if(k) k.style.transform='translate(-50%,0) rotate('+(-135+(a.muted?0:270))+'deg)';
+      var p=document.getElementById('rxsPct'); if(p) p.textContent=a.muted?'ÙÙØªÙÙ':'ØµÙØª';
+      el.setAttribute('aria-label',a.muted?'Ø¥ÙØºØ§Ø¡ Ø§ÙÙØªÙ':'ÙØªÙ Ø§ÙØµÙØª');
+    });
+  }
+  /* Ø¥ÙÙØ§Ù ØªÙÙØ§Ø¦Ù: Ø®Ø±ÙØ¬ Ø§ÙØªØ·Ø¨ÙÙ ÙÙ ÙØ¯Ø§Ù Ø£Ù Ø£Ù Ø­Ø§Ø¬Ø© Ø¨ØªØ§Ø®Ø¯ Ø§ÙÙØ§ÙÙ */
+  var resumeHidden=false, resumeMic=false, micHeld=0;
+  function pauseIt(why){
+    var a=audio(); if(!a||a.paused) return;
+    a.pause();
+    if(why==='hidden') resumeHidden=true; else resumeMic=true;
+    if(isOpen) sync();
+  }
+  function resumeIt(){
+    var a=audio(); if(!a||document.hidden) return;
+    if(resumeHidden){ resumeHidden=false; var p=a.play(); if(p&&p.catch) p.catch(function(){}); }
+    else if(resumeMic&&micHeld<=0){ resumeMic=false; var q=a.play(); if(q&&q.catch) q.catch(function(){}); }
+  }
+  function wireGuards(){
+    try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){ pauseIt('hidden'); } else { resumeIt(); if(isOpen) sync(); }
+    });
+    window.addEventListener('pagehide',function(){ pauseIt('hidden'); });
+    var md=navigator.mediaDevices;
+    if(md&&typeof md.getUserMedia==='function'&&!md.__mtMic){
+      md.__mtMic=1;
+      var orig=md.getUserMedia.bind(md);
+      md.getUserMedia=function(c){
+        var wants=!c||c.audio!==false;
+        return orig(c).then(function(st){
+          if(wants){
+            micHeld++; pauseIt('mic');
+            st.getAudioTracks().forEach(function(t){ t.addEventListener('ended',function(){ micHeld=Math.max(0,micHeld-1); resumeIt(); }); });
+          }
+          return st;
+        });
+      };
+    }
+    var a=audio();
+    if(a){ a.addEventListener('play',function(){ resumeHidden=false; resumeMic=false; }); }
+  }
   function wireKnob(el, setter){
     var drag=false;
     function val(e){
@@ -157,6 +209,7 @@
     var a=audio(); if(!a) return;
     v=Math.max(0,Math.min(1,v));
     a.volume=v;
+    try{ localStorage.setItem(VOL_KEY, String(v)); }catch(_){}
     var deg=-135+v*270;
     var k=document.querySelector('#rxsVol i'); if(k) k.style.transform='translate(-50%,0) rotate('+deg+'deg)';
     var p=document.querySelector('#rxsPct'); if(p) p.textContent=Math.round(v*100)+'%';
@@ -178,12 +231,14 @@
     var eN=document.getElementById('rxsName'); if(eN&&nm) eN.textContent=nm.trim();
     var tagEl=rows[i]?rows[i].querySelector('.tag'):null;
     var eS=document.getElementById('rxsSub'); if(eS) eS.textContent=tagEl?tagEl.textContent.trim():'بث إنترنت مباشر';
-    var eF=document.getElementById('rxsFreq'); if(eF) eF.textContent=freqFor(i,n);
+    var realF=KNOWN[(nm||'').trim()]||null;
+    var eF=document.getElementById('rxsFreq'); if(eF) eF.textContent=realF?realF:'Ø¨Ø«';
     /* المؤشر على التردد الحقيقي المعروض (88–108)، مش على ترتيب المحطة في القايمة */
     var nd=document.getElementById('rxsNeedle');
     if(nd){
-      var fTxt=((eF&&eF.textContent)||'').replace(/[^\d.]/g,'');
+      var fTxt=realF?realF.replace(/[^\d.]/g,''):'';
       var fNum=parseFloat(fTxt);
+      nd.style.display=realF?'':'none';
       var pct=isFinite(fNum)?((fNum-88)/20)*100:(n>1?(i/(n-1))*100:28);
       pct=Math.max(2,Math.min(98,pct));
       nd.style.left=pct.toFixed(1)+'%';
@@ -202,8 +257,9 @@
     if(pp) pp.setAttribute('d', (a&&!a.paused)?'M7 5h3.2v14H7zM13.8 5H17v14h-3.2z':'M8 5.4v13.2l11.2-6.6z');
     var st=document.getElementById('rxsStar');
     if(st&&rows[i]) st.classList.toggle('on', !!rows[i].querySelector('.star.on'));
-    var v=document.querySelector('#rxsVol i'); if(v&&a) v.style.transform='translate(-50%,0) rotate('+(-135+a.volume*270)+'deg)';
-    var pc=document.getElementById('rxsPct'); if(pc&&a) pc.textContent=Math.round(a.volume*100)+'%';
+    var vk=document.querySelector('#rxsVol');
+    if(vk&&!vk.__mute){ var v=vk?vk.querySelector('i'):null; if(v&&a) v.style.transform='translate(-50%,0) rotate('+(-135+a.volume*270)+'deg)'; }
+    var pc=document.getElementById('rxsPct'); if(pc&&a) pc.textContent=(vk&&vk.__mute)?(a.muted?'ÙÙØªÙÙ':'ØµÙØª'):Math.round(a.volume*100)+'%';
   }
 
   function open(){
@@ -216,6 +272,7 @@
     }
     var d=document.getElementById('rxs'); if(!d) return;
     d.classList.add('on'); d.setAttribute('aria-hidden','false'); isOpen=true;
+    applySavedVol();
     sync();
     document.documentElement.style.overflow='hidden';
     if(tick) clearInterval(tick); tick=setInterval(function(){ if(isOpen) sync(); },900);
@@ -230,7 +287,7 @@
   }
 
   function boot(){
-    injectCSS(); build(); stationRows();
+    injectCSS(); build(); stationRows(); wireGuards();
     document.addEventListener('click',function(e){
       var t=e.target&&e.target.closest?e.target.closest('[data-view="radio"]'):null;
       if(!t) return;
