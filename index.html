@@ -6,7 +6,7 @@
 <title>بَصَائِر</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var r={m:e.message,s:(e.error&&e.error.stack||"").split("
 ").slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="387";</script>
+<script>window.QR_BUILD="388";</script>
 <script>(function(){try{fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){if(!v||!v.build)return;if(String(v.build)===String(window.QR_BUILD))return;if(sessionStorage.getItem("qr_ver_rl")===String(v.build))return;sessionStorage.setItem("qr_ver_rl",String(v.build));location.reload();}).catch(function(){});}catch(e){}if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){});},1800000);}).catch(function(){});}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",function(){var n=Number(sessionStorage.getItem("qr_sw_rl")||0);if(n>=2)return;sessionStorage.setItem("qr_sw_rl",String(n+1));location.reload();});}catch(e){}}})();</script>
 <meta name="description" content="إذاعة القرآن الكريم من القاهرة، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة.">
 <!-- معاينة اللينك (og/twitter) — المسارات نسبية لحد ما الدومين النهائي يتأكد -->
@@ -60,7 +60,7 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 #splash .spload{font-size:13px;letter-spacing:1px;color:rgba(243,237,224,.78)}
 @keyframes spSpin{to{transform:rotate(360deg)}}
 </style>
-<link id="mtCss" rel="stylesheet" href="./bundle-teal.css?v=1"><link rel="stylesheet" href="./home3.css?v=16"><script>(function(){try{var t=localStorage.getItem("mt_theme")||"teal";document.documentElement.setAttribute("data-mt",t);if(t!=="teal"){var l=document.getElementById("mtCss");if(l)l.href="./bundle-"+t+".css?v=1";}}catch(e){}})();</script><link rel="stylesheet" href="./geo-loc.css?v=1"><link rel="stylesheet" href="./mini-player.css?v=4">
+<link id="mtCss" rel="stylesheet" href="./bundle-teal.css?v=1"><link rel="stylesheet" href="./home3.css?v=17"><script>(function(){try{var t=localStorage.getItem("mt_theme")||"teal";document.documentElement.setAttribute("data-mt",t);if(t!=="teal"){var l=document.getElementById("mtCss");if(l)l.href="./bundle-"+t+".css?v=1";}}catch(e){}})();</script><link rel="stylesheet" href="./geo-loc.css?v=1"><link rel="stylesheet" href="./mini-player.css?v=4">
 
 <script src="./geo-loc.js?v=1" defer></script>
 <script src="./mini-player.js?v=1" defer></script>
@@ -932,6 +932,6 @@ setTimeout(hide,30000);})();</script>
 
 <script src="./layout.js?v=2" defer></script>
 <script>window.addEventListener("load",function(){setTimeout(function(){var L=["stories.js?v=5", "tawashih-data.js?v=2", "tawashih.js?v=6", "hadith-data.js?v=1", "wudu-data.js?v=1", "wudu.js?v=1", "virtues-data.js?v=1", "virtues.js?v=1", "quiz.js?v=2", "kids.js?v=3", "sira.js?v=2", "tajweed-data.js?v=1", "tajweed.js?v=2"];var i=0;function n(){if(i>=L.length)return;var s=document.createElement("script");s.src="./"+L[i++];s.onload=n;s.onerror=n;document.head.appendChild(s);}setTimeout(n,300);},200);});</script>
-<script src="./home3.js?v=16"></script>
+<script src="./home3.js?v=17"></script>
 </body>
 </html>
