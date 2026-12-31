@@ -816,3 +816,18 @@ html body:not(#zz) #hmPrayers + *{margin-top:10px!important}
   html[data-mt="teal"] #hmPrayers .hm-pc.on{background:#F4F0E8!important;border-color:#F4F0E8!important}
   html[data-mt="teal"] #hmPrayers .hm-pc.on *{color:#142848!important}
 }
+
+/* ===== ٦١٧ — حبر الشرايط الذهبية: كحلي على الذهبي، مش كريمي =====
+   --gold بقى #E0B024، فكل قاعدة قديمة كانت بتكتب نص كريمي/بني على var(--gold)
+   بقت غير مقروءة. القاعدة: أي سطح ذهبي/دافئ ⇒ حبر كحلي #142848. */
+html body:not(#zz) .s-chip.on,
+html body:not(#zz) .s-chip.on *,
+html body:not(#zz) .wn-badge,
+html body:not(#zz) .wn-badge *,
+html body:not(#zz) .wn-ok,
+html body:not(#zz) .wn-ok *{color:#142848!important}
+html body:not(#zz) .p26-chip.on,
+html body:not(#zz) .p26-chip.on *,
+html body:not(#zz) .p26-chip.on small{color:#142848!important}
+html[data-mt="fajr"] body:not(#zz) .px-cal-c.today,
+html[data-mt="fajr"] body:not(#zz) .px-cal-c.today *{color:#142848!important}
