@@ -506,3 +506,8 @@ html body .stcard.closed .shead::after{content:" · اضغط لعرض النص";
 html body #storyText .stw{border-radius:4px;padding:0 1px;transition:background .12s ease,color .12s ease}
 html body #storyText .stw.seen{color:rgba(20,40,72,.55) !important}
 html body #storyText .stw.on{background:#E0B024 !important;color:#142848 !important;font-weight:700;box-shadow:0 1px 0 rgba(20,40,72,.12)}
+
+/* ===== ٨٠ — بقايا برّه البالِت في شاشة الإذاعة (شكل الإذاعة ما اتغيّرش) ===== */
+html body #view-radio .ar-btn{color:#142848 !important}
+html body #view-radio .star{color:rgba(20,40,72,.35) !important}
+html body #view-radio .tk,html body #view-radio .tk b,html body #view-radio .nd{color:#F4F0E8 !important}
