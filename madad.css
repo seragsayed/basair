@@ -320,3 +320,7 @@ html body #view-settings .seg{align-items:stretch!important}
 /* ٥٩) شرايح تواريخ السيرة: عزل الاتجاه + مسافة لرمز ﷺ */
 html body .si-d,html body .si-y{unicode-bidi:isolate!important}
 html body .v2-phead .saw{margin-inline-start:5px!important}
+
+
+/* ٦٠) كل أسهم الرجوع في التطبيق: شمال ‹ (RTL) */
+html body .vhback svg{transform:scaleX(-1)!important}
