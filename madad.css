@@ -210,7 +210,7 @@ html body .vf-row button.on{background:#E0B024!important;color:#142848!important
 
 
 /* ٣٤) «المزيد» بإيقاع رفيق: شبكة عمودين، كارت ٨٦px، مسافة ١٠، زر ≥٤٤px */
-html body #view-more .mrow,html body #view-more .mrowlist,html body #view-more .morelist{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body #view-more .mrow,html body #view-more .mrowlist,html body #view-more .morelist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:10px!important}
 html body #view-more button:not(.vback){
   min-height:86px!important;height:auto!important;border-radius:16px!important;
   background:#F4F0E8!important;border:1px solid rgba(224,176,36,.45)!important;
