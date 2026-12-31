@@ -138,23 +138,29 @@
     wireKnob(d.querySelector('#rxsVol'), setVolume);
     wireKnob(d.querySelector('#rxsSt'), setStation);
     if(!volOK()) muteMode(d.querySelector('#rxsVol'));
+    var vkw=d.querySelector('#rxsVol');
+    if(vkw&&vkw.parentNode&&!vkw.parentNode.querySelector('.rxs-volpct')){
+      var vb=document.createElement('b'); vb.className='rxs-volpct';
+      vb.style.cssText='display:block;font-size:11.5px;font-weight:800;color:#E0B024;line-height:1';
+      vkw.parentNode.appendChild(vb);
+    }
     ['playing','pause','waiting','error','loadedmetadata'].forEach(function(ev){
       var a=audio(); if(a) a.addEventListener(ev,function(){ if(isOpen) sync(); });
     });
   }
 
-  /* ÙÙ Ø§ÙØ¬ÙØ§Ø² ÙØ´ Ø¨ÙØ³ÙØ­ Ø¨ØªØºÙÙØ± Ø§ÙØµÙØª Ø¨Ø±ÙØ¬ÙÙØ§ (iOS) Ø§ÙÙØ±Øµ ÙØ¨ÙÙ ÙØªÙ/Ø¥ÙØºØ§Ø¡ ÙØªÙ Ø¨Ø¯Ù ÙØ§ ÙØ¨ÙÙ ÙÙØª */
+  /* لو الجهاز مش بيسمح بتغيير الصوت برمجيًا (iOS) القرص يبقى كتم/إلغاء كتم بدل ما يبقى ميت */
   function muteMode(el){
     if(!el) return; el.__mute=1;
     el.addEventListener('pointerup',function(){
       var a=audio(); if(!a) return;
       a.muted=!a.muted;
       var k=el.querySelector('i'); if(k) k.style.transform='translate(-50%,0) rotate('+(-135+(a.muted?0:270))+'deg)';
-      var p=document.getElementById('rxsPct'); if(p) p.textContent=a.muted?'ÙÙØªÙÙ':'ØµÙØª';
-      el.setAttribute('aria-label',a.muted?'Ø¥ÙØºØ§Ø¡ Ø§ÙÙØªÙ':'ÙØªÙ Ø§ÙØµÙØª');
+      var p=document.getElementById('rxsPct'); if(p) p.textContent=a.muted?'مكتوم':'صوت';
+      el.setAttribute('aria-label',a.muted?'إلغاء الكتم':'كتم الصوت');
     });
   }
-  /* Ø¥ÙÙØ§Ù ØªÙÙØ§Ø¦Ù: Ø®Ø±ÙØ¬ Ø§ÙØªØ·Ø¨ÙÙ ÙÙ ÙØ¯Ø§Ù Ø£Ù Ø£Ù Ø­Ø§Ø¬Ø© Ø¨ØªØ§Ø®Ø¯ Ø§ÙÙØ§ÙÙ */
+  /* إيقاف تلقائي: خروج التطبيق من قدام أو أي حاجة بتاخد المايك */
   var resumeHidden=false, resumeMic=false, micHeld=0;
   function pauseIt(why){
     var a=audio(); if(!a||a.paused) return;
@@ -232,7 +238,10 @@
     var tagEl=rows[i]?rows[i].querySelector('.tag'):null;
     var eS=document.getElementById('rxsSub'); if(eS) eS.textContent=tagEl?tagEl.textContent.trim():'بث إنترنت مباشر';
     var realF=KNOWN[(nm||'').trim()]||null;
-    var eF=document.getElementById('rxsFreq'); if(eF) eF.textContent=realF?realF:'Ø¨Ø«';
+    var eF=document.getElementById('rxsFreq'); if(eF) eF.textContent=realF?realF:'بث';
+    var bigEl=document.querySelector('#rxs .rxs-bigfreq'); if(bigEl) bigEl.textContent=realF?realF:'بث';
+    var fuEl=document.querySelector('#rxs .rxs-fmunit'); if(fuEl) fuEl.textContent=realF?'FM':'';
+    var rgEl=document.querySelector('#rxs .rxs-range'); if(rgEl) rgEl.style.display=realF?'':'none';
     /* المؤشر على التردد الحقيقي المعروض (88–108)، مش على ترتيب المحطة في القايمة */
     var nd=document.getElementById('rxsNeedle');
     if(nd){
@@ -259,7 +268,8 @@
     if(st&&rows[i]) st.classList.toggle('on', !!rows[i].querySelector('.star.on'));
     var vk=document.querySelector('#rxsVol');
     if(vk&&!vk.__mute){ var v=vk?vk.querySelector('i'):null; if(v&&a) v.style.transform='translate(-50%,0) rotate('+(-135+a.volume*270)+'deg)'; }
-    var pc=document.getElementById('rxsPct'); if(pc&&a) pc.textContent=(vk&&vk.__mute)?(a.muted?'ÙÙØªÙÙ':'ØµÙØª'):Math.round(a.volume*100)+'%';
+    var pc=document.getElementById('rxsPct'); if(pc&&a) pc.textContent=(vk&&vk.__mute)?(a.muted?'مكتوم':'صوت'):Math.round(a.volume*100)+'%';
+    var vp=document.querySelector('#rxs .rxs-volpct'); if(vp&&a) vp.textContent=(vk&&vk.__mute)?(a.muted?'مكتوم':'شغال'):(Math.round(a.volume*100)+'%');
   }
 
   function open(){
