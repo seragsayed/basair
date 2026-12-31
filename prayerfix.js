@@ -1,13 +1,11 @@
-/* بصائر — توحيد أرقام المواقيت بين شريط الرئيسية وشاشة المواقيت v1
-   بيقرا الأرقام من الشريط (اللي اتصلّح) وبيحطها على الشيبس بنفس ترتيب الاسم. */
+/* بصائر — توحيد أرقام المواقيت v2: الترتيب من ترتيب الشيب نفسه، مش من الاسم. */
 (function(){
   'use strict';
-  var MAP={'الفجر':'Fajr','الشروق':'Sunrise','الظهر':'Dhuhr','العصر':'Asr','المغرب':'Maghrib','العشاء':'Isha'};
+  var ORDER=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+  var NAME={'الفجر':'Fajr','الشروق':'Sunrise','الظهر':'Dhuhr','العصر':'Asr','المغرب':'Maghrib','العشاء':'Isha'};
   function to12(t){
     var m=/^(\d{1,2}):(\d{2})$/.exec((t||'').trim()); if(!m) return null;
-    var h=parseInt(m[1],10), mi=m[2];
-    var sfx=h>=12?'م':'ص';
-    var hh=h%12; if(hh===0) hh=12;
+    var h=parseInt(m[1],10), mi=m[2], sfx=(h>=12?'م':'ص'), hh=h%12; if(hh===0) hh=12;
     return hh+':'+mi+' '+sfx;
   }
   function stripTimes(){
@@ -19,19 +17,34 @@
     });
     return Object.keys(out).length?out:null;
   }
+  function timeEl(c){
+    var t=c.querySelector('.t');
+    if(t && /\d{1,2}:\d{2}/.test(t.textContent||'')) return t;
+    return [].slice.call(c.querySelectorAll('*')).filter(function(x){
+      return !x.children.length && /^\d{1,2}:\d{2}/.test((x.textContent||'').trim());
+    })[0]||null;
+  }
+  function chips(){
+    var h=document.getElementById('view-prayer'); if(!h) return [];
+    var list=h.querySelector('.plist'); if(!list) return [];
+    return [].slice.call(list.children).filter(function(c){ return !!timeEl(c); });
+  }
   function sync(){
     var src=stripTimes(); if(!src) return;
-    var host=document.getElementById('view-prayer'); if(!host) return;
-    [].slice.call(host.querySelectorAll('*')).forEach(function(el){
-      if(el.children.length) return;
-      var k=MAP[(el.textContent||'').trim()]; if(!k||!src[k]) return;
-      var p=el.parentElement; if(!p) return;
-      var tEl=[].slice.call(p.querySelectorAll('*')).filter(function(x){
-        return !x.children.length && x!==el && /^\d{1,2}:\d{2}/.test((x.textContent||'').trim());
-      })[0];
-      if(!tEl) return;
+    var cs=chips(); if(!cs.length) return;
+    var keys;
+    if(cs.length===ORDER.length){ keys=ORDER; }
+    else{
+      keys=cs.map(function(c){
+        var lab=((c.querySelector('.n')||c).textContent||'').replace(/\s+/g,'');
+        return NAME[lab]||null;
+      });
+    }
+    cs.forEach(function(c,i){
+      var k=keys[i]; if(!k||!src[k]) return;
+      var el=timeEl(c); if(!el) return;
       var v=to12(src[k]); if(!v) return;
-      if((tEl.textContent||'').trim()!==v) tEl.textContent=v;
+      if((el.textContent||'').trim()!==v) el.textContent=v;
     });
   }
   window.__prayerFix={sync:sync};
