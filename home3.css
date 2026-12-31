@@ -46,3 +46,10 @@
 /* خط الهيدر: Amiri 700 لاسم بصائر */
 .brand,.brand b,.brand span{font-family:'Amiri',serif!important}
 .brand b{font-weight:700!important}
+
+/* تثبيت متغيّرات الهوية: مفيش تيل ولا دهبي في أي متغيّر */
+:root,html,html[data-theme],html[data-theme="teal"],html[data-theme="sand"],html[data-theme="navy"],html[data-theme="green"],html[data-theme="amber"],html[data-theme="ink"],html[data-theme="wine"],html[data-dark]{
+--gold-soft:#1C1A17!important;--ds-head:#1C1A17!important;--ds-accent:#B33A24!important;--gold:#B33A24!important;--accent:#B33A24!important;--accent-rgb:179,58,36!important;--line:rgba(28,26,23,.16)!important;--line2:rgba(28,26,23,.16)!important;
+}
+.wbtn,.wbtn.primary{border-color:rgba(28,26,23,.35)!important}
+.stitle{color:#1C1A17!important}
