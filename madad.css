@@ -743,3 +743,10 @@ html[data-mt="fajr"] body .hm-hello:not(#zz):not(#zy),html[data-mt="fajr"] body 
 html[data-mt="fajr"] body *:not(#zz):not(#zy):not(#zx){color:#142848!important}
 html[data-mt="fajr"] body .hm-hello span:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] body .hm-hello *:not(#zz):not(#zy):not(#zx){color:#142848!important}
+
+/* ===== 597: «الفجر» — العناصر المختارة بخلفية غامقة تاخد حبر كريمي ===== */
+html[data-mt="fajr"] .nav .on:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .nav .on *:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .nav [aria-current]:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .seg button.on:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .seg button.on *:not(#zz):not(#zy):not(#zx){color:#F4F0E8!important}
