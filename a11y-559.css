@@ -49,3 +49,39 @@ html body:not(#zz) body.mfx-night .view :is(.secttl,.slead,.v2-ncnt,.ax-note,.rn
 html body:not(#zz) .wn-log{padding-bottom:96px!important}
 html body:not(#zz) .wn-ok,html body:not(#zz) #wnLogBtn{color:#F4F0E8!important}
 html body:not(#zz) .wn-x,html body:not(#zz) .wn-x svg{color:#142848!important;stroke:#142848!important}
+
+/* ===== 570: شيت «ما الجديد» (whatsnew.js) في الوضع الليلي — من الأصل ===== */
+html body:not(#zz).mfx-night .wn2-back{background:rgba(8,16,30,.78)!important}
+html body:not(#zz).mfx-night .wn2-screen{background:#142848!important;color:#F4F0E8!important;border-color:rgba(224,176,36,.28)!important}
+html body:not(#zz).mfx-night .wn2-head,
+html body:not(#zz).mfx-night .wn2-foot{background:#142848!important;border-color:rgba(244,240,232,.14)!important}
+html body:not(#zz).mfx-night .wn2-title,
+html body:not(#zz).mfx-night .wn2-sub,
+html body:not(#zz).mfx-night .wn2-idt,
+html body:not(#zz).mfx-night .wn2-dia,
+html body:not(#zz).mfx-night .wn2-mdate,
+html body:not(#zz).mfx-night .wn2-meta,
+html body:not(#zz).mfx-night .wn2-link,
+html body:not(#zz).mfx-night .wn2-card,
+html body:not(#zz).mfx-night .wn2-list{color:#F4F0E8!important}
+html body:not(#zz).mfx-night .wn2-sub,
+html body:not(#zz).mfx-night .wn2-mdate,
+html body:not(#zz).mfx-night .wn2-meta{color:rgba(244,240,232,.78)!important}
+html body:not(#zz).mfx-night .wn2-vb,
+html body:not(#zz).mfx-night .wn2-mver{color:#E0B024!important}
+html body:not(#zz).mfx-night .wn2-card{background:#1B2F4F!important;border-color:rgba(224,176,36,.30)!important}
+html body:not(#zz).mfx-night .wn2-new{background:rgba(224,176,36,.20)!important;color:#F4F0E8!important;border-color:rgba(224,176,36,.45)!important}
+html body:not(#zz).mfx-night .wn2-x{background:rgba(244,240,232,.10)!important;border-color:rgba(244,240,232,.30)!important;color:#F4F0E8!important}
+html body:not(#zz).mfx-night .wn2-x svg{stroke:#F4F0E8!important;fill:none!important}
+html body:not(#zz).mfx-night .wn2-x path{stroke:#F4F0E8!important}
+html body:not(#zz).mfx-night .wn2-ok{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
+html body:not(#zz).mfx-night .wn2-link{border-color:rgba(244,240,232,.35)!important}
+/* مفتاح التشغيل في الليلي */
+html body:not(#zz).mfx-night .sw{background:#2E4A78!important;border:1px solid rgba(244,240,232,.35)!important}
+html body:not(#zz).mfx-night .sw i{background:#F4F0E8!important}
+html body:not(#zz).mfx-night .sw.on{background:#E0B024!important;border-color:#E0B024!important}
+html body:not(#zz).mfx-night .sw.on i{background:#142848!important}
+/* آخر كارت ميتقطعش تحت شريط التنقل */
+html body:not(#zz) .view{padding-bottom:112px!important}
+html body:not(#zz) .view .card:last-child,
+html body:not(#zz) .view > *:last-child{margin-bottom:104px!important}
