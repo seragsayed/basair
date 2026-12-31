@@ -442,3 +442,23 @@ html body .qab-src{display:block;padding:10px 0;border-bottom:1px solid rgba(20,
 html body .qab-src:last-of-type{border-bottom:0}
 html body .qab-src b{display:block;font-size:13px;color:#142848;margin-bottom:3px}
 html body .qab-src span{display:block;font-size:12px;line-height:1.7;color:rgba(20,40,72,.75)}
+
+/* ===== ٧٥ — شريط التشغيل الصغير + إصلاحات صفحة المصادر ===== */
+html body #axMini{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;
+ display:none;align-items:center;gap:8px;height:58px;padding:0 10px 0 8px;border-radius:16px;
+ background:#142848;color:#F4F0E8;box-shadow:0 10px 26px rgba(20,40,72,.28);overflow:hidden}
+html body #axMini.show{display:flex}
+html body #axMini .ax-mb{flex:0 0 auto;width:34px;height:34px;min-width:34px;padding:0;border:0;border-radius:10px;
+ background:rgba(244,240,232,.10);color:#F4F0E8;display:flex;align-items:center;justify-content:center;cursor:pointer}
+html body #axMini .ax-mb svg{width:18px;height:18px;display:block}
+html body #axMini .ax-mb.play{background:#E0B024;color:#142848;border-radius:50%}
+html body #axMini .ax-x{width:28px;height:28px;min-width:28px;background:transparent;color:rgba(244,240,232,.75);font-size:14px;line-height:1}
+html body #axMini .ax-mt{flex:1 1 auto;min-width:0;display:block;text-align:start;line-height:1.25}
+html body #axMini .ax-mt b{display:block;font-size:13px;font-weight:800;color:#F4F0E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #axMini .ax-mt span{display:block;font-size:11px;color:rgba(244,240,232,.70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #axMini .ax-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(244,240,232,.18)}
+html body #axMini .ax-prog i{display:block;height:100%;width:0;background:#E0B024}
+/* شارة النسخة في هيدر المساعدة: كانت كحلي على كحلي */
+html body .qab-ver{color:#F4F0E8}
+/* الخط المتقطّع قبل ملاحظة المصادر */
+html body .qab-note{border-top:1px solid rgba(20,40,72,.12)}

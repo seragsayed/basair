@@ -144,7 +144,7 @@
     ".qrun.f-mark.f-note,.qcfnum.f-mark.f-note{box-shadow:inset 0 -.42em 0 rgba(194,173,120,.34),inset 0 .18em 0 rgba(14,121,127,.18)}",
 
     /* --- ملاحظات تحت صفحة المصحف --- */
-    ".f-pagenotes{max-width:860px;margin:12px auto 72px;padding:10px 14px;border:1px dashed var(--line2);border-radius:14px;background:var(--fieldbg)}",
+    ".f-pagenotes{max-width:860px;margin:12px auto 72px;padding:10px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--fieldbg)}",
     ".f-pntitle{font-size:11.5px;font-weight:700;color:var(--gold-soft);margin-bottom:8px}",
     ".f-pnitem{display:block;width:100%;text-align:right;border:0;background:none;font-family:inherit;padding:6px 0;cursor:pointer;border-top:1px solid var(--line2)}",
     ".f-pnitem:first-of-type{border-top:0}",

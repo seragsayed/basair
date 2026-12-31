@@ -2920,7 +2920,7 @@ function storyById(id){
 }
 function stClock(sec){
   if(!isFinite(sec) || sec < 0) sec = 0;
-  var m = Math.floor(sec/60), s = Math.floor(sec%60);
+  var tot = Math.round(sec); var m = Math.floor(tot/60), s = tot%60;
   return m + ":" + (s < 10 ? "0" : "") + s;
 }
 function storyAudio(){
