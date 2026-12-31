@@ -67,3 +67,12 @@ body{background:var(--mt-paper,#FAF5EC);color:var(--mt-ink,#12302F);font-family:
 .mt-switch button{flex:1;padding:12px 8px;border-radius:12px;border:1px solid var(--mt-hair);background:transparent;color:var(--mt-ink);font-family:inherit;font-size:13px;font-weight:700}
 .mt-switch button.on{background:var(--mt-main);color:#fff;border-color:transparent}
 .mt-switch .mt-lbl{width:100%;font-size:12px;color:var(--mt-muted);margin-bottom:2px;text-align:center}
+
+/* الفجر: سطر المواقيت على قاعدة غامقة عشان يبان، والشيب النشط متفصل */
+html[data-mt="fajr"] #view-home .prow{background:rgba(16,26,56,.58)!important;border-top:1px solid rgba(255,255,255,.12)!important}
+html[data-mt="fajr"] #view-home .prow .pchip{border-left:1px solid rgba(255,255,255,.10)!important}
+html[data-mt="fajr"] #view-home .prow .pchip .pn{color:rgba(255,255,255,.74)!important}
+html[data-mt="fajr"] #view-home .prow .pchip .pt{color:#FFFFFF!important}
+html[data-mt="fajr"] #view-home .prow .pchip.now{background:#E9A05A!important}
+html[data-mt="fajr"] #view-home .prow .pchip.now .pn{color:#4A2C10!important;font-weight:700!important}
+html[data-mt="fajr"] #view-home .prow .pchip.now .pt{color:#1A1F33!important}
