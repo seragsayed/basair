@@ -6,7 +6,7 @@
    window.QRA اللي app.js بيصدّره (audio / state / stations / surahNo /
    surahFile / toast / fmtTime)، وبيضيف حواليه بس.
 
-   ١) «جرب مصدر تاني»
+   ١) «جرّب مصدرًا آخر»
       البدائل هنا متحقَّق منها فعليًا (طلب HEAD لكل لينك، ٢٦ ديسمبر ٢٠٢٦):
         • إذاعة القاهرة   → مرايا radiojar: n0a / n0c / n0d (n0b موجود أصلًا في app.js)
         • تلاوات متواصلة  → backup.qurango.net/radio/tarateel
@@ -14,7 +14,7 @@
                             (٦٨٤ لينك: ٦ قرّاء × ١١٤ سورة، كلها 200، ومقاسات
                              الملفات مطابقة للسيرفرات الأصلية واحد بواحد)
       الزرار ميظهرش لو مفيش بديل متحقَّق (الشارقة ولبنان حاليًا)، و ميظهرش
-      كمان وقت «النت فصل» لأن المصدر التاني مش هيفيد والنت واقف.
+      كمان وقت «انقطع الاتصال» لأن المصدر التاني مش هيفيد والنت واقف.
 
    ٢) مؤشر جودة الاتصال: ضعيف/متوسط/قوي
       من navigator.connection لو المتصفح بيدعمها، وإلا من قياس التشغيل نفسه
@@ -406,7 +406,7 @@
     paintQuality();
     applyResume();
     /* البث المباشر ملوش مكان يكمّل منه، فبنقول للمستخدم إنه رجع (التلاوة
-       ليها توست «كمّلنا من …» جوه applyResume) */
+       ليها توست «أكملنا من …» جوه applyResume) */
     if (S.autoResume) {
       S.autoResume = false;
       if (!isReciter(curStation())) toast("عاد الاتصال — أكملنا البث");
@@ -542,7 +542,7 @@
     if (pill) return pill;
     pill = document.createElement("div");
     pill.id = "qrLoadPill";
-    pill.textContent = "جاري التحميل…";
+    pill.textContent = "جارٍ التحميل…";
     pill.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 64px);"
       + "z-index:60;background:rgba(20,26,24,.86);color:#fff;font:600 12.5px/1 Cairo,system-ui,sans-serif;"
       + "padding:8px 14px;border-radius:999px;display:none;pointer-events:none;"

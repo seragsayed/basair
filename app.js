@@ -106,7 +106,7 @@ var QRLazy = (function(){
     fill(st);
     return st;
   }
-  /* استبدال عنصر واحد بعناصر (زحزحة «بيدوّر في المصحف…» بنتائجها) */
+  /* استبدال عنصر واحد بعناصر (زحزحة «جارٍ البحث في المصحف…» بنتائجها) */
   function replace(host, index, items){
     var st = state(host);
     if(index < 0 || index >= st.items.length) return st;
@@ -443,7 +443,7 @@ function toArNum(n){
 function toAr(n){ return String(n); }   /* أرقام لاتينية في كل الواجهة */
 /* أرقام لاتينية للأوقات والعدادات: ٥ و٠ في خط Cairo نفس الشكل، فالتوقيت كان بيتقرأ غلط */
 function toEn(v){
-  return String(v == null ? "" : v).replace(/[٠-٩]/g, function(c){ return String("0123456789".indexOf(c)); }).replace(/٫/g, ".");
+  return String(v == null ? "" : v).replace(/[٠-٩]/g, function(c){ return String("0123456789".indexOf(c)); }).replace(/./g, ".");
 }
 function sleepRemain(){
   if(!S.sleepEnd) return 0;
@@ -638,7 +638,7 @@ function setRadioState(s, msg){
   $("playIcon").style.display = s==="playing" ? "none":"block";
   $("pauseIcon").style.display = s==="playing" ? "block":"none";
   $("livePill").classList.toggle("on", s==="playing");
-  $("liveText").textContent = s==="playing" ? (isReciter() ? "شغال" : "على الهواء") : (s==="loading" ? "جارٍ الاتصال" : (s==="error" ? "تعذّر الاتصال" : "متوقف"));
+  $("liveText").textContent = s==="playing" ? (isReciter() ? "يعمل" : "على الهواء") : (s==="loading" ? "جارٍ الاتصال" : (s==="error" ? "تعذّر الاتصال" : "متوقف"));
   $("status").classList.toggle("err", s==="error");
   /* the status line only speaks when there is something to say; while it plays,
      the pill above already carries the state and the title carries the name */
@@ -1973,7 +1973,7 @@ function themeInfo(id){
   for(var i=0;i<THEMES.length;i++) if(THEMES[i].id===id) return THEMES[i];
   return THEMES[0];
 }
-/* الوضع الليلي إعداد مستقل عن الثيم: تلقائي / مفعّل / مقفول */
+/* الوضع الليلي إعداد مستقل عن الثيم: تلقائي / مفعّل / مُعطَّل */
 function sysDark(){ return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
 function darkPalette(){
   var want = (S.dark === "on") ? true : (S.dark === "off") ? false : sysDark();
@@ -4603,7 +4603,7 @@ function stepAyah(delta){
   save();
 }
 
-/* v187: بعد تقليب الصفحة — نعلّم طرفها، ولو كان بيشغّل نكمّل تلاوة من طرفها الجديد */
+/* v187: بعد تقليب الصفحة — نعلّم طرفها، ولو كان يشغّل نكمّل تلاوة من طرفها الجديد */
 function edgeAfter(page, d, play){
   var ps = PAGE_STARTS && PAGE_STARTS[page-1];
   if(!ps) return;
