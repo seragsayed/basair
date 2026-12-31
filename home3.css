@@ -194,3 +194,13 @@ html[data-mt] #view-home .hm-rt b{font-size:13px!important;max-width:76px!import
 html[data-mt] #view-home .hm-rt span{font-size:8px!important}
 html[data-mt] #view-home .hm-pc{min-width:0!important}
 html[data-mt] #view-home .hm-pc .v{font-size:11px!important;white-space:nowrap!important;overflow:visible!important}
+
+/* ===== build 406: راديو ===== */
+html[data-mt] #view-radio .card.player{border-radius:24px!important;padding:20px!important;padding-bottom:90px!important}
+html[data-mt] #view-radio #rxScreen{height:150px!important;padding:14px 12px!important;border-radius:18px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important}
+html[data-mt] #view-radio #rxDial{height:40px!important;width:100%!important;margin:0 0 8px!important}
+html[data-mt] #view-radio #rxName{display:block!important;font-size:17px!important;font-weight:700!important;color:#F3EAD8!important;text-align:center!important;line-height:1.4!important}
+html[data-mt] #view-radio #rxSub{display:block!important;font-size:11px!important;color:rgba(243,234,216,.55)!important;margin-top:6px!important;text-align:center!important}
+html[data-mt] #view-radio #rxGrille{width:60%!important;height:26px!important;margin:12px auto!important;opacity:.25!important;background:radial-gradient(circle,#0E2133 1px,transparent 1.2px)!important;background-size:8px 8px!important;background-blend-mode:normal!important}
+html[data-mt] #view-radio .rxknob{width:64px!important;height:64px!important}
+html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
