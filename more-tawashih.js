@@ -15,6 +15,8 @@
     b.id = "moreTawashihTile";
     b.textContent = "تواشيح وابتهالات";
     b.addEventListener("click", function () {
+      var v = document.getElementById("view-tawashih");
+      if (v) v.style.display = "";          /* tawashih.js بيقفل الشاشة بـ display:none */
       try { QR.showView("tawashih"); } catch (e) { }
       try { window.scrollTo(0, 0); } catch (e) { }
     });
