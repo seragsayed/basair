@@ -353,3 +353,9 @@ html[data-theme="navy"] body .vf-row button[data-t=""]:before,html[data-dark] bo
 html body #toTop{bottom:calc(var(--nav-h) + var(--mini-h) + 24px + env(safe-area-inset-bottom))!important;
   transition:opacity .22s ease,visibility .22s ease,transform .22s ease!important}
 html body #toTop.tt-off{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(8px)!important}
+
+
+/* ٦٦) سواتش السمات: شبكة ٢×٢ زي كروت الأذكار */
+html body #vfTintRow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+html body #vfTintRow button{width:100%!important;justify-content:center!important;min-height:58px!important;
+  border-radius:14px!important;font-size:14px!important}
