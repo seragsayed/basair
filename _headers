@@ -1,6 +1,1 @@
-# نسخة الملف دايماً حديثة (Cloudflare Pages بيفهم الملف ده؛ GitHub Pages بيتجاهله)
-/version.json
-  Cache-Control: no-cache, max-age=0, must-revalidate
-
-/index.html
-  Cache-Control: no-cache, max-age=0, must-revalidate
+# build 421 rollback: الملف متعطّل مؤقتًا لحد ما نحدد سبب تجميد pages.dev

@@ -585,7 +585,6 @@
     return "t:" + (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 24);
   }
   function sortMore() {
-    return; /* build 422: مالك القايمة هو settings-extra.js — home-extra مبيلمسهاش */
     var list = document.querySelector("#view-more .morelist");
     if (!list) return;
     /* «المزيد» متقسّم أقسام من settings-extra.js (مسار ٢٣): عناوين .secttl
