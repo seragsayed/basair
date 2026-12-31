@@ -561,3 +561,8 @@ html body #view-adhkar [hidden]{display:none !important}
 html body .adh-sec{background:#FFFFFF !important}
 
 html body:has(#view-adhkar.active){padding-bottom:0 !important}
+
+/* ===== ٨٧ — توفير مساحة في «المزيد» عشان مدخل التواشيح يدخل من غير سكرول ===== */
+html body #view-more .morelist{gap:2px !important}
+html body #view-more .morelist .secttl{height:12px !important;line-height:12px !important;font-size:10px !important;margin:0 !important}
+html body #view-more .hsearch{height:38px !important;min-height:38px !important}
