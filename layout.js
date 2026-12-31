@@ -232,11 +232,11 @@
       var e = document.getElementById(id);
       if (!e || e.__lxDig) return;
       e.__lxDig = 1;
+      /* perf: كان فيه MutationObserver بيكتب في نفس العنصر، وapp.js عنده مراقب
+         بيحوّل الأرقام لعربي-هندي — الاتنين بيتخانقوا = حلقة. الحل: نوسم العنصر
+         data-latin (app.js بيتخطاه) ونكتب مرة واحدة بدون مراقب. */
+      try { e.setAttribute('data-latin', '1'); } catch (err) { }
       normEl(e);
-      try {
-        new MutationObserver(function () { normEl(e); })
-          .observe(e, { childList: true, subtree: true, characterData: true });
-      } catch (err) { }
     });
   }
 
