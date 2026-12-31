@@ -576,6 +576,6 @@ html body #hmPrayers .hm-pc .n{font-size:9.5px !important}
 /* ===== ٨٩ — شريط المواقيت في وضع ١٢ ساعة: مفيش تلاصق ===== */
 html body #hmPrayers{gap:5px !important}
 html body #hmPrayers .hm-pc{min-width:0 !important;overflow:hidden !important}
-html.t12 #hmPrayers .hm-pc .v{font-size:11px !important;letter-spacing:-0.3px !important;white-space:nowrap !important}
+html.t12 #hmPrayers .hm-pc .v{font-size:10px !important;letter-spacing:-0.2px !important;white-space:nowrap !important}
 html.t12 #hmPrayers .hm-pc .n{font-size:10px !important;opacity:.9}
 html.t12 #hmPrayers .hm-pc .ic svg{width:14px !important;height:14px !important}

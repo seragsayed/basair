@@ -33,6 +33,8 @@
       var v = norm(el.textContent);
       if (!v) return;
       var out = hm(v.h, v.m);
+      /* في شريط المواقيت المساحة ضيقة: من غير مسافة قبل ص/م */
+      if (el.closest && el.closest("#hmPrayers")) out = out.replace(/\s([\u0635\u0645])$/, "$1");
       if (el.textContent !== out) el.textContent = out;
     });
   }
