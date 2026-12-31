@@ -1,58 +1,44 @@
-/* ===== home v3 — تصميم الرئيسية المعتمد (El Messiri) ===== */
-@import url("https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap");
-#view-home{background:#F6F1E8;font-family:'El Messiri',system-ui,sans-serif;padding:0!important}
-#view-home .v3,#view-home .v3.lx-cnt{padding:0!important;margin:0 -14px!important;padding-bottom:18px!important}
+/* ===== home v4 — هوية المداد ===== */
+@import url("https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap");
+#view-home{background:#F2EBDD!important;font-family:'El Messiri',system-ui,sans-serif;padding:0!important}
+#view-home .v3,#view-home .v3.lx-cnt{position:relative;padding:0!important;margin:0 -14px!important;padding-bottom:18px!important}
 #view-home .v3 *{box-sizing:border-box}
-/* top */
-#view-home .v3-top{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 0}
-#view-home .v3-b{font-size:23px;font-weight:700;color:#132A4A;line-height:1.1}
-#view-home .v3-s{font-size:10.5px;color:#7A8A84;margin-top:2px;line-height:1.6}
-#view-home .v3-loc{display:flex;align-items:center;gap:6px;border:1px solid #C9A25E;border-radius:99px;padding:7px 14px;font-size:13px;color:#16302E;font-weight:500;background:#FFFDF9;max-width:52%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-/* greeting */
-#view-home .v3-hello{text-align:center;margin-top:10px}
-#view-home .v3-hello h1{font-size:27px;font-weight:700;color:#132A4A;margin:0}
-#view-home .v3-div{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
-#view-home .v3-div i{display:block;height:1px;width:56px;background:#C9A25E;opacity:.65}
-#view-home .v3-div s{width:5px;height:5px;background:#C9A25E;transform:rotate(45deg);text-decoration:none}
-#view-home .v3-tag{font-size:12px;color:#7A8A84;margin-top:9px}
-/* hero */
-#view-home .v3-hero{margin:13px 16px 0;border-radius:26px;background:linear-gradient(165deg,#0C4247 0%,#082E32 55%,#06232A 100%);padding:18px 16px 16px;position:relative;overflow:hidden;box-shadow:0 12px 28px -14px rgba(8,46,50,.55)}
-#view-home .v3-hp{position:absolute;inset:0;opacity:.55;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'><g fill='none' stroke='%23C9A25E' stroke-width='.8' opacity='.35'><path d='M55 6 68 30 94 30 81 54 94 78 68 78 55 102 42 78 16 78 29 54 16 30 42 30Z'/><circle cx='55' cy='54' r='15'/></g></svg>")}
-#view-home .v3-dpill{position:relative;margin:0 auto;width:max-content;max-width:100%;background:#F6EBD6;color:#8A6A33;border-radius:99px;padding:5px 16px;font-size:11.5px;font-weight:600;text-align:center}
-#view-home .v3-main{display:flex;align-items:center;justify-content:space-between;margin-top:12px;position:relative;gap:12px}
-#view-home .v3-ring{position:relative;width:86px;height:86px;flex:none}
-#view-home .v3-ring svg{transform:rotate(-90deg);display:block}
-#view-home .v3-rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#view-home .v3-rt b{font-size:12.5px;color:#fff;font-weight:600;letter-spacing:.02em;direction:ltr}
-#view-home .v3-rt span{font-size:7.5px;color:#9FC0BC;margin-top:1px}
-#view-home .v3-hr{text-align:left;flex:1;min-width:0}
-#view-home .v3-lb{display:inline-block;background:#C9A25E;color:#0A2C2F;font-size:10.5px;font-weight:700;border-radius:99px;padding:3px 11px}
-#view-home .v3-nm{font-size:30px;font-weight:700;color:#fff;line-height:1.15;margin-top:8px}
-#view-home .v3-tm{font-size:18px;color:#E4C88E;font-weight:600;margin-top:2px;line-height:1.6}
-#view-home .v3-after{font-size:11px;color:#9FC0BC;margin-top:1px;line-height:1.7}
-/* prayer chips (app renders .pchip inside #homePrayers) */
-#view-home .v3-prow{display:flex;justify-content:space-between;margin-top:12px;position:relative;border-top:1px solid rgba(201,162,94,.22);padding-top:14px;gap:2px}
-#view-home .v3-prow .pchip{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:auto!important;min-height:44px!important;overflow:visible!important;padding:6px 2px!important;border:1px solid transparent!important;background:none!important;border-radius:13px!important;text-align:center!important}
-#view-home .v3-prow .pchip .pn{font-size:9.5px!important;color:#9FC0BC!important;font-weight:500!important;line-height:1.6!important;margin:0!important;padding:0!important}
-#view-home .v3-prow .pchip .pt{font-size:11.5px!important;color:#E8F1EE!important;font-weight:600!important;line-height:1.7!important;margin:2px 0 0!important;padding:0!important;white-space:nowrap!important}
-#view-home .v3-prow .pchip.now{background:rgba(201,162,94,.14)!important;border-color:rgba(201,162,94,.45)!important}
-#view-home .v3-prow .pchip.now .pn{color:#E4C88E!important}
-#view-home .v3-prow .pchip.now .pt{color:#fff!important}
-#view-home .v3-meth{text-align:center;font-size:10px;color:#7FA3A0;margin-top:9px;position:relative;line-height:1.7}
-#view-home .v3-hbtn{margin-top:10px;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:linear-gradient(180deg,#D9B673,#C29A54);color:#0A2C2F;font-size:14px;font-weight:700;border:0;border-radius:15px;padding:12px;font-family:inherit}
-/* rows */
-#view-home .v3-rows{margin:10px 16px 0;display:flex;flex-direction:column;gap:9px}
-#view-home .v3-card{background:#FFFDF9;border:1px solid rgba(10,92,97,.16);border-radius:18px;padding:12px 15px 11px}
-#view-home .v3-ch{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#view-home .v3-ci{flex:1;min-width:0}
-#view-home .v3-ct{font-size:17px;font-weight:700;color:#132A4A}
-#view-home .v3-cs{font-size:11.5px;color:#7A8A84;margin-top:3px;line-height:1.7}
-#view-home .v3-cb{width:42px;height:42px;border-radius:50%;background:#0A3A3E;color:#E4C88E;display:flex;align-items:center;justify-content:center;flex:none;font-size:15px;border:0;font-family:inherit}
-#view-home .v3-prog{margin-top:12px}
-#view-home .v3-pbar{height:6px;border-radius:99px;background:rgba(201,162,94,.22);position:relative;overflow:visible}
-#view-home .v3-pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E4C88E,#C29A54);width:0}
-#view-home .v3-pf{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:#7A8A84;line-height:1.7}
-#view-home .v3-pf b{color:#132A4A;font-weight:600}
-#view-home .v3-more{color:#C9A25E;font-weight:600;font-size:11.5px}
-/* hidden legacy shelves */
+/* شريط السما */
+#view-home .sky{position:absolute;top:0;left:0;right:0;height:190px;z-index:0;transition:background 9s ease;background:#EAF1F7}
 #view-home .v3-hide{display:none!important}
+/* التحية */
+#view-home .hello{position:relative;z-index:1;padding:0 22px;min-height:158px;display:flex;align-items:flex-end;text-align:right}
+#view-home .hello h1{font-family:'Aref Ruqaa',serif;font-size:34px;line-height:1.35;font-weight:400;margin:0;color:#1C1A17;transition:color 9s ease}
+#view-home .rule{position:relative;z-index:1;height:1px;background:#1C1A17;opacity:.5;margin:8px 22px 0}
+#view-home .rule:after{content:'';position:absolute;left:0;right:0;top:3px;height:1px;background:#1C1A17;opacity:.25}
+/* الهيرو */
+#view-home .hero{position:relative;margin:12px 18px 0;border:1px solid #1C1A17;border-radius:4px;overflow:hidden;background:#FBF6EC}
+#view-home .hrow{display:flex;align-items:stretch;border-bottom:1px solid rgba(28,26,23,.18)}
+#view-home .hl{flex:none;width:104px;background:#B33A24;color:#F7EFE1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 6px;text-align:center}
+#view-home .hl .k{font-size:9.5px;letter-spacing:.08em;opacity:.9}
+#view-home .hl .n{font-size:26px;font-weight:700;margin-top:4px}
+#view-home .hl .t{font-size:13px;margin-top:6px;font-weight:600}
+#view-home .hr{flex:1;padding:16px;text-align:right}
+#view-home .hr .l{font-size:10px;color:#B33A24;font-weight:700;letter-spacing:.06em}
+#view-home .hr .b{font-size:15px;font-weight:700;margin-top:6px;color:#1C1A17}
+#view-home .hr .s{font-size:12px;color:#6B6355;margin-top:4px;line-height:1.8}
+#view-home .prow{display:flex;padding:0}
+#view-home .prow .pchip{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;height:auto!important;min-height:44px!important;overflow:visible!important;text-align:center!important;padding:12px 2px!important;border:0!important;border-left:1px solid rgba(28,26,23,.10)!important;border-radius:0!important;background:none!important}
+#view-home .prow .pchip:last-child{border-left:0!important}
+#view-home .prow .pchip .pn{font-size:9.5px!important;color:#6B6355!important;font-weight:400!important;line-height:1.6!important;margin:0!important;padding:0!important}
+#view-home .prow .pchip .pt{font-size:11.5px!important;color:#1C1A17!important;font-weight:700!important;line-height:1.7!important;margin:3px 0 0!important;padding:0!important;white-space:nowrap!important}
+#view-home .prow .pchip.now{background:rgba(179,58,36,.08)!important}
+#view-home .prow .pchip.now .pn,#view-home .prow .pchip.now .pt{color:#B33A24!important}
+/* الكروت */
+#view-home .v3-rows{position:relative;margin:12px 18px 0;display:flex;flex-direction:column;gap:9px}
+#view-home .v3-card,#view-home .v3-rows>.card{background:#FBF6EC!important;border:1px solid rgba(28,26,23,.22)!important;border-radius:3px!important;padding:14px 16px!important;box-shadow:none!important}
+#view-home .v3-ch,#view-home .v3-rows>.card .chead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#view-home .v3-ci{flex:1;min-width:0}
+#view-home .v3-ct,#view-home .v3-rows>.card .ct{font-size:17px;font-weight:700;color:#1C1A17}
+#view-home .v3-cs,#view-home .v3-rows>.card .cs{font-size:11.5px;color:#6B6355;margin-top:3px;line-height:1.7}
+#view-home .v3-cb{width:38px;height:38px;border-radius:50%;background:transparent;border:1px solid #1C1A17;color:#1C1A17;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px;font-family:inherit}
+#view-home .v3-prog{margin-top:12px}
+#view-home .v3-pbar{height:2px;background:rgba(28,26,23,.16);position:relative}
+#view-home .v3-pbar i{display:block;height:100%;background:#B33A24;width:0}
+#view-home .v3-pf{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:#6B6355}
+#view-home .v3-more{color:#B33A24;font-weight:700;font-size:11.5px}
