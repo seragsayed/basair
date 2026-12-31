@@ -596,3 +596,41 @@ html[data-theme="teal"] .px-nm-i,html[data-theme="teal"] .tj-num,html[data-theme
 /* build 538: nav labels full opacity (was 0.5 combined -> 2.81:1) */
 nav.nav button{opacity:1!important}
 nav.nav .lbl{opacity:1!important}
+
+/* ===== build 539: full contrast pass (light themes) ===== */
+html[data-theme="teal"] .ax-ck,html[data-theme="sand"] .ax-ck{color:#F4F0E8!important}
+html[data-theme="teal"] .dempty,html[data-theme="sand"] .dempty{color:#142848!important}
+html[data-theme="teal"] .hm-tag,html[data-theme="sand"] .hm-tag{color:#F4F0E8!important}
+html[data-theme="teal"] .hm-lb,html[data-theme="sand"] .hm-lb{color:#F4F0E8!important}
+html[data-theme="teal"] #homeNextName,html[data-theme="sand"] #homeNextName{color:#F4F0E8!important}
+html[data-theme="teal"] #homeNextTime,html[data-theme="sand"] #homeNextTime{color:#F4F0E8!important}
+html[data-theme="teal"] #hmMeth,html[data-theme="sand"] #hmMeth{color:#142848!important}
+html[data-theme="teal"] .noterow,html[data-theme="sand"] .noterow{color:#142848!important}
+html[data-theme="teal"] .secttl,html[data-theme="sand"] .secttl{color:#142848!important}
+html[data-theme="teal"] .vhkicker,html[data-theme="sand"] .vhkicker{color:#F4F0E8!important}
+html[data-theme="teal"] .vhtitle,html[data-theme="sand"] .vhtitle{color:#F4F0E8!important}
+html[data-theme="teal"] .vhsub,html[data-theme="sand"] .vhsub{color:#F4F0E8!important}
+html[data-theme="teal"] .ax-empty,html[data-theme="sand"] .ax-empty{color:#142848!important}
+html[data-theme="teal"] #stationMode,html[data-theme="sand"] #stationMode{color:#142848!important}
+html[data-theme="teal"] .ax-chev,html[data-theme="sand"] .ax-chev{color:#142848!important}
+html[data-theme="teal"] #shSec-look,html[data-theme="sand"] #shSec-look{color:#142848!important}
+html[data-theme="teal"] #shSecD-look,html[data-theme="sand"] #shSecD-look{color:#142848!important}
+html[data-theme="teal"] .tj-ssub,html[data-theme="sand"] .tj-ssub{color:#142848!important}
+html[data-theme="teal"] #pxWMonth,html[data-theme="sand"] #pxWMonth{color:#142848!important}
+html[data-theme="teal"] #pxWCal .px-wd,html[data-theme="sand"] #pxWCal .px-wd{color:#142848!important}
+html[data-theme="teal"] #pxWCal .future,html[data-theme="sand"] #pxWCal .future{color:#142848!important}
+html[data-theme="teal"] .px-wnote,html[data-theme="sand"] .px-wnote{color:#142848!important}
+html[data-theme="teal"] #sxLastList .tm,html[data-theme="sand"] #sxLastList .tm{color:#142848!important}
+html[data-theme="teal"] .qz-stat span,html[data-theme="sand"] .qz-stat span{color:#142848!important}
+html[data-theme="teal"] .qz-medal span,html[data-theme="sand"] .qz-medal span{color:#142848!important}
+html[data-theme="teal"] .ax-nav button span.n,html[data-theme="sand"] .ax-nav button span.n{color:#142848!important}
+html[data-theme="teal"] .ax-rm span,html[data-theme="sand"] .ax-rm span{color:#142848!important}
+html[data-theme="teal"] #axCmpVerse span,html[data-theme="sand"] #axCmpVerse span{color:#142848!important}
+html[data-theme="teal"] .ax-cmp-row:not(.on) .ax-cn,html[data-theme="sand"] .ax-cmp-row:not(.on) .ax-cn{color:#142848!important}
+html[data-theme="teal"] body #view-prayer .vhtitle,html[data-theme="teal"] body #view-prayer .vhkicker,html[data-theme="teal"] body #view-prayer .vhsub,html[data-theme="sand"] body #view-prayer .vhtitle,html[data-theme="sand"] body #view-prayer .vhkicker,html[data-theme="sand"] body #view-prayer .vhsub,html[data-theme="teal"] body #view-qibla .vhsub,html[data-theme="sand"] body #view-qibla .vhsub{color:#F4F0E8!important}
+html[data-theme="teal"] .ax-cmp-row.on .ax-cn,html[data-theme="sand"] .ax-cmp-row.on .ax-cn{color:#F4F0E8!important}
+html[data-theme="teal"] #storyList .trow.on,html[data-theme="teal"] #storyList .trow.on *,html[data-theme="sand"] #storyList .trow.on,html[data-theme="sand"] #storyList .trow.on *{color:#142848!important}
+html[data-theme="teal"] body #view-stories .trow .td,html[data-theme="sand"] body #view-stories .trow .td{background:#142848!important;color:#F4F0E8!important}
+html[data-theme="teal"] .tj-note,html[data-theme="teal"] .tj-note *,html[data-theme="teal"] body #view-tajweed .tj-note div,html[data-theme="sand"] .tj-note,html[data-theme="sand"] .tj-note *,html[data-theme="sand"] body #view-tajweed .tj-note div{color:#F4F0E8!important}
+html[data-theme="teal"] #view-qibla .noterow,html[data-theme="teal"] #view-qibla .noterow *,html[data-theme="teal"] #view-tasbih .noterow,html[data-theme="teal"] #view-tasbih .noterow *,html[data-theme="sand"] #view-qibla .noterow,html[data-theme="sand"] #view-qibla .noterow *,html[data-theme="sand"] #view-tasbih .noterow,html[data-theme="sand"] #view-tasbih .noterow *{color:#142848!important;opacity:1!important}
+html[data-theme="teal"] .px-wday.future,html[data-theme="sand"] .px-wday.future{opacity:.62!important}
