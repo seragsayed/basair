@@ -76,3 +76,6 @@ html[data-mt="fajr"] #view-home .prow .pchip .pt{color:#FFFFFF!important}
 html[data-mt="fajr"] #view-home .prow .pchip.now{background:#E9A05A!important}
 html[data-mt="fajr"] #view-home .prow .pchip.now .pn{color:#4A2C10!important;font-weight:700!important}
 html[data-mt="fajr"] #view-home .prow .pchip.now .pt{color:#1A1F33!important}
+
+/* سطر رفيق في الهيدر */
+.rf-line{flex-basis:100%!important;width:100%;font-size:11px;line-height:1.7;color:var(--mt-muted,#6E817E);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-family:'El Messiri',sans-serif}
