@@ -162,7 +162,7 @@ window.P26_DATA = {
      لازم تتضاف هنا كمان. */
   // mirror of CITIES in app.js — keep in sync
   cities: [
-    {id:"benisuef",name:"بني سويف",lat:29.0661,lon:31.0994},
+    {id:"benisuef",name:"بني سويف",lat:29.1192,lon:30.9968},
     {id:"cairo",name:"القاهرة",lat:30.0444,lon:31.2357},
     {id:"giza",name:"الجيزة",lat:30.0131,lon:31.2089},
     {id:"alex",name:"الإسكندرية",lat:31.2001,lon:29.9187},
