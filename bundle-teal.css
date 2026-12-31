@@ -38,7 +38,7 @@ picture{display:contents}
 
 /* ===== tokens: أزرق ليلي (default) ===== */:root{
   --accent-rgb:201,168,106;
-  --gold:#142848; --gold-soft:rgba(14,33,51,.10);
+  --gold:#142848; --gold-soft:rgba(20,40,72,.10);
   --bg:#070d18; --bg2:#142848; --card:#0e1a2b; --card2:#142848;
   --text:#F4F0E8; --muted:#93a2b8; --muted2:#142848;
   --line:rgba(var(--accent-rgb),.18); --line2:rgb(251,246,236);
@@ -51,7 +51,7 @@ picture{display:contents}
 }
 html[data-theme="amber"]{
   --accent-rgb:233,166,74;
-  --gold:#142848; --gold-soft:rgba(14,33,51,.10);
+  --gold:#142848; --gold-soft:rgba(20,40,72,.10);
   --bg:#142848; --bg2:#142848; --card:#142848; --card2:#142848;
   --text:#F4F0E8; --muted:#F4F0E8; --muted2:#142848;
   --line:rgb(20,40,72); --line2:rgb(251,246,236);
@@ -63,7 +63,7 @@ html[data-theme="amber"]{
 }
 html[data-theme="ink"]{
   --accent-rgb:192,122,74;
-  --gold:#142848; --gold-soft:rgba(14,33,51,.10);
+  --gold:#142848; --gold-soft:rgba(20,40,72,.10);
   --bg:#142848; --bg2:#142848; --card:#142848; --card2:#142848;
   --text:#F4F0E8; --muted:#9a958c; --muted2:#6a655d;
   --line:rgba(var(--accent-rgb),.2); --line2:rgb(251,246,236);
@@ -75,7 +75,7 @@ html[data-theme="ink"]{
 }
 html[data-theme="wine"]{
   --accent-rgb:208,169,94;
-  --gold:#142848; --gold-soft:rgba(14,33,51,.10);
+  --gold:#142848; --gold-soft:rgba(20,40,72,.10);
   --bg:#1a0710; --bg2:#240b16; --card:#2a0f1b; --card2:#331323;
   --text:#F4F0E8; --muted:#b094a0; --muted2:#7d5f6b;
   --line:rgba(var(--accent-rgb),.2); --line2:rgb(251,246,236);
@@ -93,7 +93,7 @@ html[data-theme="sand"]{
   --line:rgb(20,40,72); --line2:rgb(20,40,72);
   --fieldbg:rgb(20,40,72);
   --accentsoft:rgba(var(--accent-rgb),.13); --accentsoft2:rgba(var(--accent-rgb),.2);
-  --glow1:rgba(14,33,51,.10); --glow2:#F4F0E8; --btn1:#F4F0E8; --btn2:#F4F0E8;
+  --glow1:rgba(20,40,72,.10); --glow2:#F4F0E8; --btn1:#F4F0E8; --btn2:#F4F0E8;
   --navbg:rgb(242,235,221); --minibg:rgb(242,235,221); --toastbg:#F4F0E8; --stickyg:rgb(242,235,221);
   --knob:#142848; --shadow:rgb(20,40,72);
 }
@@ -361,7 +361,7 @@ input,select,textarea,button{touch-action:manipulation}
 .tshade{position:absolute;inset:0;background:#F4F0E8}
 .tlabel{position:absolute;inset-inline:10px;bottom:9px;display:flex;align-items:center;gap:6px;z-index:2}
 .tlabel b{font-size:12.5px;color:#FFFFFF;font-weight:600}
-.tglyph{width:22px;height:22px;border-radius:8px;background:rgb(20,40,72);border:1px solid rgb(20,40,72);color:rgba(14,33,51,.10);font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tglyph{width:22px;height:22px;border-radius:8px;background:rgb(20,40,72);border:1px solid rgb(20,40,72);color:rgba(20,40,72,.10);font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 
 /* ================= رواد الإذاعة ================= */
 .rnote{font-size:11px;color:var(--muted);margin:0 2px 10px}
@@ -400,7 +400,7 @@ input,select,textarea,button{touch-action:manipulation}
 .viewhead .vhshade{position:absolute;inset:0;background:#F4F0E8}
 .viewhead .vhtxt{position:relative;z-index:2;width:100%}
 .viewhead .vhkicker{font-size:10.5px;color:rgb(242,235,221);display:flex;align-items:center;gap:6px;margin-bottom:4px;letter-spacing:.2px}
-.viewhead .vhtitle{font-size:20px;font-weight:700;color:rgba(14,33,51,.10);line-height:1.2;text-shadow:0 2px 12px rgb(20,40,72)}
+.viewhead .vhtitle{font-size:20px;font-weight:700;color:rgba(20,40,72,.10);line-height:1.2;text-shadow:0 2px 12px rgb(20,40,72)}
 .viewhead .vhsub{font-size:11.5px;color:rgb(242,235,221);margin-top:5px;line-height:1.65;text-shadow:0 1px 3px rgb(20,40,72);max-width:88%}
 .viewhead .vhglyph{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgb(20,40,72);border:1px solid rgb(251,246,236);color:var(--gold-soft);font-size:15px;backdrop-filter:blur(6px);z-index:2}
 .viewhead .vhstat{position:absolute;top:14px;left:14px;z-index:2;font-size:10.5px;color:rgb(242,235,221);background:rgb(20,40,72);border:1px solid rgb(251,246,236);border-radius:99px;padding:4px 9px;backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
@@ -452,7 +452,7 @@ input,select,textarea,button{touch-action:manipulation}
   display:flex;align-items:center;justify-content:center;color:#F4F0E8;cursor:pointer}
 .hside svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .hbig{width:92px;height:92px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  background:rgba(14,33,51,.10);color:#142848;
+  background:rgba(20,40,72,.10);color:#142848;
   box-shadow:0 16px 38px -12px rgb(20,40,72),0 0 0 10px rgb(20,40,72)}
 .hbig svg{width:34px;height:34px;fill:#142848;margin-right:-4px}
 .hnow{font-size:11px;color:var(--muted)}
@@ -497,7 +497,7 @@ input,select,textarea,button{touch-action:manipulation}
   background:rgb(251,246,236);border:1px solid rgb(251,246,236);color:var(--gold-soft)}
 .story .pb svg{width:9px;height:9px;fill:var(--gold-soft);margin-right:-1px}
 .story .new{position:absolute;top:9px;inset-inline-end:9px;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:700;
-  background:rgba(14,33,51,.10);color:#142848}
+  background:rgba(20,40,72,.10);color:#142848}
 /* ---- sub page header ---- */
 .vhead{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:12px;min-height:34px}
 .vhead b{font-size:14px}
@@ -518,7 +518,7 @@ input,select,textarea,button{touch-action:manipulation}
 .rstats span{font-size:10px;color:var(--muted2)}
 .racts{display:flex;gap:9px;margin:15px 0 18px}
 .racts .p1{flex:1;height:44px;border-radius:14px;border:0;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
-  background:rgba(14,33,51,.10);color:#142848;font-size:12.5px;font-weight:700}
+  background:rgba(20,40,72,.10);color:#142848;font-size:12.5px;font-weight:700}
 .racts .p1 svg{width:13px;height:13px;fill:#142848}
 .racts .p2{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--fieldbg);color:var(--gold-soft);
   display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -542,11 +542,11 @@ input,select,textarea,button{touch-action:manipulation}
 .feat .gl{position:absolute;inset:0;background:#F4F0E8}
 .feat .in{position:relative;padding:15px 15px 14px;display:flex;align-items:center;gap:13px}
 .feat .pb{width:62px;height:62px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  background:rgba(14,33,51,.10);box-shadow:0 14px 30px -12px rgb(20,40,72)}
+  background:rgba(20,40,72,.10);box-shadow:0 14px 30px -12px rgb(20,40,72)}
 .feat .pb svg{width:21px;height:21px;fill:#142848;margin-right:-3px}
 .feat .t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .feat .t .k{display:flex;align-items:center;gap:6px}
-.feat .t .k b{font-size:9px;font-weight:700;color:#142848;background:rgba(14,33,51,.10);padding:1px 7px;border-radius:999px}
+.feat .t .k b{font-size:9px;font-weight:700;color:#142848;background:rgba(20,40,72,.10);padding:1px 7px;border-radius:999px}
 .feat .t .k span{font-size:9.5px;color:var(--muted2)}
 .feat .t h2{margin:2px 0 0;font-size:17px;font-weight:700}
 .feat .t i{font-style:normal;font-size:10.5px;color:var(--muted)}
@@ -561,7 +561,7 @@ input,select,textarea,button{touch-action:manipulation}
 .nav button .lbl{font-size:9.5px}
 .nav .cfab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(-14px)}
 .nav .cfab .cfc{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:rgba(14,33,51,.10);color:#142848;
+  background:rgba(20,40,72,.10);color:#142848;
   box-shadow:0 12px 26px -8px rgb(20,40,72),0 0 0 6px var(--bg)}
 .nav .cfab .cfc svg{width:22px;height:22px;fill:#142848}
 .nav .cfab .lbl{margin-top:2px}
@@ -614,7 +614,7 @@ input,select,textarea,button{touch-action:manipulation}
 .speedrow .speedlbl{font-size:11px;color:var(--muted);margin-inline-end:2px}
 .spchip{background:rgb(251,246,236);border:1px solid var(--line);color:var(--text);
   border-radius:999px;padding:8px 12px;min-height:44px;font-size:11.5px;font-family:inherit;cursor:pointer}
-.spchip.sel{background:rgba(14,33,51,.10);color:#142848;border-color:transparent;font-weight:700}
+.spchip.sel{background:rgba(20,40,72,.10);color:#142848;border-color:transparent;font-weight:700}
 .mini .minisleep{font-size:10.5px;font-variant-numeric:tabular-nums;color:var(--gold-soft);
   border:1px solid var(--line);border-radius:999px;padding:3px 8px;margin-inline-start:6px}
 .mini #miniOpen{background:none;border:0;color:var(--muted);width:44px;height:44px;display:flex;
@@ -680,7 +680,7 @@ html[data-dark] .wstrk.is-new .wstrk-num,html[data-dark] .wstrk.is-broken .wstrk
 html[data-dark] .wstrk-lbl b{color:#F4F0E8}
 html[data-dark] .wstrk-lbl span,html[data-dark] .wstrk-best{color:#F4F0E8}
 html[data-dark] .wstrk-best b{color:#F4F0E8}
-html[data-dark] .wflame{stroke:rgba(14,33,51,.10)}
+html[data-dark] .wflame{stroke:rgba(20,40,72,.10)}
 html[data-dark] .wstrk.is-new .wflame,html[data-dark] .wstrk.is-broken .wflame{stroke:#F4F0E8}
 html[data-dark] .wwkt{background:rgb(251,246,236)}
 html[data-dark] .wwkb{background:#142848}
@@ -726,7 +726,7 @@ html[data-qfont="scheh"] .qtext,html[data-qfont="scheh"] .bismillah,html[data-qf
   padding:8px 2px;border-radius:12px;background:none;border:0;margin:0}
 .v2-row .pchip .pn{font-size:9.5px;color:var(--muted);white-space:nowrap}
 .v2-row .pchip .pt{font-size:11px;font-weight:700;color:var(--text);margin:0;font-variant-numeric:tabular-nums}
-.v2-row .pchip.now{background:rgba(14,33,51,.10);box-shadow:0 10px 22px -14px rgb(20,40,72)}
+.v2-row .pchip.now{background:rgba(20,40,72,.10);box-shadow:0 10px 22px -14px rgb(20,40,72)}
 .v2-row .pchip.now .pn,.v2-row .pchip.now .pt{color:#142848}
 .v2-next{display:flex;align-items:center;justify-content:center;gap:6px;font-size:10px;color:var(--gold);padding:7px 0 2px}
 .v2-next i{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:0 0 auto}
@@ -762,7 +762,7 @@ html[data-qfont="scheh"] .qtext,html[data-qfont="scheh"] .bismillah,html[data-qf
 .v2-t .ic svg{width:19px;height:19px;stroke:#FFFFFF;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .v2-t .v2-lb{font-size:9.5px;color:var(--muted);text-align:center;line-height:1.3}
 .v2-t .i1{background:#142848}
-.v2-t .i2{background:rgba(14,33,51,.10)}
+.v2-t .i2{background:rgba(20,40,72,.10)}
 .v2-t .i3{background:#F4F0E8}
 .v2-t .i4{background:#9b7ac9}
 
@@ -774,39 +774,39 @@ body.paper{background:#F4F0E8;color:#142848}
 body.paper .wrap{background:transparent}
 body.paper .top .brand b{color:#142848}
 body.paper .top .brand span{color:#6f7f77}
-body.paper .top .hijri{color:#142848;border-color:rgba(14,33,51,.10);background:#FFFFFF}
+body.paper .top .hijri{color:#142848;border-color:rgba(20,40,72,.10);background:#FFFFFF}
 .v2-phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 14px}
 .v2-phead b{font-family:'Amiri Quran',serif;font-size:21px;font-weight:400;color:#142848}
-.v2-phead .v2-back{width:36px;height:36px;border-radius:50%;border:1px solid rgba(14,33,51,.10);background:#FFFFFF;color:#142848;
+.v2-phead .v2-back{width:36px;height:36px;border-radius:50%;border:1px solid rgba(20,40,72,.10);background:#FFFFFF;color:#142848;
   font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
-.v2-phead .v2-cnt{font-size:10px;color:rgba(20,40,72,.70);border:1px solid rgba(14,33,51,.10);border-radius:99px;padding:5px 10px;background:#FFFFFF}
-body.paper #view-adhkar .seg{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:14px;padding:3px;display:flex;gap:3px}
-body.paper #view-adhkar .seg button{flex:1;color:rgba(20,40,72,.70);background:none;border:0;border-radius:11px;font-size:11.5px;
+.v2-phead .v2-cnt{font-size:10px;color:#7d8a82;border:1px solid rgba(20,40,72,.10);border-radius:99px;padding:5px 10px;background:#FFFFFF}
+body.paper #view-adhkar .seg{background:#FFFFFF;border:1px solid rgba(20,40,72,.10);border-radius:14px;padding:3px;display:flex;gap:3px}
+body.paper #view-adhkar .seg button{flex:1;color:#7d8a82;background:none;border:0;border-radius:11px;font-size:11.5px;
   padding:8px 6px;cursor:pointer}
 body.paper #view-adhkar .seg button.on{background:#142848;color:#F4F0E8}
-body.paper #view-adhkar .card{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:20px;color:#142848;
+body.paper #view-adhkar .card{background:#FFFFFF;border:1px solid rgba(20,40,72,.10);border-radius:20px;color:#142848;
   box-shadow:0 16px 34px -30px rgb(20,40,72)}
 body.paper #view-adhkar .stitle{color:#142848}
-body.paper #view-adhkar .smeta{color:rgba(20,40,72,.70)}
-body.paper #view-adhkar .chip{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);color:#142848}
+body.paper #view-adhkar .smeta{color:#7d8a82}
+body.paper #view-adhkar .chip{background:#FFFFFF;border:1px solid rgba(20,40,72,.10);color:#142848}
 body.paper #adhkarBar{background:#142848 !important}
-body.paper .dhikr{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:20px;padding:18px 16px;
+body.paper .dhikr{background:#FFFFFF;border:1px solid rgba(20,40,72,.10);border-radius:20px;padding:18px 16px;
   box-shadow:0 16px 34px -30px rgb(20,40,72)}
 body.paper .dhikr p{font-family:'Amiri Quran',serif;font-size:19px;line-height:2.05;text-align:center;color:#142848}
-body.paper .dhikr .cnt{color:rgba(20,40,72,.70)}
+body.paper .dhikr .cnt{color:#7d8a82}
 body.paper .dhikr .tap{background:#142848;border:0;color:#F4F0E8;border-radius:14px}
 body.paper .dhikr.done{opacity:1}
 body.paper .dhikr.done .tap{background:rgb(20,40,72);border:1px solid rgb(20,40,72);color:#142848}
-body.paper .nav{background:rgb(251,246,236);border-top:1px solid rgba(14,33,51,.10)}
+body.paper .nav{background:rgb(251,246,236);border-top:1px solid rgba(20,40,72,.10)}
 body.paper .nav button{color:#8d9a92}
 body.paper .nav button.on{color:#142848}
 body.paper .nav button.on svg{fill:#142848}
 body.paper .nav .cfab .cfc{box-shadow:0 12px 26px -10px rgb(20,40,72),0 0 0 6px #FFFFFF}
-body.paper .mini{background:#FFFFFF;border-top:1px solid rgba(14,33,51,.10);color:#142848}
+body.paper .mini{background:#FFFFFF;border-top:1px solid rgba(20,40,72,.10);color:#142848}
 
 /* ================= صفحة القارئ ================= */
 .rframe{width:132px;height:132px;padding:6px;border:0;outline:0;
-  background:conic-rgba(14,33,51,.10)}
+  background:conic-rgba(20,40,72,.10)}
 .rname{font-family:'Amiri Quran',serif;font-size:22px;font-weight:400}
 .rstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
 .rstats div{background:#F4F0E8;border:1px solid var(--line2);
@@ -894,7 +894,7 @@ html[data-theme="teal"] .hero .hglow{
   display:none
 }
 html[data-theme="teal"] .hbig{
-  background:rgba(14,33,51,.10);box-shadow:0 0 0 11px rgb(20,40,72),0 20px 38px -16px rgb(20,40,72)
+  background:rgba(20,40,72,.10);box-shadow:0 0 0 11px rgb(20,40,72),0 20px 38px -16px rgb(20,40,72)
 }
 html[data-theme="teal"] .hbig svg{
   fill:#142848
@@ -906,10 +906,10 @@ html[data-theme="teal"] .hname{
   color:#FFFFFF;text-shadow:0 2px 18px rgb(20,40,72)
 }
 html[data-theme="teal"] .hlive{
-  background:rgb(251,246,236);border-color:rgb(228,220,203);color:rgba(14,33,51,.10)
+  background:rgb(251,246,236);border-color:rgb(228,220,203);color:rgba(20,40,72,.10)
 }
 html[data-theme="teal"] .hlive i{
-  background:rgba(14,33,51,.10)
+  background:rgba(20,40,72,.10)
 }
 html[data-theme="teal"] .hside{
   background:rgb(251,246,236);border-color:rgb(251,246,236);color:#FFFFFF
@@ -970,7 +970,7 @@ html[data-theme="teal"] .nav button.on svg{
   fill:#142848
 }
 html[data-theme="teal"] .nav .cfab .cfc{
-  background:rgba(14,33,51,.10);
+  background:rgba(20,40,72,.10);
   box-shadow:0 12px 26px -10px rgb(20,40,72),0 0 0 6px #FFFFFF
 }
 html[data-theme="teal"] .nav .cfab .cfc svg{
@@ -1012,7 +1012,7 @@ html[data-theme="teal"] .rstats span{
   color:#142848
 }
 html[data-theme="teal"] .racts .p1{
-  background:rgba(14,33,51,.10);color:#142848
+  background:rgba(20,40,72,.10);color:#142848
 }
 html[data-theme="teal"] .racts .p1 svg{
   fill:#142848
@@ -1164,7 +1164,7 @@ html[data-theme="teal"] .ayah .num{
 }
 /* النصوص اللي فوق صور غامقة تفضل ذهبية */
 html[data-theme="teal"] .viewhead .vhglyph, html[data-theme="teal"] .viewhead .vhkicker{
-  color:rgba(14,33,51,.10)
+  color:rgba(20,40,72,.10)
 }
 html[data-theme="teal"] .hero .hlive, html[data-theme="teal"] .hero .hnow, html[data-theme="teal"] .hero .hsub{
   color:rgb(251,246,236)
@@ -1188,7 +1188,7 @@ html[data-theme="teal"] .viewhead .vhshade{
   background:#F4F0E8
 }
 html[data-theme="teal"] .viewhead .vhglyph{
-  background:rgb(251,246,236);border-color:rgb(228,220,203);color:rgba(14,33,51,.10)
+  background:rgb(251,246,236);border-color:rgb(228,220,203);color:rgba(20,40,72,.10)
 }
 html[data-theme="teal"] .viewhead .vhtitle{
   color:#FFFFFF
@@ -1304,7 +1304,7 @@ html[data-theme="teal"] .v2-t .ic svg{
   stroke:#F4F0E8
 }
 html[data-theme="teal"] .v2-t .i2 svg{
-  stroke:rgba(14,33,51,.10)
+  stroke:rgba(20,40,72,.10)
 }
 /* ---- ٥) عناصر القراءة: نص غامق على أبيض ---- */
 html[data-theme="teal"] .readerbar select, html[data-theme="teal"] .readerbar .ttl b, html[data-theme="teal"] .qbar button, html[data-theme="teal"] .qbar button:disabled{
@@ -1377,7 +1377,7 @@ html[data-theme="teal"] #scrub::-moz-range-progress{background:#142848;height:6p
 html[data-theme="teal"] #scrub::-moz-range-thumb{background:#142848;box-shadow:0 0 0 2px rgb(20,40,72)}
 
 /* ٥) الدايرة الوسطى «مباشر»: الذهبي الوحيد في الشريط السفلي */
-html[data-theme="teal"] .nav .cfab .cfc{background:rgba(14,33,51,.10);
+html[data-theme="teal"] .nav .cfab .cfc{background:rgba(20,40,72,.10);
   box-shadow:0 12px 26px -10px rgb(20,40,72),0 0 0 6px #FFFFFF}
 
 /* ٦) كارت الصلاة: حافة ذهبية رفيعة بس، والخلفية بيضا */
@@ -1663,7 +1663,7 @@ html[data-theme="teal"] .feat .gl{opacity:.35}
 /* ================= ثيم أخضر وذهبي ================= */
 html[data-theme="green"]{
   --accent-rgb:212,175,55;
-  --gold:#142848; --gold-soft:rgba(14,33,51,.10);
+  --gold:#142848; --gold-soft:rgba(20,40,72,.10);
   --bg:#142848; --bg2:#142848; --card:#142848; --card2:#142848;
   --text:#f1f6ef; --muted:#F4F0E8; --muted2:#142848;
   --line:rgba(var(--accent-rgb),.22); --line2:rgb(251,246,236);
@@ -1894,8 +1894,8 @@ html[data-theme="teal"] .darkrow button.on{background:#142848;border-color:#1428
 
 /* شريط تقدم القصة: مسار واضح وتعبئة ذهبية باينة فوق الكارت التيل */
 .stbar{background:rgb(20,40,72);box-shadow:inset 0 0 0 1px rgb(251,246,236)}
-.stfill{background:rgba(14,33,51,.10);box-shadow:0 0 8px rgb(228,220,203)}
-html[data-theme="teal"] .stfill{background:rgba(14,33,51,.10)}
+.stfill{background:rgba(20,40,72,.10);box-shadow:0 0 8px rgb(228,220,203)}
+html[data-theme="teal"] .stfill{background:rgba(20,40,72,.10)}
 
 /* التعبئة لازم ارتفاع صريح — top/bottom مع ارتفاع المسار كانت بتطلع صفر */
 .stbar .stfill{height:100%;top:0;bottom:auto;min-height:8px}
@@ -2210,7 +2210,7 @@ body.vf-car-on{overflow:hidden}
 /* ===== ١٨) ثيمات إضافية ===== */
 html[data-vf-tint="ramadan"]{
   --accent-rgb:233,201,107;
-  --gold:#142848; --gold-soft:rgba(14,33,51,.10);
+  --gold:#142848; --gold-soft:rgba(20,40,72,.10);
   --bg:#150e2b; --bg2:#1b1338; --card:#221741; --card2:#2a1e4d;
   --text:#f4eeff; --muted:#b6a9d6; --muted2:#7d719c;
   --line:rgb(20,40,72); --line2:rgb(251,246,236);
@@ -2377,7 +2377,7 @@ html[data-dark] #vfTpBtn.on{background:#142848;border-color:#142848;color:#14284
 .vf-tp-sura::before,.vf-tp-sura::after{
   content:"";width:17px;height:17px;flex:0 0 auto;border-radius:50%;
   border:1.2px solid #142848;
-  background:rgba(14,33,51,.10);
+  background:rgba(20,40,72,.10);
 }
 html[data-dark] .vf-tp-sura{background:#142848;border-color:rgb(20,40,72)}
 html[data-dark] .vf-tp-sura{color:#142848}
@@ -2732,7 +2732,7 @@ html[dir="rtl"] input[type="range"]::-moz-range-progress { background: var(--gol
 .ax-nav button:active{transform:scale(.985)}
 .ax-nav button .n{font-size:10px;color:var(--muted2);font-weight:400}
 .ax-nav .badge{position:absolute;top:-6px;inset-inline-start:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
-  background:rgba(14,33,51,.10);color:#142848;font-size:10.5px;font-weight:700;
+  background:rgba(20,40,72,.10);color:#142848;font-size:10.5px;font-weight:700;
   display:grid;place-items:center;box-shadow:0 6px 14px -6px rgb(20,40,72)}
 .ax-nav .badge[hidden]{display:none}
 
@@ -2743,7 +2743,7 @@ html[dir="rtl"] input[type="range"]::-moz-range-progress { background: var(--gol
 /* ---- شرائح سريعة ---- */
 .ax-quick{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 .ax-quick .chip{font-size:11.5px;padding:9px 12px}
-#axSleepRow .chip.sel{background:rgba(14,33,51,.10);color:#142848;border-color:transparent;font-weight:700}
+#axSleepRow .chip.sel{background:rgba(20,40,72,.10);color:#142848;border-color:transparent;font-weight:700}
 .ax-sleeplbl{font-size:10.5px;color:var(--muted);text-align:center;margin:8px 0 6px}
 .ax-sleeplbl span{color:var(--muted2)}
 
@@ -2783,7 +2783,7 @@ html[dir="rtl"] input[type="range"]::-moz-range-progress { background: var(--gol
   border-radius:12px;padding:9px 10px;font-family:inherit;font-size:12.5px}
 .ax-qacts{display:flex;gap:8px;flex-wrap:wrap}
 .ax-btn{flex:1;min-height:44px;border:0;border-radius:12px;padding:0 14px;font-family:inherit;font-size:12.5px;font-weight:700;
-  cursor:pointer;background:rgba(14,33,51,.10);color:#142848}
+  cursor:pointer;background:rgba(20,40,72,.10);color:#142848}
 .ax-btn:active{transform:scale(.985)}
 .ax-btn.ghost{background:var(--fieldbg);border:1px solid var(--line);color:var(--text);font-weight:600}
 .ax-btn[hidden]{display:none}
@@ -2793,7 +2793,7 @@ html[dir="rtl"] input[type="range"]::-moz-range-progress { background: var(--gol
   background:var(--fieldbg);border:1px solid var(--line);color:var(--gold-soft);font-size:16px;line-height:1;
   cursor:pointer;padding:0;margin-inline-start:4px}
 .ax-add:active{transform:scale(.94)}
-.ax-add.done{background:rgba(14,33,51,.10);color:#142848;border-color:transparent}
+.ax-add.done{background:rgba(20,40,72,.10);color:#142848;border-color:transparent}
 
 /* ---- شريط المشغل العائم (بيظهر بس لما الصوت بتاع القائمة شغال) ---- */
 .ax-mini{position:fixed;inset-inline:0;bottom:calc(var(--nav-h) + var(--mini-gap,8px));z-index:30;display:none;
@@ -2807,7 +2807,7 @@ html[dir="rtl"] input[type="range"]::-moz-range-progress { background: var(--gol
 .ax-mini .ax-mb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--fieldbg);
   color:var(--gold-soft);display:grid;place-items:center;cursor:pointer;padding:0}
 .ax-mini .ax-mb svg{width:14px;height:14px;fill:currentColor}
-.ax-mini .ax-mb.play{background:rgba(14,33,51,.10);border-color:transparent;color:#142848}
+.ax-mini .ax-mb.play{background:rgba(20,40,72,.10);border-color:transparent;color:#142848}
 .ax-mini .ax-mb.play svg{margin-right:-2px}
 .ax-mini .ax-mb.ax-x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
 .ax-mini .ax-prog{position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--line2)}
@@ -2824,11 +2824,11 @@ html[dir="rtl"] input[type="range"]::-moz-range-progress { background: var(--gol
 .ax-now .ax-nctl .ax-mb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--fieldbg);
   color:var(--gold-soft);display:grid;place-items:center;cursor:pointer;padding:0}
 .ax-now .ax-nctl .ax-mb svg{width:16px;height:16px;fill:currentColor}
-.ax-now .ax-nctl .ax-mb.play{width:52px;height:52px;background:rgba(14,33,51,.10);border-color:transparent;color:#142848}
+.ax-now .ax-nctl .ax-mb.play{width:52px;height:52px;background:rgba(20,40,72,.10);border-color:transparent;color:#142848}
 .ax-now .ax-nctl .ax-mb.play svg{width:18px;height:18px;margin-right:-2px}
 .ax-now .ax-times{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
 .ax-bar{position:relative;height:6px;border-radius:999px;background:rgb(251,246,236);overflow:hidden}
-.ax-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:rgba(14,33,51,.10)}
+.ax-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:rgba(20,40,72,.10)}
 .ax-bar.live{background:rgba(var(--accent-rgb),.16)}
 .ax-bar.live i{width:100%;opacity:.5}
 .ax-empty{font-size:11.5px;color:var(--muted2);text-align:center;padding:14px 6px;line-height:1.8}
@@ -2860,8 +2860,8 @@ html[dir="rtl"] input[type="range"]::-moz-range-progress { background: var(--gol
 .ax-cmp-row .ax-cn{flex:1;min-width:0;font-size:12.5px}
 .ax-cmp-row .ax-ck{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);
   color:var(--gold);display:grid;place-items:center;font-size:13px;cursor:pointer;padding:0}
-.ax-cmp-row.on .ax-ck{background:rgba(14,33,51,.10);color:#142848;border-color:transparent}
-.ax-cmp-row .ax-cp{width:34px;height:34px;border-radius:50%;border:0;background:rgba(14,33,51,.10);
+.ax-cmp-row.on .ax-ck{background:rgba(20,40,72,.10);color:#142848;border-color:transparent}
+.ax-cmp-row .ax-cp{width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,40,72,.10);
   color:#142848;display:grid;place-items:center;cursor:pointer;padding:0}
 .ax-cmp-row .ax-cp svg{width:12px;height:12px;fill:currentColor;margin-right:-1px}
 
@@ -4502,7 +4502,7 @@ html[data-dark] .hero::after,html[data-dark] .vhead::after{opacity:.07}
 html[data-mushaf-style="aqsa"]{
   --aq-paper:#F4F0E8;
   --aq-paper-hi:#F4F0E8;
-  --aq-paper-lo:rgba(14,33,51,.10);
+  --aq-paper-lo:rgba(20,40,72,.10);
   --aq-green:#142848;
   --aq-green-d:#142848;
   --aq-green-l:#142848;
@@ -4568,7 +4568,7 @@ html[data-mushaf-style="aqsa"][data-dark] #qtext .qrun{
 }
 /* اسم السورة في الكارتونة: حبر ذهبي في الليلي */
 html[data-mushaf-style="aqsa"][data-dark] #qtext .mband2 .bnm .bw{
-  color:rgba(14,33,51,.10) !important;-webkit-text-fill-color:rgba(14,33,51,.10) !important;
+  color:rgba(20,40,72,.10) !important;-webkit-text-fill-color:rgba(20,40,72,.10) !important;
 }
 html[data-mushaf-style="aqsa"][data-dark] #qtext .mband2 .bmed{filter:brightness(.82) saturate(.9)}
 
@@ -5570,7 +5570,7 @@ body.p25-lock { overflow: hidden; }
    شاشة الأذكار «ورق كريمي» في الوضع الفاتح والغامق الاتنين (body.paper)،
    فكل ألوان التبويبات والكروت مكتوبة صريحة على الكريمي/الأبيض:
      نص أساسي  #142848 على #FFFFFF  ≈ 13.6:1
-     نص ثانوي  rgba(20,40,72,.78) على #FFFFFF  ≈ 6.1:1
+     نص ثانوي  #55655d على #FFFFFF  ≈ 6.1:1
      نص صغير   #5f6f67 على #FFFFFF  ≈ 5.3:1
    كارت الجمعة في شاشة الراديو بياخد ألوان الثيم، وله قيم صريحة للوضع الغامق:
      #F4F0E8 / #F4F0E8 على كارت #142848–#142848
@@ -5586,7 +5586,7 @@ body.p25-lock { overflow: hidden; }
 body.paper #p26Portal{
   display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;
   font-family:inherit;text-align:start;min-height:56px;
-  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:16px;
+  background:#FFFFFF;border:1px solid rgba(20,40,72,.10);border-radius:16px;
   padding:11px 14px;margin:0 0 12px;
   box-shadow:0 16px 34px -32px rgb(20,40,72)
 }
@@ -5596,7 +5596,7 @@ body.paper #p26Portal .p26-portal-t{
   display:block;font-size:13px;font-weight:700;color:#142848;white-space:nowrap
 }
 body.paper #p26Portal .p26-portal-s{
-  display:block;font-size:11px;line-height:1.6;color:rgba(20,40,72,.78);margin-top:3px
+  display:block;font-size:11px;line-height:1.6;color:#55655d;margin-top:3px
 }
 body.paper #p26Portal .p26-portal-c{
   flex:0 0 auto;margin-inline-start:auto;width:22px;height:22px;display:grid;place-items:center;color:#142848
@@ -5612,7 +5612,7 @@ body.paper #p26Wrap .p26-top{
 }
 body.paper #p26Wrap .p26-back{
   display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit;
-  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:99px;
+  background:#FFFFFF;border:1px solid rgba(20,40,72,.10);border-radius:99px;
   padding:7px 12px 7px 8px;min-height:40px;color:#142848;font-size:12px
 }
 body.paper #p26Wrap .p26-back svg{
@@ -5631,20 +5631,20 @@ html[data-dark] #p26Wrap .p26-top-t{color:#F4F0E8}
 body.paper #p26Wrap .p26-tab{
   flex:0 0 auto;white-space:nowrap;cursor:pointer;font-family:inherit;
   font-size:11.5px;padding:9px 10px;border-radius:99px;min-height:40px;
-  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);color:rgba(20,40,72,.78)
+  background:#FFFFFF;border:1px solid rgba(20,40,72,.10);color:#55655d
 }
 body.paper #p26Wrap .p26-tab.on{
   background:#142848;border-color:#142848;color:#F4F0E8;font-weight:600
 }
 body.paper #p26Wrap .p26-hd{
-  font-size:11.5px;line-height:1.9;color:rgba(20,40,72,.78);margin:0 2px 12px
+  font-size:11.5px;line-height:1.9;color:#55655d;margin:0 2px 12px
 }
 /* في الوضع الغامق خلفية شاشة الأذكار نفسها غامقة، فالسطر ده بياخد لون فاتح */
 html[data-dark] #p26Wrap .p26-hd{color:#F4F0E8}
 
 /* ---------- كارت الذكر ---------- */
 body.paper #p26Wrap .p26-card{
-  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:20px;padding:16px;
+  background:#FFFFFF;border:1px solid rgba(20,40,72,.10);border-radius:20px;padding:16px;
   margin-bottom:12px;box-shadow:0 16px 34px -30px rgb(20,40,72)
 }
 body.paper #p26Wrap .p26-t{
@@ -5652,7 +5652,7 @@ body.paper #p26Wrap .p26-t{
   color:#142848;margin:0
 }
 body.paper #p26Wrap .p26-rep{
-  font-size:11.5px;line-height:1.8;color:rgba(20,40,72,.78);text-align:center;margin-top:10px
+  font-size:11.5px;line-height:1.8;color:#55655d;text-align:center;margin-top:10px
 }
 body.paper #p26Wrap .p26-src{
   font-size:10.5px;line-height:1.7;color:#5f6f67;text-align:center;
@@ -5661,7 +5661,7 @@ body.paper #p26Wrap .p26-src{
 
 /* ---------- تبويب ختم القرآن ---------- */
 body.paper #p26Wrap .p26-note{
-  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:16px;padding:13px 14px;
+  background:#FFFFFF;border:1px solid rgba(20,40,72,.10);border-radius:16px;padding:13px 14px;
   font-size:12px;line-height:1.95;color:#142848;margin-bottom:12px
 }
 body.paper #p26Wrap .p26-note b{font-weight:700}
@@ -5673,10 +5673,10 @@ body.paper #p26Wrap .p26-krow{
   display:flex;align-items:baseline;justify-content:space-between;gap:8px;
   font-size:12px;color:#142848;margin:2px 0 6px
 }
-body.paper #p26Wrap .p26-klb{color:rgba(20,40,72,.78)}
+body.paper #p26Wrap .p26-klb{color:#55655d}
 body.paper #p26Wrap .p26-kv{font-variant-numeric:tabular-nums;font-weight:700}
 body.paper #p26Wrap .p26-bar{
-  height:8px;border-radius:99px;background:rgba(14,33,51,.10);overflow:hidden;margin-bottom:12px
+  height:8px;border-radius:99px;background:rgba(20,40,72,.10);overflow:hidden;margin-bottom:12px
 }
 body.paper #p26Wrap .p26-bar i{
   display:block;height:100%;background:#142848;border-radius:99px;transition:width .3s
@@ -5691,7 +5691,7 @@ body.paper #p26Wrap .p26-btn{
   background:#142848;color:#F4F0E8
 }
 body.paper #p26Wrap .p26-btn.ghost{
-  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);color:#142848;font-weight:500
+  background:#FFFFFF;border:1px solid rgba(20,40,72,.10);color:#142848;font-weight:500
 }
 body.paper #p26Wrap .p26-btn:active{transform:scale(.99)}
 
@@ -7623,12 +7623,12 @@ details.fwcard summary::-webkit-details-marker{display:none}
   color:#142848;padding:6px 18px 26px;text-align:justify;text-align-last:right}
 .tlFlow{display:inline}
 .tlW{display:inline-block;padding:0 2px;border-radius:7px;transition:background .12s,color .12s}
-.tlW.cur{background:rgba(14,33,51,.10);color:#142848}
+.tlW.cur{background:rgba(20,40,72,.10);color:#142848}
 .tlMark{color:#142848;padding:0 1px}
 .tlNum{display:inline-block;font-family:'Cairo',sans-serif;font-size:11.5px;color:#142848;
   border:1px solid rgb(20,40,72);border-radius:99px;padding:0 6px;margin:0 4px;line-height:1.9;vertical-align:middle}
 .tlBasmala{text-align:center;color:#142848;font-size:19px;margin:6px 0 10px;border-radius:8px;padding:2px 6px}
-.tlBasmala.cur{background:rgba(14,33,51,.10);color:#142848}
+.tlBasmala.cur{background:rgba(20,40,72,.10);color:#142848}
 .tlfoot{font-family:'Cairo',sans-serif;font-size:11.5px;line-height:1.9;color:rgba(20,40,72,.72);padding:0 18px 22px}
 #tlStatus{font-family:'Cairo',sans-serif;font-size:12px;color:#8c2f2f;padding:0 14px 8px;min-height:16px}
 body[data-dark] .tlchip{background:#142848;border-color:rgb(251,246,236);color:#F4F0E8}
@@ -7873,7 +7873,7 @@ html.qlk-on .vf-lock.on{display:none !important}
 .qlk-orb{width:64px;height:64px;border-radius:50%;border:1px solid rgb(20,40,72);
   background:rgb(20,40,72);box-shadow:0 0 0 8px rgb(20,40,72);
   display:flex;align-items:center;justify-content:center}
-.qlk-orb svg{width:26px;height:26px;stroke:rgba(14,33,51,.10);stroke-width:1.8;fill:none;
+.qlk-orb svg{width:26px;height:26px;stroke:rgba(20,40,72,.10);stroke-width:1.8;fill:none;
   stroke-linecap:round;stroke-linejoin:round}
 .qlk-title{margin-top:18px;font-size:20px;font-weight:700;color:#F4F0E8;letter-spacing:-.2px}
 .qlk-sub{margin-top:6px;font-size:12.5px;color:#F4F0E8}

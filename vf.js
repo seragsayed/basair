@@ -1630,8 +1630,8 @@
       'body.mfx-night #qtext .mpage.mlines .qcfnum,body.mfx-night #qtext .mpage.mlines .num{color:#c9b895!important}' +
       'body.mfx-night #qrPageImg{background:#100e0b!important}' +
       'body.mfx-night #qrPageImg img.mpageimg{filter:sepia(.22) brightness(.80) contrast(.96)}' +
-      'body.mfx-night #view-quran [data-ayah].qtn{background:rgba(46,154,144,.34)!important;' +
-      'box-shadow:inset 0 0 0 2px rgba(46,154,144,.70)!important}';
+      'body.mfx-night #view-quran [data-ayah].qtn{background:rgba(20,40,72,.34)!important;' +
+      'box-shadow:inset 0 0 0 2px rgba(20,40,72,.70)!important}';
     (document.head || document.documentElement).appendChild(st);
   }
   function applyNight(on) {

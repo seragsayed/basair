@@ -2,7 +2,7 @@
 @font-face{font-family:'ElMessiri';src:url('./elmessiri-arabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 
 
-html[data-mt="teal"]{--mt-paper:#F4F0E8;--mt-card:#FFFFFF;--mt-ink:#142848;--mt-muted:rgba(20,40,72,.72);--mt-main:#142848;--mt-acc:#E0B024;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#142848 58%,#081624 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
+html[data-mt="teal"]{--mt-paper:#F4F0E8;--mt-card:#FFFFFF;--mt-ink:#142848;--mt-muted:rgba(20,40,72,.72);--mt-main:#142848;--mt-acc:#E0B024;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#142848 58%,#081624 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 6px 18px -12px rgba(20,40,72,.45)}
 html[data-mt="fajr"]{--mt-paper:#FBF7F1;--mt-card:#FFFFFF;--mt-ink:#1A1F33;--mt-muted:#6E7488;--mt-main:#1A1F33;--mt-acc:#E9A05A;--mt-hair:rgba(26,31,51,.12);--mt-r:24px;--mt-hero:linear-gradient(165deg,#101A38 0%,#2A2140 30%,#6B3F45 58%,#C97A3A 82%,#E9A05A 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 8px 22px -16px rgba(26,31,51,.5)}
 html,body{background:var(--mt-paper,#F4F0E8)!important;color:var(--mt-ink,#142848)}
 .brand,.brand b{font-family:"ElMessiri"!important;font-weight:700!important}
@@ -81,20 +81,20 @@ html[data-mt] #view-radio{background:var(--mt-main,#142848)!important;min-height
 #view-radio #rxDial{position:relative;height:34px;margin-bottom:8px}
 #view-radio #rxDial .tk{position:absolute;top:0;width:1px;height:9px;background:rgba(243,234,216,.45)}
 #view-radio #rxDial .tk.b{height:15px;background:rgba(243,234,216,.8)}
-#view-radio #rxDial .nd{position:absolute;top:-3px;width:3px;height:26px;background:var(--mt-acc,#E0B024);border-radius:2px;box-shadow:0 0 8px rgba(217,168,92,.8)}
+#view-radio #rxDial .nd{position:absolute;top:-3px;width:3px;height:26px;background:var(--mt-acc,#E0B024);border-radius:2px;box-shadow:0 0 8px rgba(224,176,36,.8)}
 #view-radio #rxName{font-size:16px;font-weight:700;color:#F3EAD8;text-align:center}
 #view-radio #rxSub{font-size:11px;color:rgba(243,234,216,.6);text-align:center;margin-top:3px}
 #view-radio #scrub{width:100%!important;margin:8px 0 0!important;accent-color:#E0B024!important}
-#view-radio #rxGrille{height:44px;margin:10px 2px;border-radius:8px;background-image:radial-gradient(circle,rgba(14,33,51,.55) 1.1px,transparent 1.3px);background-size:9px 9px}
+#view-radio #rxGrille{height:44px;margin:10px 2px;border-radius:8px;background-image:radial-gradient(circle,rgba(20,40,72,.55) 1.1px,transparent 1.3px);background-size:9px 9px}
 #view-radio .rxrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 #view-radio .rxknob{width:74px;height:74px;border-radius:50%;background:var(--mt-main,#142848);border:0;position:relative;flex:none;box-shadow:inset 0 -3px 8px rgba(0,0,0,.5)}
 #view-radio .rxknob:after{content:'';position:absolute;left:50%;top:10px;width:2px;height:18px;background:#E0B024;transform:translateX(-50%);border-radius:2px}
 #view-radio .rxknob span{position:absolute;bottom:-18px;left:0;right:0;font-size:10px;color:#142848;font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif}
-#view-radio #playBtn{width:76px!important;height:76px!important;border-radius:50%!important;background:var(--mt-acc,#E0B024)!important;border:0!important;color:#142848!important;font-size:0!important;box-shadow:0 8px 18px -10px rgba(217,168,92,.9)!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#view-radio #playBtn{width:76px!important;height:76px!important;border-radius:50%!important;background:var(--mt-acc,#E0B024)!important;border:0!important;color:#142848!important;font-size:0!important;box-shadow:0 8px 18px -10px rgba(224,176,36,.9)!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #view-radio #playBtn svg{width:26px;height:26px;fill:#142848!important}
-#view-radio .skipbtn,#view-radio .retry{background:transparent!important;border:1px solid rgba(14,33,51,.22)!important;color:#142848!important;border-radius:12px!important}
+#view-radio .skipbtn,#view-radio .retry{background:transparent!important;border:1px solid rgba(20,40,72,.22)!important;color:#142848!important;border-radius:12px!important}
 #view-radio .card{background:#F3EAD8!important;border:0!important;border-radius:22px!important;margin:10px 14px 0!important;color:#142848}
-#view-radio .spchip{border:1px solid rgba(14,33,51,.2)!important;background:transparent!important;color:#142848!important;border-radius:10px!important}
+#view-radio .spchip{border:1px solid rgba(20,40,72,.2)!important;background:transparent!important;color:#142848!important;border-radius:10px!important}
 #view-radio .spchip.sel{background:var(--mt-acc,#E0B024)!important;border-color:var(--mt-acc,#E0B024)!important;color:#142848!important}
 #view-radio .strow,#view-radio .card .strow{background:transparent!important;color:#142848!important}
 
@@ -126,7 +126,7 @@ html[data-mt="fajr"] #view-home .hm-b{font-family:"ElMessiri"!important;font-siz
 #view-radio #rxDial{height:40px!important;margin-bottom:12px!important}
 #view-radio #rxName{font-size:15px!important;line-height:1.6!important;margin:0!important;padding:0 2px!important}
 #view-radio #rxSub{font-size:10.5px!important;margin-top:6px!important}
-#view-radio #rxGrille{height:58px!important;margin:0 2px 16px!important;border-radius:10px!important;background-image:radial-gradient(circle,rgba(14,33,51,.6) 1.4px,transparent 1.6px)!important;background-size:11px 11px!important}
+#view-radio #rxGrille{height:58px!important;margin:0 2px 16px!important;border-radius:10px!important;background-image:radial-gradient(circle,rgba(20,40,72,.6) 1.4px,transparent 1.6px)!important;background-size:11px 11px!important}
 #view-radio .rxrow{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-top:6px!important;padding-bottom:20px!important}
 #view-radio .rxknob{width:62px!important;height:62px!important;margin:0!important}
 #view-radio .rxknob:after{top:9px!important;height:15px!important}
@@ -150,7 +150,7 @@ html[data-mt] #offbar{background:var(--mt-paper)!important;color:var(--mt-ink)!i
 html[data-mt] .nav button{color:var(--mt-ink)!important;opacity:.72}
 html[data-mt] .nav button.on,html[data-mt] .nav .on{color:#fff!important;opacity:1}
 html[data-mt] .nav svg,html[data-mt] .nav svg *,html[data-mt] .nav svg path,html[data-mt] .nav svg circle{fill:currentColor!important;stroke:currentColor!important;color:inherit!important}
-html[data-mt] .nav .fab,html[data-mt] .nav .navfab,html[data-mt] .nav button[data-view="live"],html[data-mt] .nav .fabbtn{background:var(--mt-main)!important;color:var(--mt-acc)!important;box-shadow:0 6px 16px -8px rgba(14,33,51,.6)!important}
+html[data-mt] .nav .fab,html[data-mt] .nav .navfab,html[data-mt] .nav button[data-view="live"],html[data-mt] .nav .fabbtn{background:var(--mt-main)!important;color:var(--mt-acc)!important;box-shadow:0 6px 16px -8px rgba(20,40,72,.6)!important}
 html[data-mt] .nav .fab svg,html[data-mt] .nav .fab svg *,html[data-mt] .nav button[data-view="live"] svg,html[data-mt] .nav button[data-view="live"] svg *{fill:var(--mt-acc)!important;stroke:var(--mt-acc)!important}
 
 /* ===== build 401 ===== */
@@ -170,7 +170,7 @@ html[data-mt] #view-more .viewhead{position:relative!important;z-index:2!importa
 html[data-mt] #view-radio{padding-left:0!important;padding-right:0!important}
 html[data-mt] #view-radio .view,html[data-mt] #view-radio .wrap{padding-left:0!important;padding-right:0!important}
 html[data-mt] #view-radio .card.player{margin-left:16px!important;margin-right:16px!important;max-width:none!important;width:auto!important}
-html[data-mt] #view-radio #rxGrille{background:radial-gradient(circle,rgba(14,33,51,.55) 1.4px,transparent 1.6px) !important;background-size:11px 11px !important;height:58px!important;margin:0 2px 16px!important;border-radius:10px!important}
+html[data-mt] #view-radio #rxGrille{background:radial-gradient(circle,rgba(20,40,72,.55) 1.4px,transparent 1.6px) !important;background-size:11px 11px !important;height:58px!important;margin:0 2px 16px!important;border-radius:10px!important}
 html[data-mt] #view-radio .card.player>*{background-color:transparent!important}
 
 /* ===== build 403 ===== */
@@ -178,16 +178,16 @@ html[data-mt] #view-radio{width:100%!important;max-width:none!important;padding:
 html[data-mt] #view-radio #rxGrille{opacity:1!important;visibility:visible!important;position:relative!important;z-index:2!important;border:0!important;box-shadow:none!important}
 
 /* ===== build 404 ===== */
-html[data-mt] .nav .cfc{background:#142848!important;color:#E0B024!important;box-shadow:0 6px 16px -8px rgba(14,33,51,.65)!important}
+html[data-mt] .nav .cfc{background:#142848!important;color:#E0B024!important;box-shadow:0 6px 16px -8px rgba(20,40,72,.65)!important}
 html[data-mt] .nav .cfc svg,html[data-mt] .nav .cfc svg *{fill:#E0B024!important;stroke:#E0B024!important;color:#E0B024!important}
 html[data-mt] .nav .lbl{color:#142848!important;opacity:.7}
 html[data-mt] .nav button.on .lbl{color:#fff!important;opacity:1}
 html[data-mt] .nav button{color:#142848!important}
 html[data-mt] .nav button svg,html[data-mt] .nav button svg *{fill:currentColor!important;stroke:currentColor!important}
 html[data-mt] #view-radio{background:var(--mt-paper)!important}
-html[data-mt] #view-radio .card.player{margin-left:2px!important;margin-right:2px!important;padding-bottom:96px!important;border:0!important;box-shadow:0 10px 26px -18px rgba(14,33,51,.5)!important}
+html[data-mt] #view-radio .card.player{margin-left:2px!important;margin-right:2px!important;padding-bottom:96px!important;border:0!important;box-shadow:0 10px 26px -18px rgba(20,40,72,.5)!important}
 html[data-mt] #view-radio #rxName,html[data-mt] #view-radio #rxSub{display:none!important}
-html[data-mt] #view-radio #rxGrille{width:100%!important;align-self:stretch!important;background:repeating-linear-gradient(90deg,rgba(14,33,51,.5) 0 3px,transparent 3px 11px),repeating-linear-gradient(0deg,rgba(14,33,51,.5) 0 3px,transparent 3px 11px)!important;background-size:11px 11px!important;background-blend-mode:multiply!important}
+html[data-mt] #view-radio #rxGrille{width:100%!important;align-self:stretch!important;background:repeating-linear-gradient(90deg,rgba(20,40,72,.5) 0 3px,transparent 3px 11px),repeating-linear-gradient(0deg,rgba(20,40,72,.5) 0 3px,transparent 3px 11px)!important;background-size:11px 11px!important;background-blend-mode:multiply!important}
 html[data-mt] #view-home .hm-ring{width:124px!important;height:124px!important}
 html[data-mt] #view-home .hm-ring svg{width:124px!important;height:124px!important}
 html[data-mt] #view-home .hm-rt b{font-size:13px!important;max-width:76px!important;overflow:visible!important}
@@ -223,8 +223,8 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 /* ===== build 408: المزيد + الكروت + تنسيق عام ===== */
 #view-more .vhead::after{display:none!important;content:none!important;background:none!important}
 #view-more .morelist{gap:16px!important}
-#view-more .morelist>button,#view-more .morelist>a{border:1px solid rgba(14,33,51,.08)!important;box-shadow:0 1px 3px rgba(14,33,51,.06)!important;border-radius:14px!important}
-#view-azkar .card{border:1px solid rgba(14,33,51,.08)!important;box-shadow:0 1px 3px rgba(14,33,51,.06)!important;border-radius:16px!important;padding:20px!important}
+#view-more .morelist>button,#view-more .morelist>a{border:1px solid rgba(20,40,72,.08)!important;box-shadow:0 1px 3px rgba(20,40,72,.06)!important;border-radius:14px!important}
+#view-azkar .card{border:1px solid rgba(20,40,72,.08)!important;box-shadow:0 1px 3px rgba(20,40,72,.06)!important;border-radius:16px!important;padding:20px!important}
 
 /* ===== build 409: شريط الصوت في الراديو على الموبايل ===== */
 #view-radio .volrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important;max-width:260px!important;margin:14px auto 0!important}
@@ -232,35 +232,35 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 #view-radio .volrow svg,#view-radio .volrow .ico{flex:0 0 auto!important}
 
 /* ===== build 413: قصص + أذكار + شيب ===== */
-#stFilterChips button{border-color:rgba(14,33,51,.12)!important;color:#142848!important}
+#stFilterChips button{border-color:rgba(20,40,72,.12)!important;color:#142848!important}
 #stFilterChips button.on{background:#E0B024!important;color:#142848!important;border-color:transparent!important;font-weight:800!important}
-.trow .pb{background:rgba(14,33,51,.06)!important;border:1px solid rgba(14,33,51,.10)!important}
+.trow .pb{background:rgba(20,40,72,.06)!important;border:1px solid rgba(20,40,72,.10)!important}
 .trow .pb svg{fill:#E0B024!important;width:13px!important;height:13px!important}
-.trow.on{border-color:rgba(217,168,92,.55)!important}
-#moreBusyListen{background:#FBF7F1!important;color:#142848!important;border:1px solid rgba(14,33,51,.08)!important}
+.trow.on{border-color:rgba(224,176,36,.55)!important}
+#moreBusyListen{background:#FBF7F1!important;color:#142848!important;border:1px solid rgba(20,40,72,.08)!important}
 #moreBusyListen .chev svg{stroke:#142848!important}
-#pxPostWrap .shead{border-bottom:1px solid rgba(14,33,51,.08)!important}
-#pxPostWrap .px-track{background:rgba(14,33,51,.08)!important;height:5px!important}
+#pxPostWrap .shead{border-bottom:1px solid rgba(20,40,72,.08)!important}
+#pxPostWrap .px-track{background:rgba(20,40,72,.08)!important;height:5px!important}
 .st-hero .pb,.sthero .pb{background:#142848!important}
 
 /* ===== build 414: ألوان الحبر القديم + الشيب ===== */
 .snote{background:#142848!important;color:#F3EBDD!important;border-radius:12px!important;padding:10px 12px!important}
 .snote svg{stroke:#E0B024!important;fill:none!important}
 .snote *{color:#F3EBDD!important}
-#view-adhkar .shead,#pxPostWrap .shead{border-bottom:1px solid rgba(14,33,51,.10)!important}
-#busyBtn{background:rgba(217,168,92,.16)!important;color:#142848!important;border:1px solid rgba(217,168,92,.35)!important}
+#view-adhkar .shead,#pxPostWrap .shead{border-bottom:1px solid rgba(20,40,72,.10)!important}
+#busyBtn{background:rgba(224,176,36,.16)!important;color:#142848!important;border:1px solid rgba(224,176,36,.35)!important}
 #busyBtn svg{stroke:#142848!important;fill:#142848!important}
 
 /* ===== build 417: حدود الحبر القديم ===== */
-.secttl,.shead,#view-home .shead,.viewhead{border-bottom-color:rgba(14,33,51,.10)!important}
-.secttl{border-bottom:1px solid rgba(14,33,51,.10)!important}
+.secttl,.shead,#view-home .shead,.viewhead{border-bottom-color:rgba(20,40,72,.10)!important}
+.secttl{border-bottom:1px solid rgba(20,40,72,.10)!important}
 
 /* ===== build 420: عناصر الحبر القديم ===== */
-#placeLabel.hijri,.hijri{border-color:rgba(14,33,51,.10)!important}
-button.vback{border-color:rgba(14,33,51,.10)!important;color:#142848!important}
-.sx-chipst{border-color:rgba(14,33,51,.10)!important;color:rgba(14,33,51,.65)!important}
-#toTop{background:#142848!important;border-color:rgba(14,33,51,.10)!important;color:#E0B024!important}
-#toast,.toast{background:#142848!important;color:#F3EBDD!important;border-color:rgba(217,168,92,.35)!important}
+#placeLabel.hijri,.hijri{border-color:rgba(20,40,72,.10)!important}
+button.vback{border-color:rgba(20,40,72,.10)!important;color:#142848!important}
+.sx-chipst{border-color:rgba(20,40,72,.10)!important;color:rgba(20,40,72,.65)!important}
+#toTop{background:#142848!important;border-color:rgba(20,40,72,.10)!important;color:#E0B024!important}
+#toast,.toast{background:#142848!important;color:#F3EBDD!important;border-color:rgba(224,176,36,.35)!important}
 
 /* ===== build 423: بانر iOS مش بياكل اللمس + إخفاء تلقائي ===== */
 #iosInstall{pointer-events:none!important}

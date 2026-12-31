@@ -300,7 +300,7 @@ function css(){
     "body.paper .px-rem input[type=time]{background:#fff;border-color:#e3d9c3;color:#14332a}",
     "body.paper .px-rem .srow2{border-bottom-color:#efe7d6}",
     "body.paper .px-rem .stitle{color:#14332a}",
-    "body.paper .px-rem .smeta{color:rgba(20,40,72,.70)}",
+    "body.paper .px-rem .smeta{color:#7d8a82}",
     "body.paper .px-rem .sw{background:#efe7d6;border-color:#e0d5bd}",
     "body.paper .px-rem .sw i{background:#fff;box-shadow:0 1px 3px rgba(20,51,42,.25)}",
     "body.paper .px-rem .sw.on{background:#1c5c46;border-color:#1c5c46}",

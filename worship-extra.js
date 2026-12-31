@@ -150,7 +150,7 @@ function duaToday(){
     ".px-wcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px auto 4px;max-width:420px;direction:rtl}" +
     ".px-wd{font-size:11px;text-align:center;opacity:.6;padding:2px 0;line-height:1.5;font-weight:600}" +
     ".px-wday{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:10px;" +
-    "border:1px solid var(--line,rgba(10,92,97,.22));background:transparent;color:inherit;font:inherit;" +
+    "border:1px solid var(--line,rgba(20,40,72,.22));background:transparent;color:inherit;font:inherit;" +
     "font-size:13px;padding:0;position:relative}" +
     ".px-wday.blank{border-color:transparent;background:transparent;pointer-events:none}" +
     ".px-wday.on{background:#142848;color:#fff;border-color:#142848;font-weight:700}" +

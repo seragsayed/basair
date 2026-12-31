@@ -566,12 +566,12 @@
       "color:inherit;font:inherit;font-size:13px;line-height:1.5;min-width:96px}" +
       "#p26Cities .p26-chip b{font-size:14px;font-weight:700}" +
       "#p26Cities .p26-chip small{font-size:11px;opacity:.7}" +
-      "#p26Cities .p26-chip.on{border-color:rgba(46,154,144,.75);background:rgba(46,154,144,.14)}" +
+      "#p26Cities .p26-chip.on{border-color:rgba(20,40,72,.75);background:rgba(20,40,72,.14)}" +
       "#p26Cities .p26-c-add{display:flex;gap:8px;align-items:center;padding:10px 2px 2px}" +
       "#p26Cities .p26-c-add select{flex:1;min-width:0;padding:8px 10px;border-radius:10px;" +
       "background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35);font:inherit;font-size:13px}" +
       "#p26Cities .p26-c-add button{padding:8px 14px;border-radius:10px;border:0;font:inherit;font-size:13px;" +
-      "font-weight:700;background:rgba(46,154,144,.22);color:inherit}" +
+      "font-weight:700;background:rgba(20,40,72,.22);color:inherit}" +
       "#p26Cities .p26-c-empty{font-size:12px;opacity:.65;padding:6px 2px}";
     (document.head || document.documentElement).appendChild(st);
   }
