@@ -14,7 +14,7 @@
     var walk = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null);
     var n;
     while ((n = walk.nextNode())) {
-      if (n.nodeValue && /10 ث/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/10 ث/g, "١٠ ث");
+      if (n.nodeValue && /10 ث/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/10 ث/g, "10 ث");
     }
   }
 

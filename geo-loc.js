@@ -29,11 +29,11 @@
   }
 
   function apply(lat, lon) {
-    if (!window.QR || !window.QR.setGeo) { setState("التطبيق لسه بيفتح — جرّب بعد ثانية"); return; }
+    if (!window.QR || !window.QR.setGeo) { setState("التطبيق ما زال يفتح — أعد المحاولة بعد ثانية"); return; }
     setState("جارٍ تحديد المدينة…");
     placeName(lat, lon, function (nm, cc, cname) {
       var ok = window.QR.setGeo(lat, lon, nm || "موقعي", tz());
-      if (!ok) { setState("تعذّر استخدام الموقع — المدينة اليدوية شغالة"); return; }
+      if (!ok) { setState("تعذّر استخدام الموقع — المدينة اليدوية تعمل"); return; }
       var line = "المواقيت والقبلة على موقعك" + (nm ? " — " + nm : "");
       var hint = radioHint(cc, cname);
       setState(line + (hint ? " · " + hint : ""), true);
@@ -50,9 +50,9 @@
       var list = window.QR.stations();
       var want = BY_COUNTRY[cc];
       for (var i = 0; i < list.length; i++) {
-        if (list[i].id === want) return "فيه إذاعة من " + (cname || "بلدك") + ": " + list[i].name;
+        if (list[i].id === want) return "توجد إذاعة من " + (cname || "بلدك") + ": " + list[i].name;
       }
-      return "مفيش إذاعة من " + (cname || "بلدك") + " في التطبيق — المتاح إحنا مش بنخترع محطات";
+      return "لا توجد إذاعة من " + (cname || "بلدك") + " في التطبيق — نعرض المتاح فقط ولا نخترع محطات";
     } catch (e) { return ""; }
   }
 
@@ -66,8 +66,8 @@
       apply(p.coords.latitude, p.coords.longitude);
     }, function (err) {
       var m = err && err.code === 1
-        ? "رفضت إذن الموقع — هنستخدم المدينة المختارة يدويًا."
-        : "تعذّر تحديد موقعك — هنستخدم المدينة المختارة يدويًا.";
+        ? "رفضت إذن الموقع — سنستخدم المدينة المختارة يدويًا."
+        : "تعذّر تحديد موقعك — سنستخدم المدينة المختارة يدويًا.";
       setState(m);
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 600000 });
   }
@@ -84,7 +84,7 @@
     var s = document.createElement("div");
     s.id = ST_ID; s.className = "geo-state";
     s.textContent = (window.QR && window.QR.hasGeo && window.QR.hasGeo())
-      ? "المواقيت والقبلة على موقعك المحفوظ." : "لو رفضت الإذن، المواقيت هتفضل على المدينة المختارة.";
+      ? "المواقيت والقبلة على موقعك المحفوظ." : "إذا رفضت الإذن، تبقى المواقيت على المدينة المختارة.";
     box.appendChild(b); box.appendChild(s);
     sel.parentNode.insertBefore(box, sel.nextSibling);
   }

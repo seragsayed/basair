@@ -10,7 +10,7 @@ function rxBuild(){
   dial.innerHTML=tk+'<i class="nd" id="rxNeedle" style="left:50%"></i>';
   screen.appendChild(dial);
   var nm=document.createElement('div'); nm.id='rxName'; nm.textContent='إذاعة القرآن الكريم من القاهرة'; screen.appendChild(nm);
-  var sb=document.createElement('div'); sb.id='rxSub'; sb.textContent='بث إنترنت · ٢٤ ساعة'; screen.appendChild(sb);
+  var sb=document.createElement('div'); sb.id='rxSub'; sb.textContent='بث إنترنت · 24 ساعة'; screen.appendChild(sb);
   var gr=document.createElement('div'); gr.id='rxGrille';
   card.insertBefore(screen, card.firstChild);
   var play=document.getElementById('playBtn');
@@ -188,7 +188,7 @@ function paint(){
   var qs=$('hmQsub'), qb=$('hmQbar'), qp=$('hmQpct');
   if(qs&&page){ var qq='صفحة '+ar(page)+' من المصحف'; if(qs.textContent!==qq) qs.textContent=qq; }
   if(qb&&page){ qb.style.width=Math.max(1,Math.round(page/604*100))+'%'; }
-  if(qp&&page){ qp.textContent=ar(Math.max(1,Math.round(page/604*100)))+'٪'; }
+  if(qp&&page){ qp.textContent=ar(Math.max(1,Math.round(page/604*100)))+'%'; }
   var w=st&&st.wird||{}, days=w.days||{};
   var k2=function(d){var z=new Date(d); return z.getFullYear()+'-'+('0'+(z.getMonth()+1)).slice(-2)+'-'+('0'+z.getDate()).slice(-2);};
   var streak=0, cur=new Date();
@@ -198,7 +198,7 @@ function paint(){
   var pct=Math.min(100,Math.round(todayN/tgt*100));
   var hs=$('hmStreak'); if(hs){ var ss='سلسلة الورد: '+streak+' يوم'; if(hs.textContent!==ss) hs.textContent=ss; }
   var hb=$('hmBar'); if(hb) hb.style.width=pct+'%';
-  var hp=$('hmPct'); if(hp) hp.textContent=pct+'٪ من هدف اليوم';
+  var hp=$('hmPct'); if(hp) hp.textContent=pct+'% من هدف اليوم';
 }
 function syncHead(){
   var v=document.querySelector('.view.active');

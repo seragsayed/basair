@@ -128,7 +128,7 @@
     /* شيت الاسترجاع */
     var sh = document.createElement("div"); sh.className = "qlk-sheet"; sh.id = "qlkSheet"; sh.hidden = true;
     var shin = document.createElement("div"); shin.className = "qlk-sheetin";
-    shin.innerHTML = '<h3>نسيت الرقم؟</h3><p>هذا الرقم يحمي هذا الجهاز فقط — لا حساب على السيرفر، ولا أحد يستطيع استرجاعه لك.</p>' +
+    shin.innerHTML = '<h3>نسيت الرقم؟</h3><p>هذا الرقم يحمي هذا الجهاز فقط — لا حساب على الخادم، ولا أحد يستطيع استرجاعه لك.</p>' +
       '<p>إذا مسحت بيانات التطبيق، فستعود لاستخدامه دون قفل، لكن السلسلة والإحصائيات والمفضلة ستُمسح.</p>';
     var b1 = document.createElement("button"); b1.type = "button"; b1.className = "qlk-sbtn"; b1.textContent = "لديّ رمز الاسترجاع";
     b1.addEventListener("click", function () {
@@ -146,7 +146,7 @@
       go.addEventListener("click", function () {
         var v = (inp.value || "").trim().toUpperCase();
         checkRecCode(v).then(function (ok) {
-          if (!ok) { go.textContent = "الكود غلط"; return; }
+          if (!ok) { go.textContent = "الكود غير صحيح"; return; }
           disable();
           var p = prefs(); delete p.recCode;
           try { localStorage.setItem(VFK, JSON.stringify(p)); } catch (e) { }
@@ -157,7 +157,7 @@
     });
     var b2 = document.createElement("button"); b2.type = "button"; b2.className = "qlk-sbtn warn"; b2.textContent = "مسح بيانات التطبيق";
     b2.addEventListener("click", function () {
-      if (b2.dataset.armed !== "1") { b2.dataset.armed = "1"; b2.textContent = "متأكد؟ المسح نهائي — دوس تاني"; return; }
+      if (b2.dataset.armed !== "1") { b2.dataset.armed = "1"; b2.textContent = "متأكد؟ المسح نهائي — اضغط مرة أخرى"; return; }
       try { localStorage.removeItem("qr_v2"); } catch (e) { }
       location.reload();
     });
@@ -239,7 +239,7 @@
       tries++;
       var bs = document.querySelectorAll("#qlkBoxes .qlk-b");
       for (var i = 0; i < bs.length; i++) bs[i].classList.add("err");
-      showErr("الرقم غلط، جرّب تاني");
+      showErr("الرقم غير صحيح، جرّب مرة أخرى");
       setTimeout(function () {
         for (var i = 0; i < bs.length; i++) bs[i].classList.remove("err");
         buf = ""; paint();
@@ -254,7 +254,7 @@
     tries++;
     var bs = document.querySelectorAll("#qlkBoxes .qlk-b");
     for (var i = 0; i < bs.length; i++) bs[i].classList.add("err");
-    showErr("الرقم غلط، جرّب تاني");
+    showErr("الرقم غير صحيح، جرّب مرة أخرى");
     setTimeout(function () {
       for (var i = 0; i < bs.length; i++) bs[i].classList.remove("err");
       buf = ""; paint();
@@ -318,9 +318,9 @@
     if (!sh) return;
     sh.hidden = false;
     sh.querySelector(".qlk-sheetin").innerHTML =
-      '<h3>كود الاسترجاع</h3><p>اكتب الكود ده واحفظه في مكان آمن. هو الطريقة الوحيدة لفتح التطبيق لو نسيت الرقم.</p>' +
+      '<h3>كود الاسترجاع</h3><p>اكتب هذا الكود واحفظه في مكان آمن. هو الطريقة الوحيدة لفتح التطبيق لو نسيت الرقم.</p>' +
       '<div style="font-size:22px;font-weight:800;letter-spacing:2px;color:#e8cd94;text-align:center;padding:10px 0 14px">' + code + '</div>' +
-      '<p>لو مسحت بيانات التطبيق، الستريك والإحصائيات والمفضلة هيتمسحوا.</p>';
+      '<p>إذا مسحت بيانات التطبيق، ستُمسح سلسلة الأيام والإحصائيات والمفضلة.</p>';
     var b = document.createElement("button");
     b.type = "button"; b.className = "qlk-sbtn"; b.textContent = "حفظت الكود";
     b.addEventListener("click", function () { sh.hidden = true; });

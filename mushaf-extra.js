@@ -98,11 +98,11 @@
       setTimeout(function () {
         try { window.dispatchEvent(new Event("resize")); } catch (e) { }
       }, 650);
-    } catch (e) { toast("مقدرتش أفتح الآية"); }
+    } catch (e) { toast("تعذّر فتح الآية"); }
   }
   function randomAyah() {
     loadText(function (t) {
-      if (!t || !TOTAL) { toast("نص المصحف لسه بيتحمّل — جرّب تاني"); return; }
+      if (!t || !TOTAL) { toast("نص المصحف ما زال يُحمَّل — أعد المحاولة"); return; }
       var idx = Math.floor(Math.random() * TOTAL);
       var pick = null;
       for (var i = 0; i < CUM.length; i++) {
@@ -153,7 +153,7 @@
   }
   function goLastHeard() {
     var h = lastHeard() || heardFromPlayer();
-    if (!h) { toast("لسه ما سمعتش آية من المشغل"); return; }
+    if (!h) { toast("لم تسمع آية من المشغل بعد"); return; }
     closeSheet();
     setTimeout(function () {
       openAyah(h.s, h.a);
@@ -218,13 +218,13 @@
     for (var i = 0; i < btns.length; i++) {
       var t = (btns[i].textContent || "").replace(/\s+/g, " ").trim();
       if (t.indexOf("احفظ العلامة") === 0 || t.indexOf("احفظ الاسم") === 0) save = btns[i];
-      else if (t.indexOf("شيل العلامة") === 0) del = btns[i];
+      else if (t.indexOf("أزل العلامة") === 0) del = btns[i];
     }
     var out = false;
     if (box && del) {
       /* الآية عليها علامة خلاص — «شيل العلامة» هو اللي بيبان في الشيت */
       closeFeatSheet(box);
-      toast("الآية دي محفوظة في العلامات بالفعل");
+      toast("هذه الآية محفوظة في العلامات بالفعل");
       out = true;
     } else if (box && save) {
       save.click();          /* features.js بيحفظ + بيحدّث القايمة والتزيين + بيقفل شيطه */
@@ -250,11 +250,11 @@
     try { arr = JSON.parse(localStorage.getItem("qr_f_marks") || "[]"); } catch (e) { arr = []; }
     if (!Array.isArray(arr)) arr = [];
     for (var i = 0; i < arr.length; i++) {
-      if (arr[i] && arr[i].key === key) { toast("الآية دي محفوظة في العلامات بالفعل"); return true; }
+      if (arr[i] && arr[i].key === key) { toast("هذه الآية محفوظة في العلامات بالفعل"); return true; }
     }
     arr.unshift({ key: key, name: "علامة " + num(arr.length + 1), ts: Date.now() });
-    try { localStorage.setItem("qr_f_marks", JSON.stringify(arr)); } catch (e) { toast("مقدرتش أحفظ العلامة"); return false; }
-    toast("اتحفظت في العلامات");
+    try { localStorage.setItem("qr_f_marks", JSON.stringify(arr)); } catch (e) { toast("تعذّر حفظ العلامة"); return false; }
+    toast("تم الحفظ في العلامات");
     return true;
   }
 
@@ -310,9 +310,9 @@
      ================================================================ */
   function focusOn() {
     var st = appState();
-    if (!st.page) { toast("افتح صفحة من المصحف الأول"); return; }
+    if (!st.page) { toast("افتح صفحة من المصحف أولًا"); return; }
     document.body.classList.add("m22-focus");
-    toast("وضع التركيز — زرار ✕ فوق للخروج");
+    toast("وضع التركيز — زر ✕ في الأعلى للخروج");
   }
   function focusOff() { document.body.classList.remove("m22-focus"); }
   function focusToggle() {
@@ -379,7 +379,7 @@
       tap.innerHTML = '<svg class="m22-tas-ring" viewBox="0 0 100 100" aria-hidden="true">' +
         '<circle class="bg" cx="50" cy="50" r="44"/>' +
         '<circle class="fg" cx="50" cy="50" r="44" transform="rotate(-90 50 50)" stroke-dasharray="' + TARC + '" stroke-dashoffset="' + TARC + '"/></svg>' +
-        '<span class="m22-tas-n">0</span><span class="m22-tas-h">دوس للتسبيح</span>';
+        '<span class="m22-tas-n">0</span><span class="m22-tas-h">اضغط للتسبيح</span>';
       var nEl = tap.querySelector(".m22-tas-n");
       var arc = tap.querySelector(".fg");
       var meta = mk("div", "m22-tas-meta");
@@ -444,12 +444,12 @@
       zero.type = "button";
       zero.addEventListener("click", function () {
         var t = tasState();
-        t.n = 0; tasSave(t); paint(); toast("العدّاد اتصفّر");
+        t.n = 0; tasSave(t); paint(); toast("تم تصفير العدّاد");
       });
       row.appendChild(zero);
       card.appendChild(row);
       body.appendChild(card);
-      body.appendChild(mk("div", "m22-note", "نفس عدّاد «المسبحة» اللي في المزيد — بيتحفظ لوحده وبيكمّل من حيث وقفت."));
+      body.appendChild(mk("div", "m22-note", "نفس عدّاد «المسبحة» في المزيد — يُحفظ تلقائيًا ويكمل من حيث توقفت."));
       paint();
     });
   }
@@ -478,11 +478,11 @@
     }
     if (sec < 60) return "من " + q(sec, "ثانية", "ثانيتين", "ثواني");
     var mn = Math.floor(sec / 60);
-    if (mn < 60) return "من " + q(mn, "دقيقة", "دقيقتين", "دقايق");
+    if (mn < 60) return "من " + q(mn, "دقيقة", "دقيقتين", "دقائق");
     var h = Math.floor(mn / 60);
     if (h < 24) return "من " + q(h, "ساعة", "ساعتين", "ساعات");
     var dy = Math.floor(h / 24);
-    if (dy === 1) return "امبارح";
+    if (dy === 1) return "أمس";
     return "من " + q(dy, "يوم", "يومين", "أيام");
   }
   function ayahSnippet(s, a) {
@@ -491,11 +491,11 @@
     return v ? String(v.text_uthmani || "") : "";
   }
   function openLast5() {
-    openSheet("آخر ٥ آيات", function (body) {
+    openSheet("آخر 5 آيات", function (body) {
       var list = mk("div", "m22-l5");
       var arr = lastList();
       if (!arr.length) {
-        list.appendChild(mk("div", "m22-l5-empty", "لسه مفيش مواضع محفوظة. أول ما تقرا آية في المصحف هتظهر هنا لوحدها."));
+        list.appendChild(mk("div", "m22-l5-empty", "لا توجد مواضع محفوظة بعد. أول ما تقرأ آية في المصحف ستظهر هنا تلقائيًا."));
       } else {
         arr.forEach(function (x, i) {
           var b = mk("button", "m22-l5i");
@@ -523,7 +523,7 @@
       }
       body.appendChild(list);
       if (arr.length) body.appendChild(clearRow());
-      body.appendChild(mk("div", "m22-note", "بيتسجّل لوحده كل ما تقرا آية. دوس على أي واحدة تفتحها."));
+      body.appendChild(mk("div", "m22-note", "يُسجَّل تلقائيًا كلما قرأت آية. اضغط على أي واحدة لفتحها."));
     });
   }
 
@@ -542,11 +542,11 @@
   }
   function clearRow() {
     var box = mk("div", "m22-clr");
-    var q = mk("div", "m22-clr-q", "هتمسح القايمة كلها. متأكد؟");
+    var q = mk("div", "m22-clr-q", "ستُمسح القائمة كلها. متأكد؟");
     var row = mk("div", "m22-btnrow m22-clr-no");
     var bClr = mk("button", "m22-btn m22-clr-b");
     bClr.type = "button";
-    bClr.setAttribute("aria-label", "مسح قايمة آخر ٥ آيات");
+    bClr.setAttribute("aria-label", "مسح قائمة آخر 5 آيات");
     bClr.innerHTML = IC_TRASH + '<span>مسح القائمة</span>';
     var row2 = mk("div", "m22-btnrow m22-clr-yes");
     var bYes = mk("button", "m22-btn gold", "امسح");
@@ -557,7 +557,7 @@
     bYes.addEventListener("click", function () {
       clearLast5();
       openLast5();                    /* نفس الشيت بيتعاد بناؤه — من غير قفل وفتح */
-      toast("اتمسحت القايمة");
+      toast("تم مسح القائمة");
     });
     row.appendChild(bClr);
     row2.appendChild(bYes); row2.appendChild(bNo);
@@ -826,10 +826,10 @@
       a.href = url; a.download = name;
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 1500);
-    } catch (e) { toast("مقدرتش أحفظ الصورة"); }
+    } catch (e) { toast("تعذّر حفظ الصورة"); }
   }
   function shareShot() {
-    if (!shotBlob) { toast("الصورة لسه بتتجهّز"); return; }
+    if (!shotBlob) { toast("الصورة ما زالت تُجهَّز"); return; }
     var file = null;
     try { file = new File([shotBlob], shotName, { type: "image/png" }); } catch (e) { }
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -842,12 +842,12 @@
   function openShot() {
     var st = appState();
     var pageNo = Number(st.page) || 0;
-    if (!pageNo) { toast("افتح صفحة من المصحف الأول"); return; }
+    if (!pageNo) { toast("افتح صفحة من المصحف أولًا"); return; }
     shotBlob = null;
     shotName = "quran-page-" + num(pageNo) + ".png";
     openSheet("صفحة " + num(pageNo) + " كصورة", function (body) {
       var box = mk("div", "m22-shot");
-      var loading = mk("div", "m22-load", "بيجهّز الصورة…");
+      var loading = mk("div", "m22-load", "جارٍ تجهيز الصورة…");
       box.appendChild(loading);
       body.appendChild(box);
       var row = mk("div", "m22-btnrow");
@@ -857,11 +857,11 @@
       bSave.type = "button"; bSave.disabled = true;
       row.appendChild(bShare); row.appendChild(bSave);
       body.appendChild(row);
-      body.appendChild(mk("div", "m22-note", "صورة نضيفة للصفحة نفسها بنفس خط المصحف، من غير أي زراير أو واجهة."));
+      body.appendChild(mk("div", "m22-note", "صورة نقية للصفحة نفسها بخط المصحف، دون أي أزرار أو واجهة."));
 
       bShare.addEventListener("click", shareShot);
       bSave.addEventListener("click", function () {
-        if (!shotBlob) { toast("الصورة لسه بتتجهّز"); return; }
+        if (!shotBlob) { toast("الصورة ما زالت تُجهَّز"); return; }
         downloadBlob(shotBlob, shotName);
       });
 
@@ -880,7 +880,7 @@
             box.appendChild(img);
             img.src = cv.toDataURL("image/png");
             cv.toBlob(function (b) {
-              if (!b) { toast("مقدرتش أجهّز الصورة"); return; }
+              if (!b) { toast("تعذّر تجهيز الصورة"); return; }
               shotBlob = b;
               bShare.disabled = false;
               bSave.disabled = false;
@@ -889,7 +889,7 @@
         })
         .catch(function () {
           box.innerHTML = "";
-          box.appendChild(mk("div", "m22-load", "مقدرتش أجهّز صورة الصفحة. اتأكد إن النت شغال وجرّب تاني."));
+          box.appendChild(mk("div", "m22-load", "تعذّر تجهيز صورة الصفحة. تحقق من الاتصال بالإنترنت وأعد المحاولة."));
         });
     });
   }
@@ -1280,7 +1280,7 @@
     function paint() {
       var on = !!getState();
       b.innerHTML = icon + '<span class="m22-tl">' + label +
-        '<i data-st>' + (on ? "مفعّل" : "مقفول") + '</i></span><span class="m22-chev">‹</span>';
+        '<i data-st>' + (on ? "مفعّل" : "مُعطَّل") + '</i></span><span class="m22-chev">‹</span>';
       b.setAttribute("aria-pressed", on ? "true" : "false");
     }
     b.addEventListener("click", function () { fn(); paint(); });
@@ -1293,11 +1293,11 @@
     openSheet("أدوات المصحف", function (body) {
       toolRow(body, IC_TAS, "المسبحة", "عدّاد التسبيح — نفس عدّاد المزيد", function () { openTasbih(); });
       toolRow(body, IC_RAND, "آية عشوائية", "تفتح آية من أي مكان في المصحف", function () { closeSheet(); randomAyah(); });
-      toolRow(body, IC_LAST, "آخر ٥ آيات", (function () {
+      toolRow(body, IC_LAST, "آخر 5 آيات", (function () {
         var n = lastList().length;
-        return n ? (n + " مواضع محفوظة — ترجع لواحد منهم") : "لسه مفيش مواضع — بتتسجّل لوحدها";
+        return n ? (n + " مواضع محفوظة — ترجع لواحد منهم") : "لا توجد مواضع بعد — تُسجَّل تلقائيًا";
       })(), function () { openLast5(); });
-      toolRow(body, IC_FOCUS, "وضع التركيز", "مفيش حاجة على الشاشة غير الصفحة", function () { closeSheet(); focusToggle(); });
+      toolRow(body, IC_FOCUS, "وضع التركيز", "لا شيء على الشاشة غير الصفحة", function () { closeSheet(); focusToggle(); });
       toggleRow(body, IC_MOON, "قراءة ليل", function () {
         return document.body.classList.contains("m24-night");
       }, function () {
@@ -1313,14 +1313,14 @@
       }, function () {
         applyNoWaqf(!document.body.classList.contains("m24-nowaq"));
         toast(document.body.classList.contains("m24-nowaq")
-          ? "العلامات مخفية في الوضع النصي — في صفحة المصحف العلامة جوّه حرف الكلمة"
+          ? "العلامات مخفية في الوضع النصي — في صفحة المصحف العلامة داخل حرف الكلمة"
           : "العلامات ظاهرة");
       });
-      toolRow(body, IC_FOCUS, "حجم الخط", (zoomIdx() === 0 ? "أصغر من العادي" : zoomIdx() === 2 ? "أكبر من العادي" : "العادي") + " — دوس تغيير", function () {
+      toolRow(body, IC_FOCUS, "حجم الخط", (zoomIdx() === 0 ? "أصغر من العادي" : zoomIdx() === 2 ? "أكبر من العادي" : "العادي") + " — اضغط للتغيير", function () {
         applyZoom((zoomIdx() + 1) % ZOOMS.length);
         closeSheet();
       });
-      toolRow(body, IC_SHOT, "مشاركة الصفحة كصورة", "صورة نضيفة للصفحة الحالية", function () { openShot(); });
+      toolRow(body, IC_SHOT, "مشاركة الصفحة كصورة", "صورة نقية للصفحة الحالية", function () { openShot(); });
     });
   }
 

@@ -131,7 +131,7 @@
         var b = document.createElement("button");
         b.type = "button";
         b.className = "lx-cont-more";
-        b.textContent = "كل اللي فتحته";
+        b.textContent = "كل ما فتحته";
         b.addEventListener("click", function () { nav("quran"); });
         cont.appendChild(b);
       }
