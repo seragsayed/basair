@@ -304,3 +304,9 @@ html body:not(#zz) #view-more .m2-bar-t{color:#F4F0E8!important;font-size:13px!i
 html body:not(#zz) #view-more .m2-bar-s{color:rgba(244,240,232,.72)!important;font-size:11px!important}
 html body:not(#zz) #view-more .m2-bar-b{width:38px!important;height:38px!important;border-radius:50%!important;background:#E0B024!important;border:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 html body:not(#zz) #view-more .m2-bar-b svg{width:16px!important;height:16px!important;fill:#142848!important}
+
+/* ===== 584: شيل الدايرة الكريمية الزخرفية من هيدر الكروت (.s-hero::before) =====
+   في النهاري كانت كريمي على كريمي فمش باينة، وفي الليلي الكارت بقى كحلي
+   فبقت لطخة كريمية كبيرة بتغطي النص. */
+html body:not(#zz) .s-hero::before{display:none!important}
+html body:not(#zz).mfx-night .s-hero::before{display:none!important}
