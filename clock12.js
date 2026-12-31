@@ -30,8 +30,15 @@
   function retime() {
     var nodes = document.querySelectorAll(SEL);
     Array.prototype.forEach.call(nodes, function (el) {
-      var v = norm(el.textContent);
-      if (!v) return;
+      /* نحفظ الأصل ٢٤ ساعة مرة واحدة، وأي إعادة تحويل تقرأ الأصل لا الناتج */
+      if (!el.dataset.qr12src) {
+        var v0 = norm(el.textContent);
+        if (!v0) return;
+        el.dataset.qr12src = v0.h + ":" + v0.m;
+      }
+      var sp = String(el.dataset.qr12src).split(":");
+      var v = { h: Number(sp[0]), m: Number(sp[1]) };
+      if (!isFinite(v.h)) return;
       var out = hm(v.h, v.m);
       /* في شريط المواقيت المساحة ضيقة: من غير مسافة قبل ص/م */
       if (el.closest && el.closest("#hmPrayers")) out = out.replace(/\s([\u0635\u0645])$/, "$1");

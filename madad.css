@@ -764,3 +764,19 @@ html[data-mt="fajr"] .rxs-sheet:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .rxs-sheet *:not(#zz):not(#zy):not(#zx){color:#F4F0E8!important}
 html[data-mt="fajr"] .rxs-sheet .rxs-st:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .rxs-sheet .rxs-live:not(#zz):not(#zy):not(#zx){background:#E0B024!important;color:#142848!important}
+
+/* 600: «الفجر» — الأسطح الغامقة بالتصميم، حبرها كريمي */
+html[data-mt="fajr"] .viewhead:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .viewhead *:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .vhback:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .vhback *:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .pitem.now:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .pitem.now *:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .vf-prayer-stamp:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .vf-prayer-stamp *:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] #p26CityAdd:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] #p26CityAdd *:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .px-cal-c.today:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .px-cal-c.today *:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .rxs-sheet:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .rxs-sheet *:not(#zz):not(#zy):not(#zx){color:#F4F0E8!important}
