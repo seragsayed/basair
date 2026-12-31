@@ -85,3 +85,9 @@ html body:not(#zz).mfx-night .sw.on i{background:#142848!important}
 html body:not(#zz) .view{padding-bottom:112px!important}
 html body:not(#zz) .view .card:last-child,
 html body:not(#zz) .view > *:last-child{margin-bottom:104px!important}
+
+/* 574: ست شيبس مواقيت في صف واحد على 390 */
+html body:not(#zz) #view-prayer .plist{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+html body:not(#zz) #view-prayer .plist .pitem{flex:1 1 0!important;min-width:0!important;padding:7px 3px!important}
+html body:not(#zz) #view-prayer .plist .pitem .n{font-size:11px!important;line-height:1.5!important;white-space:nowrap!important}
+html body:not(#zz) #view-prayer .plist .pitem .t{font-size:11px!important;line-height:1.5!important;white-space:nowrap!important}
