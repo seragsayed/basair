@@ -727,3 +727,44 @@ html[data-mt="fajr"] #plist .pitem .n:not(#zx9){color:rgba(244,240,232,.85)!impo
 html[data-mt="fajr"] #plist .pitem .t:not(#zx9){color:#F4F0E8!important}
 html[data-mt="fajr"] #view-home,#view-home .v3,#view-home .lx-cnt{background:#142848!important}
 body:has(#iosInstall.on:not(.ios-hide)) #surahList,body:has(#iosInstall.on:not(.ios-hide)) #view-home .v3{padding-bottom:120px!important}
+
+/* ==== build 544: fajr contrast — per-defect fixes from the 543 sweep ==== */
+html[data-mt="fajr"] article.tj-rule>div.tj-ex>div.tj-ah>span.tj-hl:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] article.tj-rule>div.tj-ex>div.tj-ef>span.tj-lbl:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div#pxNameList>div.px-nm>div.px-nm-h>span.px-nm-i:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div#surahListView>div#fMemoCard>div.f-tabs>button.on:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#sxLastList>button.sx-l5i>span.m>span.nm:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#view-compare>div.card>div#axCmpVerse>span.ax-ref:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div#view-prayer>div.card>div#vfPrayerStamp>button:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#view-prayer>div.card>div.nextprayer>div#countdown:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div#view-sira>div.si-jump>button:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#view-stories>button#busyBtn:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#view-stories>button#busyBtn>small:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#view-tajweed>div.tj-note>div:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div#view-tajweed>section.tj-sec>div.tj-sh>span.tj-num:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div#view-tilawa>div.card.tlplay>button#tlPlay:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#view-worship>div#pxWpFast>div#pxWCal>button.px-wday.future:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div#view-worship>div#pxWpFast>div#pxWStat>b:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div#view-worship>div#pxWpFast>div#pxWStat>span:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div.card>div#sxLastList>button.sx-l5i>span.tm:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div.card>div.sx-tapwrap>button#sxTap>span#sxCount:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div.card>div.sx-tapwrap>button#sxTap>span#sxDhikr:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] div.qz-hero>div.qz-stats>div.qz-stat>b:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div.qz-hero>div.qz-stats>div.qz-stat>b#qzBest:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div.qz-hero>div.qz-stats>div.qz-stat>span:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div.wrap>div#view-compare>div.ax-note:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div.wrap>div#view-compare>div.card>div#axCmpVerse:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] div.wrap>div#view-recitations>div.ax-note:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] section.tj-sec>article.tj-rule>div.tj-ex>div.tj-ah:not(#zx9):not(#zy8){color:#142848!important}
+/* nav: items navy on the white bar, active pill cream */
+html[data-mt="fajr"] nav.nav button:not(#zx9):not(#zy8),html[data-mt="fajr"] nav.nav button *:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] nav.nav button.on:not(#zx9):not(#zy8),html[data-mt="fajr"] nav.nav button.on *:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] nav.nav button.on svg:not(#zx9):not(#zy8){fill:#F4F0E8!important;stroke:#F4F0E8!important}
+/* light cards + selects */
+html[data-mt="fajr"] .hm-card:not(#zx9),html[data-mt="fajr"] .hm-card *:not(#zx9):not(#zy8){color:#142848!important}
+html[data-mt="fajr"] #p26Cities select:not(#zx9):not(#zy8){color:#142848!important;background:#FBF6EC!important}
+html[data-mt="fajr"] #p26Cities select *:not(#zx9):not(#zy8){color:#142848!important}
+/* dark pills need cream text */
+html[data-mt="fajr"] #p26CityAdd:not(#zx9):not(#zy8),html[data-mt="fajr"] #p26CityAdd *:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] .vhback:not(#zx9):not(#zy8),html[data-mt="fajr"] .vhback *:not(#zx9):not(#zy8){color:#F4F0E8!important}
+html[data-mt="fajr"] .vhback:not(#zx9):not(#zy8) svg{stroke:#F4F0E8!important;fill:none!important}
