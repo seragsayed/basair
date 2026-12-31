@@ -648,3 +648,9 @@ html[data-mt="fajr"] input,html[data-mt="fajr"] select,html[data-mt="fajr"] text
 html[data-mt="fajr"] .qseg,html[data-mt="fajr"] .qseg *{color:#142848!important}
 html[data-mt="fajr"] #fNavRow,html[data-mt="fajr"] #fNavRow *{color:#142848!important}
 html[data-mt="fajr"] #qRail,html[data-mt="fajr"] #qRail *{color:#142848!important}
+
+/* ===== build 541: fajr text fixes ===== */
+html[data-mt="fajr"] .vhsub{color:#F4F0E8!important}
+html[data-mt="fajr"] #fNavRow{color:#F4F0E8!important}
+html[data-mt="fajr"] #fNavRow button,html[data-mt="fajr"] #fNavRow button *{color:#142848!important}
+html[data-mt="fajr"] #surahSearch::placeholder,html[data-mt="fajr"] .searchbox input::placeholder,html[data-mt="fajr"] .qsearch input::placeholder{color:rgba(20,40,72,.62)!important}
