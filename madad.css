@@ -211,13 +211,13 @@ html body .vf-row button.on{background:#E0B024!important;color:#142848!important
 
 /* ٣٤) «المزيد» بإيقاع رفيق: شبكة عمودين، كارت ٨٦px، مسافة ١٠، زر ≥٤٤px */
 html body #view-more .mrow,html body #view-more .mrowlist,html body #view-more .morelist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:10px!important}
-html body #view-more button:not(.vback){
+html body #view-more button:not(.vback):not([data-mt]){
   min-height:86px!important;height:auto!important;border-radius:16px!important;
   background:#F4F0E8!important;border:1px solid rgba(224,176,36,.45)!important;
   color:#142848!important;font-family:"El Messiri",sans-serif!important;font-size:15px!important;font-weight:600!important;
   display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;
   padding:14px 14px 14px 42px!important;text-align:right!important;position:relative!important;box-shadow:none!important}
-html body #view-more button:not(.vback):before{
+html body #view-more button:not(.vback):not([data-mt]):before{
   content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);
   width:20px;height:20px;background-repeat:no-repeat;background-position:center;background-size:20px 20px}
 
@@ -244,7 +244,7 @@ html body #view-more .morelist .secttl{grid-column:1/-1!important;width:100%!imp
 
 /* ٤٠) كروت الصف الواحد بنفس الارتفاع، والنص متوسّط رأسيًا */
 html body #view-more .morelist{align-items:stretch!important}
-html body #view-more .morelist button{height:auto!important;align-self:stretch!important;min-height:98px!important}
+html body #view-more .morelist button:not([data-mt]){height:auto!important;align-self:stretch!important;min-height:98px!important}
 
 /* ٤١) سهم الصف: كحلي واضح بدل الرمادي الفاتح */
 html body #view-more .morelist .chev{color:#142848!important;opacity:1!important}
@@ -263,3 +263,7 @@ html body .nav .cfab .cfc svg path,html body .nav .cfab .cfc svg circle,html bod
 /* ٤٤) توسيط مثلث زر التشغيل جوه الدايرة */
 html body .nav .cfab .cfc{display:flex!important;align-items:center!important;justify-content:center!important}
 html body .nav .cfab .cfc svg{display:block!important;margin:0!important;transform:translateX(-1.7px)!important}
+
+
+/* ٤٥) «الشكل»: الزر المختار ذهبي بنص كحلي (قاعدته كانت بتتغلب بقاعدة كروت المزيد) */
+html body button[data-mt].on{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important;font-weight:700!important}

@@ -428,13 +428,11 @@ var audio = $("audio"), radioState = {playing:false, idx:0, urls:[], want:false}
 })();
 
 /* ---------------- sleep timer ---------------- */
-function fmtTimeAr(t){                       /* 05:15 -> 5:15 ص — أرقام لاتينية بنظام ١٢ ساعة */
-  var s = String(t||"").replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);}).replace(/^0(\d):/,"$1:");
+function fmtTimeAr(t){                       /* 05:15 -> 05:15 — ٢٤ ساعة، أرقام لاتينية */
+  var s = String(t||"").replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);}).trim();
   var p = s.split(":"); if(p.length<2) return s;
   var h = Number(p[0]), m = p[1];
-  var half = h < 12 ? "ص" : "م";
-  var h12 = h % 12; if(h12 === 0) h12 = 12;
-  return h12 + ":" + m + " " + half;
+  return (h<10?"0":"") + h + ":" + m;
 }
 function toArNum(n){
   var d = "0123456789";
