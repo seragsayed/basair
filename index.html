@@ -2,14 +2,12 @@
 <!-- 421b: نشر جديد لإجبار Cloudflare Pages على تقديم HTML محدّث -->
 <html lang="ar" dir="rtl" data-theme="teal">
 <head>
-<script>/* build 422: تنظيف أي service worker قديم قبل أي حاجة */
-(function(){try{if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister();}catch(e){}});}).catch(function(){});}if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(k){try{caches.delete(k);}catch(e){}});}).catch(function(){});}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بَصَائِر</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
 <script>window.QR_BUILD="421";</script>
-<script>(function(){try{fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){if(!v||!v.build)return;if(String(v.build)===String(window.QR_BUILD))return;if(sessionStorage.getItem("qr_ver_rl")===String(v.build))return;sessionStorage.setItem("qr_ver_rl",String(v.build));void 0;}).catch(function(){});}catch(e){}if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw2.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){});},1800000);}).catch(function(){});}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",function(){var n=Number(sessionStorage.getItem("qr_sw_rl")||0);if(n>=2)return;sessionStorage.setItem("qr_sw_rl",String(n+1));void 0;});}catch(e){}}})();</script>
+<script>(function(){try{fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){if(!v||!v.build)return;if(String(v.build)===String(window.QR_BUILD))return;if(sessionStorage.getItem("qr_ver_rl")===String(v.build))return;sessionStorage.setItem("qr_ver_rl",String(v.build));void 0;}).catch(function(){});}catch(e){}if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){});},1800000);}).catch(function(){});}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",function(){var n=Number(sessionStorage.getItem("qr_sw_rl")||0);if(n>=2)return;sessionStorage.setItem("qr_sw_rl",String(n+1));void 0;});}catch(e){}}})();</script>
 <meta name="description" content="إذاعة القرآن الكريم من القاهرة، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة.">
 <!-- معاينة اللينك (og/twitter) — المسارات نسبية لحد ما الدومين النهائي يتأكد -->
 <meta property="og:type" content="website">

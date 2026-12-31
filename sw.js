@@ -1,16 +1,10 @@
-/* sw.js — build 422 kill-switch: تنظيف أي نسخة قديمة من الكاش وإلغاء التسجيل */
+/* sw.js — build 422: نسخة نظيفة، بدون أي reload أو navigate */
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    try {
-      const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
-    } catch (err) {}
-    try { await self.registration.unregister(); } catch (err) {}
-    try {
-      const cs = await self.clients.matchAll({ type: 'window' });
-      cs.forEach(c => { try { c.navigate(c.url); } catch (err) {} });
-    } catch (err) {}
+    const keys = await caches.keys();
+    await Promise.all(keys.map(k => caches.delete(k)));
+    await self.clients.claim();
   })());
 });
-self.addEventListener('fetch', e => { /* network only */ });
+self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
