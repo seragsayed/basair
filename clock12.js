@@ -47,6 +47,7 @@
 
   function $(id) { return document.getElementById(id); }
   function paint() {
+    try { document.documentElement.classList.toggle("t12", !is24()); } catch (e) { }
     var b12 = $("clock12Btn12"), b24 = $("clock24Btn24");
     if (b12) b12.classList.toggle("on", !is24());
     if (b24) b24.classList.toggle("on", is24());
