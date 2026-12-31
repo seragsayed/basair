@@ -709,3 +709,21 @@ html[data-mt="fajr"] div#view-tilawa>div.v2-phead>span#tlChip,html[data-mt="fajr
 html[data-mt="fajr"] div#view-worship>div#pxWTabs,html[data-mt="fajr"] div#view-worship>div#pxWTabs *{color:#142848!important}
 /* install banner must not cover the list */
 body:has(#iosInstall.on:not(.ios-hide)) #surahList,body:has(#iosInstall.on:not(.ios-hide)) #view-home .v3{padding-bottom:120px!important}
+
+/* ==== build 543: fajr text token v2 (boosted specificity) ==== */
+html[data-mt="fajr"] body *:not(#zx9){color:#F4F0E8!important}
+/* navy text on light/gold surfaces */
+html[data-mt="fajr"] nav.nav *:not(#zx9),html[data-mt="fajr"] button:not(#zx9),html[data-mt="fajr"] button *:not(#zx9),html[data-mt="fajr"] .chip:not(#zx9),html[data-mt="fajr"] .chip *:not(#zx9),html[data-mt="fajr"] .btn:not(#zx9),html[data-mt="fajr"] .btn *:not(#zx9),html[data-mt="fajr"] input:not(#zx9),html[data-mt="fajr"] select:not(#zx9),html[data-mt="fajr"] textarea:not(#zx9),html[data-mt="fajr"] option:not(#zx9){color:#142848!important}
+html[data-mt="fajr"] div#view-adhkar>div.v2-phead>span#adhkarChip:not(#zx9),div.card>div#axCmpList>div.ax-cmp-row:not(#zx9),div.v3.lx-cnt>div.hm-head>div.hm-loc:not(#zx9),div.v3.lx-cnt>div.hm-cards>div.hm-card:not(#zx9),div#view-names>div.v2-phead>span.v2-cnt:not(#zx9),div#view-prayer>div.viewhead>div.vhglyph:not(#zx9),div#view-qibla>div.viewhead>div.vhglyph:not(#zx9),div#view-qibla>div.card>div.dial:not(#zx9),div.qz-hero>div.qz-stats>div.qz-stat:not(#zx9),div#qzStage>div.qz-medals>div.qz-medal:not(#zx9),div#view-quiz>div#qzStage>div.qz-note:not(#zx9),div#view-quran>div#pxJuzBar:not(#zx9),div#view-quran>div.viewhead>div.vhglyph:not(#zx9),div#surahListView>div#fMemoCard>div.f-tabs:not(#zx9),div#view-quran>div#surahListView>div#qSeg:not(#zx9),div#surahListView>div.qidx>div#qRail:not(#zx9),div#view-radio>div.card.player:not(#zx9),div#view-radio>div#qplCard:not(#zx9),div#view-radio>div#qplCard>div.qpl-seg:not(#zx9),div#qplCard>div#qplBody>div.qpl-empty:not(#zx9),div#view-radio>div.card:not(#zx9),div#view-recitations>div#axRecList>div.ax-rec:not(#zx9),div#view-settings>div#mtSwitchBox:not(#zx9),div#view-settings>div.viewhead>div.vhglyph:not(#zx9),div#q24Chal>div.q24-ms>span:not(#zx9),div#vfStats>div.hd>div.seg:not(#zx9),div#view-settings>div#clockCard>div.seg:not(#zx9),div#view-sira>div.si-note:not(#zx9),div.si-card>div.si-h>span.si-d:not(#zx9),ul.si-evs>li>span.si-y:not(#zx9),div#view-stories>div#storyList>div.trow.on:not(#zx9),article.tj-rule>div.tj-rh>span.tj-m:not(#zx9),section.tj-sec>article.tj-rule>div.tj-ex:not(#zx9),div#view-tilawa>div.v2-phead>span#tlChip:not(#zx9),div#view-worship>div#pxWTabs:not(#zx9){color:#142848!important}
+html[data-mt="fajr"] div#hmPrayers>div.hm-pc.on>div.n:not(#zx9){color:#E0B024!important}
+html[data-mt="fajr"] div.hm-card>div.hm-ch>button.hm-play:not(#zx9){color:#E0B024!important}
+html[data-mt="fajr"] div.nextprayer>div>div#nextTime:not(#zx9){color:#E0B024!important}
+html[data-mt="fajr"] div.card.player>div.rxrow>button#rxStation:not(#zx9){color:#E0B024!important}
+html[data-mt="fajr"] div.card.player>div.rxrow>button#rxVolume:not(#zx9){color:#E0B024!important}
+html[data-mt="fajr"] #view-home .hm-hello h1:not(#zx9),html[data-mt="fajr"] #view-home .hm-hello div:not(#zx9){color:#F4F0E8!important}
+html[data-mt="fajr"] .viewhead .vhkicker:not(#zx9),html[data-mt="fajr"] .viewhead .vhtitle:not(#zx9),html[data-mt="fajr"] .viewhead .vhsub:not(#zx9),html[data-mt="fajr"] .viewhead .vhtxt *:not(#zx9){color:#F4F0E8!important}
+html[data-mt="fajr"] #fNavRow>span:not(#zx9),html[data-mt="fajr"] #fNavRow>div:not(#zx9),html[data-mt="fajr"] #fNavRow>label:not(#zx9){color:#F4F0E8!important}
+html[data-mt="fajr"] #plist .pitem .n:not(#zx9){color:rgba(244,240,232,.85)!important}
+html[data-mt="fajr"] #plist .pitem .t:not(#zx9){color:#F4F0E8!important}
+html[data-mt="fajr"] #view-home,#view-home .v3,#view-home .lx-cnt{background:#142848!important}
+body:has(#iosInstall.on:not(.ios-hide)) #surahList,body:has(#iosInstall.on:not(.ios-hide)) #view-home .v3{padding-bottom:120px!important}
