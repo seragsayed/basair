@@ -2715,8 +2715,8 @@ function storyFirstId(p){
    فمايتحسبوش حلقتين. ده مصدر الحقيقة الوحيد لعدد الحلقات ولمين شغّال. */
 function storyEpisodes(base){
   var seen = {}, list = [];
-  for(var i=0;i<STORIES.length;i++){
-    var s = STORIES[i];
+  for(var i=0;i<(window.STORIES||[]).length;i++){
+    var s = (window.STORIES||[])[i];
     if(!s || !s.audio) continue;
     if(s.id !== base && s.id.indexOf(base + "-") !== 0) continue;
     if(seen[s.audio]) continue;
@@ -2900,7 +2900,7 @@ function plPaused(kind){
 
 
 function storyById(id){
-  for(var i=0;i<STORIES.length;i++) if(STORIES[i].id === id) return STORIES[i];
+  for(var i=0;i<(window.STORIES||[]).length;i++) if((window.STORIES||[])[i].id === id) return (window.STORIES||[])[i];
   return null;
 }
 function stClock(sec){

@@ -241,3 +241,6 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   tag(); setInterval(tag,150);
   window.__lat407=1;
 })();
+
+/* build 410: زر «عرض جميع المواقيت» */
+(function(){document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".hm-btn[data-view]"):null;if(!b)return;var v=b.getAttribute("data-view");if(!v)return;e.preventDefault();if(window.QR&&QR.showView)QR.showView(v);},true);window.__nav410=1;})();
