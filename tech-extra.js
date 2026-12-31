@@ -495,18 +495,17 @@
     });
     card.appendChild(btn);
     card.appendChild(mk("div", "noterow", "يزيل البلور والظلال والحركات — عبء أقل على المعالج واستهلاك أقل للبطارية، ويبقى الشكل كما هو."));
-    var st = mk("div", "tech-stats");
-    st.id = "techStats";
-    card.appendChild(st);
+    /* بيانات المطوّر: اتشالت من الواجهة وبتتطبع في الكونسول بس */
     var f = host.querySelector("footer");
     if (f) host.insertBefore(card, f); else host.appendChild(card);
     applyLite(liteOn());
-    setInterval(function () {
+    TECH.stats = function () {
       var t = TECH.timers();
-      st.textContent = "مؤقتات تعمل: " + arN(t.live) + " من " + arN(t.total) +
+      return "مؤقتات تعمل: " + arN(t.live) + " من " + arN(t.total) +
         (t.paused ? " · موقوفة في الخلفية: " + arN(t.paused) : "") +
         " · نداءات المؤقتات: " + arN(t.calls);
-    }, 2000);
+    };
+    try { console.log("[TECH] " + TECH.stats()); } catch (e) {}
   }
 
   /* ================================================================
