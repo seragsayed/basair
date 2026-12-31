@@ -225,3 +225,8 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 #view-more .morelist{gap:16px!important}
 #view-more .morelist>button,#view-more .morelist>a{border:1px solid rgba(14,33,51,.08)!important;box-shadow:0 1px 3px rgba(14,33,51,.06)!important;border-radius:14px!important}
 #view-azkar .card{border:1px solid rgba(14,33,51,.08)!important;box-shadow:0 1px 3px rgba(14,33,51,.06)!important;border-radius:16px!important;padding:20px!important}
+
+/* ===== build 409: شريط الصوت في الراديو على الموبايل ===== */
+#view-radio .volrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important;max-width:260px!important;margin:14px auto 0!important}
+#view-radio .volrow #vol{flex:1 1 auto!important;width:auto!important;display:inline-block!important}
+#view-radio .volrow svg,#view-radio .volrow .ico{flex:0 0 auto!important}
