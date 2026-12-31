@@ -155,7 +155,8 @@ function paint(){
     }
     pr.innerHTML=h; pr.setAttribute('data-sig',sig); fitRow(pr);
   } else if(pr){
-    [].forEach.call(pr.children,function(c,idx){ c.classList.toggle('on', idx===next); });
+    var nextKey=IDS[next];
+    [].forEach.call(pr.children,function(c){ c.classList.toggle('on', c.getAttribute('data-k')===nextKey); });
   }
   var target=next, secsLeft=0, prev=next-1; if(prev<0) prev=mins.length-1;
   if(mins[target]!==null){ secsLeft=(mins[target]-nowMin)*60-nowSec; if(secsLeft<0) secsLeft+=86400; }
