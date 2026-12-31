@@ -120,7 +120,7 @@
           '<b class="p26-kv">' + cur + " من 604 صفحة</b></div>" +
         '<div class="p26-bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="p26-kfoot">' + (full ? "خلصت " + full + " ختمة كاملة. " : "") +
-          "الصفحات دي محسوبة من قراءتك في المصحف (" + tot + " صفحة إجمالًا).</div>" +
+          "هذه الصفحات محسوبة من قراءتك في المصحف (" + tot + " صفحة إجمالًا).</div>" +
         '<div class="p26-kbtns">' +
           '<button type="button" class="p26-btn" id="p26GoQuran">افتح المصحف</button>' +
           '<button type="button" class="p26-btn ghost" id="p26GoWird">افتح الورد</button>' +

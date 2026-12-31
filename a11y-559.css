@@ -259,3 +259,10 @@ html body:not(#zz).mfx-night .sx-sheet{background-color:#1B2F4F!important;color:
 html body:not(#zz).mfx-night .sx-sheet span,html body:not(#zz).mfx-night .sx-sheet b,html body:not(#zz).mfx-night .sx-sheet i,html body:not(#zz).mfx-night .sx-sheet small,html body:not(#zz).mfx-night .sx-sheet label,html body:not(#zz).mfx-night .sx-sheet p{color:#F4F0E8!important}
 html body:not(#zz).mfx-night .sx-x{background-color:#1B2F4F!important;color:#F4F0E8!important;border-color:rgba(244,240,232,.18)!important}
 html body:not(#zz).mfx-night .sx-x span,html body:not(#zz).mfx-night .sx-x b,html body:not(#zz).mfx-night .sx-x i,html body:not(#zz).mfx-night .sx-x small,html body:not(#zz).mfx-night .sx-x label,html body:not(#zz).mfx-night .sx-x p{color:#F4F0E8!important}
+
+/* 576: أزرار الأدعية/النسخ في الليلي — نص كريمي على كحلي، حد كريمي */
+html body:not(#zz).mfx-night #view-duas button,
+html body:not(#zz).mfx-night #view-adhkar button,
+html body:not(#zz).mfx-night #view-worship button{background-color:#142848!important;color:#F4F0E8!important;border:1px solid rgba(244,240,232,.35)!important}
+html body:not(#zz).mfx-night #view-duas button *,
+html body:not(#zz).mfx-night #view-adhkar button *{color:#F4F0E8!important;fill:#F4F0E8!important;stroke:#F4F0E8!important}

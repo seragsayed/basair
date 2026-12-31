@@ -17,7 +17,7 @@
   var ROWS = 15;                /* شبكة المصحف المطبوع */
   var FS = 23;                  /* مقاس خط التصميم */
   var LH = 2.15;                /* ارتفاع السطر = ٢٫١٥ × الخط */
-  var PITCH = FS * LH;          /* ٤٩٫٤٥px بين السطر واللي بعده */
+  var PITCH = FS * LH;          /* ٤٩٫٤٥px بين السطر والتالي */
   var PADX = 8, PADT = 6, BAND = 30, PADB = 24;
   var DH = Math.round(PADT + BAND + ROWS * PITCH + PADB);   /* ٨٠٢px */
   var CW = DW - PADX * 2;       /* ٤١٤px عرض النص */

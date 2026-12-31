@@ -34,7 +34,7 @@
     stopHls();
     try{ internal=true; a.src=mp3; internal=false; a.load(); a.play().catch(function(){}); }catch(e){ internal=false; }
   }
-  /* تنضيف كامل: مفيش حالة بتورث من التشغيل اللي قبله */
+  /* تنضيف كامل: مفيش حالة بتورث من التشغيل السابق */
   function clearState(a){
     try{ if(hls){ internal=true; hls.destroy(); internal=false; } }catch(e){ internal=false; }
     hls=null; usingHls=false;
@@ -79,7 +79,7 @@
         }
       });
     }catch(e){}
-    /* أي إيقاف بينضّف كل حاجة، فالتشغيل اللي بعده يبدأ من الأول */
+    /* أي إيقاف بينضّف كل حاجة، فالتشغيل التالي يبدأ من الأول */
     var pause0=a.pause.bind(a);
     a.pause=function(){ if(!internal){ clearState(a); } return pause0(); };
     a.addEventListener('stalled',function(){ retry(a); });

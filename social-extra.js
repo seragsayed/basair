@@ -474,7 +474,7 @@
     var jobs = [];
     try {
       jobs.push(document.fonts.load('700 44px Cairo', 'إذاعة القرآن الكريم حصيلة الورد 0123'));
-      jobs.push(document.fonts.load('600 24px Cairo', 'من صفحة النهاردة يوم متواصل آية محفوظة أذكار'));
+      jobs.push(document.fonts.load('600 24px Cairo', 'من صفحة اليوم يوم متواصل آية محفوظة أذكار'));
       jobs.push(document.fonts.load('400 33px "Amiri Quran"', 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ'));
     } catch (e) { }
     Promise.all(jobs).then(function () { cb(); }).catch(function () { cb(); });

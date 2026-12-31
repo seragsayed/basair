@@ -273,10 +273,10 @@ function renderDua(){
 /* ---------------- حاسبة الزكاة ---------------- */
 var ZF = [
   {k:"cash",  l:"نقد وفي البنك"},
-  {k:"gold",  l:"ذهب وفضة (قيمتهم بالفلوس)"},
+  {k:"gold",  l:"ذهب وفضة (بقيمتها نقدًا)"},
   {k:"trade", l:"بضاعة تجارة وأسهم"},
-  {k:"owed",  l:"فلوس ليك عند ناس"},
-  {k:"debt",  l:"ديون عليك (تتخصم)"}
+  {k:"owed",  l:"أموال لك عند الناس"},
+  {k:"debt",  l:"ديون عليك (تُخصَم)"}
 ];
 var NISAB_GOLD = 85, NISAB_SILVER = 595;
 function num(v){ var n = Number(String(v == null ? "" : v).replace(/[^\d.]/g, "")); return isFinite(n) ? n : 0; }
@@ -444,7 +444,7 @@ function build(){
       '<div class="px-wcal" id="pxWCal"></div>' +
       '<div class="px-wstat" id="pxWStat">—</div>' +
       '<div id="pxWFastQuick" style="display:none"><div class="srow2"><label for="pxWFQ">أصمت اليوم؟</label>' +
-        '<button class="sw" id="pxWFQ" aria-pressed="false" aria-label="صمت النهارده"><i></i></button></div></div>' +
+        '<button class="sw" id="pxWFQ" aria-pressed="false" aria-label="صمت اليوم"><i></i></button></div></div>' +
       '<div class="px-wnote">اضغط على أي يوم لتعلّمه إن صمت فيه. التقويم الهجري محسوب من تقويم الجهاز (أم القرى)، ' +
         'وقد تختلف بداية الشهر يومًا عن الرؤية عندكم.</div>' +
     '</div>' +
