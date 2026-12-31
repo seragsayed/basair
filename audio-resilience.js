@@ -68,7 +68,7 @@
     return m;
   }
 
-  var STALL_MS = 12000;      /* ثانية من غير تقدّم = المصدر مات وهو شغال */
+  var STALL_MS = 3000;       /* v431: 3 ثواني بدل 12 — وقفة قصيرة مش موت مصدر */
   var K_RESUME = "qr_ar_resume_v1";
 
   var S = {
@@ -459,7 +459,17 @@
     try { t = audio.currentTime; } catch (e) { return; }
     if (t !== wdLast) { wdLast = t; wdAt = now; return; }
     if (!wdAt) { wdAt = now; return; }
-    if (now - wdAt > STALL_MS) { wdAt = 0; fail(navigator.onLine === false ? "offline" : "unreachable"); }
+    if (now - wdAt > STALL_MS) {
+      wdAt = 0;
+      /* v431: جرّب إعادة الاتصال بنفس المصدر مرتين قبل ما تعلن إنه مات */
+      S.reconnectTries = (S.reconnectTries || 0) + 1;
+      if (S.reconnectTries <= 2 && navigator.onLine !== false) {
+        try { var u = audio.src; audio.src = u; audio.load(); audio.play().catch(function(){}); } catch (e) {}
+        return;
+      }
+      S.reconnectTries = 0;
+      fail(navigator.onLine === false ? "offline" : "unreachable");
+    }
   }, 2000);
 
   /* ---------- الشبكة ---------- */
