@@ -780,3 +780,9 @@ html[data-mt="fajr"] .px-cal-c.today:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .px-cal-c.today *:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .rxs-sheet:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .rxs-sheet *:not(#zz):not(#zy):not(#zx){color:#F4F0E8!important}
+
+/* 602: «الفجر» — طبقة التظليل على رأس الشاشة كانت كريمي فوق كحلي، فالنص الكريمي كان بيغرق */
+html[data-mt="fajr"] .viewhead .vhshade:not(#zz):not(#zy):not(#zx){background:linear-gradient(180deg,rgba(20,40,72,.18) 0%,rgba(13,27,49,.96) 76%)!important}
+html[data-mt="fajr"] .viewhead .vhtitle:not(#zz):not(#zy):not(#zx){color:#FBF7F1!important}
+html[data-mt="fajr"] .viewhead .vhkicker:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] .viewhead .vhsub:not(#zz):not(#zy):not(#zx){color:#EDE7DC!important}
