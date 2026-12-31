@@ -73,7 +73,7 @@
   /* ٣٢٠px: نص الـplaceholder الكامل بيتقطع جوه خانة البحث (٢١٣px في ١٩١px)،
      فبنستبدله بنسخة أقصر على الشاشات الضيقة بس، ونرجّعه زي ما كان فوق ٣٦٠. */
   var PH_FULL = inp.getAttribute("placeholder") || "";
-  var PH_SHORT = "دوّر على سورة، آية، قارئ…";
+  var PH_SHORT = "ابحث عن سورة، آية، قارئ…";
   var mqNarrow = window.matchMedia ? window.matchMedia("(max-width:359px)") : null;
   function fitPlaceholder() {
     if (!PH_FULL) return;

@@ -112,7 +112,7 @@
     return '<div class="p26-hd">' + esc((TABS[3] || {}).d || "") + "</div>" +
 
       '<div class="p26-card p26-kcard">' +
-        '<div class="p26-krow"><span class="p26-klb">ورد النهاردة</span>' +
+        '<div class="p26-krow"><span class="p26-klb">ورد اليوم</span>' +
           '<b class="p26-kv">' + w.n + " من " + w.target + " صفحة</b></div>" +
         '<div class="p26-bar"><i style="width:' + wpct + '%"></i></div>' +
         '<div class="p26-krow"><span class="p26-klb">الختمة الحالية</span>' +
@@ -362,7 +362,7 @@
       if (jumuAt) {
         var now = new Date();
         var sameDay = dayKey(now) === dayKey(jumuAt);
-        cdEl.textContent = sameDay ? (now < jumuAt ? cdText(jumuAt - now) : "الجمعة النهاردة") : cdText(jumuAt - now);
+        cdEl.textContent = sameDay ? (now < jumuAt ? cdText(jumuAt - now) : "الجمعة اليوم") : cdText(jumuAt - now);
       } else {
         cdEl.textContent = "—";
       }
@@ -370,7 +370,7 @@
     var st = $("p26JumuState");
     if (st) {
       var s = jumuSettings();
-      st.textContent = s.on ? ("التنبيه قبلها بـ " + s.min + " دقيقة") : "التنبيه مقفول";
+      st.textContent = s.on ? ("التنبيه قبلها بـ " + s.min + " دقيقة") : "التنبيه مُعطَّل";
     }
     var sw = $("p26JumuSw");
     if (sw) {
@@ -492,7 +492,7 @@
         '<div class="p26-j-state" id="p26JumuState">—</div>' +
         '<button type="button" class="sw" id="p26JumuSw" aria-label="تنبيه الجمعة"><i></i></button>' +
       "</div>" +
-      '<div class="p26-j-note">التنبيه بيشتغل والتطبيق مفتوح. لو قفلته مش هيوصلك.</div>' +
+      '<div class="p26-j-note">التنبيه يعمل والتطبيق مفتوح. إذا أغلقته لن يصلك.</div>' +
       '<div class="p26-j-src" id="p26JumuSrc">—</div>';
 
     card.parentNode.insertBefore(box, card.nextSibling);
@@ -512,7 +512,7 @@
           if (window.Notification && Notification.permission === "default") Notification.requestPermission();
         } catch (e) { }
       }
-      toast(st.on ? "تنبيه الجمعة شغال" : "تنبيه الجمعة مقفول");
+      toast(st.on ? "تنبيه الجمعة مفعّل" : "تنبيه الجمعة مقفول");
       paintJumu();
     });
 
@@ -592,14 +592,14 @@
       b.setAttribute("data-city", id);
       var t1 = document.createElement("b"); t1.textContent = c.name;
       var t2 = document.createElement("small");
-      t2.textContent = nx ? (nx.name + " " + nx.time + (nx.tomorrow ? " (بكرة)" : "")) : "—";
+      t2.textContent = nx ? (nx.name + " " + nx.time + (nx.tomorrow ? " (غدًا)" : "")) : "—";
       b.appendChild(t1); b.appendChild(t2);
       b.addEventListener("click", function () { switchCity(id); });
       box.appendChild(b);
     });
     if (!ids.length) {
       var e = document.createElement("div"); e.className = "p26-c-empty";
-      e.textContent = "ضيف مدينة تانية من تحت — هتظهر هنا بمواقيتها.";
+      e.textContent = "أضف مدينة أخرى من الأسفل — ستظهر هنا بمواقيتها.";
       box.appendChild(e);
     }
     var sel = document.getElementById("p26CityPick");
@@ -647,14 +647,14 @@
     document.getElementById("p26CityAdd").addEventListener("click", function () {
       var sel = document.getElementById("p26CityPick");
       var id = sel && sel.value;
-      if (!id) { toast("اختار مدينة الأول"); return; }
+      if (!id) { toast("اختر مدينة أولًا"); return; }
       var s = appState();
       if (!Array.isArray(s.settings.cities)) s.settings.cities = [];
       if (s.settings.cities.indexOf(id) < 0) s.settings.cities.push(id);
       if (window.QR && QR.save) { try { QR.save(); } catch (e) { } }
       sel.value = "";
       paintCities();
-      toast("اتضافت: " + ((cityById(id) || {}).name || ""));
+      toast("أُضيفت: " + ((cityById(id) || {}).name || ""));
     });
     paintCities();
     setInterval(paintCities, 60000);

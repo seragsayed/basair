@@ -141,7 +141,7 @@
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.4h3.1L9 6h6l1.9 2.4H20a1.6 1.6 0 0 1 1.6 1.6v8A1.6 1.6 0 0 1 20 19.6H4A1.6 1.6 0 0 1 2.4 18v-8A1.6 1.6 0 0 1 4 8.4Z"/><circle cx="12" cy="13.6" r="3.3"/></svg>' +
         '<span>القبلة بالكاميرا</span>' +
       '</button>' +
-      '<div class="p28-note">الكاميرا الخلفية وفوقها سهم بيشاور على القبلة. لو الكاميرا أو البوصلة مش متاحة، بتفتح بوصلة عادية.</div>';
+      '<div class="p28-note">الكاميرا الخلفية وفوقها سهم يشير إلى القبلة. إذا لم تكن الكاميرا أو البوصلة متاحة، تُفتح بوصلة عادية.</div>';
     card.appendChild(entry);
 
     /* الشاشة الكاملة */
@@ -179,7 +179,7 @@
         '<div class="p28-panel" id="p28Panel">' +
           '<div class="p28-grid">' +
             '<div class="p28-cell"><span class="p28-k">اتجاه القبلة</span><b class="p28-v" id="p28Qibla">—</b></div>' +
-            '<div class="p28-cell"><span class="p28-k">اتجاه الموبايل</span><b class="p28-v" id="p28Head">—</b></div>' +
+            '<div class="p28-cell"><span class="p28-k">اتجاه الهاتف</span><b class="p28-v" id="p28Head">—</b></div>' +
           '</div>' +
           '<div class="p28-where" id="p28Where">—</div>' +
           '<div class="p28-status" id="p28Status" role="status" aria-live="polite">—</div>' +
@@ -412,7 +412,7 @@
 
   function retryCamera() {
     if (!st.open) return;
-    $("p28Status").textContent = "بفتح الكاميرا…";
+    $("p28Status").textContent = "جارٍ فتح الكاميرا…";
     var p = startCamera();
     p.then(function (r) {
       if (!st.open) return;
@@ -428,7 +428,7 @@
       setStatus("المتصفح لا يدعم تحديد الموقع — القبلة محسوبة من المدينة المختارة.");
       return;
     }
-    setStatus("بجيب موقعك…");
+    setStatus("جارٍ تحديد موقعك…");
     navigator.geolocation.getCurrentPosition(function (pos) {
       if (!st.open) return;
       var c = pos && pos.coords;
@@ -441,7 +441,7 @@
     }, function () {
       if (!st.open) return;
       st.approx = true;
-      render("مرفوض إذن الموقع — القبلة من المدينة المختارة، تقديرية.");
+      render("إذن الموقع مرفوض — القبلة من المدينة المختارة، تقديرية.");
     }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 });
   }
 
@@ -449,7 +449,7 @@
     clearTimeout(st.watchdog); clearTimeout(st.watchdog2);
     st.watchdog = setTimeout(function () {
       if (!st.open || st.gotHeading) return;
-      setStatus("بستنى إشارة البوصلة… لو ما وصلتش، هنزل للبوصلة العادية.");
+      setStatus("في انتظار إشارة البوصلة… إذا لم تصل، سننتقل إلى البوصلة العادية.");
     }, 1800);
     st.watchdog2 = setTimeout(function () {
       if (!st.open || st.gotHeading) return;
@@ -525,7 +525,7 @@
                                   st.reason === "hidden" || st.reason === "nocamera" || st.reason === "noheading" ||
                                   st.reason === "camslow");
       camBtn.style.display = showCamBtn ? "" : "none";
-      camBtn.textContent = st.reason === "hidden" ? "رجّع الكاميرا" : "تشغيل الكاميرا";
+      camBtn.textContent = st.reason === "hidden" ? "أعد تشغيل الكاميرا" : "تشغيل الكاميرا";
     }
 
     /* الرسالة */
@@ -533,16 +533,16 @@
     if (override) msg = override;
     else if (isCam) {
       msg = aligned ? "أنت في اتجاه القبلة ✓" :
-        (st.heading === null ? "بستنى إشارة البوصلة…" : "أدر الهاتف حتى يصبح السهم إلى أعلى");
+        (st.heading === null ? "في انتظار إشارة البوصلة…" : "أدر الهاتف حتى يصبح السهم إلى أعلى");
     } else {
       var head = st.heading === null
-        ? "القبلة على " + (st.qibla === null ? "—" : fmtDeg(st.qibla)) + " من الشمال — استخدم بوصلة عادية بالرقم ده."
-        : (aligned ? "أنت في اتجاه القبلة ✓" : "لفّ الموبايل " + (short(st.heading, st.qibla) > 0 ? "يمين" : "شمال") +
+        ? "القبلة على " + (st.qibla === null ? "—" : fmtDeg(st.qibla)) + " من الشمال — استخدم بوصلة عادية بهذا الرقم."
+        : (aligned ? "أنت في اتجاه القبلة ✓" : "لفّ الهاتف " + (short(st.heading, st.qibla) > 0 ? "يمين" : "شمال") +
            " " + fmtDeg(Math.abs(short(st.heading, st.qibla))));
       switch (st.reason) {
         case "ori-denied":
-          msg = "إذن البوصلة مرفوض، فالكاميرا مقفولة. القبلة على " + fmtDeg(st.qibla || 0) +
-                " من الشمال — تقدر تسمح بالبوصلة من إعدادات سفاري وتجرّب تاني."; break;
+          msg = "إذن البوصلة مرفوض، فالكاميرا مغلقة. القبلة على " + fmtDeg(st.qibla || 0) +
+                " من الشمال — يمكنك السماح بالبوصلة من إعدادات سفاري والمحاولة مرة أخرى."; break;
         case "ori-unsupported":
           msg = "هذا المتصفح لا يتضمن بوصلة. القبلة على " + fmtDeg(st.qibla || 0) + " من الشمال — استخدم بوصلة عادية."; break;
         case "noheading":
@@ -556,13 +556,13 @@
         case "busy":
           msg = "الكاميرا مشغولة بتطبيق آخر — هذه بوصلة عادية. " + head; break;
         case "camwait":
-          msg = "البوصلة شغالة — بفتح الكاميرا…"; break;
+          msg = "البوصلة تعمل — جارٍ فتح الكاميرا…"; break;
         case "camslow":
           msg = "تأخرت الكاميرا — هذه بوصلة عادية. اضغط «تشغيل الكاميرا» مرة أخرى. " + head; break;
         case "hidden":
-          msg = "الكاميرا اتقفلت لما التطبيق راح للخلفية. دوس «رجّع الكاميرا»."; break;
+          msg = "أُغلقت الكاميرا عندما انتقل التطبيق إلى الخلفية. اضغط «أعد تشغيل الكاميرا»."; break;
         case "idle":
-          msg = "بجهز…"; break;
+          msg = "جارٍ التجهيز…"; break;
         default:
           msg = head;
       }

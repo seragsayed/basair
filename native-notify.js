@@ -54,7 +54,7 @@
       var w = new Date(day); w.setHours(WIRD_HOUR, 0, 0, 0);
       if (w.getTime() > now) {
         out.push({
-          id: id++, title: "ورد اليوم", body: "افتكر وردك من القرآن قبل ما اليوم يخلص",
+          id: id++, title: "ورد اليوم", body: "تذكّر وردك من القرآن قبل أن ينتهي اليوم",
           channelId: "wird", schedule: { at: w, allowWhileIdle: true }
         });
       }

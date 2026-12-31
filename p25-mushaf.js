@@ -117,8 +117,8 @@
         var here = SAJDA.filter(function (x) { return x[0] === cur; });
         U.sheet("السجدات", function (body) {
           body.appendChild(mk("div", "p25-note", here.length
-            ? ("في " + esc(nm) + " " + (here.length === 1 ? "سجدة واحدة" : (here.length === 2 ? "سجدتان" : here.length + " سجدات")) + ". دوس عليها تفتحها في الصفحة.")
-            : ("مفيش سجدة في " + esc(nm) + ".")));
+            ? ("في " + esc(nm) + " " + (here.length === 1 ? "سجدة واحدة" : (here.length === 2 ? "سجدتان" : here.length + " سجدات")) + ". اضغط عليها لفتحها في الصفحة.")
+            : ("لا توجد سجدة في " + esc(nm) + ".")));
           function row(x, label) {
             var b = mk("button", "p25-rowbtn");
             b.type = "button";
@@ -209,7 +209,7 @@
       '<div class="p25-col"><div class="p25-col-h">الترجمة</div><div class="p25-pane" id="p25PaneT" data-c="t"></div></div>' +
       '<div class="p25-col"><div class="p25-col-h">التفسير</div><div class="p25-pane" id="p25PaneF" data-c="f"></div></div>' +
       '</div>' +
-      '<div class="p25-cmp-load" id="p25CmpLoad">بيجهّز الترجمة والتفسير…</div>' +
+      '<div class="p25-cmp-load" id="p25CmpLoad">جارٍ تجهيز الترجمة والتفسير…</div>' +
       '</div>' +
       '<div class="p25-cmp-ft">' +
       '<span class="p25-ft-lbl">حجم الخط</span>' +
@@ -347,7 +347,7 @@
     CMP.page = Number(st.page) || 0;
     buildCmp();
     var load = $("p25CmpLoad");
-    if (load) { load.style.display = "flex"; load.textContent = "بيجهّز الترجمة والتفسير…"; }
+    if (load) { load.style.display = "flex"; load.textContent = "جارٍ تجهيز الترجمة والتفسير…"; }
     pane("q").innerHTML = pane("t").innerHTML = pane("f").innerHTML = "";
     CMP.el.classList.add("on");
     CMP.open = true;
@@ -357,7 +357,7 @@
     function maybe() {
       if (++done < 2) return;
       if (!ok.en && !ok.tf) {
-        if (load) { load.style.display = "flex"; load.textContent = "الترجمة والتفسير بيتحمّلوا أول مرة وانت متصل بالنت. اقفل وافتح تاني وفيه نت."; }
+        if (load) { load.style.display = "flex"; load.textContent = "الترجمة والتفسير يُحمَّلان أول مرة وأنت متصل بالإنترنت. أغلق وافتح مرة أخرى عند وجود اتصال."; }
         return;
       }
       renderCmp();
@@ -436,14 +436,14 @@
     var body = sheet.querySelector(".m22-body");
     if (!body) return;
     if (body.querySelector("#p25RowCmp")) return;
-    body.appendChild(toolRow(IC_CMP, "وضع المقارنة", "الآية والترجمة والتفسير جنب بعض", function () {
+    body.appendChild(toolRow(IC_CMP, "وضع المقارنة", "الآية والترجمة والتفسير جنبًا إلى جنب", function () {
       U.closeSheet();
       /* اقفل شيت المصحف نفسه (بتاع mushaf-extra) عن طريق زرار إغلاقه */
       var x = document.querySelector(".m22-x");
       if (x) x.click();
       setTimeout(openCmp, 120);
     }));
-    body.appendChild(toolRow(IC_SJD, "الانتقال للسجدة", "سجدات السورة اللي انت فيها", function () {
+    body.appendChild(toolRow(IC_SJD, "الانتقال للسجدة", "سجدات السورة التي أنت فيها", function () {
       var x = document.querySelector(".m22-x");
       if (x) x.click();
       setTimeout(openSajdah, 120);

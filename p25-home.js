@@ -131,11 +131,11 @@
     b.classList.toggle("p25-on", done);
     b.setAttribute("aria-pressed", done ? "true" : "false");
     b.setAttribute("aria-label", done
-      ? ("خلصت ذكر النهاردة — " + U.times(info.n))
+      ? ("تمّ ذكر اليوم — " + U.times(info.n))
       : ("عدّاد الذكر — اذكره " + U.times(info.n)));
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
       (done ? '<path d="M5 12.5l4.4 4.4L19 6.8"/>' : '<path d="M12 5v14M5 12h14"/>') +
-      '</svg><span>' + (done ? "خلصت النهاردة" : ("اذكره " + U.times(info.n))) + '</span>' +
+      '</svg><span>' + (done ? "تمّ اليوم" : ("اذكره " + U.times(info.n))) + '</span>' +
       '<b class="p25-num">' + o.n + "/" + info.n + '</b>';
     var r = $("p25Reset");
     if (r) r.style.display = o.n > 0 ? "" : "none";
@@ -150,14 +150,14 @@
     o.n = o.n + 1;
     dkSave(o);
     paintCount(info, o);
-    if (o.n === info.n) U.toast("تم الذكر النهاردة — تقبّل الله");
+    if (o.n === info.n) U.toast("تمّ ذكر اليوم — تقبّل الله");
   }
   function onReset() {
     var info = dhikrNow();
     if (!info) return;
     dkSave({ d: dayKey(), k: info.key, n: 0 });
     paintCount(info, { n: 0 });
-    U.toast("العدّاد اتصفّر");
+    U.toast("تم تصفير العدّاد");
   }
   function onCopy() {
     var info = dhikrNow();
@@ -167,7 +167,7 @@
     var b = $("p25Copy"), lbl = $("p25CopyLbl");
     U.copy(t).then(function (ok) {
       if (!ok) { U.toast("تعذّر النسخ الآن"); return; }
-      if (lbl) lbl.textContent = "اتنسخ";
+      if (lbl) lbl.textContent = "تم النسخ";
       if (b) b.classList.add("p25-on");
       setTimeout(function () {
         if (lbl) lbl.textContent = "نسخ الذكر";
@@ -222,7 +222,7 @@
           U.copy(txt).then(function (ok) {
             var sp = bCopy.querySelector("span");
             if (!ok) { U.toast("تعذّر النسخ الآن"); return; }
-            if (sp) sp.textContent = "اتنسخ";
+            if (sp) sp.textContent = "تم النسخ";
             setTimeout(function () { if (sp) sp.textContent = "نسخ النص"; }, 1800);
           });
         });
