@@ -60,7 +60,7 @@
         var hasText=false;
         for(var n=0;n<el.childNodes.length;n++){ if(el.childNodes[n].nodeType===3 && el.childNodes[n].textContent.trim()){ hasText=true; break; } }
         if(!hasText && !el.children.length && (el.textContent||'').trim()) hasText=true;
-        if(hasText){ var eb=effBg(el); var want=(eb.gold||isGold(eb.c))?INK:CREAM; if(el.__nf && el.__nf.color===want && el.style.getPropertyValue('color')) continue; mark(el,'color',want); }
+        if(hasText){ var eb=effBg(el); var darkBg=!!(eb.c && eb.c.a>=0.5 && lum(eb.c)<0.09); var want=(!darkBg && (eb.gold||isGold(eb.c)))?INK:CREAM; if(el.__nf && el.__nf.color===want && el.style.getPropertyValue('color')) continue; mark(el,'color',want); }
         if(el.tagName==='path'||el.tagName==='circle'||el.tagName==='rect'){
           var st=pc(cs.stroke);
           if(cs.stroke && cs.stroke!=='none' && st && lum(st)<0.3) mark(el,'stroke',CREAM);
