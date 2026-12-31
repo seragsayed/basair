@@ -412,3 +412,14 @@ html body .trow.on .td{color:rgba(20,40,72,.55)!important}
 html body .trow.on .pb{background:#E0B024!important;border:0!important;opacity:1!important}
 html body .trow.on .pb svg{fill:#142848!important}
 html body .trow.on.cur{border-color:#E0B024!important}
+
+
+/* ٧٢) صفوف القصص: الأرقام والإطار وسطر الحالة من الكحلي بالشفافية (مفيش رمادي جاهز) */
+html body #view-stories .trow{border:1px solid rgba(20,40,72,.12)!important;background:#F4F0E8!important}
+html body #view-stories .trow .td{color:rgba(20,40,72,.55)!important}
+html body #view-stories .trow .tt b{color:#142848!important}
+html body #view-stories .trow .tt span{color:rgba(20,40,72,.65)!important}
+html body #view-stories .trow.on{border-color:rgba(20,40,72,.12)!important}
+html body #view-stories .trow.on.cur{border-color:#E0B024!important}
+html body #view-stories .trow .pb{background:#E0B024!important;border:0!important;opacity:1!important}
+html body #view-stories .trow .pb svg{fill:#142848!important}
