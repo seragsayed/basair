@@ -205,7 +205,7 @@ function syncHead(){
   document.documentElement.classList.toggle('mt-home', isHome);
 }
 function all(){ mtBuild(); paint(); syncHead(); rxBuild(); }
-all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){var rv=document.getElementById('view-radio');var on=!!(rv&&(rv.classList.contains('active')||rv.classList.contains('on')));paint();syncHead();if(on)rxBuild();},1000);
+all(); setTimeout(all,800); setTimeout(all,2500); (function(){var wasOn=false;setInterval(function(){var rv=document.getElementById('view-radio');var on=!!(rv&&(rv.classList.contains('active')||rv.classList.contains('on')));paint();syncHead();if(on&&(!wasOn||!document.getElementById('rxScreen'))){rxBuild();if(window.__tagRx419)try{__tagRx419();}catch(e){}}wasOn=on;},1000);})();
 window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.getAttribute('data-sig')) p.setAttribute('data-sig',''); paint(); } });
 })();
 /* build 406: أوقات الصلاة والعدّاد بأرقام لاتينية (٥ في El Messiri بتتشابه مع ٠) */
@@ -267,3 +267,6 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   },true);
   window.__fix415=1;
 })();
+
+/* build 419: وسم أرقام الراديو لاتينية مرة واحدة بعد البناء */
+(function(){window.__tagRx419=function(){var r=document.getElementById('rxScreen');if(!r)return;var ns=r.querySelectorAll('*');for(var i=0;i<ns.length;i++){if(ns[i].children.length===0&&!ns[i].hasAttribute('data-latin'))ns[i].setAttribute('data-latin','1');}};window.__rx419=1;})();
