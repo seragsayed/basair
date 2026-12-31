@@ -64,7 +64,7 @@ var HTML='<div class="v3">'
 +'<button class="hm-btn" data-view="prayer">عرض جميع المواقيت &#8249;</button></div>'
 +'<div class="hm-cards">'
 +'<div class="hm-card"><div class="hm-ch"><div class="hm-ci"><div class="hm-ct">إنجاز اليوم</div><div class="hm-cs" id="hmStreak">—</div></div></div>'
-+'<div class="hm-bar"><i id="hmBar"></i></div><div class="hm-cf"><span id="hmPct">—</span><span class="hm-more" data-view="wird">التفاصيل &#8250;</span></div></div>'
++'<div class="hm-bar"><i id="hmBar"></i></div><div class="hm-cf"><span id="hmPct" data-latin="1">—</span><span class="hm-more" data-view="wird">التفاصيل &#8250;</span></div></div>'
 +'<div class="hm-card"><div class="hm-ch"><div class="hm-ci"><div class="hm-ct" id="hmAdh">أذكار</div><div class="hm-cs">عداد وصوت</div></div><button class="hm-play" data-view="adhkar" aria-label="الأذكار">&#9654;</button></div></div>'
 +'<div class="hm-card"><div class="hm-ch"><div class="hm-ci"><div class="hm-ct">متابعة القرآن</div><div class="hm-cs" id="hmQsub">—</div></div></div>'
 +'<div class="hm-bar"><i id="hmQbar"></i></div><div class="hm-cf"><span id="hmQpct">—</span><span class="hm-more" data-view="quran">متابعة &#8250;</span></div></div>'
@@ -197,7 +197,7 @@ function paint(){
   var pct=Math.min(100,Math.round(todayN/tgt*100));
   var hs=$('hmStreak'); if(hs){ var ss='سلسلة الورد: '+ar(streak)+' يوم'; if(hs.textContent!==ss) hs.textContent=ss; }
   var hb=$('hmBar'); if(hb) hb.style.width=pct+'%';
-  var hp=$('hmPct'); if(hp) hp.textContent=ar(pct)+'٪ من هدف اليوم';
+  var hp=$('hmPct'); if(hp) hp.textContent=pct+'٪ من هدف اليوم';
 }
 function syncHead(){
   var v=document.querySelector('.view.active');
@@ -244,3 +244,25 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
 
 /* build 410: زر «عرض جميع المواقيت» */
 (function(){document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".hm-btn[data-view]"):null;if(!b)return;var v=b.getAttribute("data-view");if(!v)return;e.preventDefault();if(window.QR&&QR.showView)QR.showView(v);},true);window.__nav410=1;})();
+
+/* ===== build 411: عدادات الأذكار لاتينية + تفويض أزرار data-view ===== */
+(function(){
+  function lat(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});}
+  function tag(e){ if(e && !e.hasAttribute('data-latin')) e.setAttribute('data-latin','1'); }
+  function sweep(){
+    tag(document.getElementById('pxPostProg'));
+    tag(document.getElementById('hmPct'));
+    var cs=document.querySelectorAll('#pxPostList .cnt, #view-adhkar .cnt');
+    for(var i=0;i<cs.length;i++){ tag(cs[i]); if(/[\u0660-\u0669]/.test(cs[i].textContent)) cs[i].textContent=lat(cs[i].textContent); }
+    var p=document.getElementById('pxPostProg');
+    if(p && /[\u0660-\u0669]/.test(p.textContent)) p.textContent=lat(p.textContent);
+  }
+  sweep(); setInterval(sweep,250);
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.hm-btn[data-view], #view-home [data-view]') : null;
+    if(!b) return;
+    var v=b.getAttribute('data-view'); if(!v) return;
+    if(window.QR && QR.showView){ try{ QR.showView(v); }catch(x){} }
+  }, true);
+  window.__fix411=1;
+})();
