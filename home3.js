@@ -205,7 +205,7 @@ function syncHead(){
   document.documentElement.classList.toggle('mt-home', isHome);
 }
 function all(){ mtBuild(); paint(); syncHead(); rxBuild(); }
-all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){paint();syncHead();rxBuild();},1000);
+all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){var rv=document.getElementById('view-radio');var on=!!(rv&&(rv.classList.contains('active')||rv.classList.contains('on')));paint();syncHead();if(on)rxBuild();},1000);
 window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.getAttribute('data-sig')) p.setAttribute('data-sig',''); paint(); } });
 })();
 /* build 406: أوقات الصلاة والعدّاد بأرقام لاتينية (٥ في El Messiri بتتشابه مع ٠) */
