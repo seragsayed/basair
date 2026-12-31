@@ -310,3 +310,13 @@ html body #view-sira .v2-phead,html body #view-sira .v2-phead *{text-shadow:none
 
 /* ٥٧) عنوان فيه ﷺ: مساحة فوق السطر عشان الرمز ما يتراكبش */
 html body .v2-phead b{display:inline-block!important;padding-top:8px!important;line-height:1.35!important}
+
+
+/* ٥٨) خيارات «الوضع الليلي»: نفس الارتفاع والمحاذاة */
+html body #view-settings .seg button{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 14px!important;line-height:1.2!important}
+html body #view-settings .seg{align-items:stretch!important}
+
+
+/* ٥٩) شرايح تواريخ السيرة: عزل الاتجاه + مسافة لرمز ﷺ */
+html body .si-d,html body .si-y{unicode-bidi:isolate!important}
+html body .v2-phead .saw{margin-inline-start:5px!important}

@@ -277,6 +277,14 @@
     var v = document.getElementById("view-settings");
     if (!v || window.innerWidth > 820) return;
     all(".card", v).forEach(function (c) { if (/اختصارات الكيبورد/.test(T(c))) hide(c); });
+    /* حذف نهائي من الـDOM لأي عنصر بيحمل النص ده (مش مجرد إخفاء) */
+    all("*", v).forEach(function (el) {
+      if (el.children.length === 0 && /اختصارات الكيبورد/.test(T(el))) {
+        var row = el.closest ? el.closest(".card, .srow, .srow2, li, .sx-row") : null;
+        if (row && row.parentNode) row.parentNode.removeChild(row);
+        else if (el.parentNode) el.parentNode.removeChild(el);
+      }
+    });
   }
 
   var busy = false;

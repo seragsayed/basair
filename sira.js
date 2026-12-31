@@ -110,9 +110,12 @@ function esc(s){
 }
 /* الأرقام العربية-الهندية في سياق RTL بتتقلب لو بينها شرطة أو فاصلة —
    عشان كده كل مدى أرقام بيتعزل في <bdi dir="ltr"> ويفضل بترتيبه الصح */
-var RANGE = /[\u0660-\u0669]+(?:\s*[–-]\s*[\u0660-\u0669]+)+/g;
+var RANGE = /[\d\u0660-\u0669]+(?:\s*[–-]\s*[\d\u0660-\u0669]+)+/g;   /* بعد التحويل للاتيني */
 function dateHTML(s){
-  return esc(s).replace(RANGE, function(m){ return '<bdi dir="ltr">' + m + "</bdi>"; });
+  var out = esc(s).replace(RANGE, function(m){ return '<bdi dir="ltr">' + m + "</bdi>"; });
+  /* رقم ملزوق بحرف عربي (570م · 11هـ) يتعزل كوحدة واحدة */
+  out = out.replace(/([\d\u0660-\u0669]+\s*(?:هـ|م))/g, function(m){ return '<bdi dir="ltr">' + m + "</bdi>"; });
+  return out;
 }
 
 /* ---------- ستايل ---------- */
