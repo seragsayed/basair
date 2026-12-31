@@ -178,4 +178,25 @@ if(host){ host.innerHTML=HTML; }
   document.addEventListener("DOMContentLoaded",run);
   setTimeout(run,1200);
 
+
+var hostEl=document.getElementById('view-home');
+function reorderHome(){
+  try{
+    var v3=hostEl && hostEl.querySelector('.v3');
+    if(!v3) return;
+    var rowsEl=v3.querySelector('.v3-rows');
+    if(!rowsEl) return;
+    var kids=[].slice.call(hostEl.children);
+    for(var i=0;i<kids.length;i++){
+      var c=kids[i];
+      if(c!==v3){ rowsEl.appendChild(c); }
+    }
+  }catch(e){}
+}
+if(hostEl){
+  reorderHome();
+  try{ new MutationObserver(reorderHome).observe(hostEl,{childList:true}); }catch(e){}
+  setTimeout(reorderHome,400); setTimeout(reorderHome,1500); setTimeout(reorderHome,4000);
+  setInterval(reorderHome,3000);
+}
 })();
