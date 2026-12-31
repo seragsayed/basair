@@ -328,3 +328,8 @@ html body .vhback svg{transform:scaleX(-1)!important}
 
 /* ٦١) «الوضع الليلي»: التلاتة بنفس العرض */
 html body #view-settings .seg button{flex:1 1 0!important;min-width:0!important}
+
+
+/* ٦٢) شارة الحالة في صفوف الإعدادات: نص عادي مش كبسولة (كانت بتتقري كسويتش تاني) */
+html body .sx-chipst{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+  border-radius:0!important;color:rgba(20,40,72,.70)!important;font-size:11px!important;font-weight:600!important;min-width:0!important}
