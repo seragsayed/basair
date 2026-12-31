@@ -25,8 +25,11 @@
   var vReady = null;
   function loadVersion() {
     if (vReady) return vReady;
-    vReady = fetch("version.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    /* رقم البناء الحقيقي: من version.json بكاش-باستر، وإلا QR_BUILD، وإلا الاحتياطي */
+    var bust = "version.json?t=" + Date.now();
+    vReady = fetch(bust, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       var b = j && (j.build || j.version || j.v);
+      if (!b) b = window.QR_BUILD;
       if (!b) return;
       VERSION = String(b);
       window.QR_VERSION = VERSION;
