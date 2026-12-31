@@ -184,7 +184,7 @@
 (function(){
   if(!document.getElementById('rstationCss')){
     var l=document.createElement('link'); l.id='rstationCss'; l.rel='stylesheet';
-    l.href='./radio-stations.css?v=3'; document.head.appendChild(l);
+    l.href='./radio-stations.css?v=4'; document.head.appendChild(l);
   }
   function hook(){
     if(!window.__rxSheet || window.__rxSheet.__stationSkin) return;

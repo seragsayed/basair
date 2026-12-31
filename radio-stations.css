@@ -29,7 +29,7 @@ html #rxs.r3 .r3-stage{flex:none;position:relative;width:390px;height:352px;marg
   border:none!important;background:none!important;border-radius:0!important;
   display:flex;flex-direction:column;align-items:center;justify-content:space-between;
   padding:26px 60px 10px}
-html #rxs.r3 .r3-arch{position:absolute;left:19.5px;top:0;width:351px;height:352.8px;display:block;pointer-events:none;z-index:0;overflow:visible}
+html #rxs.r3 .r3-arch{position:absolute;left:19.5px;top:-8px;width:351px;height:352.8px;display:block;pointer-events:none;z-index:0;overflow:visible}
 html #rxs.r3 .r3-stage>*:not(.r3-arch){position:relative;z-index:1}
 html #rxs.r3 .r3-arch path{filter:drop-shadow(0 0 4px rgba(233,196,106,.22))}
 
