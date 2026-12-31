@@ -402,3 +402,13 @@ html body .toast{position:fixed!important;inset-inline:16px!important;
   border-radius:14px!important;padding:12px 16px!important;font-size:12.5px!important;font-weight:600!important;
   text-align:center!important;box-shadow:0 10px 24px -14px rgba(20,40,72,.8)!important;z-index:9999!important}
 html body .toast.show{opacity:1!important}
+
+
+/* ٧١) صفوف القصص المتاحة: كريمي بنص كحلي وزرار ذهبي (كانت كحلي على كحلي) */
+html body .trow.on{background:#F4F0E8!important;border:1px solid rgba(20,40,72,.16)!important}
+html body .trow.on .tt b{color:#142848!important}
+html body .trow.on .tt span{color:rgba(20,40,72,.68)!important}
+html body .trow.on .td{color:rgba(20,40,72,.55)!important}
+html body .trow.on .pb{background:#E0B024!important;border:0!important;opacity:1!important}
+html body .trow.on .pb svg{fill:#142848!important}
+html body .trow.on.cur{border-color:#E0B024!important}
