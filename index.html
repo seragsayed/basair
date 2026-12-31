@@ -6,7 +6,7 @@
 <title>بَصَائِر</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var r={m:e.message,s:(e.error&&e.error.stack||"").split("
 ").slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="379";</script>
+<script>window.QR_BUILD="380";</script>
 <script>(function(){try{fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){if(!v||!v.build)return;if(String(v.build)===String(window.QR_BUILD))return;if(sessionStorage.getItem("qr_ver_rl")===String(v.build))return;sessionStorage.setItem("qr_ver_rl",String(v.build));location.reload();}).catch(function(){});}catch(e){}if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){});},1800000);}).catch(function(){});}catch(e){}try{navigator.serviceWorker.addEventListener("controllerchange",function(){var n=Number(sessionStorage.getItem("qr_sw_rl")||0);if(n>=2)return;sessionStorage.setItem("qr_sw_rl",String(n+1));location.reload();});}catch(e){}}})();</script>
 <meta name="description" content="إذاعة القرآن الكريم من القاهرة، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة.">
 <!-- معاينة اللينك (og/twitter) — المسارات نسبية لحد ما الدومين النهائي يتأكد -->
@@ -36,6 +36,9 @@
 <link rel="preload" href="./fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./img/hero-mosque.webp" as="image" type="image/webp">
 <!-- بند ١٣٥ (تكملة): preconnect للهوستات اللي بنضربها أول ما المستخدم يشغّل حاجة — توفير TLS+RTT -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./home3.css?v=1">
 <link rel="preconnect" href="https://cdn.mp3quran.net" crossorigin>
 <link rel="preconnect" href="https://cdn.islamic.network" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.mp3quran.net">
@@ -186,6 +189,7 @@ setTimeout(hide,30000);})();</script>
   </div>
 
   <!-- ============ RECITERS ============ -->
+  <script src="./home3.js?v=1"></script>
   <div class="view" id="view-reciters">
     <div class="vhead"><button class="vback" data-view="home" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>رواد الإذاعة</b><span class="vsp"></span></div>
     <div class="rnote">نبذة عن كل قارئ وتلاواته — اضغط على الاسم تفتح التفاصيل.</div>
