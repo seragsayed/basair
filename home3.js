@@ -93,7 +93,7 @@ function timings(){
   }catch(e){}
   return null;
 }
-var AR='٠١٢٣٤٥٦٧٨٩';
+var AR='0123456789';
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});}
 /* أوقات الصلاة بأرقام لاتينية: ٥ و٠ بيتشابهوا في الخط العربي والتوقيت بيتقرأ غلط */
 function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; var mer=(H<12?'\u0635':'\u0645'); return h+':'+M+' '+mer;}
@@ -235,7 +235,7 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   /* تحويل مرة واحدة بعد الرسم — بدون أي interval */
   function once(){
     mark();
-    var nodes=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmCount, #homeNextTime, #hmStreak, #hmPct, #pxPostProg, #pxPostList .cnt, #view-adhkar .cnt, #plist .t, #nextTime, .vf-prayer-stamp span, #prayerPlace');
+    var nodes=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmCount, #homeNextTime, #hmStreak, #hmPct, #pxPostProg, #pxPostList .cnt, #view-adhkar .cnt, #plist .pitem .t, #nextTime');
     for(var i=0;i<nodes.length;i++){
       var t=nodes[i].textContent;
       if(/[\u0660-\u0669]/.test(t)) nodes[i].textContent=lat(t);
@@ -260,9 +260,7 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
   else setTimeout(boot,400);
-  document.addEventListener('click',function(e){
-    setTimeout(once,120); setTimeout(once,700);
-  },true);
+  document.addEventListener('click',function(){ setTimeout(once,120); setTimeout(once,700); },true);
   setInterval(function(){ if(!document.hidden) once(); },1500);
   window.__fix415=1;
 })();

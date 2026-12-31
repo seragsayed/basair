@@ -2253,7 +2253,7 @@ function locSkip(el){
   var t = el.tagName;
   return t === "SCRIPT" || t === "STYLE" || t === "NOSCRIPT" || t === "TEXTAREA";
 }
-function locText(node){
+function locText(node){ return;
   var v = node.nodeValue;
   if(!v || !/[0-9]/.test(v)) return;
   var p = node.parentNode;
@@ -2271,7 +2271,7 @@ function locTree(root){
     locTree(root.firstChild);
   }
 }
-function locStart(){
+function locStart(){ return;
   try{ locTree(document.body); }catch(e){ }
   if(!window.MutationObserver) return;
   /* perf: المراقب ده كان بيكتب في نفس الـtext nodes اللي بيراقبها، فكل كتابة

@@ -120,3 +120,13 @@ html body .plist .pitem.now .n,html body .plist .pitem.now .t{color:#FFFFFF!impo
   html body .plist .pitem .n{font-size:10px!important}
   html body .plist .pitem .t{font-size:11px!important}
 }
+
+/* ١٨) شريط الصلاة القادمة: من غير تراكب — التفاف ومسافات */
+html body .nextprayer{display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:space-between!important;gap:4px 12px!important;padding:10px 12px!important}
+html body .nextprayer>*{position:static!important;flex:0 1 auto!important;min-width:0!important;
+  white-space:nowrap!important;overflow:visible!important}
+html body .nextprayer .pname{font-size:14px!important;line-height:1.45!important}
+html body .nextprayer .ptime{font-size:15px!important;line-height:1.45!important;margin:2px 0 0!important}
+/* ١٩) عنوان «المواقيت» كحلي مش تيل */
+html body #view-prayer .vhtitle,html body #view-prayer .vhkicker,html body .vhtitle{color:#142848!important}
