@@ -584,3 +584,11 @@ html.t12 #hmPrayers .hm-pc .ic svg{width:14px !important;height:14px !important}
 html body #view-tawashih .tw-ic{background:#142848 !important;border-color:rgba(20,40,72,.35) !important;color:#E0B024 !important;
  width:42px !important;height:42px !important;flex:0 0 42px !important;border-radius:12px !important}
 html body #view-tawashih .tw-ic svg{width:18px !important;height:18px !important;fill:#E0B024 !important;color:#E0B024 !important}
+
+/* ===== build 537: contrast pass (light themes) ===== */
+html[data-theme="teal"] .vhshade,html[data-theme="sand"] .vhshade{background:#142848!important}
+html[data-theme="teal"] .shead .stitle,html[data-theme="sand"] .shead .stitle{color:#142848!important}
+html[data-theme="teal"] .shead .smeta,html[data-theme="sand"] .shead .smeta{color:rgba(20,40,72,.66)!important}
+html[data-theme="teal"] .adh-sec-go,html[data-theme="sand"] .adh-sec-go{color:#142848!important}
+html[data-theme="teal"] .p28-open,html[data-theme="teal"] .p28-open span{color:#142848!important}
+html[data-theme="teal"] .px-nm-i,html[data-theme="teal"] .tj-num,html[data-theme="teal"] .px-wstat,html[data-theme="teal"] .ax-verse,html[data-theme="teal"] .ax-note,html[data-theme="teal"] .p3-badge,html[data-theme="teal"] .sx-l5i .num{background:rgba(20,40,72,.08)!important}
