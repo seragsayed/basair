@@ -631,7 +631,7 @@ html[data-theme="teal"] body #view-prayer .vhtitle,html[data-theme="teal"] body 
 html[data-theme="teal"] .ax-cmp-row.on .ax-cn,html[data-theme="sand"] .ax-cmp-row.on .ax-cn{color:#F4F0E8!important}
 html[data-theme="teal"] #storyList .trow.on,html[data-theme="teal"] #storyList .trow.on *,html[data-theme="sand"] #storyList .trow.on,html[data-theme="sand"] #storyList .trow.on *{color:#142848!important}
 html[data-theme="teal"] body #view-stories .trow .td,html[data-theme="sand"] body #view-stories .trow .td{background:#142848!important;color:#F4F0E8!important}
-html[data-theme="teal"] .tj-note,html[data-theme="teal"] .tj-note *,html[data-theme="teal"] body #view-tajweed .tj-note div,html[data-theme="sand"] .tj-note,html[data-theme="sand"] .tj-note *,html[data-theme="sand"] body #view-tajweed .tj-note div{color:#F4F0E8!important}
+html[data-theme="teal"] .tj-note,html[data-theme="teal"] .tj-note *,html[data-theme="teal"] body #view-tajweed .tj-note div,html[data-theme="sand"] .tj-note,html[data-theme="sand"] .tj-note *,html[data-theme="sand"] body #view-tajweed .tj-note div{color:#142848!important}
 html[data-theme="teal"] #view-qibla .noterow,html[data-theme="teal"] #view-qibla .noterow *,html[data-theme="teal"] #view-tasbih .noterow,html[data-theme="teal"] #view-tasbih .noterow *,html[data-theme="sand"] #view-qibla .noterow,html[data-theme="sand"] #view-qibla .noterow *,html[data-theme="sand"] #view-tasbih .noterow,html[data-theme="sand"] #view-tasbih .noterow *{color:#142848!important;opacity:1!important}
 html[data-theme="teal"] .px-wday.future,html[data-theme="sand"] .px-wday.future{opacity:.62!important}
 
@@ -656,7 +656,7 @@ html[data-mt="fajr"] #fNavRow button,html[data-mt="fajr"] #fNavRow button *{colo
 html[data-mt="fajr"] #surahSearch::placeholder,html[data-mt="fajr"] .searchbox input::placeholder,html[data-mt="fajr"] .qsearch input::placeholder{color:rgba(20,40,72,.62)!important}
 
 /* ==== build 542: fajr text token — cream on navy surfaces, navy on light/gold, gold accents kept ==== */
-html[data-mt="fajr"] .view,html[data-mt="fajr"] .view *{color:#F4F0E8!important}
+
 html[data-mt="fajr"] button,html[data-mt="fajr"] button *{color:#142848!important}
 html[data-mt="fajr"] #view-home,html[data-mt="fajr"] #view-home .v3,html[data-mt="fajr"] #view-home .lx-cnt{background:#142848!important}
 /* gold accents kept */
@@ -820,3 +820,8 @@ html[data-mt="fajr"]:not([data-theme="navy"]) nav.nav button.on *:not(#zx9):not(
 html[data-mt="fajr"]:not([data-theme="navy"]) .card.knavy *:not(#zx9):not(#zy8){color:#F4F0E8!important}
 html[data-mt="fajr"]:not([data-theme="navy"]) .hm-hero:not(#zx9){background:#142848!important}
 html[data-mt="fajr"]:not([data-theme="navy"]) #view-home,#view-home .v3{background:transparent!important}
+
+/* ===== 588: النهاري — الذهبي على الفاتح يتحوّل دهبي غامق مقروء، والليلي ما يتلمسش ===== */
+html body:not(#zz):not(.mfx-night) [style*="#E0B024"],html body:not(#zz):not(.mfx-night) [style*="#e0b024"]{color:#8A6A12!important}
+html body:not(#zz):not(.mfx-night) [style*="#E0B024"] svg,html body:not(#zz):not(.mfx-night) [style*="#e0b024"] svg{stroke:#8A6A12!important;fill:#8A6A12!important}
+html body:not(#zz):not(.mfx-night) .gold,html body:not(#zz):not(.mfx-night) .gold *{color:#142848!important}
