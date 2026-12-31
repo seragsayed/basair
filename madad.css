@@ -162,3 +162,15 @@ html body #plist .pitem{overflow:visible!important;padding:7px 4px!important}
 html body #plist .pitem .t{overflow:visible!important;letter-spacing:0!important}
 html body #plist .pitem.now{padding:7px 4px!important}
 html body #plist .pitem.now .t{font-size:11px!important}
+
+/* ٢٨) تقسيمة «رفيق»: أذكار أخرى كشبكة كروت ٢×n */
+html body #p26Wrap .p26-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:0 0 14px!important}
+html body #p26Wrap .p26-tab{min-height:86px!important;height:auto!important;border-radius:16px!important;
+  background:#F4F0E8!important;border:1px solid rgba(224,176,36,.45)!important;padding:14px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  font-family:"El Messiri",sans-serif!important;font-size:15px!important;font-weight:600!important;
+  color:#142848!important;line-height:1.35!important;text-align:right!important;box-shadow:none!important}
+html body #p26Wrap .p26-tab.on{background:#142848!important;color:#F4F0E8!important;border-color:#142848!important}
+@media (max-width:360px){
+  html body #p26Wrap .p26-tab{min-height:78px!important;font-size:14px!important;padding:12px!important}
+}
