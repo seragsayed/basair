@@ -7,6 +7,10 @@
   var loading=false, hls=null, original=null, usingHls=false, internal=false, starting=false;
 
   function audio(){ return document.getElementById('audio'); }
+  /* موفّر البيانات: لو مفعّل، الراديو يستخدم البث الصوتي (radiojar ~71kbps) بدل HLS (~356kbps) */
+  function saverOn(){
+    try{ var c=JSON.parse(localStorage.getItem('qr21_set')||'{}'); return !!c.saver; }catch(e){ return false; }
+  }
   function isCairo(){
     try{ var s=JSON.parse(localStorage.getItem('qr_v2')||'{}'); return !s.station || s.station==='cairo'; }
     catch(e){ return true; }
@@ -70,7 +74,7 @@
         get:function(){ return d.get.call(a); },
         set:function(v){
           if(internal){ d.set.call(a,v); return; }
-          if(v && LIVE.test(v) && isCairo()){ startHls(a,v); return; }
+          if(v && LIVE.test(v) && isCairo() && !saverOn()){ startHls(a,v); return; }
           d.set.call(a,v);
         }
       });
