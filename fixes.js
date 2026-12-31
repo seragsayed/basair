@@ -83,7 +83,25 @@
   function boot() {
     run();
     try {
-      new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      var __opts = { childList: true, subtree: true, characterData: true };
+      var __mo = new MutationObserver(function (muts) {
+        /* perf: قبل كده TreeWalker على الصفحة كلها مع كل mutation.
+           دلوقتي: العُقد المضافة بس، وبعد فك الارتباط أثناء الكتابة. */
+        var targets = [];
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === "childList") {
+            for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1) targets.push(m.addedNodes[j]);
+          } else if (m.target && m.target.nodeType === 1) targets.push(m.target);
+        }
+        if (!targets.length) return;
+        __mo.disconnect();
+        try {
+          for (var k = 0; k < targets.length; k++) { try { fixDigits(targets[k]); } catch (e) {} }
+          try { fixTasbih(); } catch (e) {}
+        } finally { try { __mo.observe(document.body, __opts); } catch (e) {} }
+      });
+      __mo.observe(document.body, __opts);
     } catch (e) {}
     setInterval(run, 2500);
   }
