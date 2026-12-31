@@ -382,7 +382,7 @@
     var st = $("p26JumuState");
     if (st) {
       var s = jumuSettings();
-      st.textContent = s.on ? ("التنبيه قبلها بـ " + s.min + " دقيقة") : "التنبيه مُعطَّل";
+      st.textContent = s.on ? ("التنبيه قبلها بـ " + s.min + (s.min>=3&&s.min<=10?" دقائق":" دقيقة")) : "التنبيه مُعطَّل";
     }
     var sw = $("p26JumuSw");
     if (sw) {

@@ -480,7 +480,7 @@
     var mn = Math.floor(sec / 60);
     if (mn < 60) return "من " + q(mn, "دقيقة", "دقيقتين", "دقائق");
     var h = Math.floor(mn / 60);
-    if (h < 24) return "من " + q(h, "ساعة", "ساعتين", "ساعات");
+    if (h < 24) return "منذ " + q(h, "ساعة", "ساعتين", "ساعات");
     var dy = Math.floor(h / 24);
     if (dy === 1) return "أمس";
     return "من " + q(dy, "يوم", "يومين", "أيام");

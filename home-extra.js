@@ -107,7 +107,7 @@
     if (h < 24) return " · من " + h + " ساعة";
     var d = Math.floor(h / 24);
     if (d === 1) return " · أمس";
-    if (d < 30) return " · من " + d + " يوم";
+    if (d < 30) return " · منذ " + d + " يوم";
     return "";
   }
 
