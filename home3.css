@@ -261,3 +261,9 @@ button.vback{border-color:rgba(14,33,51,.10)!important;color:#0E2133!important}
 .sx-chipst{border-color:rgba(14,33,51,.10)!important;color:rgba(14,33,51,.65)!important}
 #toTop{background:#0E2133!important;border-color:rgba(14,33,51,.10)!important;color:#D9A85C!important}
 #toast,.toast{background:#0E2133!important;color:#F3EBDD!important;border-color:rgba(217,168,92,.35)!important}
+
+/* ===== build 423: splash + toTop + أرقام العدادات ===== */
+#splash{background:#0E2133!important;color:#F3EBDD!important}
+#splash .splogo{color:#D9A85C!important}
+#toTop{background:#0E2133!important;color:#D9A85C!important;border:1px solid rgba(217,168,92,.45)!important;box-shadow:0 6px 18px -8px rgba(14,33,51,.5)!important}
+#pxPostProg,#pxPostProg span,#view-adhkar .cnt,#pxPostList .cnt{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif!important;font-variant-numeric:tabular-nums!important}

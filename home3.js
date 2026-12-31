@@ -270,3 +270,21 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
 
 /* build 419: وسم أرقام الراديو لاتينية مرة واحدة بعد البناء */
 (function(){window.__tagRx419=function(){var r=document.getElementById('rxScreen');if(!r)return;var ns=r.querySelectorAll('*');for(var i=0;i<ns.length;i++){if(ns[i].children.length===0&&!ns[i].hasAttribute('data-latin'))ns[i].setAttribute('data-latin','1');}};window.__rx419=1;})();
+
+/* build 423: صفوف «تلاوات كاملة / استمع لاحقاً / قارن القرّاء» لو مش موجودة */
+(function(){
+  function rows(){
+    var list=document.querySelector('#sxMoreList')||document.querySelector('#view-more .morelist');
+    if(!list) return;
+    if(list.querySelector('[data-axgo="recitations"]')) return;
+    var secs=[...list.querySelectorAll('.secttl')];
+    var listen=secs.find(function(t){return /الاستماع/.test(t.textContent);})||secs[0]||null;
+    var mk=function(label,view){var b=document.createElement('button');b.setAttribute('data-axgo',view);b.innerHTML=label+'<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>';return b;};
+    var arr=[mk('تلاوات كاملة','recitations'),mk('استمع لاحقاً','queue'),mk('قارن القرّاء','compare')];
+    if(listen){ var n=listen.nextSibling; arr.forEach(function(b){ list.insertBefore(b,n); }); }
+    else arr.forEach(function(b){ list.appendChild(b); });
+  }
+  setTimeout(rows,1500); setTimeout(rows,4000);
+  document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.target.closest('nav')) setTimeout(rows,600); },true);
+  window.__rows423=1;
+})();
