@@ -1,0 +1,41 @@
+/* بصائر — راديو 2 (سكين car). مستقل تمامًا: مش بيتحمّل غير لما mt_radio_skin=car */
+#rxs2{position:fixed;inset:0;z-index:9600;background:#F4F0E8;display:none;flex-direction:column;
+  padding:14px 16px 10px;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:inherit}
+#rxs2.on{display:flex}
+#rxs2 .r2-head{position:relative;display:flex;align-items:center;justify-content:center;padding:4px 0 14px}
+#rxs2 .r2-title{font-size:19px;font-weight:800;color:#142848}
+#rxs2 .r2-back{position:absolute;right:0;top:0;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(20,40,72,.32);
+  background:transparent;color:#142848;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;cursor:pointer}
+#rxs2 .r2-tuner{position:relative;background:#142848;border-radius:16px;padding:10px 10px 6px;margin:0 0 14px;touch-action:none}
+#rxs2 .r2-scale{position:relative;height:62px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 2px}
+#rxs2 .r2-tick{width:1.5px;background:rgba(244,240,232,.5);border-radius:1px}
+#rxs2 .r2-tick.maj{background:rgba(244,240,232,.85);width:2px}
+#rxs2 .r2-nums{display:flex;justify-content:space-between;padding:2px 0 0}
+#rxs2 .r2-nums span{font-size:10.5px;color:rgba(244,240,232,.65);direction:ltr}
+#rxs2 .r2-needle{position:absolute;top:8px;width:3px;border-radius:2px;background:#E0B024;height:52px;
+  box-shadow:0 0 8px rgba(224,176,36,.55);transition:left .18s ease}
+#rxs2 .r2-nmrow{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 2px}
+#rxs2 .r2-nm{font-size:19px;font-weight:800;color:#142848;text-align:right;flex:1}
+#rxs2 .r2-rng{font-size:11.5px;color:rgba(20,40,72,.6);direction:ltr}
+#rxs2 .r2-freq{font-size:66px;font-weight:900;color:#142848;text-align:center;line-height:1;letter-spacing:-2px;margin:12px 0 0}
+#rxs2 .r2-fm{font-size:12px;font-weight:800;color:#E0B024;letter-spacing:1.5px;text-align:center;margin:2px 0 0}
+#rxs2 .r2-now{font-size:11.5px;color:rgba(20,40,72,.62);text-align:center;margin:6px 0 0;min-height:0}
+#rxs2 .r2-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+#rxs2 .r2-chip{font-size:11.5px;font-weight:700;border-radius:16px;padding:7px 14px;border:1px solid rgba(20,40,72,.26);color:#142848;background:transparent}
+#rxs2 .r2-chip.on{background:#E0B024;border-color:#E0B024;color:#142848}
+#rxs2 .r2-timer{margin-left:auto;border:1px solid rgba(20,40,72,.26);background:transparent;color:#142848;
+  border-radius:16px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer}
+#rxs2 .r2-stations{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+#rxs2 .r2-stations::-webkit-scrollbar{display:none}
+#rxs2 .r2-st{flex:0 0 auto;border-radius:14px;border:1px solid rgba(20,40,72,.22);background:#FCFAF4;color:#142848;
+  font-size:12px;font-weight:700;padding:9px 14px;white-space:nowrap;cursor:pointer}
+#rxs2 .r2-st.on{background:#142848;color:#F4F0E8;border-color:#142848}
+#rxs2 .r2-playwrap{display:flex;justify-content:center;margin:10px 0 0}
+#rxs2 .r2-play{width:186px;height:186px;border-radius:50%;background:#142848;border:1.5px solid rgba(224,176,36,.85);
+  box-shadow:0 0 0 10px rgba(20,40,72,.05);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#rxs2 .r2-play svg{width:44px;height:44px;fill:#F4F0E8}
+#rxs2 .r2-actions{display:flex;gap:8px;margin:auto 0 4px;padding-top:18px}
+#rxs2 .r2-actions button{flex:1;background:#FCFAF4;border:1px solid rgba(20,40,72,.14);border-radius:16px;color:#142848;
+  font-size:11px;font-weight:700;padding:12px 2px;display:flex;flex-direction:column;gap:6px;align-items:center;cursor:pointer}
+#rxs2 .r2-actions button.fav{border-color:#E0B024;box-shadow:inset 0 0 0 1px #E0B024}
+#rxs2 .r2-actions button.on{background:#E0B024;border-color:#E0B024}
