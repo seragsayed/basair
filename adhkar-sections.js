@@ -18,28 +18,20 @@
   }
   function setState(sec) {
     var v = view(); if (!v) return;
-    var secs = $("adhSecs"), seg = v.querySelector(".seg"), src = $("adhkarSrc"), list = $("adhkarList"), pc = progCard();
-    if (sec) {
-      open = sec;
-      v.classList.add("adh-open");
-      if (secs) secs.hidden = true;
-      if (seg) seg.hidden = true;
-      if (pc) pc.hidden = false;
-      if (list) list.hidden = false;
-      if (src) src.hidden = false;
-      var tt = v.querySelector(".v2-phead b");
-      if (tt) tt.textContent = sec.t;
-    } else {
-      open = null;
-      v.classList.remove("adh-open");
-      if (secs) secs.hidden = false;
-      if (seg) seg.hidden = true;
-      if (pc) pc.hidden = true;
-      if (list) list.hidden = true;
-      if (src) src.hidden = true;
-      var t2 = v.querySelector(".v2-phead b");
-      if (t2) t2.textContent = "الأذكار";
-    }
+    var secs = $("adhSecs"), list = $("adhkarList"), src = $("adhkarSrc"), pc = progCard();
+    var head = v.querySelector(".v2-phead");
+    open = sec || null;
+    v.classList.toggle("adh-open", !!sec);
+    /* قايمة بيضاء: كل عنصر في الشاشة يتحدد يظهر ولا لأ حسب الحالة */
+    Array.prototype.forEach.call(v.children, function (el) {
+      if (el === head) { el.hidden = false; return; }
+      if (el === secs) { el.hidden = !!sec; return; }
+      if (el === list || el === src || el === pc) { el.hidden = !sec; return; }
+      /* أي حاجة تانية (شرائح، بطاقات أقسام قديمة، كارت التذكير) تختفي في الحالتين */
+      el.hidden = true;
+    });
+    var tt = v.querySelector(".v2-phead b");
+    if (tt) tt.textContent = sec ? sec.t : "الأذكار";
   }
   function counts() {
     var out = {};
