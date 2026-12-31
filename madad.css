@@ -791,7 +791,8 @@ html[data-mt="fajr"] .viewhead .vhsub:not(#zz):not(#zy):not(#zx){color:#EDE7DC!i
 html[data-mt="fajr"] .viewhead .vhglyph:not(#zz):not(#zy):not(#zx){background:#142848!important;color:#F4F0E8!important;border-color:rgba(224,176,36,.45)!important}
 
 /* 605: ثيم «كحلي + ذهبي» — رأس الشاشة خلفيته كحلي، فحبره كريمي (كان كحلي على كحلي) */
-html[data-mt="teal"] .viewhead .vhtitle:not(#zz):not(#zy):not(#zx){color:#FBF7F1!important}
+/* 606: رأس الشاشة في «كحلي + ذهبي» خلفيته كريمي — حبره كحلي (تراجع عن 605) */
+html[data-mt="teal"] .viewhead .vhtitle:not(#zz):not(#zy):not(#zx){color:#142848!important}
 html[data-mt="teal"] .viewhead .vhkicker:not(#zz):not(#zy):not(#zx),
-html[data-mt="teal"] .viewhead .vhsub:not(#zz):not(#zy):not(#zx){color:#EDE7DC!important}
+html[data-mt="teal"] .viewhead .vhsub:not(#zz):not(#zy):not(#zx){color:rgba(20,40,72,.82)!important}
 html[data-mt="teal"] .viewhead .vhglyph:not(#zz):not(#zy):not(#zx){background:#142848!important;color:#F4F0E8!important}
