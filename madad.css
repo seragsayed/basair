@@ -592,3 +592,7 @@ html[data-theme="teal"] .shead .smeta,html[data-theme="sand"] .shead .smeta{colo
 html[data-theme="teal"] .adh-sec-go,html[data-theme="sand"] .adh-sec-go{color:#142848!important}
 html[data-theme="teal"] .p28-open,html[data-theme="teal"] .p28-open span{color:#142848!important}
 html[data-theme="teal"] .px-nm-i,html[data-theme="teal"] .tj-num,html[data-theme="teal"] .px-wstat,html[data-theme="teal"] .ax-verse,html[data-theme="teal"] .ax-note,html[data-theme="teal"] .p3-badge,html[data-theme="teal"] .sx-l5i .num{background:rgba(20,40,72,.08)!important}
+
+/* build 538: nav labels full opacity (was 0.5 combined -> 2.81:1) */
+nav.nav button{opacity:1!important}
+nav.nav .lbl{opacity:1!important}
