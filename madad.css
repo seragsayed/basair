@@ -60,17 +60,16 @@ html body button[class*="gold"],html body .gold{color:#142848!important}
 :root{--navy:#142848;--gold:#E0B024;--cream:#F4F0E8;--white:#FFFFFF;--ink2:rgba(20,40,72,.70);--ink3:rgba(20,40,72,.55)}
 
 /* ١٠) صف المواقيت في كارت الرئيسية: ٦ أعمدة متساوية، اسم فوق ووقت تحت */
-html body #view-home .hm-prow{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:2px!important;align-items:start!important}
-html body #view-home .hm-prow>*{min-width:0!important;text-align:center!important;padding:6px 0!important;border-radius:10px!important}
-html body #view-home .hm-prow .n,html body #view-home .hm-prow .v{white-space:nowrap!important;overflow:visible!important;line-height:1.35!important}
-html body #view-home .hm-prow .n{font-size:10.5px!important;color:rgba(255,255,255,.78)!important}
-html body #view-home .hm-prow .v{font-size:11.5px!important;font-weight:700!important;color:#FFFFFF!important;margin-top:2px!important}
-html body #view-home .hm-prow .now,html body #view-home .hm-prow .on{background:rgba(224,176,36,.18)!important;box-shadow:inset 0 0 0 1px #E0B024!important}
-html body #view-home .hm-prow .now .n,html body #view-home .hm-prow .on .n{color:#E0B024!important}
-html body #view-home .hm-prow .now .v,html body #view-home .hm-prow .on .v{color:#FFFFFF!important}
+html body #view-home .hm-prow{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:0!important;align-items:start!important}
+html body #view-home .hm-prow>*{min-width:0!important;padding:5px 0!important;border-radius:10px!important;text-align:center!important}
+html body #view-home .hm-prow .n{font-size:9.5px!important;line-height:1.3!important;color:rgba(255,255,255,.80)!important;white-space:nowrap!important;overflow:visible!important}
+html body #view-home .hm-prow .t{font-size:10.5px!important;font-weight:700!important;line-height:1.3!important;color:#FFFFFF!important;white-space:nowrap!important;overflow:visible!important;margin-top:2px!important}
+html body #view-home .hm-prow .pitem.now{background:rgba(224,176,36,.16)!important;box-shadow:inset 0 0 0 1px #E0B024!important}
+html body #view-home .hm-prow .pitem.now .n{color:#E0B024!important;opacity:1!important}
+html body #view-home .hm-prow .pitem.now .t{color:#FFFFFF!important}
 @media (max-width:374px){
-  html body #view-home .hm-prow .n{font-size:9.5px!important}
-  html body #view-home .hm-prow .v{font-size:10.5px!important}
+  html body #view-home .hm-prow .n{font-size:8.8px!important}
+  html body #view-home .hm-prow .t{font-size:9.6px!important}
 }
 
 /* ١١) شاشة المواقيت: الخانة المختارة كحلي بنص أبيض (كانت كحلي على كحلي) */
