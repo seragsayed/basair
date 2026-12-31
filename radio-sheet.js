@@ -242,7 +242,7 @@
     var eF=document.getElementById('rxsFreq'); if(eF) eF.textContent=realF?realF:'بث';
     var bigEl=document.querySelector('#rxs .rxs-bigfreq'); if(bigEl) bigEl.textContent=realF?realF:'بث';
     var fuEl=document.querySelector('#rxs .rxs-fmunit'); if(fuEl) fuEl.textContent=realF?'FM':'';
-    var rgEl=document.querySelector('#rxs .rxs-range'); if(rgEl&&!realF) rgEl.textContent='';
+    var rgEl=document.querySelector('#rxs .rxs-range'); if(rgEl) rgEl.textContent=realF?'من 88 إلى 108':'';
     /* المؤشر على التردد الحقيقي المعروض (88–108)، مش على ترتيب المحطة في القايمة */
     var nd=document.getElementById('rxsNeedle');
     if(nd){
