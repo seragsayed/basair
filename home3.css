@@ -165,3 +165,10 @@ html[data-mt] #view-radio .card.player{margin:16px 16px 0!important;padding-bott
 html[data-mt] #view-radio .card{margin:12px 16px 0!important}
 html[data-mt] #view-radio .card.player .rxrow{margin-bottom:26px!important}
 html[data-mt] #view-more .viewhead{position:relative!important;z-index:2!important;background:var(--mt-paper)!important}
+
+/* ===== build 402 ===== */
+html[data-mt] #view-radio{padding-left:0!important;padding-right:0!important}
+html[data-mt] #view-radio .view,html[data-mt] #view-radio .wrap{padding-left:0!important;padding-right:0!important}
+html[data-mt] #view-radio .card.player{margin-left:16px!important;margin-right:16px!important;max-width:none!important;width:auto!important}
+html[data-mt] #view-radio #rxGrille{background:radial-gradient(circle,rgba(14,33,51,.55) 1.4px,transparent 1.6px) !important;background-size:11px 11px !important;height:58px!important;margin:0 2px 16px!important;border-radius:10px!important}
+html[data-mt] #view-radio .card.player>*{background-color:transparent!important}
