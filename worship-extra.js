@@ -272,7 +272,7 @@ function renderDua(){
 
 /* ---------------- حاسبة الزكاة ---------------- */
 var ZF = [
-  {k:"cash",  l:"كاش وفي البنك"},
+  {k:"cash",  l:"نقد وفي البنك"},
   {k:"gold",  l:"ذهب وفضة (قيمتهم بالفلوس)"},
   {k:"trade", l:"بضاعة تجارة وأسهم"},
   {k:"owed",  l:"فلوس ليك عند ناس"},
@@ -347,7 +347,7 @@ function toggleHeir(h){
 function heirText(){
   var sel = heirsSel();
   return "مسألة ميراث — الورثة: " + (sel.length ? sel.join("، ") : "(لم يُختَر بعد)") +
-    ". محتاجة قسمة شرعية من مختص فرائض.";
+    ". تحتاج قسمة شرعية من مختص فرائض.";
 }
 function copyText(t){
   try{
@@ -445,8 +445,8 @@ function build(){
       '<div class="px-wstat" id="pxWStat">—</div>' +
       '<div id="pxWFastQuick" style="display:none"><div class="srow2"><label for="pxWFQ">أصمت اليوم؟</label>' +
         '<button class="sw" id="pxWFQ" aria-pressed="false" aria-label="صمت النهارده"><i></i></button></div></div>' +
-      '<div class="px-wnote">دوس على أي يوم علّم عليه إنك صمت فيه. التقويم الهجري محسوب من تقويم الجهاز (أم القرى)، ' +
-        'وبداية الشهر ممكن تختلف يوم عن الرؤية عندكم.</div>' +
+      '<div class="px-wnote">اضغط على أي يوم لتعلّمه إن صمت فيه. التقويم الهجري محسوب من تقويم الجهاز (أم القرى)، ' +
+        'وقد تختلف بداية الشهر يومًا عن الرؤية عندكم.</div>' +
     '</div>' +
 
     /* ---- قيام ---- */
@@ -465,7 +465,7 @@ function build(){
         '<div class="px-wsrc" id="pxWDuaSrc">—</div>' +
         '<div class="px-wactions">' +
           '<button class="chip" id="pxWOpenAyah">افتح في المصحف</button>' +
-          '<button class="chip" id="pxWDuaNext">دعاء تاني</button>' +
+          '<button class="chip" id="pxWDuaNext">دعاء آخر</button>' +
         '</div>' +
       '</div>' +
       '<div class="px-wcount" id="pxWDuaCount">—</div>' +
@@ -508,7 +508,7 @@ function build(){
           '<button class="chip" id="pxWHOpen">افتح آية المواريث</button>' +
           '<button class="chip" id="pxWHReset">مسح</button>' +
         '</div>' +
-        '<div class="px-wfine">النسخ بينسخ وصف الورثة بس، من غير أي حساب للأنصبة.</div>' +
+        '<div class="px-wfine">النسخ ينسخ وصف الورثة فقط، دون أي حساب للأنصبة.</div>' +
       '</div>' +
     '</div>';
 

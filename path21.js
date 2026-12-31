@@ -362,7 +362,7 @@
     return '<div class="p21-strip' + (on ? ' on' : '') + '">' +
       '<span class="p21-stripic">' + (on ? IC_CHECK : IC_DL) + '</span>' +
       '<span class="p21-striptx"><b>' + (on ? 'موفّر البيانات مفعّل' : 'موفّر البيانات مُعطَّل') + '</b>' +
-      '<span>' + (on ? ((window.innerWidth <= 360 ? 'التحميل التلقائي مقفول · ' : 'التحميل التلقائي والجماعي مقفول · ') + num(CAP_KBPS) + ' ك.ب/ث · الإذاعة توفّر ~٨٠٪ من الداتا') : 'بيسمح بالتحميل التلقائي والجماعي') + '</span></span>' +
+      '<span>' + (on ? ((window.innerWidth <= 360 ? 'التحميل التلقائي مُعطَّل · ' : 'التحميل التلقائي والجماعي مُعطَّل · ') + num(CAP_KBPS) + ' ك.ب/ث · الإذاعة توفّر ~٨٠٪ من الداتا') : 'بيسمح بالتحميل التلقائي والجماعي') + '</span></span>' +
       '<button type="button" class="p21-sw' + (on ? ' on' : '') + '" data-act="saver" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="موفّر البيانات"><i></i></button>' +
       '</div>';
   }

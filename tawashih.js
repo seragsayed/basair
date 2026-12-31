@@ -83,7 +83,7 @@
 
   function play(tr, row) {
     var a = window.QRA && window.QRA.audio;
-    if (!a) { try { window.QRA.toast("المشغّل مش جاهز"); } catch (e) {} return; }
+    if (!a) { try { window.QRA.toast("المشغّل غير جاهز"); } catch (e) {} return; }
     stopAll();
     Array.prototype.forEach.call(list.children, function (c) { c.classList.remove("on"); });
     row.classList.add("on");
@@ -101,8 +101,8 @@
           setTimeout(function () { try { a.load(); } catch (e) {} attempt(); }, 450);
           return;
         }
-        var why = name === "NotSupportedError" ? "الصيغة مش مدعومة" : name === "NotAllowedError" ? "المتصفح رافض التشغيل" : name === "AbortError" ? "التشغيل اتقطع" : "خطأ شبكة";
-        try { window.QRA.toast("مش قادر أشغّل «" + tr.title.slice(0, 28) + "» — " + why + "، دوس تاني") } catch (e) {}
+        var why = name === "NotSupportedError" ? "الصيغة غير مدعومة" : name === "NotAllowedError" ? "المتصفح رافض التشغيل" : name === "AbortError" ? "التشغيل اتقطع" : "خطأ شبكة";
+        try { window.QRA.toast("تعذّر تشغيل «" + tr.title.slice(0, 28) + "» — " + why + "، اضغط مرة أخرى") } catch (e) {}
       });
     }
     attempt();
@@ -187,7 +187,7 @@
   function reflow() {
     var more = document.querySelector("#view-more");
     if (more) {
-      var dest = { "تلاوات كاملة": null, "استمع لاحقاً": null, "المسبحة": "#view-adhkar", "القبلة": "#view-qibla" };
+      var dest = { "تلاوات كاملة": null, "استمع لاحقًا": null, "المسبحة": "#view-adhkar", "القبلة": "#view-qibla" };
       Array.prototype.forEach.call(more.querySelectorAll("button"), function (b) {
         var t = (b.textContent || "").replace(/\s+/g, " ").trim();
         for (var k in dest) {
@@ -206,7 +206,7 @@
     if (ml) {
       var heads = ml.querySelectorAll(".secttl");
       var last = heads[heads.length - 1];
-      if (last && last.textContent.indexOf("حاجات تانية") > -1) last.textContent = "المحتوى";
+      if (last && last.textContent.indexOf("أمور أخرى") > -1) last.textContent = "المحتوى";
       var help = null, dupDate = null, appHead = null;
       Array.prototype.forEach.call(ml.querySelectorAll(".secttl"), function (h) {
         if (!appHead && h.textContent.replace(/\s+/g, " ").trim().indexOf("التطبيق") === 0) appHead = h;

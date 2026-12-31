@@ -408,7 +408,7 @@
     kb.appendChild(mk("b", null, "على الكمبيوتر"));
     var keys = mk("div", "tech-kb-rows");
     [["/", "بحث"], ["مسافة", "تشغيل/إيقاف"], ["h", "الرئيسية"], ["q", "المصحف"],
-    ["a", "الأذكار"], ["b", "القبلة"], ["r", "الإذاعة"], ["f", "المفضلة"], ["?", "القائمة دي"]].forEach(function (k) {
+    ["a", "الأذكار"], ["b", "القبلة"], ["r", "الإذاعة"], ["f", "المفضلة"], ["?", "هذه القائمة"]].forEach(function (k) {
       var r = mk("div", "tech-kb-row");
       r.appendChild(mk("kbd", null, k[0]));
       r.appendChild(mk("span", null, k[1]));
