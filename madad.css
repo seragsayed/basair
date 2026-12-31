@@ -808,3 +808,11 @@ html body:not(#zz) #hmPrayers + *{margin-top:10px!important}
   html body:not(#zz) #hmPrayers .hm-pc{padding:9px 4px!important}
   html body:not(#zz) #hmPrayers .hm-pc *{font-size:12px!important}
 }
+
+/* 612: «كحلي + ذهبي» على الموبايل — كارت الرئيسية بيتحول كحلي، فشرائح المواقيت كانت كحلي على كحلي */
+@media (max-width:430px){
+  html[data-mt="teal"] #hmPrayers .hm-pc{background:rgba(255,255,255,.10)!important;border:1px solid rgba(244,240,232,.34)!important;color:#F4F0E8!important}
+  html[data-mt="teal"] #hmPrayers .hm-pc *{color:#F4F0E8!important}
+  html[data-mt="teal"] #hmPrayers .hm-pc.on{background:#F4F0E8!important;border-color:#F4F0E8!important}
+  html[data-mt="teal"] #hmPrayers .hm-pc.on *{color:#142848!important}
+}
