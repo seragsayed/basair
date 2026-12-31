@@ -3272,10 +3272,12 @@ function stHeroRender(){
   if(sp) sp.addEventListener("click", stToggle);
   var sb = $("storyBack"); if(sb) sb.addEventListener("click", function(){ var a = storyAudio(); a.currentTime = Math.max(0, a.currentTime - 10); });
   var sf = $("storyFwd"); if(sf) sf.addEventListener("click", function(){ var a = storyAudio(); a.currentTime = Math.min(a.duration || 0, a.currentTime + 10); });
-  if(host && host.querySelector && host.querySelector(".shead")){
-    var shd = host.querySelector(".shead");
+  var stc = $("storyText");
+  if(stc && stc.querySelector(".shead") && !stc.__stTap){
+    stc.__stTap = 1;
+    var shd = stc.querySelector(".shead");
     shd.style.cursor = "pointer";
-    shd.addEventListener("click", function(){ if(!$("storyText")) openStory(stCur); stToggleText(); });
+    shd.addEventListener("click", function(){ stToggleText(); });
   }
   var stx = $("storyTxt"); if(stx) stx.addEventListener("click", function(){
     if(!$("storyText")) openStory(stCur);
