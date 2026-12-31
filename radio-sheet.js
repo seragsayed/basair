@@ -113,7 +113,7 @@
         '</div>'+
         '<div class="rxs-foot">'+
           '<button class="rxs-star" id="rxsStar" aria-label="مفضلة">&#9733;</button>'+
-          '<span class="rxs-mid" id="rxsMid">بث إنترنت · ٢٤ ساعة</span>'+
+          '<span class="rxs-mid" id="rxsMid">بث إنترنت · 24 ساعة</span>'+
           '<b class="rxs-pct" id="rxsPct" data-latin="1">100%</b>'+
         '</div>'+
       '</div>';

@@ -851,7 +851,7 @@
         '<div class="vf-row" id="vfTajRow"></div>' +
         '<div class="vf-row" id="vfWaqfRow"></div>' +
         '<div class="vf-note">هذه إعدادات وضع «نصي» في صفحة المصحف. الحجم يزيد أو يقل عن مقاس الصفحة، وإذا كبر النص أكثر من الصفحة تمرّر بدل أن تُقص. ' +
-        'التلوين <b>تقريبي</b> على ٤ قواعد: <b class="tj tj-md">مدّ</b> · <b class="tj tj-gn">غنّة</b> · <b class="tj tj-ql">قلقلة</b> · <b class="tj tj-wq">وقف</b> — لا بدقة مصحف تجويد مطبوع، ويُلوَّن موضع واحد في الكلمة كحد أقصى.</div>';
+        'التلوين <b>تقريبي</b> على 4 قواعد: <b class="tj tj-md">مدّ</b> · <b class="tj tj-gn">غنّة</b> · <b class="tj tj-ql">قلقلة</b> · <b class="tj tj-wq">وقف</b> — لا بدقة مصحف تجويد مطبوع، ويُلوَّن موضع واحد في الكلمة كحد أقصى.</div>';
       bbox.parentNode.insertBefore(tbox, bbox.nextSibling);
 
       var srow = tbox.querySelector('#vfTpSizeRow');
@@ -1361,8 +1361,10 @@
     if (!stamp) return;
     var d = new Date();
     var hh = d.getHours(), mm = d.getMinutes();
+    var ap = hh < 12 ? 'ص' : 'م';
+    var h12 = hh % 12 || 12;
     stamp.querySelector('span').textContent = ok === false ? 'يحتاج اتصالًا للتحديث'
-      : 'آخر تحديث ' + (hh<10?'0':'') + hh + ':' + ('0' + mm).slice(-2);
+      : 'آخر تحديث ' + h12 + ':' + ('0' + mm).slice(-2) + ' ' + ap;
   }
 
   function buildPrayerStamp() {
