@@ -218,7 +218,7 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
     var n=document.getElementById('homeNextTime'); if(n&&/[\u0660-\u0669]/.test(n.textContent)) n.textContent=lat(n.textContent);
     var tm=document.getElementById('hm-tm'); if(tm&&/[\u0660-\u0669]/.test(tm.textContent)) tm.textContent=lat(tm.textContent);
   }
-  setInterval(fix,200); setTimeout(fix,900);
+  setTimeout(fix,900);
 })();
 
 
