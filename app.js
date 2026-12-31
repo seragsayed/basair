@@ -2176,9 +2176,7 @@ function arDur(mins){
 function arTime(hhmm){
   var t = cleanTime(hhmm); if(!t) return "—";
   var parts = t.split(":"); var h = Number(parts[0]), m = parts[1];
-  var suffix = h >= 12 ? "م" : "ص";
-  var h12 = h % 12; if(h12 === 0) h12 = 12;
-  return h12 + ":" + m + " " + suffix;   /* أرقام لاتينية */
+  return (h<10?"0":"") + h + ":" + m;   /* ٢٤ ساعة في كل التطبيق */
 }
 function homePrayerProgress(nowMin, key){
   var i = 0; for(var k=0;k<PRAYERS.length;k++) if(PRAYERS[k].key===key) i=k;

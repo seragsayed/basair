@@ -208,10 +208,8 @@ function remSettings(){
 function arTime(v){
   var m = /^(\d{1,2}):(\d{2})$/.exec(String(v||"").trim());
   if(!m) return "";
-  var h = Number(m[1]), mi = m[2], suf = h < 12 ? "ص" : "م";
-  var h12 = h % 12; if(h12 === 0) h12 = 12;
-  return String(h12).replace(/[0-9]/g, function(c){ return AR[Number(c)]; }) + ":" +
-         mi.replace(/[0-9]/g, function(c){ return AR[Number(c)]; }) + " " + suf;
+  var h = Number(m[1]), mi = m[2];
+  return (h<10?"0":"") + h + ":" + mi;   /* ٢٤ ساعة، أرقام لاتينية */
 }
 function remCss(){
   if($("pxRemCss")) return;

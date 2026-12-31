@@ -631,7 +631,7 @@
      ٧) البحث فوق الشاشات الرئيسية
      ========================================================================== */
   var SEARCH_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>' +
-    '<span>دوّر على سورة، آية، قارئ، ذكر أو قصة…</span>';
+    '<span>دوّر على سورة أو قارئ أو ذكر</span>';
   var SEARCH_HOSTS = [
     { view: "view-radio", after: ".viewhead" },
     { view: "view-quran", after: ".viewhead" },
