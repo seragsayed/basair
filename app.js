@@ -2169,7 +2169,7 @@ function arDur(mins){
   var h = Math.floor(mins / 60), m = mins % 60, parts = [];
   if(h > 0) parts.push(arCount(h, "ساعة واحدة", "ساعتين", "ساعات", "ساعة"));
   if(m > 0) parts.push(arCount(m, "دقيقة واحدة", "دقيقتين", "دقائق", "دقيقة"));
-  return parts.join(" و");
+  return parts.join(" و ");   /* مسافة بعد الواو: تمنع التصاقها بالرقم */
 }
 function arTime(hhmm){
   var t = cleanTime(hhmm); if(!t) return "—";
