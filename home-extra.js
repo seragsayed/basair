@@ -426,9 +426,16 @@
     return obj;
   }
   function loadAdhkar(cb) {
+    /* الأول: البيانات موجودة أصلاً في app.js المحمّل — مش محتاجين ننزّله تاني */
+    try {
+      var A = window.ADHKAR;
+      if (A && A.morning && A.evening) { cb(A); return; }
+    } catch (e) { }
+    if (window.__adhSrc) { var o0 = parseAdhkar(window.__adhSrc); if (o0) cb(o0); return; }
     var tag = document.querySelector('script[src*="app.js"]');
     var url = tag ? tag.getAttribute("src") : "./app.js";
     fetch(url).then(function (r) { return r.text(); }).then(function (t) {
+      window.__adhSrc = t;
       var obj = parseAdhkar(t);
       if (obj) cb(obj);
     }).catch(function () { });

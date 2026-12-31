@@ -34,7 +34,14 @@ function $(id){return document.getElementById(id);}
 function mtApply(t){
   document.documentElement.setAttribute('data-mt',t);
   var l=$('mtCss');
-  if(l){var w='./bundle-'+t+'.css?v=1'; if(l.getAttribute('href')!==w) l.setAttribute('href',w);}
+  if(l){
+    var cur=l.getAttribute('href')||'';
+    var v=(cur.match(/\?v=(\d+)/)||[,'2'])[1];
+    var w='./bundle-'+t+'.css?v='+v;
+    /* نفس الملف المحمّل؟ بلاش نلمسه — تغيير الرقم بيعيد تنزيله كله */
+    var same=cur.replace(/\?.*$/,'')===w.replace(/\?.*$/,'');
+    if(!same) l.setAttribute('href',w);
+  }
   try{localStorage.setItem(KEY,t);}catch(e){}
   var b=$('mtSwitchBox');
   if(b){[].forEach.call(b.querySelectorAll('button[data-mt]'),function(x){x.classList.toggle('on',x.getAttribute('data-mt')===t);});}

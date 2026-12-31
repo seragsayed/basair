@@ -1818,6 +1818,8 @@ var ADHKAR = {
     {id:"e10", n:10, t:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ."}
   ]
 };
+try{ window.ADHKAR = ADHKAR; }catch(e){}
+
 /* v226: أذكار النوم من «حصن المسلم» — نص منقول حرفيًا في ملف بيانات منفصل */
 if(window.ADHKAR_SLEEP && window.ADHKAR_SLEEP.items){
   ADHKAR.sleep = window.ADHKAR_SLEEP.items.map(function(x){ return {id: x.id, n: x.n, t: x.t}; });
