@@ -4,7 +4,7 @@
   var HLS_URL='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
   var CDN='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
   var LIVE=/(radiojar|itworkscdn|osina|streamerr|mp3quran)/i;
-  var loading=false, hls=null, original=null, usingHls=false, internal=false;
+  var loading=false, hls=null, original=null, usingHls=false, internal=false, starting=false;
 
   function audio(){ return document.getElementById('audio'); }
   function isCairo(){
@@ -32,6 +32,10 @@
   }
   function startHls(a, mp3){
     original=mp3;
+    starting=true;
+    setTimeout(function(){ starting=false; },2500);
+    /* امسح أي حالة/خطأ قديم على العنصر قبل ما نركّب HLS */
+    try{ internal=true; a.removeAttribute('src'); a.load(); internal=false; }catch(e){ internal=false; }
     var native=a.canPlayType('application/vnd.apple.mpegurl');
     if(native && !window.MediaSource){
       usingHls=true;
@@ -67,7 +71,12 @@
       });
     }catch(e){}
     a.addEventListener('stalled',function(){ retry(a); });
-    a.addEventListener('error',function(){ if(usingHls) fallback(a); });
+    a.addEventListener('error',function(){
+      if(!usingHls || starting) return;                 /* خطأ قديم من محاولة سابقة */
+      if(!(a.error && a.error.code===4)) return;         /* بس SRC_NOT_SUPPORTED */
+      if(hls) return;                                    /* hls لسه شغال */
+      fallback(a);
+    });
     var lastRetry=0;
     function retry(el){
       var now=Date.now(); if(now-lastRetry<4000) return; lastRetry=now;
