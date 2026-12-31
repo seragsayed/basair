@@ -750,3 +750,11 @@ html[data-mt="fajr"] .nav .on *:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .nav [aria-current]:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .seg button.on:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] .seg button.on *:not(#zz):not(#zy):not(#zx){color:#F4F0E8!important}
+
+/* ===== 598: «الفجر» — أي سطح كحلي في الصفحة يتحوّل أبيض، والنص كحلي ===== */
+html[data-mt="fajr"] [class*="navy"]:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] #view-more .m2-card:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] #view-more button:not(#zz):not(#zy):not(#zx),
+html[data-mt="fajr"] #view-more .m2-ic:not(#zz):not(#zy):not(#zx){background:#FFFFFF!important;color:#142848!important;border-color:rgba(20,40,72,.16)!important}
+html[data-mt="fajr"] #view-more .m2-ic svg:not(#zz):not(#zy):not(#zx){stroke:#142848!important}
+html[data-mt="fajr"] #view-more .secttl:not(#zz):not(#zy):not(#zx){color:#8A6A12!important}
