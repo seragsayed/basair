@@ -793,9 +793,9 @@
       var box = document.createElement('div');
       box.className = 'card';
       box.id = 'vfTintCard';
-      box.innerHTML = '<div class="shead"><div class="stitle">ثيمات زيادة</div><div class="smeta">رمضان · ليل · نهاري</div></div>' +
+      box.innerHTML = '<div class="shead"><div class="stitle">سمات إضافية</div><div class="smeta">رمضان · ليل · نهاري</div></div>' +
         '<div class="vf-row" id="vfTintRow"></div>' +
-        '<div class="vf-note">هذه الثيمات تغيّر ألوان التطبيق كله. أما صفحة المصحف نفسها فتبقى بلون الورق المطبوع لأجل القراءة.</div>';
+        '<div class="vf-note">هذه السمات تغيّر ألوان التطبيق كله. أما صفحة المصحف نفسها فتبقى بلون الورق المطبوع لأجل القراءة.</div>';
       card.parentNode.insertBefore(box, card.nextSibling);
       var row = box.querySelector('#vfTintRow');
       var off = document.createElement('button');
@@ -815,7 +815,7 @@
       fbox.className = 'card';
       fbox.innerHTML = '<div class="shead"><div class="stitle">خط المصحف</div><div class="smeta" id="vfFontName">عثماني</div></div>' +
         '<div class="vf-row" id="vfFontRow"></div>' +
-        '<div class="vf-note">«عثماني» هو خط صفحة المصحف المطبوعة (الحروف مرسومة صفحة صفحة). «أميري» و«نيروز» يغيّرون خط الترويسة والتفسير والأذكار والنصوص — صفحة المصحف نفسها بتبقى بالخط العثماني لأن حروفها مرسومة مش مكتوبة.</div>';
+        '<div class="vf-note">«عثماني» هو خط صفحة المصحف المطبوعة (الحروف مرسومة صفحة صفحة). «أميري» و«نيروز» يغيّرون خط الترويسة والتفسير والأذكار والنصوص — صفحة المصحف نفسها تبقى بالخط العثماني لأن حروفها مرسومة لا مكتوبة.</div>';
       box.parentNode.insertBefore(fbox, box.nextSibling);
       var frow = fbox.querySelector('#vfFontRow');
       [['uthmani', 'عثماني'], ['amiri', 'أميري'], ['nirooz', 'نيروز']].forEach(function (f) {
@@ -832,10 +832,10 @@
       bbox.className = 'card';
       bbox.innerHTML = '<div class="shead"><div class="stitle">خلفية زخرفية</div><div class="smeta">خفيفة واختيارية</div></div>' +
         '<div class="vf-row" id="vfBgRow"></div>' +
-        '<div class="vf-note">زخرفة نجوم إسلامية خفيفة ورا الكروت. مقفولة افتراضيًا ومش بتلمس صفحة المصحف.</div>';
+        '<div class="vf-note">زخرفة نجوم إسلامية خفيفة خلف الكروت. مغلقة افتراضيًا ولا تمس صفحة المصحف.</div>';
       fbox.parentNode.insertBefore(bbox, fbox.nextSibling);
       var brow = bbox.querySelector('#vfBgRow');
-      [['off', 'مقفولة'], ['on', 'مفعّلة']].forEach(function (x) {
+      [['off', 'مغلقة'], ['on', 'مفعّلة']].forEach(function (x) {
         var b = document.createElement('button');
         b.type = 'button'; b.setAttribute('data-b', x[0]); b.textContent = x[1];
         b.addEventListener('click', function () { applyBg(x[0] === 'on'); });
@@ -846,12 +846,12 @@
       var tbox = document.createElement('div');
       tbox.className = 'card';
       tbox.id = 'vfTpCard';
-      tbox.innerHTML = '<div class="shead"><div class="stitle">المصحف النصي</div><div class="smeta" id="vfTpSizeLbl">١٠٠٪</div></div>' +
+      tbox.innerHTML = '<div class="shead"><div class="stitle">المصحف النصي</div><div class="smeta" id="vfTpSizeLbl">100%</div></div>' +
         '<div class="vf-row" id="vfTpSizeRow"></div>' +
         '<div class="vf-row" id="vfTajRow"></div>' +
         '<div class="vf-row" id="vfWaqfRow"></div>' +
-        '<div class="vf-note">هذه إعدادات وضع «نصي» في صفحة المصحف. الحجم بيزيد/يقل عن مقاس الصفحة، ولو النص كبر أكتر من الصفحة بتتمرّر بدل ما تتقص. ' +
-        'التلوين <b>تقريبي</b> على ٤ قواعد: <b class="tj tj-md">مدّ</b> · <b class="tj tj-gn">غنّة</b> · <b class="tj tj-ql">قلقلة</b> · <b class="tj tj-wq">وقف</b> — مش بدقة مصحف تجويد مطبوع، وبيتلوّن موضع واحد في الكلمة كحد أقصى.</div>';
+        '<div class="vf-note">هذه إعدادات وضع «نصي» في صفحة المصحف. الحجم يزيد أو يقل عن مقاس الصفحة، وإذا كبر النص أكثر من الصفحة تمرّر بدل أن تُقص. ' +
+        'التلوين <b>تقريبي</b> على ٤ قواعد: <b class="tj tj-md">مدّ</b> · <b class="tj tj-gn">غنّة</b> · <b class="tj tj-ql">قلقلة</b> · <b class="tj tj-wq">وقف</b> — لا بدقة مصحف تجويد مطبوع، ويُلوَّن موضع واحد في الكلمة كحد أقصى.</div>';
       bbox.parentNode.insertBefore(tbox, bbox.nextSibling);
 
       var srow = tbox.querySelector('#vfTpSizeRow');
@@ -873,7 +873,7 @@
       });
 
       var jrow = tbox.querySelector('#vfTajRow');
-      [['off', 'تجويد مقفول'], ['on', 'تجويد مفعّل']].forEach(function (x) {
+      [['off', 'تجويد مُعطَّل'], ['on', 'تجويد مفعّل']].forEach(function (x) {
         var b = document.createElement('button');
         b.type = 'button'; b.setAttribute('data-j', x[0]); b.textContent = x[1];
         b.addEventListener('click', function () { setPref('tajweed', x[0]); paintTpRows(); tpRender(); });
@@ -914,7 +914,7 @@
   function paintTpRows() {
     var p = prefs();
     var lbl = $('vfTpSizeLbl');
-    if (lbl) lbl.textContent = ar(Math.round(tpScale() * 100)) + '٪';
+    if (lbl) lbl.textContent = ar(Math.round(tpScale() * 100)) + '%';
     var srow = $('vfTpSizeRow');
     if (srow) [].slice.call(srow.querySelectorAll('button')).forEach(function (b) {
       b.classList.toggle('on', Number(b.getAttribute('data-s')) === 0 && tpScale() === 1);
@@ -988,11 +988,11 @@
     if (o.app !== 'quran-radio') return 'هذا الملف ليس نسخة احتياطية من التطبيق.';
     var d = o.data;
     if (!d || typeof d !== 'object' || Array.isArray(d)) return 'الملف ناقص البيانات.';
-    if (d.stats != null && (typeof d.stats !== 'object' || Array.isArray(d.stats))) return 'الإحصائيات في الملف بايظة.';
-    if (d.stats && d.stats.days != null && (typeof d.stats.days !== 'object' || Array.isArray(d.stats.days))) return 'أيام الإحصائيات بايظة.';
-    if (d.favs != null && !Array.isArray(d.favs)) return 'المفضلة في الملف بايظة.';
-    if (d.quran != null && (typeof d.quran !== 'object' || Array.isArray(d.quran))) return 'آخر موضع في الملف بايظ.';
-    if (d.quran && d.quran.page != null && !(typeof d.quran.page === 'number' || typeof d.quran.page === 'string')) return 'رقم الصفحة بايظ.';
+    if (d.stats != null && (typeof d.stats !== 'object' || Array.isArray(d.stats))) return 'الإحصائيات في الملف تالفة.';
+    if (d.stats && d.stats.days != null && (typeof d.stats.days !== 'object' || Array.isArray(d.stats.days))) return 'أيام الإحصائيات تالفة.';
+    if (d.favs != null && !Array.isArray(d.favs)) return 'المفضلة في الملف تالفة.';
+    if (d.quran != null && (typeof d.quran !== 'object' || Array.isArray(d.quran))) return 'آخر موضع في الملف تالف.';
+    if (d.quran && d.quran.page != null && !(typeof d.quran.page === 'number' || typeof d.quran.page === 'string')) return 'رقم الصفحة تالف.';
     return '';
   }
 
@@ -1002,7 +1002,7 @@
       var obj = null;
       try { obj = JSON.parse(String(fr.result || '')); } catch (e) { obj = null; }
       var err = validateBackup(obj);
-      if (err) { ask('الملف مرفوض', '<span class="vf-warn">' + err + '</span><br>لم يتغيّر شيء في التطبيق.', 'تمام', null); return; }
+      if (err) { ask('الملف مرفوض', '<span class="vf-warn">' + err + '</span><br>لم يتغيّر شيء في التطبيق.', 'حسنًا', null); return; }
       var d = obj.data;
       var pages = 0, days = 0, k;
       if (d.stats && d.stats.days) { for (k in d.stats.days) { days++; pages += (((d.stats.days[k] || {}).pages) || []).length; } }
@@ -1013,10 +1013,10 @@
         '• المفضلة: ' + favs + '<br>• آخر موضع: ' + pos +
         '<br><br>لن يتغيّر شيء إلا بعد الضغط على «استرجاع».', 'استرجاع', function () {
           if (setAppState(d)) location.reload();
-          else ask('تعذّر', 'التخزين ممتلئ أو مقفل في المتصفح. لم يتغيّر شيء.', 'تمام', null);
+          else ask('تعذّر', 'التخزين ممتلئ أو مقفل في المتصفح. لم يتغيّر شيء.', 'حسنًا', null);
         });
     };
-    fr.onerror = function () { ask('تعذّرت قراءة الملف', 'جرّب تختار الملف تاني.', 'تمام', null); };
+    fr.onerror = function () { ask('تعذّرت قراءة الملف', 'جرّب اختيار الملف مرة أخرى.', 'تمام', null); };
     fr.readAsText(file);
   }
 
@@ -1042,7 +1042,7 @@
     var el = document.createElement('div');
     el.className = 'vf-lock';
     el.id = 'vfLock';
-    var keys = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '،', '٠', '⌫'];
+    var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
     var pad = '';
     for (var i = 0; i < keys.length; i++) {
       if (i === 9) { pad += '<span></span>'; continue; }
@@ -1078,7 +1078,7 @@
         paintDots();
       } else {
         var e = $('vfPinErr');
-        if (e) e.textContent = 'الرقم غلط — جرّب تاني';
+        if (e) e.textContent = 'الرقم غير صحيح — جرّب مرة أخرى';
         pinBuf = '';
         paintDots();
       }
@@ -1096,7 +1096,7 @@
   function promptPin() {
     var back = document.createElement('div');
     back.className = 'vf-sheet on';
-    back.innerHTML = '<div class="bd"></div><div class="pn" style="max-height:70vh"><div class="hd"><b>رقم سري من ٤ أرقام</b><button type="button" data-x="1">إلغاء</button></div>' +
+    back.innerHTML = '<div class="bd"></div><div class="pn" style="max-height:70vh"><div class="hd"><b>رقم سري من 4 أرقام</b><button type="button" data-x="1">إلغاء</button></div>' +
       '<div style="padding:14px"><input id="vfPinIn" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--fieldbg);color:var(--text);text-align:center;font-size:22px;letter-spacing:10px"></div>' +
       '<div style="padding:0 14px 16px"><button type="button" data-ok="1" style="width:100%;height:46px;border-radius:12px;border:0;background:#c2ad78;color:#0b1a1d;font-family:Cairo,sans-serif;font-weight:700;font-size:14px">حفظ الرقم</button></div></div>';
     document.body.appendChild(back);
@@ -1113,13 +1113,13 @@
   }
   function changePinFlow() {
     if (getPin()) {
-      ask('قفل التطبيق', 'القفل شغال. تقدر تغيّر الرقم.', 'تغيير الرقم', function () { promptPin(); });
+      ask('قفل التطبيق', 'القفل مفعّل. يمكنك تغيير الرقم.', 'تغيير الرقم', function () { promptPin(); });
       return;
     }
     promptPin();
   }
   function removePin() {
-    ask('قفل التطبيق', 'هيتشال القفل، وأي حد يفتح التطبيق هيدخل على طول.', 'شيل القفل', function () {
+    ask('قفل التطبيق', 'سيُزال القفل، وأي شخص يفتح التطبيق يدخله مباشرة.', 'شيل القفل', function () {
       var p = prefs();
       delete p[PIN_KEY];
       try { localStorage.setItem(VFK, JSON.stringify(p)); } catch (e) { }
@@ -1158,7 +1158,7 @@
     var v = document.createElement('div');
     v.className = 'vf-priv-veil';
     v.id = 'vfVeil';
-    v.textContent = 'وضع الخصوصية شغال — المحتوى مخفي لحد ما ترجع للتطبيق.';
+    v.textContent = 'وضع الخصوصية مفعّل — المحتوى مخفي حتى تعود إلى التطبيق.';
     document.body.appendChild(v);
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) document.body.classList.add('vf-hidden');
@@ -1171,15 +1171,15 @@
     ask('تصفير الإحصائيات', 'سيُمسح كل سجل القراءة (الصفحات والآيات والأيام). والمفضلة وآخر موضع لن يتأثرا.<br><br>لا يمكن التراجع بعد ذلك.', 'صفّر', function () {
       var st = appState();
       st.stats = { days: {} };
-      if (setAppState(st)) location.reload(); else ask('تعذّر', 'التخزين ممتلئ أو مقفول.', 'تمام', null);
+      if (setAppState(st)) location.reload(); else ask('تعذّر', 'التخزين ممتلئ أو مغلق.', 'حسنًا', null);
     }, true);
   }
   function clearPos() {
-    ask('مسح آخر موضع', 'هيترجع المصحف لأول صفحة، ومش هيفتح على آخر صفحة كنت فيها.<br><br>الإحصائيات والمفضلة مش هيتأثروا.', 'امسح', function () {
+    ask('مسح آخر موضع', 'سيرجع المصحف إلى أول صفحة، ولن يفتح على آخر صفحة كنت فيها.<br><br>لن تتأثر الإحصائيات والمفضلة.', 'امسح', function () {
       var st = appState();
       if (!st.quran || typeof st.quran !== 'object') st.quran = {};
       st.quran.page = 1; st.quran.ayah = 0;
-      if (setAppState(st)) location.reload(); else ask('تعذّر', 'التخزين ممتلئ أو مقفول.', 'تمام', null);
+      if (setAppState(st)) location.reload(); else ask('تعذّر', 'التخزين ممتلئ أو مغلق.', 'حسنًا', null);
     }, true);
   }
 
@@ -1193,25 +1193,25 @@
     c1.innerHTML = '<div class="shead"><div class="stitle">نسخة احتياطية</div><div class="smeta">ملف على جهازك</div></div>' +
       '<div class="vf-row"><button type="button" id="vfExp">تصدير نسخة</button><button type="button" id="vfImp">استيراد نسخة</button></div>' +
       '<input type="file" id="vfImpFile" accept="application/json,.json" style="display:none">' +
-      '<div class="vf-mini">الملف يحتوي على الإعدادات والإحصائيات والمفضلة وآخر موضع. ينزل على جهازك فقط — ولا يُرفع أي شيء إلى نت.</div>';
+      '<div class="vf-mini">الملف يحتوي على الإعدادات والإحصائيات والمفضلة وآخر موضع. ينزل على جهازك فقط — ولا يُرفع أي شيء إلى الإنترنت.</div>';
 
     var c2 = document.createElement('div');
     c2.className = 'card vf-card';
     c2.innerHTML = '<div class="shead"><div class="stitle">قفل التطبيق</div><div class="smeta" id="vfLockName">—</div></div>' +
       '<div class="vf-row" id="vfLockRow"><button type="button" data-l="on">قفل برقم سري</button><button type="button" data-l="off">مفتوح</button></div>' +
-      '<div class="vf-mini">الرقم بيتخزن كـهاش (SHA-256) مش كنص. ده قفل بسيط للتطبيق، مش تشفير للبيانات.</div>';
+      '<div class="vf-mini">الرقم يُخزَّن كتجزئة (SHA-256) لا كنص. وهذا قفل بسيط للتطبيق، لا تشفير للبيانات.</div>';
 
     var c3 = document.createElement('div');
     c3.className = 'card vf-card';
     c3.innerHTML = '<div class="shead"><div class="stitle">وضع الخصوصية</div><div class="smeta">إخفاء عند الخروج</div></div>' +
-      '<div class="vf-row" id="vfPrivRow"><button type="button" data-p="off">مقفول</button><button type="button" data-p="on">مفعّل</button></div>' +
-      '<div class="vf-mini">يخفي المحتوى عند مغادرة التطبيق (معاينة التطبيقات). <b>بصراحة:</b> على الويب لا توجد طريقة لمنع لقطة الشاشة نفسها — المتصفح غير قادرر يمنعها. اللي بنعمله هو الإخفاء عند الخروج.</div>';
+      '<div class="vf-row" id="vfPrivRow"><button type="button" data-p="off">مُعطَّل</button><button type="button" data-p="on">مفعّل</button></div>' +
+      '<div class="vf-mini">يخفي المحتوى عند مغادرة التطبيق (معاينة التطبيقات). <b>بصراحة:</b> على الويب لا توجد طريقة لمنع لقطة الشاشة نفسها — المتصفح غير قادر على منعها. وما نقوم به هو الإخفاء عند الخروج.</div>';
 
     var c4 = document.createElement('div');
     c4.className = 'card vf-card';
     c4.innerHTML = '<div class="shead"><div class="stitle">مسح البيانات</div><div class="smeta">بحذر</div></div>' +
       '<div class="vf-row"><button type="button" id="vfClrStats">تصفير الإحصائيات</button><button type="button" id="vfClrPos">مسح آخر موضع</button></div>' +
-      '<div class="vf-mini">كل زرار بيسأل تأكيد الأول، ومش بيمسح حاجة تانية غيره.</div>';
+      '<div class="vf-mini">كل زر يطلب تأكيدًا أولًا، ولا يمسح شيئًا آخر غيره.</div>';
 
     var wrap = document.createElement('div');
     wrap.appendChild(c1); wrap.appendChild(c2); wrap.appendChild(c3); wrap.appendChild(c4);
@@ -1294,14 +1294,14 @@
     var q = (uniIn.value || '').trim();
     if (!q || q.length < 3) return;
     if (uniHost.querySelector('.ures')) return;                 /* فيه نتائج — مفيش شغل */
-    var busy = uniHost.textContent.indexOf('بيدوّر') > -1;
+    var busy = uniHost.textContent.indexOf('جارٍ البحث') > -1;
     if (busy && uniTries < 20) { uniTries++; uniT = setTimeout(uniState, 200); return; }
     if (busy) return;                                           /* لسه بيدوّر — نسيبه */
     if (uniHost.querySelector('.vf-uni-empty')) return;
     var chips = ['الصلاة', 'الجنة', 'الكهف', 'يس'];
     var h = '<div class="vf-uni-empty">' +
       '<b>لا توجد نتائج لـ «' + q.replace(/[<>&]/g, '') + '»</b>' +
-      '<span>جرّب كلمة أقصر، أو من غير تشكيل، أو ابحث بجذر الكلمة (مثال: «صلا» بدل «الصلاة»).</span>' +
+      '<span>جرّب كلمة أقصر، أو دون تشكيل، أو ابحث بجذر الكلمة (مثال: «صلا» بدل «الصلاة»).</span>' +
       '<div class="vf-uni-chips">';
     for (var i = 0; i < chips.length; i++) h += '<button data-q="' + chips[i] + '">' + chips[i] + '</button>';
     h += '</div></div>';
@@ -1363,7 +1363,7 @@
     var hh = d.getHours(), mm = d.getMinutes();
     var ap = hh < 12 ? 'ص' : 'م';
     var h12 = hh % 12 || 12;
-    stamp.querySelector('span').textContent = ok === false ? 'محتاج نت للتحديث'
+    stamp.querySelector('span').textContent = ok === false ? 'يحتاج اتصالًا للتحديث'
       : 'آخر تحديث ' + h12 + ':' + ('0' + mm).slice(-2) + ' ' + ap;
   }
 
@@ -1377,8 +1377,8 @@
     row.querySelector('button').addEventListener('click', function () {
       var b = this;
       b.disabled = true;
-      b.textContent = 'بيحدّث…';
-      refreshPrayer('اتحدّثت المواقيت');
+      b.textContent = 'جارٍ التحديث…';
+      refreshPrayer('تم تحديث المواقيت');
       setTimeout(function () { b.disabled = false; b.textContent = 'تحديث المواقيت'; }, 2600);
     });
     pl.parentNode.insertBefore(row, pl.nextSibling);
@@ -1389,14 +1389,14 @@
 
   window.addEventListener('online', function () {
     var cd = $('countdown');
-    if (cd && cd.textContent.indexOf('تعذّر') > -1) refreshPrayer('رجعت الشبكة — اتحدّثت المواقيت');
+    if (cd && cd.textContent.indexOf('تعذّر') > -1) refreshPrayer('عادت الشبكة — تم تحديث المواقيت');
   });
 
   setInterval(function () {
     var k = dayKey();
     if (k === vfDay) return;
     vfDay = k;
-    refreshPrayer('يوم جديد — اتحدّثت مواقيت اليوم');
+    refreshPrayer('يوم جديد — تم تحديث مواقيت اليوم');
     var seg = document.querySelector('#view-adhkar .seg button.on');
     if (seg && document.querySelector('#view-adhkar').classList.contains('active')) {
       try { seg.click(); } catch (e) { }

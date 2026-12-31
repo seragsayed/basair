@@ -32,8 +32,8 @@
      ====================================================================== */
   var MODES = [
     { k: "1",  n: 1,  label: "مرة" },
-    { k: "3",  n: 3,  label: "٣" },
-    { k: "5",  n: 5,  label: "٥" },
+    { k: "3",  n: 3,  label: "3" },
+    { k: "5",  n: 5,  label: "5" },
     { k: "a",  n: 0,  label: "آية" },   /* ٠ = مستمر على الآية */
     { k: "s",  n: -1, label: "السورة" } /* -١ = مستمر على السورة */
   ];
@@ -57,7 +57,7 @@
     var note = $("repNote");
     if (note) {
       note.textContent = (m.n === 1) ? "" :
-        (m.n === 0 ? "بتتكرر على طول" : (m.n === -1 ? "السورة بتلف من أولها" : "بتتكرر " + ar(m.n) + " مرات"));
+        (m.n === 0 ? "تتكرر باستمرار" : (m.n === -1 ? "السورة تعود إلى أولها" : " تتكرر " + ar(m.n) + " مرات"));
     }
   }
 
@@ -160,7 +160,7 @@
 
   function abPlay(which) {
     var t = abTarget();
-    if (!t) { toast("افتح صفحة من المصحف الأول"); return; }
+    if (!t) { toast("افتح صفحة من المصحف أولًا"); return; }
     abSurah = t.surah; abAyah = t.numberInSurah; abAyahNo = t.number;
     if (!abAudio) { abAudio = new Audio(); abAudio.preload = "auto"; abAudio.addEventListener("ended", function () { if (ab.alt && abWanted) abPlay(abTurn === "a" ? "b" : "a"); }); }
     abWanted = true;
@@ -180,7 +180,7 @@
       if (!showS) { var qq = abTarget(); if (qq) { showS = qq.surah; showA = qq.numberInSurah; } }
       var st0 = qstate();
       if (showS && st0 && st0.surah && st0.surah.number === showS) showN = st0.surah.name;
-      t.textContent = showS ? ("الآية " + ar(showA) + (showN ? (" · سورة " + showN) : "")) : "افتح صفحة من المصحف الأول";
+      t.textContent = showS ? ("الآية " + ar(showA) + (showN ? (" · سورة " + showN) : "")) : "افتح صفحة من المصحف أولًا";
     }
     var ba = $("abPlayA"), bb = $("abPlayB");
     if (ba) ba.classList.toggle("on", abTurn === "a" && abWanted && abAudio && !abAudio.paused);
@@ -202,7 +202,7 @@
     v.id = "view-cmpab";
     v.innerHTML =
       '<div class="vhead"><button class="vback" id="abBack" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>قارن قارئين</b><span class="vsp"></span></div>' +
-      '<div class="ab-note">نفس الآية بصوت قارئين، واحدة ورا التانية. الاختيار بيتحفظ، والصوت شغال بره الشاشة كمان.</div>' +
+      '<div class="ab-note">نفس الآية بصوت قارئين، واحدة بعد الأخرى. الاختيار يُحفظ، والصوت يعمل خارج الشاشة أيضًا.</div>' +
       '<div class="ab-target" id="abTarget">—</div>' +
       '<div class="ab-pick"><label>القارئ أ<select id="abSelA"></select></label><label>القارئ ب<select id="abSelB"></select></label></div>' +
       '<div class="ab-btns">' +
@@ -210,8 +210,8 @@
         '<button class="ab-btn" id="abPlayB" type="button"><b>ب</b><span id="abNameB">—</span></button>' +
       '</div>' +
       '<div class="ab-text" id="abText" dir="rtl"></div>' +
-      '<button class="ab-alt" id="abAlt" type="button">بدّل بينهم أوتوماتيك</button>' +
-      '<button class="ab-stop" id="abStop" type="button">وقّف المقارنة</button>';
+      '<button class="ab-alt" id="abAlt" type="button">بدّل بينهما تلقائيًا</button>' +
+      '<button class="ab-stop" id="abStop" type="button">أوقف المقارنة</button>';
     wrap.appendChild(v);
     var sa = $("abSelA"), sb = $("abSelB");
     REC.forEach(function (r) {
@@ -269,13 +269,13 @@
     var list = audios();
     list.forEach(function (a) { a.volume = Math.max(0, Math.min(1, Math.round((a.volume + d) * 10) / 10)); });
     var v = list.length ? list[0].volume : 1;
-    toast("الصوت " + ar(Math.round(v * 100)) + "٪");
+    toast("الصوت " + ar(Math.round(v * 100)) + "%");
   }
   function muteAll() {
     muted = !muted;
     var list = audios();
     if (muted) { prevVol = list.length ? list[0].volume : 1; list.forEach(function (a) { a.muted = true; }); toast("كتم"); }
-    else { list.forEach(function (a) { a.muted = false; if (prevVol) a.volume = prevVol; }); toast("الصوت رجع"); }
+    else { list.forEach(function (a) { a.muted = false; if (prevVol) a.volume = prevVol; }); toast("عاد الصوت"); }
   }
   function closeTop() {
     var sels = [".wn-back:not([hidden])", ".sheet:not([hidden])", ".ds-sheet", ".p11-sheet"];
@@ -302,7 +302,7 @@
   var SHORTCUTS = [
     ["مسافة", "تشغيل / إيقاف"],
     ["→ / ←", "الآية السابقة / التالية"],
-    ["+ / −", "الصوت أعلى / أوطى"],
+    ["+ / −", "الصوت أعلى / أقل"],
     ["F", "البحث"],
     ["M", "كتم الصوت"],
     ["Esc", "خروج / رجوع"]
@@ -317,9 +317,9 @@
       back.innerHTML = '<div class="kbd-card" role="dialog" aria-modal="true" aria-label="اختصارات الكيبورد">' +
         '<button class="kbd-x" id="kbdX" aria-label="إغلاق">✕</button>' +
         '<div class="kbd-h">اختصارات الكيبورد</div>' +
-        '<div class="kbd-s">بتشتغل على الكمبيوتر في المتصفح.</div>' +
+        '<div class="kbd-s">تعمل على الكمبيوتر في المتصفح.</div>' +
         '<div class="kbd-list" id="kbdList"></div>' +
-        '<button class="kbd-ok" id="kbdOk" type="button">تمام</button></div>';
+        '<button class="kbd-ok" id="kbdOk" type="button">حسنًا</button></div>';
       document.body.appendChild(back);
       var list = $("kbdList");
       SHORTCUTS.forEach(function (s) {

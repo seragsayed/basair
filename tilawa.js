@@ -138,7 +138,7 @@
       a.preload = "none";
       a.addEventListener("timeupdate", tick);
       a.addEventListener("ended", function(){ stop(); });
-      a.addEventListener("error", function(){ setStatus("تعذّر تشغيل الصوت — جرّب قارئ تاني"); });
+      a.addEventListener("error", function(){ setStatus("تعذّر تشغيل الصوت — جرّب قارئًا آخر"); });
     }
     var r = IDX.reciters[cur.rec];
     a.src = r.base + pad3(cur.surah) + ".mp3";
@@ -246,7 +246,7 @@
       buildTimings(bundle);
       if(!bundle || !bundle[String(cur.surah)]){ setStatus("توقيتات هذه السورة غير متاحة لهذا القارئ"); }
       else setStatus("");
-      a.play().then(function(){ setBtn(true); }).catch(function(){ setStatus("تعذّر تشغيل الصوت — جرّب قارئ تاني"); });
+      a.play().then(function(){ setBtn(true); }).catch(function(){ setStatus("تعذّر تشغيل الصوت — جرّب قارئًا آخر"); });
     });
   }
   function stop(){ if(a){ try{ a.pause(); }catch(e){} } setBtn(false); }

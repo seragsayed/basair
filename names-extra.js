@@ -171,7 +171,7 @@ function render(q){
     out.push('<div class="px-nm"><div class="px-nm-h"><span class="px-nm-i">' + toAr(i + 1) +
       '</span><b>' + it.n + '</b></div><div class="px-nm-m">' + it.m + '</div></div>');
   }
-  host.innerHTML = shown ? out.join("") : '<div class="px-empty">مفيش اسم بالبحث ده</div>';
+  host.innerHTML = shown ? out.join("") : '<div class="px-empty">لا يوجد اسم بهذا البحث</div>';
 }
 
 /* ---------- بناء الواجهة ---------- */
