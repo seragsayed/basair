@@ -105,8 +105,8 @@ function timings(){
 var AR='0123456789';
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});}
 /* أوقات الصلاة بأرقام لاتينية: ٥ و٠ بيتشابهوا في الخط العربي والتوقيت بيتقرأ غلط */
-function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; return (H<10?'0':'')+H+':'+M;}
-function t24(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1]; return (H<10?'0':'')+H+':'+m[2];}
+function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); if(window.QR12&&QR12.hm) return QR12.hm(+m[1],+m[2]); var H=+m[1],M=m[2]; return (H<10?'0':'')+H+':'+M;}
+function t24(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); if(window.QR12&&QR12.hm) return QR12.hm(+m[1],+m[2]); var H=+m[1]; return (H<10?'0':'')+H+':'+m[2];}
 function t12b(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; return h+':'+M;}
 function toMin(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(Number(m[1])*60+Number(m[2])):null;}
 var NAMES=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
