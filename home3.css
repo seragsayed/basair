@@ -36,7 +36,7 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 #view-home .hm-dots i.done{background:var(--mt-acc)}
 #view-home .hm-dots i.next{width:8px;height:8px;background:#fff;box-shadow:0 0 0 2px var(--mt-acc)}
 #view-home .hm-next{text-align:left;flex:1;min-width:0}
-#view-home .hm-lb{display:inline-block;background:var(--mt-acc);color:#06282A;font-size:10px;font-weight:700;border-radius:99px;padding:3px 10px}
+#view-home .hm-lb{display:inline-block;background:var(--mt-acc);color:#0E2133;font-size:10px;font-weight:700;border-radius:99px;padding:3px 10px}
 #view-home .hm-nm{font-size:27px;font-weight:700;color:#fff;line-height:1.2;margin-top:6px}
 #view-home .hm-tm{font-size:16px;font-weight:600;color:rgba(255,255,255,.9);margin-top:2px}
 #view-home .hm-prow{display:flex;margin-top:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
@@ -47,7 +47,7 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 #view-home .hm-pc.on{background:rgba(255,255,255,.12);border-color:var(--mt-acc)}
 #view-home .hm-pc.on .ic,#view-home .hm-pc.on .n{color:var(--mt-acc)}
 #view-home .hm-meth{text-align:center;font-size:10px;color:rgba(255,255,255,.6);margin-top:10px}
-#view-home .hm-btn{width:100%;margin-top:10px;background:var(--mt-acc);color:#06282A;border:0;border-radius:14px;padding:12px;font-family:inherit;font-size:14px;font-weight:700}
+#view-home .hm-btn{width:100%;margin-top:10px;background:var(--mt-acc);color:#0E2133;border:0;border-radius:14px;padding:12px;font-family:inherit;font-size:14px;font-weight:700}
 /* الكروت */
 #view-home .hm-cards{margin:12px 16px 0;display:flex;flex-direction:column;gap:10px}
 #view-home .hm-card{background:var(--mt-card);border:1px solid var(--mt-hair);border-radius:var(--mt-r);padding:14px 16px;box-shadow:var(--mt-shadow)}
@@ -152,3 +152,16 @@ html[data-mt] .nav button.on,html[data-mt] .nav .on{color:#fff!important;opacity
 html[data-mt] .nav svg,html[data-mt] .nav svg *,html[data-mt] .nav svg path,html[data-mt] .nav svg circle{fill:currentColor!important;stroke:currentColor!important;color:inherit!important}
 html[data-mt] .nav .fab,html[data-mt] .nav .navfab,html[data-mt] .nav button[data-view="live"],html[data-mt] .nav .fabbtn{background:var(--mt-main)!important;color:var(--mt-acc)!important;box-shadow:0 6px 16px -8px rgba(14,33,51,.6)!important}
 html[data-mt] .nav .fab svg,html[data-mt] .nav .fab svg *,html[data-mt] .nav button[data-view="live"] svg,html[data-mt] .nav button[data-view="live"] svg *{fill:var(--mt-acc)!important;stroke:var(--mt-acc)!important}
+
+/* ===== build 401 ===== */
+html[data-mt] #view-home .hm-ring{width:116px!important;height:116px!important}
+html[data-mt] #view-home .hm-ring svg{width:116px!important;height:116px!important}
+html[data-mt] #view-home .hm-rt{padding:6px!important;gap:5px!important}
+html[data-mt] #view-home .hm-rt b{font-size:15px!important;letter-spacing:0!important}
+html[data-mt] #view-home .hm-rt span{font-size:8px!important;letter-spacing:0!important}
+html[data-mt] #offbar{display:none!important}
+html[data-mt] #view-radio{padding-bottom:120px!important}
+html[data-mt] #view-radio .card.player{margin:16px 16px 0!important;padding-bottom:26px!important;max-width:calc(100% - 32px)!important}
+html[data-mt] #view-radio .card{margin:12px 16px 0!important}
+html[data-mt] #view-radio .card.player .rxrow{margin-bottom:26px!important}
+html[data-mt] #view-more .viewhead{position:relative!important;z-index:2!important;background:var(--mt-paper)!important}
