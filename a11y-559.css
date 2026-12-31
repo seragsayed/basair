@@ -51,3 +51,7 @@ body.mfx-night :is(input,textarea)::placeholder{color:rgba(244,240,232,.6)!impor
 body.mfx-night .card :is(.stitle,.slead),body.mfx-night .stitle{color:#F4F0E8!important}
 /* أي عنصر ليه نفس لون الخط والخلفية = غير مقروء، نرفعه */
 body.mfx-night .hm-tag,body.mfx-night .dempty{color:rgba(244,240,232,.82)!important}
+
+/* ٨) عناوين الهيدر في الشاشات (تلاوات كاملة · استمع لاحقًا) كانت كريمي على كريمي */
+.vhead b,.vhead .vsp,.vhead span,.vhead small{color:#142848!important}
+body.mfx-night .vhead b,body.mfx-night .vhead span,body.mfx-night .vhead small{color:#F4F0E8!important}
