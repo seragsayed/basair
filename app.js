@@ -432,6 +432,7 @@ function fmtTimeAr(t){                       /* 05:15 -> 05:15 — ٢٤ ساعة
   var s = String(t||"").replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);}).trim();
   var p = s.split(":"); if(p.length<2) return s;
   var h = Number(p[0]), m = p[1];
+  if(window.QR12 && QR12.hm) return QR12.hm(h, m);
   return (h<10?"0":"") + h + ":" + m;
 }
 function toArNum(n){
@@ -2178,7 +2179,8 @@ function arDur(mins){
 function arTime(hhmm){
   var t = cleanTime(hhmm); if(!t) return "—";
   var parts = t.split(":"); var h = Number(parts[0]), m = parts[1];
-  return (h<10?"0":"") + h + ":" + m;   /* ٢٤ ساعة في كل التطبيق */
+  if(window.QR12 && QR12.hm) return QR12.hm(h, m);
+  return (h<10?"0":"") + h + ":" + m;
 }
 function homePrayerProgress(nowMin, key){
   var i = 0; for(var k=0;k<PRAYERS.length;k++) if(PRAYERS[k].key===key) i=k;

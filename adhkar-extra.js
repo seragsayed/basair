@@ -209,7 +209,8 @@ function arTime(v){
   var m = /^(\d{1,2}):(\d{2})$/.exec(String(v||"").trim());
   if(!m) return "";
   var h = Number(m[1]), mi = m[2];
-  return (h<10?"0":"") + h + ":" + mi;   /* ٢٤ ساعة، أرقام لاتينية */
+  if(window.QR12 && QR12.hm) return QR12.hm(h, mi);
+  return (h<10?"0":"") + h + ":" + mi;
 }
 function remCss(){
   if($("pxRemCss")) return;

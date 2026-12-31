@@ -337,6 +337,7 @@
     if (p.length < 2) return "—";
     var h = Number(p[0]), mm = p[1];
     if (isNaN(h)) return "—";
+    if (window.QR12 && QR12.hm) return QR12.hm(h, mm);
     return ("0" + h).slice(-2) + ":" + mm;
   }
 
