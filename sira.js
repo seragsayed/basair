@@ -115,15 +115,15 @@ function dateHTML(s){
   var t = esc(s);
   /* ١) مسافة قبل م/هـ */
   t = t.replace(/([\d\u0660-\u0669])(م|هـ)/g, '$1 $2');
-  /* ٢) «ق.هـ» تيجي بعد الأرقام */
+  /* ٢) «ق.هـ» بعد الأرقام */
   t = t.replace(/^ق\.هـ\s+([\d\u0660-\u0669]+\s*[–-]\s*[\d\u0660-\u0669]+)/, '$1 ق.هـ');
-  /* ٣) عزل كل مدى رقمي (LTR) */
-  t = t.replace(/([\d\u0660-\u0669]+(?:\s*[–-]\s*[\d\u0660-\u0669]+)+)/g, '<bdi dir="ltr">$1</bdi>');
-  /* ٤) الجزء العربي قبل الجزء الرقمي عند وجود «·» */
+  /* ٣) المدى بالكلام بدل الشرطة: «من 53 إلى 13» — مفيش لبس اتجاهي */
+  t = t.replace(/([\d\u0660-\u0669]+)\s*[–-]\s*([\d\u0660-\u0669]+)/g, 'من $1 إلى $2');
+  /* ٤) الجزء العربي قبل الجزء الرقمي عند «·» */
   var parts = t.split(' · ');
   if (parts.length === 2) {
-    var firstNum = /^(<bdi|[\d\u0660-\u0669])/.test(parts[0]);
-    var secondNum = /^(<bdi|[\d\u0660-\u0669])/.test(parts[1]);
+    var firstNum = /^[\d\u0660-\u0669]/.test(parts[0]);
+    var secondNum = /^[\d\u0660-\u0669]/.test(parts[1]);
     if (firstNum && !secondNum) parts.reverse();
   }
   return parts.join(' · ');

@@ -324,3 +324,7 @@ html body .v2-phead .saw{margin-inline-start:5px!important}
 
 /* ٦٠) كل أسهم الرجوع في التطبيق: شمال ‹ (RTL) */
 html body .vhback svg{transform:scaleX(-1)!important}
+
+
+/* ٦١) «الوضع الليلي»: التلاتة بنفس العرض */
+html body #view-settings .seg button{flex:1 1 0!important;min-width:0!important}
