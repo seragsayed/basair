@@ -207,3 +207,33 @@ html body #p26Portal .p26-portal-s,html body #p26Portal .p26-portal-t{color:rgba
 
 /* ٣٣) أي زر/تاب مختار: كحلي على الذهبي، مش كريمي على الذهبي */
 html body .vf-row button.on{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
+
+
+/* ٣٤) «المزيد» بإيقاع رفيق: شبكة عمودين، كارت ٨٦px، مسافة ١٠، زر ≥٤٤px */
+html body #view-more .mrow,html body #view-more .mrowlist{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body #view-more button:not(.vback){
+  min-height:86px!important;height:auto!important;border-radius:16px!important;
+  background:#F4F0E8!important;border:1px solid rgba(224,176,36,.45)!important;
+  color:#142848!important;font-family:"El Messiri",sans-serif!important;font-size:15px!important;font-weight:600!important;
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;
+  padding:14px 14px 14px 42px!important;text-align:right!important;position:relative!important;box-shadow:none!important}
+html body #view-more button:not(.vback):before{
+  content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;background-repeat:no-repeat;background-position:center;background-size:20px 20px}
+
+
+/* ٣٥) ثيم «الفجر» على بالِت الهوية: كحلي + ذهبي + كريمي (مفيش برتقالي #E9A05A) */
+html[data-mt="fajr"]{--mt-paper:#F4F0E8!important;--mt-card:#FFFFFF!important;--mt-ink:#142848!important;
+  --mt-muted:rgba(20,40,72,.70)!important;--mt-acc:#E0B024!important;--mt-hair:rgba(20,40,72,.14)!important}
+html[data-mt="fajr"] .hm-hero{background:linear-gradient(165deg,#17324B 0%,#142848 58%,#0D1B31 100%)!important}
+
+/* ٣٦) الشرطة العمودية جنب عناوين الأقسام: تتشال */
+html body .secttl:before,html body .secttl:after{display:none!important;content:none!important;width:0!important}
+
+/* ٣٧) كل تاب/شيب مختار: كحلي على الذهبي (مش كريمي على الذهبي) */
+html body button.on,html body .chip.on,html body .tab.on,html body .qtab.on,html body .hm-pc.on{
+  background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
+html body .hm-pc.on *{color:#142848!important}
+
+/* ٣٨) سهم صف «تنزيل التلاوات»: يفتح شمال زي باقي الصفوف */
+html body #view-more button[data-p21="dl"] .chev svg{transform:scaleX(-1)!important}
