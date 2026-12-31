@@ -495,3 +495,9 @@ html body #axQList .ax-mv{width:28px !important;height:28px !important;min-heigh
  border-radius:9px;background:transparent;color:#142848;display:inline-flex;align-items:center;justify-content:center}
 html body #axQList .ax-mv svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
 html body .ax-rp span{color:#E0B024;font-size:22px;line-height:1}
+
+/* ===== ٧٨ — كارت نص القصة: يبان رأسه دائمًا، والدوس عليه يفتح النص ===== */
+html body .stcard{display:block !important}
+html body .stcard.closed #storyBody,html body .stcard.closed .stsrc{display:none !important}
+html body .stcard .shead{cursor:pointer}
+html body .stcard.closed .shead::after{content:" · اضغط لعرض النص";font-size:11px;color:rgba(20,40,72,.55)}

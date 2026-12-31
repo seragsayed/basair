@@ -3069,7 +3069,6 @@ function openStory(id, play){
   host.appendChild(src);
   host.setAttribute("data-story", s.id);
   host.classList.add("closed");
-  host.style.display = "none";
   ST_TIMES[s.id] = ST_TIMES[s.id] || null;
   if(!ST_TIMES[s.id]){
     /* توقيتات الكابشن موجودة لقصتين بس (adam, idris). الفهرس ده بيمنع 404
@@ -3102,18 +3101,18 @@ function stTimesIndex(cb){
 }
 function stTextOpen(){
   var h = $("storyText");
-  return !!(h && !h.classList.contains("closed") && h.style.display !== "none");
+  return !!(h && !h.classList.contains("closed"));
 }
 function stToggleText(){
   var h = $("storyText");
   if(!h) return;
   var open = stTextOpen();
   if(open){
-    h.classList.add("closed"); h.style.display = "none";
+    h.classList.add("closed");
     if($("storyTxt")) $("storyTxt").textContent = "النص";
     return;
   }
-  h.classList.remove("closed"); h.style.display = "block";
+  h.classList.remove("closed");
   if($("storyTxt")) $("storyTxt").textContent = "إخفاء النص";
   stSync(storyAudio().currentTime || 0);
   var b = h.querySelector(".stb.on") || h;
@@ -3273,6 +3272,11 @@ function stHeroRender(){
   if(sp) sp.addEventListener("click", stToggle);
   var sb = $("storyBack"); if(sb) sb.addEventListener("click", function(){ var a = storyAudio(); a.currentTime = Math.max(0, a.currentTime - 10); });
   var sf = $("storyFwd"); if(sf) sf.addEventListener("click", function(){ var a = storyAudio(); a.currentTime = Math.min(a.duration || 0, a.currentTime + 10); });
+  if(host && host.querySelector && host.querySelector(".shead")){
+    var shd = host.querySelector(".shead");
+    shd.style.cursor = "pointer";
+    shd.addEventListener("click", function(){ if(!$("storyText")) openStory(stCur); stToggleText(); });
+  }
   var stx = $("storyTxt"); if(stx) stx.addEventListener("click", function(){
     if(!$("storyText")) openStory(stCur);
     stToggleText();
