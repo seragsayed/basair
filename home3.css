@@ -63,3 +63,5 @@ html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302
 .mt-switch button.on{background:var(--mt-main);color:#fff;border-color:transparent}
 .mt-switch .mt-lbl{width:100%;font-size:12px;color:var(--mt-muted);text-align:center}
 .rf-line{display:none!important}
+
+html.mt-home body > .wrap > .top{display:none!important}
