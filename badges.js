@@ -241,7 +241,7 @@
       GROUPS.map(function (t, i) {
         return '<div class="secttl">' + esc(t) + '</div><div class="bg-grid" data-bg-g="' + i + '"></div>';
       }).join("") +
-      '<div class="bg-note"><b>كل شارة من رقمك إنت.</b> الأرقام دي هي نفسها اللي في «إحصائيات القراءة»، وورد اليوم، وتحدي ٣٠ يوم، والمحفوظ، والأذكار. المقفولة بتقولك فاضل كام، ومفيش زرار تفعيل.</div>';
+      '<div class="bg-note"><b>كل شارة مبنية على أرقامك أنت.</b> وهي نفس أرقام «إحصائيات القراءة» وورد اليوم وتحدي 30 يوم والمحفوظ والأذكار. والشارة المقفولة تبيّن كم بقي لك، ولا يوجد زر تفعيل.</div>';
     wrap.appendChild(v);
     var back = $("bgBack");
     if (back) back.addEventListener("click", function () { go("more"); });

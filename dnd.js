@@ -76,9 +76,9 @@
     card.className = "card";
     card.id = "dndCard";
     card.innerHTML =
-      '<div class="shead"><div class="stitle">عدم الإزعاج</div><div class="smeta" id="dndState">مقفول</div></div>' +
+      '<div class="shead"><div class="stitle">عدم الإزعاج</div><div class="smeta" id="dndState">مُعطَّل</div></div>' +
       '<div class="dndrow">' +
-        '<div class="dndtx"><b>اقفل الإشعارات وأنا بقرأ</b>' +
+        '<div class="dndtx"><b>أوقف الإشعارات أثناء القراءة</b>' +
         '<span>وأنت في شاشة المصحف، لن يظهر أي إشعار حتى تخرج منها.</span></div>' +
         '<button class="dndsw" id="dndSw" role="switch" aria-checked="false" aria-label="عدم الإزعاج"><i></i></button>' +
       '</div>';
@@ -91,12 +91,12 @@
       var v = on();
       sw.classList.toggle("on", v);
       sw.setAttribute("aria-checked", v ? "true" : "false");
-      state.textContent = v ? "مفعّل" : "مقفول";
+      state.textContent = v ? "مفعّل" : "مُعطَّل";
     }
     sw.addEventListener("click", function () {
       setOn(!on());
       paint();
-      try { if (window.QR && QR.toast) QR.toast(on() ? "عدم الإزعاج شغال — الإشعارات هتستنى لما تخلص قراءة" : "الإشعارات رجعت زي الأول"); } catch (e) { }
+      try { if (window.QR && QR.toast) QR.toast(on() ? "عدم الإزعاج مفعّل — ستنتظر الإشعارات حتى تنتهي القراءة" : "عادت الإشعارات كما كانت"); } catch (e) { }
     });
     paint();
   }

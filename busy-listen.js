@@ -58,7 +58,7 @@
       added = qLen() - before;
     });
 
-    toast(added ? ("اتضاف " + added + " قصة — بنشغّل القائمة") : "القائمة ممتلئة أو لا يوجد ما يُضاف");
+    toast(added ? ("أُضيفت " + added + " قصة — نشغّل القائمة") : "القائمة ممتلئة أو لا يوجد ما يُضاف");
     if (!added) return;
 
     setTimeout(function () {
@@ -89,7 +89,7 @@
     var b = document.createElement("button");
     b.id = "busyBtn";
     b.type = "button";
-    b.innerHTML = "اسمع وأنت مشغول<small>أقصر ٨ قصص صوتية ورا بعض — للمشي أو السواقة</small>";
+    b.innerHTML = "اسمع وأنت مشغول<small>أقصر 8 قصص صوتية متتابعة — للمشي أو القيادة</small>";
     b.addEventListener("click", start);
     v.insertBefore(b, v.firstChild);
   }

@@ -89,7 +89,7 @@ function stationByName(nm){ var L = stations(); for(var i=0;i<L.length;i++) if(L
 
 /* اسم القارئ في التطبيق ← معرّفه في كتالوج التلاوات الكاملة */
 var NAME2REC = {
-  "عبد الباسط عبد الصمد":"basit", "عبدالباسط عبدالصمد":"basit",
+  "عبد الباسط عبد الصمد":"basit", "عبد الباسط عبد الصمد":"basit",
   "محمود خليل الحصري":"husary", "محمود الحصري":"husary",
   "محمد صديق المنشاوي":"minshawi", "المنشاوي":"minshawi",
   "مشاري العفاسي":"afasy", "ماهر المعيقلي":"maher",
@@ -223,7 +223,7 @@ function axStop(){
   Q.now = null; saveQ(); msHandBack(); renderAll();
 }
 function axNext(auto){
-  if(!Q.queue.length){ axStop(); if(auto) toast("خلصت قائمة الانتظار"); return; }
+  if(!Q.queue.length){ axStop(); if(auto) toast("انتهت قائمة الانتظار"); return; }
   var n = Q.queue.shift(); saveQ(); playNow(n);
 }
 function axPrev(){
@@ -238,10 +238,10 @@ ax.addEventListener("timeupdate", function(){ paintProg(); });
 ax.addEventListener("durationchange", function(){ paintProg(); });
 ax.addEventListener("loadedmetadata", function(){ paintProg(); });
 ax.addEventListener("ended", function(){
-  if(SL.mode === "item" || SL.mode === "ayah" || SL.mode === "page" || SL.pending){ axStop(); slOff(true); toast("خلصت — المؤقت قفل الصوت"); return; }
+  if(SL.mode === "item" || SL.mode === "ayah" || SL.mode === "page" || SL.pending){ axStop(); slOff(true); toast("انتهى — المؤقت أغلق الصوت"); return; }
   if(Q.queue.length){ axNext(true); return; }
   Q.now = null; saveQ(); msHandBack(); renderAll();
-  toast("خلصت قائمة الانتظار");
+  toast("انتهت قائمة الانتظار");
 });
 ax.addEventListener("error", function(){
   var it = Q.now; if(!it) return;
@@ -255,7 +255,7 @@ ax.addEventListener("error", function(){
       return;
     }
   }
-  toast("تعذّر تحميل الصوت — جرّب مصدر تاني");
+  toast("تعذّر تحميل الصوت — جرّب مصدرًا آخر");
   axStop();
 });
 
@@ -287,7 +287,7 @@ function rateSet(r, quiet){
   try{ var s = B.storyAudio ? B.storyAudio() : null; if(s) rateApply(s); }catch(e){}
   try{ B.rate(RT); }catch(e){}
   renderRate();
-  if(!quiet) toast("السرعة " + (RT === 1 ? "عادية" : String(RT).replace(".", "٫") + "×"));
+  if(!quiet) toast("السرعة " + (RT === 1 ? "عادية" : String(RT).replace(".", ".") + "×"));
 }
 document.addEventListener("play", function(e){
   var t = e.target;
@@ -307,16 +307,16 @@ function slSetMin(m){
   slSave();
   try{ B.cancelSleep(); }catch(e){}          /* مؤقت واحد بس في التطبيق */
   renderSleep();
-  toast("الصوت هيقف بعد " + toAr(m) + " دقيقة");
+  toast("سيتوقف الصوت بعد " + toAr(m) + " دقيقة");
 }
 function slSetEnd(mode){
   SL = {mode: mode || "item", end:0, min:0, pending:false};
   slSave();
   try{ B.cancelSleep(); }catch(e){}
   renderSleep();
-  toast(mode === "ayah" ? "الصوت هيقف بعد آخر آية"
-      : mode === "page" ? "الصوت هيقف بعد آخر صفحة"
-      : "الصوت هيقف بعد آخر سورة/حلقة");
+  toast(mode === "ayah" ? "سيتوقف الصوت بعد آخر آية"
+      : mode === "page" ? "سيتوقف الصوت بعد آخر صفحة"
+      : "سيتوقف الصوت بعد آخر سورة/حلقة");
 }
 function slSetItem(){ slSetEnd("item"); }
 function quranPlaying(){ try{ return !!(B.qAudio && !B.qAudio.paused); }catch(e){ return false; } }
@@ -324,7 +324,7 @@ function slOff(silent){
   SL = {mode:"off", end:0, min:0};
   slSave();
   renderSleep();
-  if(!silent) toast("اتلغى المؤقت");
+  if(!silent) toast("أُلغي المؤقت");
 }
 function slFire(){
   slOff(true);
@@ -332,7 +332,7 @@ function slFire(){
   try{ if(B.audio && !B.audio.paused) B.stopRadio(); }catch(e){}
   try{ if(B.qAudio && !B.qAudio.paused) B.stopQuran(); }catch(e){}
   try{ var s = B.storyAudio ? B.storyAudio() : null; if(s && !s.paused) B.stopStory(); }catch(e){}
-  toast("المؤقت خلص — الصوت وقف");
+  toast("انتهى المؤقت — توقف الصوت");
 }
 setInterval(function(){
   if(SL.mode === "min"){
@@ -371,14 +371,14 @@ function esc(s){
 var VIEWS_HTML =
   '<div class="view" id="view-recitations">' +
     '<div class="vhead"><button class="vback" data-axgo="home" aria-label="رجوع">' + IC_BACK + '</button><b>تلاوات كاملة</b><span class="vsp"></span></div>' +
-    '<div class="ax-note">المصحف كامل بصوت ' + toAr(AR.length) + ' قارئ. اختار القارئ، وبعدين السورة. كل التلاوات من مصدر عام مجاني، ومتأكدين من كل سورة فيه واحدة واحدة.</div>' +
+    '<div class="ax-note">المصحف كامل بصوت ' + toAr(AR.length) + ' قارئ. اختر القارئ، ثم السورة. كل التلاوات من مصدر عام مجاني، ومتأكدين من كل سورة فيه واحدة واحدة.</div>' +
     '<div class="ax-quick" id="axQuick"></div>' +
     '<div class="ax-sbox"><input id="axRecSearch" type="search" autocomplete="off" placeholder="دوّر على قارئ…" aria-label="بحث عن قارئ"><button id="axRecClear" aria-label="مسح البحث" hidden>×</button></div>' +
     '<div class="ax-quick" id="axRareChips" role="group" aria-label="تصفية القرّاء"><button class="chip on" data-rare="all">كل القرّاء</button><button class="chip" data-rare="rare">نادر وقديم</button></div>' +
     '<div id="axRecList"></div>' +
   '</div>' +
   '<div class="view" id="view-queue">' +
-    '<div class="vhead"><button class="vback" data-axgo="home" aria-label="رجوع">' + IC_BACK + '</button><b>استمع لاحقاً</b><span class="vsp"></span></div>' +
+    '<div class="vhead"><button class="vback" data-axgo="home" aria-label="رجوع">' + IC_BACK + '</button><b>استمع لاحقًا</b><span class="vsp"></span></div>' +
     '<div class="card ax-now" id="axNowCard"></div>' +
     '<div class="card">' +
       '<div class="shead"><div class="stitle">القائمة</div><div class="smeta" id="axQMeta">—</div></div>' +
@@ -398,7 +398,7 @@ var VIEWS_HTML =
       '<div class="ax-verse" id="axCmpVerse" hidden></div>' +
       '<div class="ax-cmp-list" id="axCmpList"></div>' +
       '<div class="ax-qacts">' +
-        '<button class="ax-btn" id="axCmpAll">شغّلهم ورا بعض</button>' +
+        '<button class="ax-btn" id="axCmpAll">شغّلهم واحدًا بعد الآخر</button>' +
         '<button class="ax-btn ghost" id="axCmpQueue">أضفهم للقائمة</button>' +
       '</div>' +
     '</div>' +
@@ -462,7 +462,7 @@ function injectUI(){
     var box = document.createElement("div");
     box.id = "axTimerBox";
     box.innerHTML =
-      '<div class="ax-sleeplbl">مؤقت الإيقاف <span>(دقايق)</span></div>' +
+      '<div class="ax-sleeplbl">مؤقت الإيقاف <span>(دقائق)</span></div>' +
       '<div class="sleeprow" id="axSleepRow" role="group" aria-label="مؤقت الإيقاف">' +
         '<button class="chip" data-axmin="5">5</button>' +
         '<button class="chip" data-axmin="10">10</button>' +
@@ -589,7 +589,7 @@ function renderRecList(){
       '<div class="ax-row"><select class="ax-ssel" aria-label="اختر السورة"></select></div>' +
       '<div class="ax-qacts">' +
         '<button class="ax-btn" data-a="play">اسمع</button>' +
-        '<button class="ax-btn ghost" data-a="queue">＋ استمع لاحقاً</button>' +
+        '<button class="ax-btn ghost" data-a="queue">＋ استمع لاحقًا</button>' +
       '</div>';
     var built = false;
     card.addEventListener("click", function(){

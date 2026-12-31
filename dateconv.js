@@ -75,7 +75,7 @@
         '</div>' +
         '<div id="dcOut"></div>' +
         '<div id="dcErr"></div>' +
-        '<button type="button" id="dcClose">تمام</button>' +
+        '<button type="button" id="dcClose">حسنًا</button>' +
       '</div>';
     document.body.appendChild(ov);
 
@@ -125,7 +125,7 @@
     var now = new Date();
     var h = hijriOf(now);
     var g = {d:now.getUTCDate(), m:now.getUTCMonth()+1, y:now.getUTCFullYear()};
-    return "النهاردة: " + ar(h.d) + " " + HM[h.m-1] + " " + ar(h.y) + " هـ · " + ar(g.d) + " " + GM[g.m-1] + " " + ar(g.y) + " م";
+    return "اليوم: " + ar(h.d) + " " + HM[h.m-1] + " " + ar(h.y) + " هـ · " + ar(g.d) + " " + GM[g.m-1] + " " + ar(g.y) + " م";
   }
   function calc(){
     var err = document.getElementById("dcErr"), out = document.getElementById("dcOut");
@@ -135,15 +135,15 @@
     var y = +lat(document.getElementById("dcY").value);
     if (!d || !m || !y){ out.textContent = "اكتب اليوم والشهر والسنة."; return; }
     if (DIR === "h2g"){
-      if (y < 1200 || y > 1600){ err.textContent = "السنة الهجرية لازم تكون بين ١٢٠٠ و١٦٠٠."; return; }
-      if (d < 1 || d > 30){ err.textContent = "اليوم لازم يكون من ١ لـ٣٠."; return; }
+      if (y < 1200 || y > 1600){ err.textContent = "يجب أن تكون السنة الهجرية بين 1200 و1600."; return; }
+      if (d < 1 || d > 30){ err.textContent = "يجب أن يكون اليوم من 1 إلى 30."; return; }
       var g = gregOfHijri(y, m, d);
       if (!g){ err.textContent = "هذا التاريخ غير موجود في تقويم أم القرى."; return; }
       out.innerHTML = "<b>" + ar(d) + " " + HM[m-1] + " " + ar(y) + " هـ</b> = " +
         ar(g.getUTCDate()) + " " + GM[g.getUTCMonth()] + " " + ar(g.getUTCFullYear()) + " م";
     } else {
-      if (y < 1900 || y > 2200){ err.textContent = "يجب أن تكون السنة الميلادية بين ١٩٠٠ و٢٢٠٠."; return; }
-      if (d < 1 || d > 31){ err.textContent = "اليوم لازم يكون من ١ لـ٣١."; return; }
+      if (y < 1900 || y > 2200){ err.textContent = "يجب أن تكون السنة الميلادية بين 1900 و2200."; return; }
+      if (d < 1 || d > 31){ err.textContent = "يجب أن يكون اليوم من 1 إلى 31."; return; }
       var dt = new Date(Date.UTC(y, m-1, d, 12));
       if (dt.getUTCMonth() !== m-1){ err.textContent = "هذا الشهر لا يتضمن " + ar(d) + " يوم."; return; }
       var hh = hijriOf(dt);

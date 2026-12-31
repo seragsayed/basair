@@ -6,7 +6,7 @@
 var POST = [
   {"id": "p1", "n": 3, "t": "أَسْتَغْفِرُ اللَّهَ", "src": "رواه مسلم"},
   {"id": "p2", "n": 1, "t": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ ذَا الْجَلَالِ وَالْإِكْرَامِ", "src": "رواه مسلم"},
-  {"id": "p3", "n": 1, "t": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ", "src": "آية الكرسي — البقرة ٢٥٥"},
+  {"id": "p3", "n": 1, "t": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ", "src": "آية الكرسي — البقرة 255"},
   {"id": "p4", "n": 1, "t": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ", "src": "سورة الإخلاص"},
   {"id": "p5", "n": 1, "t": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "src": "سورة الفلق"},
   {"id": "p6", "n": 1, "t": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَـٰهِ ٱلنَّاسِ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", "src": "سورة الناس"},
@@ -238,7 +238,7 @@ function buildReminder(){
       '<span class="px-rem-t"><b id="pxRemMT"></b><input type="time" id="pxRemM" value="' + s.morning + '"></span></div>' +
     '<div class="srow2"><label for="pxRemE">وقت أذكار المساء</label>' +
       '<span class="px-rem-t"><b id="pxRemET"></b><input type="time" id="pxRemE" value="' + s.evening + '"></span></div>' +
-    '<div class="srow2"><label for="pxRemSw">تنبيه في الوقت ده</label><button class="sw" id="pxRemSw" aria-label="تشغيل التنبيه"><i></i></button></div>' +
+    '<div class="srow2"><label for="pxRemSw">تنبيه في هذا الوقت</label><button class="sw" id="pxRemSw" aria-label="تشغيل التنبيه"><i></i></button></div>' +
     '<div class="px-rem-note">التنبيه يعمل والتطبيق مفتوح. إن أغلقته لن يصلك.</div>';
   view.appendChild(box);
 
@@ -247,7 +247,7 @@ function buildReminder(){
     var st = remSettings();
     sw.classList.toggle("on", !!st.on);
     var s2 = $("pxRemState");
-    if(s2) s2.textContent = st.on ? "شغال" : "مقفول";
+    if(s2) s2.textContent = st.on ? "مفعّل" : "مُعطَّل";
     var mt = $("pxRemMT"), et = $("pxRemET");
     if(mt) mt.textContent = arTime(st.morning);
     if(et) et.textContent = arTime(st.evening);
@@ -255,7 +255,7 @@ function buildReminder(){
   paint();
   sw.addEventListener("click", function(){
     var st = remSettings(); st.on = !st.on; store(RK, st); paint();
-    toast(st.on ? "التذكير شغال" : "التذكير مقفول");
+    toast(st.on ? "التذكير مفعّل" : "التذكير مُعطَّل");
   });
   $("pxRemM").addEventListener("change", function(){
     var st = remSettings(); st.morning = this.value || "06:30"; store(RK, st);
@@ -280,7 +280,7 @@ function checkReminder(){
     for(var k in s.fired) if(k.indexOf(today) !== 0) delete s.fired[k];
     store(RK, s);
     toast("وقت " + pair[1]);
-    notify("وقت " + pair[1], "خد خمس دقايق تقرا فيها " + pair[1]);
+    notify("وقت " + pair[1], "خُذ خمس دقائق لتقرأ فيها " + pair[1]);
   });
 }
 
@@ -332,13 +332,13 @@ function build(){
   wrap.style.display = "none";
   wrap.innerHTML =
     '<div class="card">' +
-      '<div class="shead"><div class="stitle">خلصت <span id="pxPostProg">0 من 0</span></div>' +
+      '<div class="shead"><div class="stitle">انتهيت <span id="pxPostProg">0 من 0</span></div>' +
       '<button class="chip" id="pxPostReset">تصفير</button></div>' +
       '<div class="px-track">' +
         '<div id="pxPostBar" style="height:100%;width:0;background:var(--gold);transition:width .3s"></div>' +
       '</div>' +
     '</div>' +
-    '<div class="px-post-hd">الأذكار دي بتتقال بعد كل صلاة، والعدّاد بيبدأ من جديد مع كل صلاة.</div>' +
+    '<div class="px-post-hd">هذه الأذكار تُقال بعد كل صلاة، ويبدأ العدّاد من جديد مع كل صلاة.</div>' +
     '<div id="pxPostList"></div>';
   list.parentNode.insertBefore(wrap, list.nextSibling);
 
@@ -365,7 +365,7 @@ function build(){
   /* زرار تشغيل/إيقاف الظهور التلقائي */
   var box = el("div", "card px-rem");
   box.innerHTML =
-    '<div class="srow2"><label for="pxAutoSw">أذكار بعد الصلاة تظهر لوحدها بعد كل صلاة</label>' +
+    '<div class="srow2"><label for="pxAutoSw">أذكار بعد الصلاة تظهر تلقائيًا بعد كل صلاة</label>' +
     '<button class="sw on" id="pxAutoSw" aria-label="ظهور تلقائي بعد الصلاة"><i></i></button></div>';
   view.appendChild(box);
   var sw = $("pxAutoSw");
@@ -375,7 +375,7 @@ function build(){
     var st = load("qr_x_post_auto", {on:true});
     st.on = !st.on; store("qr_x_post_auto", st);
     sw.classList.toggle("on", !!st.on);
-    toast(st.on ? "هيظهر بعد كل صلاة" : "لن يظهر من تلقاء نفسه");
+    toast(st.on ? "سيظهر بعد كل صلاة" : "لن يظهر من تلقاء نفسه");
   });
 
   setInterval(checkReminder, 20000);

@@ -476,14 +476,14 @@ function renderSleep(){
 }
 function sleepCancel(silent){
   S.sleepEnd = 0; S.sleepMin = 0; save(); renderSleep();
-  if(!silent) toast("اتلغى المؤقت");
+  if(!silent) toast("أُلغي المؤقت");
 }
 function sleepFire(){
   var wasRadio = !audio.paused, wasQuran = !qAudio.paused;
   S.sleepEnd = 0; S.sleepMin = 0; save(); renderSleep();
   if(wasRadio) stopRadio();
   if(wasQuran) stopQuranAudio();
-  toast("خلص المؤقت — الصوت وقف");
+  toast("انتهى المؤقت — توقف الصوت");
 }
 function sleepTick(){
   if(!S.sleepEnd) return;
@@ -497,7 +497,7 @@ $$("#sleepRow .chip").forEach(function(c){
     S.sleepMin = m;
     S.sleepEnd = Date.now() + m*60000;
     save(); renderSleep();
-    toast("هيقف الصوت بعد " + toAr(m) + " دقيقة");
+    toast("سيتوقف الصوت بعد " + toAr(m) + " دقيقة");
   });
 });
 setInterval(sleepTick, 1000);
@@ -554,8 +554,8 @@ function stationRow(st){
   star.addEventListener("click", function(e){
     e.stopPropagation();
     var i = S.favs.indexOf(st.id);
-    if(i>-1){ S.favs.splice(i,1); toast("اتشالت من المفضلة"); }
-    else { S.favs.push(st.id); toast("اتضافت للمفضلة"); }
+    if(i>-1){ S.favs.splice(i,1); toast("أُزيلت من المفضلة"); }
+    else { S.favs.push(st.id); toast("أُضيفت إلى المفضلة"); }
     save(); renderStations();
   });
   row.addEventListener("click", function(){
@@ -735,7 +735,7 @@ audio.addEventListener("error", function(){
   if(!radioState.want) return;
   if(isReciter()){
     radioState.want = false;
-    setRadioState("error","تعذّر تحميل التلاوة. تأكد من الإنترنت وحاول تاني.");
+    setRadioState("error","تعذّر تحميل التلاوة. تحقق من الاتصال بالإنترنت وأعد المحاولة.");
     $("retryBtn").classList.add("show");
     return;
   }
@@ -775,7 +775,7 @@ function applyRate(){
 $$("#speedRow .spchip").forEach(function(c){
   c.addEventListener("click", function(){
     S.rate = Number(c.getAttribute("data-rate")) || 1; save(); applyRate();
-    toast("السرعة " + (S.rate === 1 ? "عادية" : toAr(String(S.rate).replace(".","٫")) + "×"));
+    toast("السرعة " + (S.rate === 1 ? "عادية" : toAr(String(S.rate).replace(".",".")) + "×"));
   });
 });
 $("skipBack").addEventListener("click", function(){
@@ -1002,7 +1002,7 @@ function wirdAdd(delta){
   w.days[today] = n; save(); wirdRender();
   var sn = $("wirdStreakNum");
   if(sn && delta > 0){ sn.classList.add("pulse"); setTimeout(function(){ sn.classList.remove("pulse"); }, 160); }
-  if(!was && n >= w.target) toast("تم ورد اليوم، تقبّل الله");
+  if(!was && n >= w.target) toast("أُنجز ورد اليوم، تقبّل الله");
 }
 /* ===== v227: فتاوى + أحاديث مختارة (نص حرفي بمصدره) ===== */
 (function deenContent(){
@@ -1078,14 +1078,14 @@ function wirdAdd(delta){
   var btn = $("moreDates");
   if(!btn) return;
   var ROWS = [
-    ["نص المصحف (الرسم العثماني)", "٢٥ ديسمبر ٢٠٢٦"],
-    ["صفحات المصحف المرسومة", "٢٦ ديسمبر ٢٠٢٦"],
-    ["قصص الأنبياء", "٢٦ ديسمبر ٢٠٢٦"],
-    ["الأذكار", "٢٧ ديسمبر ٢٠٢٦"],
-    ["أدعية القرآن وحصن المسلم", "٢٦ ديسمبر ٢٠٢٦"],
-    ["السيرة", "٢٦ ديسمبر ٢٠٢٦"],
-    ["أحكام التجويد", "٢٦ ديسمبر ٢٠٢٦"],
-    ["قائمة القرّاء", "٢٥ ديسمبر ٢٠٢٦"]
+    ["نص المصحف (الرسم العثماني)", "25 ديسمبر 2026"],
+    ["صفحات المصحف المرسومة", "26 ديسمبر 2026"],
+    ["قصص الأنبياء", "26 ديسمبر 2026"],
+    ["الأذكار", "27 ديسمبر 2026"],
+    ["أدعية القرآن وحصن المسلم", "26 ديسمبر 2026"],
+    ["السيرة", "26 ديسمبر 2026"],
+    ["أحكام التجويد", "26 ديسمبر 2026"],
+    ["قائمة القرّاء", "25 ديسمبر 2026"]
   ];
   function build(){
     var ov = document.createElement("div");
@@ -1131,11 +1131,11 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
     return arr;
   }
   function playOne(){
-    if(qi >= queue.length){ on = false; toast("خلصت الحلقات"); return; }
+    if(qi >= queue.length){ on = false; toast("انتهت الحلقات"); return; }
     var s = queue[qi];
     expect = s.id;
     openStory(s.id, true);
-    toast("بتسمع: " + s.name + " · " + toAr(qi + 1) + " من " + toAr(queue.length));
+    toast("تستمع إلى: " + s.name + " · " + toAr(qi + 1) + " من " + toAr(queue.length));
   }
   function start(){
     queue = build(); qi = 0; on = true;
@@ -1232,13 +1232,13 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
     function convG(){
       var v = String(g.value || "");
       var m = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if(!m){ gout.textContent = "اختار تاريخ"; return; }
+      if(!m){ gout.textContent = "اختر تاريخًا"; return; }
       var p = gregToHijri(Number(m[1]), Number(m[2]), Number(m[3]));
       gout.textContent = p ? (toAr(p.d) + " " + MONTHS[p.m - 1] + " " + toAr(p.y) + " هـ") : "تعذّر التحويل";
     }
     function convH(){
       var d = digitsNum(hd.value), mo = Number(hm.value), y = digitsNum(hy.value);
-      if(!d || !mo || !y){ hout.textContent = "اكمل اليوم والشهر والسنة"; return; }
+      if(!d || !mo || !y){ hout.textContent = "أكمل اليوم والشهر والسنة"; return; }
       var dt = hijriToGreg(y, mo, d);
       if(!dt){ hout.textContent = "تعذّر التحويل"; return; }
       hout.textContent = toAr(dt.getUTCDate()) + " / " + toAr(dt.getUTCMonth() + 1) + " / " + toAr(dt.getUTCFullYear()) + " م  ·  " + iso(dt);
@@ -1293,7 +1293,7 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
     });
     save(); render();
     if(inp) inp.value = "";
-    toast("اتحفظت: " + nm);
+    toast("تم الحفظ: " + nm);
   }
   btn.addEventListener("click", open);
   if(back) back.addEventListener("click", close);
@@ -1305,7 +1305,7 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
     if(d){
       var i = Number(d.getAttribute("data-del"));
       var m = marks();
-      if(m[i]){ var nm = m[i].name; m.splice(i, 1); save(); render(); toast("اتمسحت: " + nm); }
+      if(m[i]){ var nm = m[i].name; m.splice(i, 1); save(); render(); toast("تم الحذف: " + nm); }
       return;
     }
     var g = e.target.closest ? e.target.closest("[data-i]") : null;
@@ -1324,7 +1324,7 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
   var SLIDES = [
     { t: "المصحف", d: "اقرأ بالرسم العثماني، مع تظليل الآية وتفسير ميسر.", p: "M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5z" },
     { t: "اسمع", d: "إذاعة القرآن الكريم، قرّاء، وقصص الأنبياء بصوت واضح.", p: "M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z" },
-    { t: "وردك", d: "حدّد ورقك اليومي، وكمّل سلسلتك يوم بيوم.", p: "M12 3a9 9 0 1 0 9 9h-9V3z" }
+    { t: "وردك", d: "حدّد وردك اليومي، وأكمل سلسلتك يومًا بيوم.", p: "M12 3a9 9 0 1 0 9 9h-9V3z" }
   ];
   function seen(){ try{ return localStorage.getItem(KEY) === "1"; }catch(e){ return true; } }
   function wnOpen(){
@@ -1424,7 +1424,7 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
         setTimeout(function(){ box.classList.remove("wird-nudge"); }, 2800);
       }
       /* v236: التنبيه بيمشي على الكارت نفسه (wird-nudge) — مفيش توست فوق المحتوى */
-      if(currentView() !== "home") toast("وردك النهاردة: " + toAr(n) + " من " + toAr(target));
+      if(currentView() !== "home") toast("وردك اليوم: " + toAr(n) + " من " + toAr(target));
     }catch(e){}
   }
   setTimeout(run, 2400);
@@ -1480,7 +1480,7 @@ function loadSurahList(){
     }catch(e){}
   }).catch(function(){
     surahListAsked = false;
-    if(!surahList && $("surahList")) $("surahList").innerHTML = '<div class="empty">تعذّر تحميل قائمة السور.<br>تأكد من الإنترنت وحاول تاني.</div>';
+    if(!surahList && $("surahList")) $("surahList").innerHTML = '<div class="empty">تعذّر تحميل قائمة السور.<br>تحقق من الاتصال بالإنترنت وأعد المحاولة.</div>';
   });
 }
 /* ================= فهرس المصحف: سورة / جزء ================= */
@@ -1935,7 +1935,7 @@ function renderQibla(){
   $("qiblaFrom").textContent = c.name;
   $("qiblaDist").textContent = arNum(Math.round(distanceTo(c.lat, c.lon, KAABA.lat, KAABA.lon)).toLocaleString("en-US").replace(/,/g,","))+" كم";
   $("needle").style.transform = "rotate("+qiblaBearing+"deg)";
-  $("qiblaHint").textContent = "من الشمال، لفّ الموبايل ناحية "+arNum(Math.round(qiblaBearing))+"°";
+  $("qiblaHint").textContent = "من الشمال، لفّ الهاتف نحو "+arNum(Math.round(qiblaBearing))+"°";
 }
 function onOrientation(e){
   var heading = null;
@@ -1949,19 +1949,19 @@ function onOrientation(e){
   $("needle").style.transform = "rotate("+rot+"deg)";
   $("qiblaDeg").textContent = arNum(Math.round(qiblaBearing))+"°";
   var off = ((qiblaBearing - heading + 540) % 360) - 180;
-  $("qiblaHint").textContent = Math.abs(off) < 5 ? "أنت في اتجاه القبلة ✓" : "لفّ الموبايل " + (off>0 ? "يمين" : "شمال") + " " + arNum(Math.abs(Math.round(off))) + "°";
+  $("qiblaHint").textContent = Math.abs(off) < 5 ? "أنت في اتجاه القبلة ✓" : "لفّ الهاتف " + (off>0 ? "يمين" : "شمال") + " " + arNum(Math.abs(Math.round(off))) + "°";
   $("qiblaHint").style.color = Math.abs(off) < 5 ? "#7fd1a8" : "";
 }
 function startCompass(){
   if(typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function"){
     DeviceOrientationEvent.requestPermission().then(function(p){
-      if(p === "granted"){ window.addEventListener("deviceorientation", onOrientation); toast("البوصلة شغالة"); }
-      else toast("محتاج إذن البوصلة من إعدادات سفاري");
+      if(p === "granted"){ window.addEventListener("deviceorientation", onOrientation); toast("البوصلة تعمل"); }
+      else toast("يحتاج إذن البوصلة من إعدادات سفاري");
     }).catch(function(){ toast("تعذّر فتح البوصلة"); });
   } else if(window.DeviceOrientationEvent){
     window.addEventListener("deviceorientationabsolute", onOrientation);
     window.addEventListener("deviceorientation", onOrientation);
-    toast("البوصلة شغالة");
+    toast("البوصلة تعمل");
   } else {
     toast("جهازك لا يدعم البوصلة");
   }
@@ -1992,7 +1992,7 @@ function applyDark(){
   var nm = $("themeName");
   if(nm) nm.textContent = t.name;
   var dn = $("darkName");
-  if(dn) dn.textContent = (S.dark === "on" ? "مفعّل" : S.dark === "off" ? "مقفول" : "تلقائي");
+  if(dn) dn.textContent = (S.dark === "on" ? "مفعّل" : S.dark === "off" ? "مُعطَّل" : "تلقائي");
   renderThemeRow();
   renderDarkRow();
 }
@@ -2023,7 +2023,7 @@ $("darkRow").addEventListener("click", function(e){
   if(!b) return;
   S.dark = b.getAttribute("data-dark");
   applyDark();
-  toast("الوضع الليلي: " + (S.dark === "on" ? "مفعّل" : S.dark === "off" ? "مقفول" : "تلقائي"));
+  toast("الوضع الليلي: " + (S.dark === "on" ? "مفعّل" : S.dark === "off" ? "مُعطَّل" : "تلقائي"));
 });
 function renderThemeRow(){
   var host = $("themeRow");
@@ -2119,10 +2119,10 @@ if($("fontRange")) $("fontRange").addEventListener("input", function(e){
 $("notifyBtn").addEventListener("click", requestNotify);
 $("clearPosBtn").addEventListener("click", function(){
   S.quran.surah = 1; S.quran.ayah = 0; save();
-  renderResume(); renderStats(); toast("اتمسح آخر موضع");
+  renderResume(); renderStats(); toast("تم مسح آخر موضع");
 });
 $("resetStatsBtn").addEventListener("click", function(){
-  S.stats = {days:{}}; save(); renderStats(); toast("اتصفرت الإحصائيات");
+  S.stats = {days:{}}; save(); renderStats(); toast("تم تصفير الإحصائيات");
 });
 $("resetBtn").addEventListener("click", function(){
   try{ localStorage.removeItem(KEY); }catch(e){}
@@ -2217,7 +2217,7 @@ function renderHome(){
   var nm = $("homeNowName"), st = $("homeNowState"), hs2 = document.querySelector(".hero .hsub");
   if(nm) nm.textContent = isReciter() ? (currentStation().name + " — " + surahName(surahNo())) : currentStation().name;
   if(hs2) hs2.textContent = isReciter() ? "تلاوة كاملة" : (currentStation().tag || "بث مباشر");
-  if(st) st.textContent = radioState.playing ? (isReciter() ? "شغال" : "على الهواء") : (radioState.want ? "جارٍ الاتصال" : "متوقف");
+  if(st) st.textContent = radioState.playing ? (isReciter() ? "يعمل" : "على الهواء") : (radioState.want ? "جارٍ الاتصال" : "متوقف");
   var pi = $("homePlayIcon"), pa = $("homePauseIcon");
   if(pi && pa){ pi.style.display = radioState.playing ? "none" : "block"; pa.style.display = radioState.playing ? "block" : "none"; }
   renderContinue();
@@ -2469,7 +2469,7 @@ function openComp(ep, season){
     links.innerHTML =
       '<a href="' + yt + '" target="_blank" rel="noopener">افتح في يوتيوب</a>' +
       '<a href="https://www.watchit.com/watch/ar/shows/-%D8%AF%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9/shows-252" target="_blank" rel="noopener">افتح في ووتش ات</a>' +
-      '<div class="cnote">الحلقات فيديو مش صوت. على يوتيوب ببريميوم الحلقة بتكمل والموبايل مقفول، وعلى ووتش ات بصفحة البرنامج.</div>';
+      '<div class="cnote">الحلقات فيديو لا صوت. على يوتيوب ببريميوم تستمر الحلقة والهاتف مغلق، وعلى ووتش ات بصفحة البرنامج.</div>';
   }
   $("compModal").classList.add("show");
 }
@@ -2507,9 +2507,9 @@ function renderPushState(){
     return;
   }
   if(ios && !standalone){
-    st.textContent = "على الآيفون الإشعارات بتوصل للتطبيق المضاف للشاشة الرئيسية بس.";
-    badge.textContent = "محتاج تضيفه";
-    if(why){ why.style.display = "block"; why.textContent = "ضيف الصفحة للشاشة الرئيسية (زر المشاركة ← إضافة إلى الشاشة الرئيسية)، وافتحها من الأيقونة، وبعدها الإشعارات تشتغل."; }
+    st.textContent = "على الآيفون تصل الإشعارات إلى التطبيق المضاف إلى الشاشة الرئيسية فقط.";
+    badge.textContent = "يجب إضافته";
+    if(why){ why.style.display = "block"; why.textContent = "أضف الصفحة إلى الشاشة الرئيسية (زر المشاركة ← إضافة إلى الشاشة الرئيسية)، وافتحها من الأيقونة، وبعدها تعمل الإشعارات."; }
     return;
   }
   if(!standalone && ios){
@@ -2518,14 +2518,14 @@ function renderPushState(){
     return;
   }
   if(perm === "granted"){
-    st.textContent = "الإشعارات مسموحة على الجهاز — التفعيل بيتم من داخل التطبيق.";
+    st.textContent = "الإشعارات مسموحة على الجهاز — التفعيل يتم من داخل التطبيق.";
     badge.textContent = "مسموح";
   } else if(perm === "denied"){
     st.textContent = "الإشعارات مرفوضة من إعدادات المتصفح.";
     badge.textContent = "مرفوض";
-    if(why){ why.style.display = "block"; why.textContent = "تفتح إعدادات الموقع في المتصفح وتسمح بالإشعارات، وبعدها ترجع هنا."; }
+    if(why){ why.style.display = "block"; why.textContent = "افتح إعدادات الموقع في المتصفح واسمح بالإشعارات، ثم ارجع هنا."; }
   } else {
-    st.textContent = "جاهز للإشعارات — التفعيل هيطلب منك السماح بضغطة واحدة.";
+    st.textContent = "جاهز للإشعارات — التفعيل سيطلب منك السماح بضغطة واحدة.";
     badge.textContent = "جاهز";
   }
 }
@@ -2946,7 +2946,7 @@ function storyAudio(){
     stEl.addEventListener("ended", function(){
       stRafStop();
       stPaint(false);
-      if($("storyState")) $("storyState").textContent = "خلصت القصة · أعِد السماع";
+      if($("storyState")) $("storyState").textContent = "انتهت القصة · أعِد السماع";
     });
   }
   return stEl;
@@ -2954,7 +2954,7 @@ function storyAudio(){
 function stPaint(playing){
   if($("storyPlayIcon")) $("storyPlayIcon").style.display = playing ? "none" : "block";
   if($("storyPauseIcon")) $("storyPauseIcon").style.display = playing ? "block" : "none";
-  if($("storyState")) $("storyState").textContent = playing ? "يعمل الآن" : "اضغط تسمع القصة";
+  if($("storyState")) $("storyState").textContent = playing ? "يعمل الآن" : "اضغط لتسمع القصة";
   var base = String(stCur).replace(/-\d+$/, "");
   var rows = document.querySelectorAll('#storyList .trow');
   for(var i=0;i<rows.length;i++) rows[i].classList.toggle("cur", rows[i].getAttribute("data-story") === base);
@@ -3259,7 +3259,7 @@ function stHeroRender(){
       '<svg id="storyPauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>' +
     '</div>' +
     '<div class="t"><div class="k"><b>جديد</b><span>' + epLine + '</span></div><h2>' + (s.name || '') + '</h2>' +
-    '<i id="storyState">اضغط تسمع القصة</i></div></div>' + chips +
+    '<i id="storyState">اضغط لتسمع القصة</i></div></div>' + chips +
     '<div class="stbar"><div class="stfill" id="storyFill"></div></div>' +
     '<div class="strow2"><span id="storyCur">0:00</span>' +
       '<button class="stbtn" id="storyBack">'+IC_CCW+' 10 ث</button>' +
@@ -3334,7 +3334,7 @@ function renderHomeShelves(){
   if(fv){
     var ids = (S.favs || []).slice(0, 2);
     if(!ids.length){
-      fv.innerHTML = '<div class="dempty">اضغط النجمة جنب أي إذاعة وهيظهر هنا.</div>';
+      fv.innerHTML = '<div class="dempty">اضغط النجمة بجوار أي إذاعة وستظهر هنا.</div>';
     } else {
       var html = "";
       ids.forEach(function(id){
@@ -3343,10 +3343,10 @@ function renderHomeShelves(){
         if(!st2) return;
         html += '<div class="ditem" data-fav="' + st2.id + '">' + pic(stationArt(st2.id), "", false) + '<div class="dt"><b>' + st2.name + '</b><span>' + (st2.tag||"") + '</span></div></div>';
       });
-      fv.innerHTML = html || '<div class="dempty">اضغط النجمة جنب أي إذاعة وهيظهر هنا.</div>';
+      fv.innerHTML = html || '<div class="dempty">اضغط النجمة بجوار أي إذاعة وستظهر هنا.</div>';
       Array.prototype.forEach.call(fv.querySelectorAll("[data-fav]"), function(el){
         el.addEventListener("click", function(){
-          S.station = el.getAttribute("data-fav"); save(); renderStations(); startRadio(); toast("بيشغّل " + currentStation().name);
+          S.station = el.getAttribute("data-fav"); save(); renderStations(); startRadio(); toast("يشغّل " + currentStation().name);
         });
       });
     }
@@ -3400,7 +3400,7 @@ function renderFavorites(){
   host.innerHTML = html || '<div class="dempty">لا توجد مفضلة بعد.</div>';
   Array.prototype.forEach.call(host.querySelectorAll("[data-play]"), function(el){
     el.addEventListener("click", function(){
-      S.station = el.getAttribute("data-play"); save(); renderStations(); startRadio(); toast("بيشغّل " + currentStation().name);
+      S.station = el.getAttribute("data-play"); save(); renderStations(); startRadio(); toast("يشغّل " + currentStation().name);
     });
   });
 }
@@ -3430,12 +3430,12 @@ function openReciter(id){
     '<div class="secttl">التلاوات</div><div id="recRows">' + skelRows(6) + '</div>';
   var pa = $("recPlayAll");
   if(pa) pa.addEventListener("click", function(){
-    S.station = st.id; save(); renderStations(); startRadio(); toast("بيشغّل " + st.name);
+    S.station = st.id; save(); renderStations(); startRadio(); toast("يشغّل " + st.name);
   });
   var rf = $("recFav");
   if(rf) rf.addEventListener("click", function(){
     var k = S.favs.indexOf(st.id);
-    if(k > -1){ S.favs.splice(k,1); toast("اتشالت من المفضلة"); } else { S.favs.push(st.id); toast("اتضافت للمفضلة"); }
+    if(k > -1){ S.favs.splice(k,1); toast("أُزيلت من المفضلة"); } else { S.favs.push(st.id); toast("أُضيفت إلى المفضلة"); }
     save(); renderFavorites(); renderHomeShelves();
   });
   showView("reciter");
@@ -3453,7 +3453,7 @@ function openReciter(id){
     Array.prototype.forEach.call(rows.querySelectorAll("[data-surah]"), function(el){
       el.addEventListener("click", function(){
         S.station = st.id; S.reciterSurah = Number(el.getAttribute("data-surah")); save();
-        renderStations(); startRadio(); toast("بيشغّل سورة " + surahName(S.reciterSurah));
+        renderStations(); startRadio(); toast("يشغّل سورة " + surahName(S.reciterSurah));
       });
     });
   };
@@ -3513,7 +3513,7 @@ var _sh = $("homeShare");
 if(_sh) _sh.addEventListener("click", function(){
   var data = {title:"إذاعة القرآن الكريم", text:"تطبيق إذاعة القرآن الكريم", url:location.href.split("?")[0]};
   if(navigator.share){ navigator.share(data).catch(function(){}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ toast("اتنسخ لينك التطبيق"); }).catch(function(){ toast("تعذّرت المشاركة الآن"); }); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ toast("تم نسخ رابط التطبيق"); }).catch(function(){ toast("تعذّرت المشاركة الآن"); }); }
 });
 var _hb = $("homeBell");
 if(_hb) _hb.addEventListener("click", function(){ showView("settings"); toast("فعّل تنبيه الأذان من الإعدادات"); });
@@ -3617,7 +3617,7 @@ function pageOfAyah(surah, ayah){
     fill();
     if(sel && !sel.options.length){ setTimeout(fill, 400); setTimeout(fill, 1200); }
     if(sel && curSurah) sel.value = String(curSurah.number);
-    if(where && curSurah) where.textContent = "انت في " + curSurah.name + " · صفحة " + toArNum(pageNo);
+    if(where && curSurah) where.textContent = "أنت في " + curSurah.name + " · صفحة " + toArNum(pageNo);
     panel.style.display = "block"; back.style.display = "block";
     if(inp){ inp.value = ""; setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60); }
   }
@@ -3677,7 +3677,7 @@ function openSurah(n, startAyah){
       if(!h) return;
       if(h.querySelector(".mline") || h.querySelector(".mpimg") || document.getElementById("qrPageImg")) return;
       if(Date.now() - (window.__qOpenAt||0) < 1800) return;
-      h.innerHTML = "<div class=empty>تعذّر رسم الصفحة. اقفل المصحف وافتحه تاني.</div>";
+      h.innerHTML = "<div class=empty>تعذّر رسم الصفحة. أغلق المصحف وافتحه مرة أخرى.</div>";
     }catch(e){}
   }, 2000);
   loadPageData(function(){
@@ -3733,8 +3733,8 @@ function renderPage(n, markAyah, markSurah){
       /* مفيش بيانات للصفحة: نقولها بوضوح — ممنوع نرجع للتخطيط القديم المؤطّر */
       document.getElementById("view-quran").classList.add("reading");
       $("readerSub").textContent = "صفحة " + toAr(n);
-      host.innerHTML = '<div class="empty">صفحة ' + n + ' مش موجودة في نسخة المصحف المحمّلة.<br>'
-        + 'اتأكد إن فيه نت وافتح الصفحة تاني.</div>';
+      host.innerHTML = '<div class="empty">صفحة ' + n + ' غير موجودة في نسخة المصحف المحمّلة.<br>'
+        + 'تأكد من وجود اتصال بالإنترنت وافتح الصفحة مرة أخرى.</div>';
     });
     if(markAyah){
       var ms = markSurah || fromS;
@@ -3744,7 +3744,7 @@ function renderPage(n, markAyah, markSurah){
       if(userMark){ userMarked = true; markCur(ms + ":" + userMark); }   /* v228: دوسة/رابط مقصود بس */
     }
   }).catch(function(){
-    host.innerHTML = '<div class="empty">تعذّر تحميل نص المصحف من نسخة التطبيق.<br>حدّث الصفحة وحاول تاني.</div>';
+    host.innerHTML = '<div class="empty">تعذّر تحميل نص المصحف من نسخة التطبيق.<br>حدّث الصفحة وأعد المحاولة.</div>';
   });
 }
 /* ===== إطار المصحف (SVG) + ميدالية رقم الآية ===== */
@@ -4198,7 +4198,7 @@ function paintPageImage(host, d, n){
   im.onerror = function(){
     if(done) return;
     done = true;
-    host.innerHTML = '<div class="empty">صفحة ' + pno + ' مش موجودة في نسخة المصحف المحمّلة.<br>اتأكد إن فيه نت وافتح الصفحة تاني.</div>';
+    host.innerHTML = '<div class="empty">صفحة ' + pno + ' غير موجودة في نسخة المصحف المحمّلة.<br>تأكد من وجود اتصال بالإنترنت وافتح الصفحة مرة أخرى.</div>';
   };
   im.src = url;
   im.style.cssText = "display:block;width:100%;max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff";
@@ -4565,7 +4565,7 @@ function playAyah(i, quiet, single){
   playSingle = !!single;
   if(!curAyahs.length) return;
   if(i < 0) i = 0;
-  if(i >= curAyahs.length){ qAudio.pause(); playIdx = -1; toast("خلصت الصفحة"); return; }
+  if(i >= curAyahs.length){ qAudio.pause(); playIdx = -1; toast("انتهت الصفحة"); return; }
   playIdx = i;
   plStopOthers("quran");
   highlight(i);
@@ -4889,12 +4889,12 @@ function renderContinue(){
     if(k === "surah"){
       if(l.reciter) S.station = l.reciter;
       S.reciterSurah = Number(l.surah) || 1; save(); renderStations();
-      showView("radio"); startRadio(); toast("بيشغّل سورة " + surahName(S.reciterSurah));
+      showView("radio"); startRadio(); toast("يشغّل سورة " + surahName(S.reciterSurah));
       return;
     }
     if(k === "station"){
       if(l.station){ S.station = l.station; save(); renderStations(); }
-      showView("radio"); startRadio(); toast("بيشغّل " + currentStation().name);
+      showView("radio"); startRadio(); toast("يشغّل " + currentStation().name);
     }
   });
 })();
@@ -5007,7 +5007,7 @@ function uniHint(){
 function uniNode(it){
   var el = document.createElement("div");
   if(it.t === "grp"){ el.className = "ugrp"; el.textContent = it.label; return el; }
-  if(it.t === "wait"){ el.className = "uniempty"; el.textContent = "بيدوّر في المصحف…"; return el; }
+  if(it.t === "wait"){ el.className = "uniempty"; el.textContent = "جارٍ البحث في المصحف…"; return el; }
   if(it.t === "empty"){ el.className = "uniempty"; el.innerHTML = it.html; return el; }
   el.innerHTML = it.html;
   return el.firstElementChild || el;
@@ -5103,7 +5103,7 @@ function runSearch(){
     waitIdx = items.length;
     items.push({t:"wait"});
   }
-  if(!items.length){ host.innerHTML = uniEmpty("لا توجد نتائج لـ «" + raw + "».<br>جرّب كلمة أقصر أو من غير تشكيل."); return; }
+  if(!items.length){ host.innerHTML = uniEmpty("لا توجد نتائج لـ «" + raw + "».<br>جرّب كلمة أقصر أو دون تشكيل."); return; }
   QRLazy.render(host, items, uniNode);
   if(!wantAyah) return;
 
@@ -5265,7 +5265,7 @@ function renderStats(){
   if(m) m.textContent = tot.days ? (tot.days === 1 ? "يوم واحد فيه قراءة" : tot.days + " أيام فيها قراءة") : "لم تبدأ بعد";
   var f = $("statFoot");
   if(f) f.textContent = st >= 2 ? ("متتابع " + st + " يوم — استمر على هذا.")
-    : (tot.pages ? "افتح صفحة كل يوم والعدّاد هيزيد." : "أول ما تفتح صفحة من المصحف، الحساب يبدأ من هنا.");
+    : (tot.pages ? "افتح صفحة كل يوم وسيزيد العدّاد." : "أول ما تفتح صفحة من المصحف، الحساب يبدأ من هنا.");
 }
 
 /* ---------- مشاركة الآية ---------- */
@@ -5280,13 +5280,13 @@ function fallbackCopy(txt){
   ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
   document.body.appendChild(ta);
   ta.select();
-  try{ document.execCommand("copy"); toast("اتنسخت — الصقها في أي مكان"); }
+  try{ document.execCommand("copy"); toast("تم النسخ — الصقها في أي مكان"); }
   catch(e){ toast("تعذّر النسخ في هذا المتصفح"); }
   document.body.removeChild(ta);
 }
 function copyText(txt){
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ toast("اتنسخت — الصقها في أي مكان"); })
+    navigator.clipboard.writeText(txt).then(function(){ toast("تم النسخ — الصقها في أي مكان"); })
       .catch(function(){ fallbackCopy(txt); });
     return;
   }
@@ -5296,7 +5296,7 @@ function copyText(txt){
   var btn = $("shareAyah");
   if(!btn) return;
   btn.addEventListener("click", function(){
-    if(!curAyahs || !curAyahs.length){ toast("افتح صفحة من المصحف الأول"); return; }
+    if(!curAyahs || !curAyahs.length){ toast("افتح صفحة من المصحف أولًا"); return; }
     var i = readerIndex();
     if(i < 0 || i >= curAyahs.length) i = 0;
     var a = curAyahs[i];
@@ -5432,7 +5432,7 @@ setTimeout(function(){
         for(var i=0;i<w.length;i++) w[i](TAF);
       }).catch(function(){
         tafLoading = false; tafWait = [];
-        $("tafBody").textContent = "التفسير بيتحمّل أول مرة وانت متصل بالنت. جرّب تفتحه تاني وفيه نت.";
+        $("tafBody").textContent = "التفسير يُحمَّل أول مرة وأنت متصل بالإنترنت. أعد فتحه عند وجود اتصال.";
       });
   }
   function tafPaint(){
