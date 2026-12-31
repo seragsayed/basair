@@ -17,6 +17,34 @@
   }
   window.QR12 = { is24: is24, set24: set24, hm: hm };
 
+  /* إعادة كتابة الأوقات المعروضة نفسها — لأن بعض القوايم بتترسم قبل تحميل الملف ده */
+  var SEL = "#plist .pitem .t, #nextTime, .p26-j-time, .vf-stamp-time, #qiblaDeg";
+  function norm(txt) {
+    var t = String(txt || "").trim();
+    var m = /^(\d{1,2}):(\d{2})(?:\s*(ص|م))?$/.exec(t);
+    if (!m) return null;
+    var h = Number(m[1]);
+    if (m[3]) { h = h % 12; if (m[3] === "م") h += 12; }
+    return { h: h, m: Number(m[2]) };
+  }
+  function retime() {
+    var nodes = document.querySelectorAll(SEL);
+    Array.prototype.forEach.call(nodes, function (el) {
+      var v = norm(el.textContent);
+      if (!v) return;
+      var out = hm(v.h, v.m);
+      if (el.textContent !== out) el.textContent = out;
+    });
+  }
+  var obs = null;
+  function watch() {
+    if (obs || !window.MutationObserver) return;
+    obs = new MutationObserver(function () { retime(); });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  window.QR12.retime = retime;
+
+
   function $(id) { return document.getElementById(id); }
   function paint() {
     var b12 = $("clock12Btn12"), b24 = $("clock24Btn24");
@@ -25,6 +53,7 @@
   }
   function apply() {
     paint();
+    try { if (window.QR12 && QR12.retime) QR12.retime(); } catch (e) { }
     /* نجبر كارت الصلاة يتبني من جديد بالأرقام الجديدة */
     try {
       var pr = document.getElementById("hmPrayers");
@@ -56,7 +85,8 @@
     $("clock24Btn24").addEventListener("click", function () { set24(true); var m = $("clockMeta"); if (m) m.textContent = "٢٤ ساعة"; apply(); });
     paint();
   }
-  setInterval(build, 1500);
+  setInterval(function () { build(); retime(); watch(); }, 1200);
+  setTimeout(function(){ retime(); watch(); }, 1500);
   document.addEventListener("DOMContentLoaded", build);
   setTimeout(build, 500);
 })();
