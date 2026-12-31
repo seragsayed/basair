@@ -21,7 +21,7 @@ function rxBuild(){
   row.appendChild(kSt);
   if(play&&play.parentNode){ play.parentNode.insertBefore(row, play); row.appendChild(play); }
   row.appendChild(kVol);
-  card.appendChild(gr);
+  if(screen.nextSibling) card.insertBefore(gr, screen.nextSibling); else card.appendChild(gr);
   kSt.addEventListener('click',function(){ var n=document.getElementById('surahNext')||document.getElementById('nextStation'); if(n) n.click(); });
   var au=document.querySelector('audio');
   kVol.addEventListener('click',function(){ var a=document.querySelector('audio'); if(!a) return; a.volume=(a.volume>=0.99)?0.5:Math.min(1,a.volume+0.25); });
@@ -84,6 +84,8 @@ function timings(){
 }
 var AR='٠١٢٣٤٥٦٧٨٩';
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});}
+function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return ar(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; var mer=(H<12?'\u0635':'\u0645'); return ar(h+':'+M)+' '+mer;}
+function t12b(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return ar(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; return ar(h+':'+M);}
 function toMin(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(Number(m[1])*60+Number(m[2])):null;}
 var NAMES=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
 var ICONS=[
@@ -107,7 +109,7 @@ function paint(){
     var h='';
     for(var j=0;j<NAMES.length;j++){
       if(mins[j]===null) continue;
-      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+ar(t[IDS[j]]||'')+'</div></div>';
+      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+t12(t[IDS[j]])+'</div></div>';
     }
     pr.innerHTML=h; pr.setAttribute('data-built','1');
   } else if(pr){
@@ -120,6 +122,9 @@ function paint(){
   var c=$('hmCount'); if(c) c.textContent=ar(p(hh)+':'+p(mm)+':'+p(ss));
   var arc=$('hmArc');
   if(arc){ var tot=6*3600, frac=Math.min(1,Math.max(0,secsLeft/tot)); arc.setAttribute('stroke-dashoffset', String((270*(1-frac)).toFixed(1))); }
+  var nn=$('homeNextName'), nt=$('homeNextTime');
+  if(nn && next>=0 && mins[next]!==null) nn.textContent=NAMES[next];
+  if(nt && next>=0 && mins[next]!==null) nt.textContent=t12(t[IDS[next]]);
   var dots=$('hmDots');
   if(dots && dots.getAttribute('data-built')!=='1'){
     var dh='';
