@@ -446,7 +446,7 @@
     s.fired = tag; write(JK, s);
     /* لو التطبيق كان مقفول أول المدة، بنقول الوقت الفاضل الحقيقي مش عدد الدقايق المضبوط */
     var left = Math.max(0, Math.round((jumuAt - now) / 60000));
-    var msg = left > 0 ? ("فاضل " + left + (left === 1 ? " دقيقة" : " دقيقة") + " على صلاة الجمعة")
+    var msg = left > 0 ? ("المتبقي " + left + (left >= 3 && left <= 10 ? " دقائق" : " دقيقة") + " على صلاة الجمعة")
                        : "دخل وقت صلاة الجمعة";
     toast(msg);
     notify("صلاة الجمعة", left > 0 ? (msg + " — " + clock12(jumuStr)) : (clock12(jumuStr) + " — " + msg));
@@ -497,7 +497,7 @@
       '<div class="p26-j-row">' +
         '<label for="p26JumuMin">تنبيه قبلها</label>' +
         '<select id="p26JumuMin" class="p26-sel">' +
-          [10, 15, 30, 60].map(function (v) { return '<option value="' + v + '">' + v + " دقيقة</option>"; }).join("") +
+          [10, 15, 30, 60].map(function (v) { return '<option value="' + v + '">' + v + (v <= 10 ? " دقائق" : " دقيقة") + "</option>"; }).join("") +
         "</select>" +
       "</div>" +
       '<div class="p26-j-row p26-j-row2">' +
@@ -514,7 +514,7 @@
     sel.value = String(s.min);
     sel.addEventListener("change", function () {
       var st = jumuSettings(); st.min = Number(this.value) || 30; st.fired = ""; write(JK, st);
-      toast("التنبيه قبل الجمعة بـ " + st.min + " دقيقة");
+      toast("التنبيه قبل الجمعة بـ " + st.min + (st.min <= 10 ? " دقائق" : " دقيقة"));
       paintJumu();
     });
     sw.addEventListener("click", function () {

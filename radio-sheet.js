@@ -162,7 +162,7 @@
       a.muted=!a.muted;
       var k=el.querySelector('i'); if(k) k.style.transform='translate(-50%,0) rotate('+(-135+(a.muted?0:270))+'deg)';
       var p=document.getElementById('rxsPct'); if(p) p.textContent=a.muted?'مكتوم':'صوت';
-      var vb2=document.querySelector('#rxs .rxs-volpct'); if(vb2) vb2.textContent=a.muted?'مكتوم':'شغال';
+      var vb2=document.querySelector('#rxs .rxs-volpct'); if(vb2) vb2.textContent=a.muted?'مكتوم':'يعمل';
       el.setAttribute('aria-label',a.muted?'إلغاء الكتم':'كتم الصوت');
     });
   }
@@ -276,7 +276,7 @@
     var vk=document.querySelector('#rxsVol');
     if(vk&&!vk.__mute){ var v=vk?vk.querySelector('i'):null; if(v&&a) v.style.transform='translate(-50%,0) rotate('+(-135+a.volume*270)+'deg)'; }
     var pc=document.getElementById('rxsPct'); if(pc&&a) pc.textContent=(vk&&vk.__mute)?(a.muted?'مكتوم':'صوت'):Math.round(a.volume*100)+'%';
-    var vp=document.querySelector('#rxs .rxs-volpct'); if(vp&&a) vp.textContent=(vk&&vk.__mute)?(a.muted?'مكتوم':'شغال'):(Math.round(a.volume*100)+'%');
+    var vp=document.querySelector('#rxs .rxs-volpct'); if(vp&&a) vp.textContent=(vk&&vk.__mute)?(a.muted?'مكتوم':'يعمل'):(Math.round(a.volume*100)+'%');
   }
 
   function open(){

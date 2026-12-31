@@ -496,7 +496,7 @@ $$("#sleepRow .chip").forEach(function(c){
     S.sleepMin = m;
     S.sleepEnd = Date.now() + m*60000;
     save(); renderSleep();
-    toast("سيتوقف الصوت بعد " + toAr(m) + " دقيقة");
+    toast("سيتوقف الصوت بعد " + toAr(m) + (m <= 10 ? " دقائق" : " دقيقة"));
   });
 });
 setInterval(sleepTick, 1000);
@@ -4854,12 +4854,17 @@ function relTime(ts){
   if(!ts) return "";
   var m = Math.floor((Date.now() - ts) / 60000);
   if(m < 1) return " · الآن";
-  if(m < 60) return " · منذ " + toAr(m) + " دقيقة";
+  if(m === 1) return " · منذ دقيقة";
+  if(m === 2) return " · منذ دقيقتين";
+  if(m < 60) return " · منذ " + toAr(m) + (m <= 10 ? " دقائق" : " دقيقة");
   var h = Math.floor(m/60);
-  if(h < 24) return " · منذ " + toAr(h) + " ساعة";
+  if(h === 1) return " · منذ ساعة";
+  if(h === 2) return " · منذ ساعتين";
+  if(h < 24) return " · منذ " + toAr(h) + (h <= 10 ? " ساعات" : " ساعة");
   var d = Math.floor(h/24);
   if(d === 1) return " · أمس";
-  if(d < 30) return " · منذ " + toAr(d) + " يوم";
+  if(d === 2) return " · منذ يومين";
+  if(d < 30) return " · منذ " + toAr(d) + (d <= 10 ? " أيام" : " يومًا");
   return "";
 }
 var IC_BOOK = '<svg viewBox="0 0 24 24"><path d="M4 5.6c3-1 6-1 8 .8 2-1.8 5-1.8 8-.8V19c-3-1-6-1-8 .8-2-1.8-5-1.8-8-.8z"/><path d="M12 6.4v13.4"/></svg>';
