@@ -1,0 +1,40 @@
+name: Gemini review
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install -g @google/gemini-cli
+      - name: Review changed files
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git diff --name-only HEAD^ HEAD > /tmp/changed.txt || true
+          {
+            echo "راجع التغييرات دي في تطبيق ويب ثابت، واكتب ملاحظاتك في صورة قائمة مرقمة قصيرة:"
+            echo "١) أي خطأ برمجي أو كود ميت"
+            echo "٢) أي مشكلة تباين ألوان (نص قريب من لون خلفيته)"
+            echo "٣) أي نص عربي مكتوب بلهجة عامية أو فيه خطأ إملائي"
+            echo "اكتب بالفصحى، من غير كلام زيادة."
+            echo
+            while read -r f; do [ -f "$f" ] && echo "=== $f ===" && head -c 12000 "$f"; done < /tmp/changed.txt
+          } > /tmp/prompt.txt
+          gemini -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
+          head -c 50000 /tmp/out.md > /tmp/final.md
+      - name: Post as issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --title "مراجعة Gemini — ${GITHUB_SHA::7}" --body-file /tmp/final.md || true
