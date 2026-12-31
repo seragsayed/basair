@@ -545,3 +545,14 @@ html body #view-settings .mt-switch button{min-height:44px !important;flex:1 1 a
 html body:has(#view-more.active){padding-bottom:0 !important}
 html body:has(#view-more.active) .wrap{padding-bottom:0 !important}
 html body:has(#view-more.active) #view-more{padding-bottom:0 !important;margin-bottom:0 !important}
+
+/* ===== ٨٦ — صفحة الأذكار: أقسام بس، والقسم يفتح لوحده ===== */
+html body .adh-secs{display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+html body .adh-sec{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+ min-height:64px;padding:14px 16px;border-radius:16px;border:1px solid rgba(20,40,72,.18);
+ background:#F4F0E8;color:#142848;font:inherit;text-align:start;cursor:pointer}
+html body .adh-sec b{font-size:15px;font-weight:800}
+html body .adh-sec span{font-size:12px;color:rgba(20,40,72,.62)}
+html body .adh-sec .adh-sec-go{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);
+ font-style:normal;font-size:22px;color:rgba(20,40,72,.45)}
+html body #view-adhkar:not(.adh-open) .seg{display:none !important}
