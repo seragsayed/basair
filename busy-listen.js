@@ -89,7 +89,7 @@
     var b = document.createElement("button");
     b.id = "busyBtn";
     b.type = "button";
-    b.innerHTML = "اسمع وأنت مشغول<small>أقصر 8 قصص صوتية متتابعة — للمشي أو القيادة</small>";
+    b.innerHTML = "اسمع وأنت مشغول<small>أقصر ثماني قصص صوتية متتابعة — للمشي أو القيادة</small>";
     b.addEventListener("click", start);
     v.insertBefore(b, v.firstChild);
   }
