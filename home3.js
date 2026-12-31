@@ -107,6 +107,7 @@ function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});}
 /* أوقات الصلاة بأرقام لاتينية: ٥ و٠ بيتشابهوا في الخط العربي والتوقيت بيتقرأ غلط */
 function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); if(window.QR12&&QR12.hm) return QR12.hm(+m[1],+m[2]); var H=+m[1],M=m[2]; return (H<10?'0':'')+H+':'+M;}
 function t24(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); if(window.QR12&&QR12.hm) return QR12.hm(+m[1],+m[2]); var H=+m[1]; return (H<10?'0':'')+H+':'+m[2];}
+function tStrip(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); if(window.QR12&&QR12.hm) return QR12.hm(+m[1],+m[2]).replace(/\s([\u0635\u0645])$/,'$1'); return t24(v);}
 function t12b(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; return h+':'+M;}
 function toMin(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(Number(m[1])*60+Number(m[2])):null;}
 var NAMES=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
@@ -150,7 +151,7 @@ function paint(){
     var h='';
     for(var j=0;j<NAMES.length;j++){
       if(mins[j]===null) continue;
-      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+t24(t[IDS[j]])+'</div></div>';
+      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+tStrip(t[IDS[j]])+'</div></div>';
     }
     pr.innerHTML=h; pr.setAttribute('data-sig',sig); fitRow(pr);
   } else if(pr){
