@@ -76,16 +76,28 @@ var HTML='<div class="v3">'
 var host=document.getElementById('view-home');
 if(host) host.innerHTML=HTML;
 function timings(){
+  /* مصدر واحد: مواقيت النهاردة للمدينة والطريقة المختارة نفسها.
+     قبل كده كان بياخد أول مفتاح qr_prayer_ في الكاش مهما كان يومه أو مدينته،
+     فالصف كان ممكن يعرض مواقيت يوم تاني. */
+  var city='benisuef', method='5';
   try{
-    var ks=Object.keys(localStorage).filter(function(k){return k.indexOf('qr_prayer_')===0;});
-    if(ks.length) return JSON.parse(localStorage.getItem(ks[0])).timings;
+    var st=JSON.parse(localStorage.getItem('qr_v2')||'null');
+    if(st&&st.settings){ if(st.settings.city) city=String(st.settings.city); if(st.settings.method!=null) method=String(st.settings.method); }
+  }catch(e){}
+  var d=new Date(), k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var T=window.QRTimes&&window.QRTimes.today;
+  if(T&&T.timings&&T.day===k&&(!T.city||T.city===city)) return T.timings;
+  try{
+    var v=JSON.parse(localStorage.getItem('qr_prayer_'+k+'_'+city+'_'+method)||'null');
+    if(v&&v.timings) return v.timings;
   }catch(e){}
   return null;
 }
 var AR='٠١٢٣٤٥٦٧٨٩';
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});}
-function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return ar(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; var mer=(H<12?'\u0635':'\u0645'); return ar(h+':'+M)+' '+mer;}
-function t12b(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return ar(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; return ar(h+':'+M);}
+/* أوقات الصلاة بأرقام لاتينية: ٥ و٠ بيتشابهوا في الخط العربي والتوقيت بيتقرأ غلط */
+function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; var mer=(H<12?'\u0635':'\u0645'); return h+':'+M+' '+mer;}
+function t12b(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; return h+':'+M;}
 function toMin(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(Number(m[1])*60+Number(m[2])):null;}
 var NAMES=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
 var ICONS=[
@@ -97,21 +109,40 @@ var ICONS=[
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 4.5 18 6l1.5.4-1 1.2.2 1.5-1.4-.6-1.3.7.1-1.5-1-1.2L17 6z"/></svg>'
 ];
 var IDS=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+/* كل وقت في عموده: لو النص أطول من الخانة (أوقات زي 11:59 ص على موبايل ضيق)
+   بنصغّر خط القيمة دي لوحدها لحد ما تدخل جوّاها — مش بنغيّر خط التطبيق ولا ألوانه،
+   وبكده مفيش وقت بيدخل على اللي جنبه. */
+function fitRow(pr){
+  if(!pr) return;
+  for(var i=0;i<pr.children.length;i++){
+    var c=pr.children[i], v=c.querySelector('.v');
+    if(!v) continue;
+    v.style.fontSize='';
+    var fs=parseFloat(getComputedStyle(v).fontSize)||13, guard=0;
+    while(v.scrollWidth>c.clientWidth-1 && fs>8.5 && guard++<14){ fs-=0.5; v.style.fontSize=fs+'px'; }
+  }
+}
 function paint(){
   var t=timings(); if(!t) return;
   var now=new Date(), nowMin=now.getHours()*60+now.getMinutes(), nowSec=now.getSeconds();
   var mins=IDS.map(function(k){return toMin(t[k]);});
-  var next=-1;
-  for(var i=0;i<mins.length;i++){ if(mins[i]!==null&&mins[i]>nowMin){ next=i; break; } }
+  /* الصلاة القادمة والعدّاد من الصلوات الخمس بس: الشروق ليه وقت في الصف لكنه مش أذان */
+  var PIDX=[0,2,3,4,5], next=-1;
+  for(var pi=0;pi<PIDX.length;pi++){ var ix=PIDX[pi]; if(mins[ix]!==null&&mins[ix]>nowMin){ next=ix; break; } }
   if(next<0) next=0;
   var pr=$('hmPrayers');
-  if(pr && pr.getAttribute('data-built')!=='1'){
+  var sig='';
+  try{
+    var s0=JSON.parse(localStorage.getItem('qr_v2')||'null'), s0s=(s0&&s0.settings)||{};
+    sig=(s0s.city||'')+'|'+(s0s.method||'')+'|'+t.Fajr+'|'+t.Maghrib;
+  }catch(e){}
+  if(pr && pr.getAttribute('data-sig')!==sig){
     var h='';
     for(var j=0;j<NAMES.length;j++){
       if(mins[j]===null) continue;
       h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+t12(t[IDS[j]])+'</div></div>';
     }
-    pr.innerHTML=h; pr.setAttribute('data-built','1');
+    pr.innerHTML=h; pr.setAttribute('data-sig',sig); fitRow(pr);
   } else if(pr){
     [].forEach.call(pr.children,function(c,idx){ c.classList.toggle('on', idx===next); });
   }
@@ -119,7 +150,7 @@ function paint(){
   if(mins[target]!==null){ secsLeft=(mins[target]-nowMin)*60-nowSec; if(secsLeft<0) secsLeft+=86400; }
   var hh=Math.floor(secsLeft/3600), mm=Math.floor(secsLeft%3600/60), ss=secsLeft%60;
   var p=function(n){return (n<10?'0':'')+n;};
-  var c=$('hmCount'); if(c) c.textContent=ar(p(hh)+':'+p(mm)+':'+p(ss));
+  var c=$('hmCount'); if(c) c.textContent=p(hh)+':'+p(mm)+':'+p(ss);
   var arc=$('hmArc');
   if(arc){ var tot=6*3600, frac=Math.min(1,Math.max(0,secsLeft/tot)); arc.setAttribute('stroke-dashoffset', String((270*(1-frac)).toFixed(1))); }
   var nn=$('homeNextName'), nt=$('homeNextTime');
@@ -175,4 +206,5 @@ function syncHead(){
 }
 function all(){ mtBuild(); paint(); syncHead(); rxBuild(); }
 all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){paint();syncHead();rxBuild();},1000);
+window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.getAttribute('data-sig')) p.setAttribute('data-sig',''); paint(); } });
 })();
