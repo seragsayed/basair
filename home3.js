@@ -48,10 +48,12 @@ function mtApply(t){
 }
 window.__mt=mtApply;
 function mtBuild(){
-  var v=$('view-more'); if(!v||$('mtSwitchBox')) return;
+  /* قرار سراج: الإعدادات مكانها «الإعدادات» مش «المزيد» */
+  var v=$('view-settings')||$('view-more'); if(!v||$('mtSwitchBox')) return;
   var d=document.createElement('div'); d.className='mt-switch'; d.id='mtSwitchBox';
   d.innerHTML='<div class="mt-lbl">الشكل</div><button type="button" data-mt="teal">كحلي + ذهبي</button><button type="button" data-mt="fajr">الفجر</button>';
-  v.insertBefore(d,v.firstChild);
+  if(v.id==='view-settings'){ var f=v.querySelector('footer'); if(f) v.insertBefore(d,f); else v.appendChild(d); }
+  else v.insertBefore(d,v.firstChild);
   [].forEach.call(d.querySelectorAll('button[data-mt]'),function(x){x.addEventListener('click',function(){mtApply(x.getAttribute('data-mt'));});});
   mtApply(document.documentElement.getAttribute('data-mt')||'teal');
 }
