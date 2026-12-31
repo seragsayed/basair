@@ -344,7 +344,7 @@
       '</div>' +
       '<button type="button" class="qpl-btn qpl-primary" id="qplAddBtn">أضف للقائمة</button>' +
       (cur ? '<button type="button" class="qpl-btn" id="qplAddNow">أضف ما يعمل الآن (' + esc(surahTitle(cur.s)) + ')</button>' : "") +
-      '<div class="qpl-hint">التلاوات محفوظة على جهازك بس، وبتفضل بعد ما تقفل التطبيق.</div>' +
+      '<div class="qpl-hint">التلاوات محفوظة على جهازك فقط، وتبقى بعد إغلاق التطبيق.</div>' +
       '</div>';
     return html;
   }
@@ -353,7 +353,7 @@
     if (!body) { return; }
     if (D.tab === "add") {
       if (!SURAHS) {
-        body.innerHTML = '<div class="qpl-empty"><b>بيجهّز السور…</b></div>';
+        body.innerHTML = '<div class="qpl-empty"><b>جارٍ تجهيز السور…</b></div>';
         loadSurahs(function () { render(); });
         return;
       }

@@ -209,7 +209,7 @@
     var s = curStation();
     if (!s) { return; }
     var what = isRec(s) ? (surahTitle(surahNo()) + " بصوت " + s.name) : (s.name + " — بث مباشر");
-    var txt = "بسمع " + what + "\nمن تطبيق إذاعة القرآن الكريم\n" + APP_URL;
+    var txt = "أستمع إلى " + what + "\nمن تطبيق إذاعة القرآن الكريم\n" + APP_URL;
     if (navigator.share) {
       try { navigator.share({ title: "إذاعة القرآن الكريم", text: txt }).catch(function () { }); return; } catch (e) { }
     }
@@ -252,7 +252,7 @@
         '<button type="button" class="chip" id="p3shuffle">' + IC.shuffle + ' عشوائي</button>' +
         '<button type="button" class="chip" id="p3queue">' + IC.list + ' القائمة <b class="p3-badge" id="p3badge">0</b></button>' +
         '<button type="button" class="chip" id="p3fav" aria-pressed="false">' + IC.heart + ' <span id="p3favTxt">مفضلة</span></button>' +
-        '<button type="button" class="chip" id="p3later">' + IC.plus + ' استمع لاحقاً</button>' +
+        '<button type="button" class="chip" id="p3later">' + IC.plus + ' استمع لاحقًا</button>' +
         '<button type="button" class="chip" id="p3share">' + IC.share + ' مشاركة</button>' +
       '</div>';
 
@@ -319,9 +319,9 @@
 
     var s = curStation();
     body.appendChild(mk("div", "m22-note",
-      (isRec(s) ? ("سور " + s.name) : "الإذاعات") + " — الذي يأتي بالترتيب، و«التالي» يسير عليه"));
+      (isRec(s) ? ("سور " + s.name) : "الإذاعات") + " — الترتيب هو ترتيب التشغيل، و«التالي» يسير عليه"));
 
-    if (!Q.list.length) { body.appendChild(mk("div", "m22-note", "القائمة فاضية.")); }
+    if (!Q.list.length) { body.appendChild(mk("div", "m22-note", "القائمة فارغة.")); }
 
     Q.list.slice(Q.i).forEach(function (it, n) {
       var i = Q.i + n;
@@ -347,7 +347,7 @@
           var up = mk("button", "rshare");
           up.type = "button";
           up.innerHTML = IC.up;
-          up.setAttribute("aria-label", "اطلع فوق");
+          up.setAttribute("aria-label", "أعلى");
           up.addEventListener("click", function () { moveItem(i, -1); });
           row.appendChild(up);
         }
@@ -355,14 +355,14 @@
           var dn = mk("button", "rshare");
           dn.type = "button";
           dn.innerHTML = IC.down;
-          dn.setAttribute("aria-label", "انزل تحت");
+          dn.setAttribute("aria-label", "أسفل");
           dn.addEventListener("click", function () { moveItem(i, 1); });
           row.appendChild(dn);
         }
         var del = mk("button", "rshare");
         del.type = "button";
         del.innerHTML = IC.x;
-        del.setAttribute("aria-label", "شيل من القائمة");
+        del.setAttribute("aria-label", "أزل من القائمة");
         del.addEventListener("click", function () { removeItem(i); });
         row.appendChild(del);
       }
@@ -373,7 +373,7 @@
 
     var rem = sleepRemain();
     if (rem > 0) {
-      body.appendChild(mk("div", "m22-note", "مؤقت النوم يعمل — المتبقي " + mmss(rem / 1000) + "، وهيوقف الصوت لوحده"));
+      body.appendChild(mk("div", "m22-note", "مؤقت النوم يعمل — المتبقي " + mmss(rem / 1000) + "، وسيتوقف الصوت تلقائيًا"));
     }
     body.appendChild(mk("div", "m22-note", "الترتيب أعلاه هو ترتيب التشغيل. «السابق» يعود في القائمة نفسها."));
 
@@ -397,15 +397,15 @@
     var now = stt.now || null;
 
     var head = mk("div", "shead");
-    head.appendChild(mk("div", "stitle", "استمع لاحقاً"));
-    head.appendChild(mk("div", "smeta", list.length ? (list.length + " في القائمة") : "فاضية"));
+    head.appendChild(mk("div", "stitle", "استمع لاحقًا"));
+    head.appendChild(mk("div", "smeta", list.length ? (list.length + " في القائمة") : "فارغة"));
     body.appendChild(head);
 
     if (now) {
       var r0 = mk("div", "m22-tool p3-row");
       var t0 = mk("div", "p3-tx");
       var q1 = mk("div"); q1.appendChild(mk("b", null, laterTitle(A, now)));
-      var q2 = mk("div"); q2.appendChild(mk("span", "smeta", "شغال من «استمع لاحقاً»"));
+      var q2 = mk("div"); q2.appendChild(mk("span", "smeta", "يعمل من «استمع لاحقًا»"));
       t0.appendChild(q1); t0.appendChild(q2);
       r0.appendChild(t0);
       body.appendChild(r0);
@@ -425,7 +425,7 @@
 
     var acts = mk("div", "sleeprow");
     if (list.length) {
-      var play = mk("button", "chip", "شغّل «استمع لاحقاً»");
+      var play = mk("button", "chip", "شغّل «استمع لاحقًا»");
       play.type = "button";
       play.addEventListener("click", function () {
         try { A.play(list[0]); closeSheet(); } catch (e) { toast("تعذّر التشغيل"); }
@@ -493,7 +493,7 @@
     clampI();
     saveQ();
     openSheet();
-    toast("اتشال من القائمة");
+    toast("أُزيل من القائمة");
   }
 
   document.addEventListener("keydown", function (e) {

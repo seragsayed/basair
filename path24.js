@@ -96,7 +96,7 @@
       '<div class="q24-chal-b' + (streak >= CH ? " win" : "") + '">' + esc(badge) + "</div></div>" +
       '<div class="q24-ms">' + ms + "</div>" +
       '<div class="q24-chal-f">' + esc(foot) + "</div>" +
-      '<button class="q24-chal-go" id="q24ChalGo" type="button">افتح تحدي ٣٠ يوم</button>';
+      '<button class="q24-chal-go" id="q24ChalGo" type="button">افتح تحدي 30 يوم</button>';
   }
 
   function chalRender() {
@@ -357,7 +357,7 @@
         '<b>ختمة جماعية</b><span class="vsp"></span></div>' +
       '<div class="card" id="q24KhEmpty" style="display:none">' +
         '<div class="shead"><div class="stitle">ابدأ ختمة</div></div>' +
-        '<div class="q24-note">المصحف ٣٠ جزءًا. اقسمها على من معك، وليعلّم كل واحد جزأه بمجرد أن يخلص. لا سيرفر ولا حساب — والحالة تنتقل في رابط.</div>' +
+        '<div class="q24-note">المصحف 30 جزءًا. اقسمها على من معك، وليعلّم كل واحد جزأه بمجرد أن ينتهي. لا خادم ولا حساب — والحالة تنتقل في رابط.</div>' +
         '<div class="srow2"><label>اسم الختمة</label><input class="q24-in" id="q24KhNewName" placeholder="ختمة العيلة"></div>' +
         '<div class="srow2"><label>اسمك</label><input class="q24-in" id="q24KhNewMe" placeholder="اسمك"></div>' +
         '<button class="btn gold" id="q24KhNew">ابدأ الختمة</button>' +
@@ -369,13 +369,13 @@
           '<div class="q24-top"><div class="q24-big" id="q24KhBig">0</div><div class="q24-sub">اضغط على جزئك، وبعد أن تنتهي اضغطه مرة أخرى</div></div>' +
           '<div class="q24-juz" id="q24KhGrid"></div>' +
           '<div class="q24-mem" id="q24KhMem"></div>' +
-          '<button class="btn gold" id="q24KhShare">ابعت رابط الدعوة</button>' +
-          '<button class="btn" id="q24KhImp">عندك رابط من صاحبك؟</button>' +
+          '<button class="btn gold" id="q24KhShare">أرسل رابط الدعوة</button>' +
+          '<button class="btn" id="q24KhImp">لديك رابط من صديقك؟</button>' +
           '<div class="q24-imp" id="q24KhImpRow" style="display:none">' +
             '<input class="q24-in" id="q24KhImpIn" placeholder="الصق الرابط هنا">' +
             '<button class="btn" id="q24KhImpGo">افتح</button>' +
           "</div>" +
-          '<div class="noterow">يحمل الرابط حالة الختمة عند نسخه. ومن يفتحه يرى الأجزاء ويأخذ جزأه، ويعيد إليك رابطًا محدّثًا — انسخه من عنده وكمّل بيه. لو خدتوا روابط في نفس الوقت، آخر تحديث هو اللي بيكسب.</div>' +
+          '<div class="noterow">يحمل الرابط حالة الختمة عند نسخه. ومن يفتحه يرى الأجزاء ويأخذ جزأه، ويعيد إليك رابطًا محدّثًا — انسخه منه وأكمل به. إذا أخذتم روابط في الوقت نفسه، فآخر تحديث هو المعتمد.</div>' +
         "</div>" +
         '<div class="card">' +
           '<div class="shead"><div class="stitle">اسمك في الختمة</div></div>' +

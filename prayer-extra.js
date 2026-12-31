@@ -312,7 +312,7 @@ function renderEvents(ahead){
   var html = "";
   for(var i = 0; i < Math.min(5, ahead.length); i++){
     var ev = ahead[i];
-    var when = ev.days === 0 ? "النهاردة" : (ev.days === 1 ? "غدًا" : "باقي " + ev.days + " يوم");
+    var when = ev.days === 0 ? "اليوم" : (ev.days === 1 ? "غدًا" : "باقي " + ev.days + " يوم");
     var date = ev.hd + " " + HM[ev.hm - 1] + " " + ev.hy + " هـ";
     html += '<div class="px-ev' + (ev.days <= 3 ? " near" : "") + '">' +
       '<div class="px-ev-n">' + ev.name + '</div>' +
@@ -329,7 +329,7 @@ function renderEvents(ahead){
     try{ seen = localStorage.getItem("qr_x_ev_ann"); }catch(e){}
     if(seen !== tag){
       try{ localStorage.setItem("qr_x_ev_ann", tag); }catch(e){}
-      var body = near.days === 0 ? ("النهاردة " + near.name) :
+      var body = near.days === 0 ? ("اليوم " + near.name) :
         ("باقي " + near.days + " يوم على " + near.name + " — " + near.hd + " " + HM[near.hm - 1]);
       toast(body);
       notify("مناسبة قريبة", body);

@@ -344,7 +344,7 @@
 
   /* --------------------------- تبويب التلاوات --------------------------- */
   function recitersHTML() {
-    var h = '<div class="p21-note p21-why">ده بينزّل تلاوة السورة كاملة وتشتغل من غير نت. المصحف نفسه بيقرا آية آية من النت.</div>' + saverStrip() + queueCard() + '<div class="secttl">القرّاء<span class="p21-cnt">' + num(REC.length) + ' قارئ</span></div>';
+    var h = '<div class="p21-note p21-why">هذا ينزّل تلاوة السورة كاملة وتعمل دون اتصال. المصحف نفسه يقرأ آية آية من الإنترنت.</div>' + saverStrip() + queueCard() + '<div class="secttl">القرّاء<span class="p21-cnt">' + num(REC.length) + ' قارئ</span></div>';
     h += '<div class="p21-recs">';
     REC.forEach(function (r) {
       var n = idxList(r.id).length, k = kbpsOf(r.id);
@@ -361,7 +361,7 @@
     var on = saver();
     return '<div class="p21-strip' + (on ? ' on' : '') + '">' +
       '<span class="p21-stripic">' + (on ? IC_CHECK : IC_DL) + '</span>' +
-      '<span class="p21-striptx"><b>' + (on ? 'موفّر البيانات شغال' : 'موفّر البيانات مقفول') + '</b>' +
+      '<span class="p21-striptx"><b>' + (on ? 'موفّر البيانات مفعّل' : 'موفّر البيانات مُعطَّل') + '</b>' +
       '<span>' + (on ? ((window.innerWidth <= 360 ? 'التحميل التلقائي مقفول · ' : 'التحميل التلقائي والجماعي مقفول · ') + num(CAP_KBPS) + ' ك.ب/ث') : 'بيسمح بالتحميل التلقائي والجماعي') + '</span></span>' +
       '<button type="button" class="p21-sw' + (on ? ' on' : '') + '" data-act="saver" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="موفّر البيانات"><i></i></button>' +
       '</div>';
@@ -408,7 +408,7 @@
   /* ------------------------- شاشة قارئ واحد ------------------------- */
   function detailHTML(rid) {
     var r = recById(rid);
-    if (!r) return '<div class="card"><div class="p21-note">القارئ مش موجود.</div></div>';
+    if (!r) return '<div class="card"><div class="p21-note">القارئ غير موجود.</div></div>';
     var have = idxList(rid).length, tot = DATA[rid] ? Math.round(DATA[rid].total) : 0;
     var h = '<div class="card p21-rhead">' +
       '<div class="p21-rh1"><span class="p21-rph big">' + (r.img ? p21pic(r.img) : '<span class="p21-rini">۩</span>') + '</span>' +
@@ -418,7 +418,7 @@
         '<button type="button" class="btn gold" data-act="all" data-rid="' + rid + '">تحميل كل السور</button>' +
         '<button type="button" class="btn" data-act="juz" data-rid="' + rid + '">تحميل جزء</button>' +
       '</div>' +
-      (saver() ? '<div class="p21-note warn">موفّر البيانات شغال: التحميل الجماعي مقفول. نزّل سورة سورة، أو اقفل الموفّر الأول.</div>' : '') +
+      (saver() ? '<div class="p21-note warn">موفّر البيانات مفعّل: التحميل الجماعي مُعطَّل. نزّل سورة سورة، أو أوقف الموفّر أولًا.</div>' : '') +
       '</div>';
     if (sub.indexOf("juz:") === 0) h += juzHTML(rid);
     h += '<div class="secttl">السور</div><div class="p21-slist">';
@@ -445,13 +445,13 @@
   }
 
   function juzHTML(rid) {
-    var h = '<div class="card"><div class="shead"><div class="stitle">اختار الجزء</div><div class="smeta">' + esc(recName(rid)) + '</div></div><div class="p21-juz">';
+    var h = '<div class="card"><div class="shead"><div class="stitle">اختر الجزء</div><div class="smeta">' + esc(recName(rid)) + '</div></div><div class="p21-juz">';
     for (var j = 1; j <= 30; j++) {
       var list = juzSurahs(j), have = list.filter(function (s) { return idxHas(rid, s); }).length;
       h += '<button type="button" class="p21-jz' + (have === list.length ? ' on' : '') + '" data-act="juzdo" data-rid="' + rid + '" data-j="' + j + '">' +
         '<b>' + num(j) + '</b><small>' + num(list.length) + ' سورة</small></button>';
     }
-    return h + '</div><div class="p21-note">الملفات بالسورة، فينزّل الجزء السور التي فيه كاملة.</div></div>';
+    return h + '</div><div class="p21-note">الملفات مرتبة بالسورة، فتحميل الجزء ينزّل السور التي فيه كاملة.</div></div>';
   }
 
   var JUZ = null;
@@ -480,7 +480,7 @@
     var recs = REC.filter(function (r) { return idxList(r.id).length; });
     body.innerHTML = '<div class="card p21-store">' +
       '<div class="p21-big" id="p21Tot">…</div>' +
-      '<div class="p21-sub" id="p21TotSub">بنقرا الأحجام من الكاش…</div>' +
+      '<div class="p21-sub" id="p21TotSub">جارٍ قراءة الأحجام من ذاكرة التخزين…</div>' +
       '<div class="p21-bar big"><i id="p21TotBar" style="width:0%"></i></div>' +
       '<div class="p21-quota" id="p21Quota"></div>' +
       '</div>' +
@@ -493,8 +493,8 @@
             '<button type="button" class="p21-qbtn" data-act="delrec" data-rid="' + r.id + '" aria-label="حذف تلاوات ' + esc(r.name) + '">' + IC_TRASH + '</button>' +
             '</div>';
         }).join('') + '</div>' : '') +
-      '<div class="p21-note">الحجم المقروء ده من كاش الجهاز نفسه — مش تقدير من بيانات الـCDN.</div>' +
-      (cachedCount() ? '<button type="button" class="btn p21-danger" data-act="cleanall">تنضيف كل التحميلات</button>' : '');
+      '<div class="p21-note">هذا الحجم مقروء من ذاكرة الجهاز نفسها — وليس تقديرًا من بيانات الـCDN.</div>' +
+      (cachedCount() ? '<button type="button" class="btn p21-danger" data-act="cleanall">مسح كل التحميلات</button>' : '');
 
     var sums = {}, total = 0;
     var jobs = recs.map(function (r) {
@@ -530,13 +530,13 @@
     var body = $("p21Body"), w = wirdCfg(), p = permState();
     var pTxt = p === "granted" ? "مسموح" : p === "denied" ? "مرفوض من إعدادات الموبايل" : p === "default" ? "مطلوب بعد" : "المتصفح لا يدعمه";
     body.innerHTML = '<div class="card">' +
-      '<div class="shead"><div class="stitle">إشعار «حان وقت وردك»</div><div class="smeta">' + (w.on ? 'شغال' : 'مقفول') + '</div></div>' +
+      '<div class="shead"><div class="stitle">إشعار «حان وقت وردك»</div><div class="smeta">' + (w.on ? 'مفعّل' : 'مُعطَّل') + '</div></div>' +
       '<div class="srow2"><label for="p21WirdTime">الوقت</label><input type="time" id="p21WirdTime" value="' + esc(w.time) + '" step="60"></div>' +
       '<div class="p21-wrow"><span>الإشعار</span><button type="button" class="p21-sw' + (w.on ? ' on' : '') + '" data-act="wirdon" role="switch" aria-checked="' + (w.on ? 'true' : 'false') + '" aria-label="تشغيل إشعار الورد"><i></i></button></div>' +
       '<div class="p21-perm">الإذن: <b>' + pTxt + '</b>' + (p === "default" ? '<button type="button" class="p21-link" data-act="wirdperm">اطلب الإذن</button>' : '') + '</div>' +
       '<button type="button" class="btn" data-act="wirdtest">جرّب الإشعار الآن</button>' +
       '<div class="p21-note">' + (w.last ? 'آخر إشعار: ' + esc(w.last) + ' · ' : '') +
-        'يُرسل مرة واحدة في اليوم في الوقت الذي تختاره، وبيتجاهل لو وردك خلص خلاص. على الآيفون الإشعار بيوصل والتطبيق مفتوح أو في الخلفية القريبة — مفيش سيرفر بيدفع إشعارات.</div>' +
+        'يُرسل مرة واحدة في اليوم في الوقت الذي تختاره، ويتجاهل الإشعار إذا كان وردك قد اكتمل. على الآيفون الإشعار بيوصل والتطبيق مفتوح أو في الخلفية القريبة — لا يوجد خادمدفع إشعارات.</div>' +
       '</div>';
   }
 
