@@ -291,3 +291,7 @@ html body #view-prayer .vhback svg{transform:scaleX(-1)!important}
 
 /* ٥٣) أي ظل/هالة على عناوين الشاشات: يتشال من كل العناصر والأبناء */
 html body .viewhead,html body .viewhead *{text-shadow:none!important;filter:none!important}
+
+
+/* ٥٤) الليبل وشارة الحالة: مسافة بينهم بدل الالتصاق */
+html body .srow2 label{display:inline-flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}

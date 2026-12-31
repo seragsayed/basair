@@ -141,6 +141,7 @@
   }
   /* نسخة التطبيق من وسم السكربت نفسه — مفيش رقم مكتوب هنا */
   function appVersion() {
+    if (window.QR_BUILD) return String(window.QR_BUILD);   /* رقم البناء الحقيقي */
     if (window.QR_VERSION) return String(window.QR_VERSION);
     var ss = document.getElementsByTagName("script");
     for (var i = 0; i < ss.length; i++) {
