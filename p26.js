@@ -289,9 +289,12 @@
      عشان الرقمين ما يتناقضوش على نفس الشاشة (كان بيجي من Aladhan برقم مختلف بدقيقتين). */
   function localDhuhr(day) {
     try {
-      if (!window.QRTimes || !window.QRTimes.setToday) return "";
+      if (!window.QRTimes || !window.QRTimes.computeAt) return "";
       var c = cityInfo();
-      var r = window.QRTimes.setToday(c, { method: methodId(), school: 0 }, day);
+      var tz = (window.QRTimes.TZ_BY_CITY || {})[c.id] || "Africa/Cairo";
+      /* حساب نقي: setToday كان بيقلب QRTimes.today كلها على يوم الجمعة */
+      var r = window.QRTimes.computeAt(day || new Date(), Number(c.lat), Number(c.lon), tz,
+        { method: methodId(), school: 0 });
       var t = r && r.timings && r.timings.Dhuhr;
       return t ? String(t).split(" ")[0] : "";
     } catch (e) { return ""; }
@@ -537,7 +540,9 @@
   function nextFor(c) {
     try {
       if (!window.QRTimes || !c) return null;
-      var r = window.QRTimes.setToday(c, { method: methodId(), school: 0 }, new Date());
+      var tz = (window.QRTimes.TZ_BY_CITY || {})[c.id] || "Africa/Cairo";
+      var r = window.QRTimes.computeAt(new Date(), Number(c.lat), Number(c.lon), tz,
+        { method: methodId(), school: 0 });
       var t = r && r.timings; if (!t) return null;
       var now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
       for (var i = 0; i < PRAYER_KEYS.length; i++) {
