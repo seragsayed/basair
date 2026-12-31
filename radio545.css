@@ -1,11 +1,11 @@
-/* بصائر — راديو 545: مطابقة المرجع */
+/* بصائر — راديو 546: مطابقة المرجع */
 #rxs .rxs-sheet{border-radius:26px!important;border:1px solid rgba(224,176,36,.38)!important;box-shadow:0 -14px 44px rgba(20,40,72,.30)!important}
-#rxs .rxs-grille{display:block!important;height:36px!important;margin:8px 18px 6px!important;opacity:.6!important;
-  background-image:radial-gradient(#142848 1.15px, rgba(0,0,0,0) 1.3px)!important;
+html #rxs .rxs-grille:not(#zx9){display:block!important;height:74px!important;margin:10px 18px 8px!important;opacity:.62!important;
+  background-image:radial-gradient(#142848 1.2px, rgba(0,0,0,0) 1.35px)!important;
   background-size:11px 11px!important;background-repeat:repeat!important}
-#rxs .rxs-kw{font-size:13.5px!important;font-weight:700!important;color:#142848!important}
-#rxs .rxs-kw *{font-size:13.5px!important;font-weight:700!important;color:#142848!important;opacity:1!important}
-#rxs .rxs-chip{font-size:12.5px!important;font-weight:700!important}
-#rxs .rxs-sub{font-size:12.5px!important;opacity:.9!important}
-#rxs .rxs-freq{font-size:15px!important;font-weight:800!important}
-#rxs .rxs-nm{font-size:17px!important;font-weight:800!important}
+html #rxs .rxs-kw:not(#zx9){font-size:13.5px!important;font-weight:700!important;color:#142848!important}
+html #rxs .rxs-kw *:not(#zx9){font-size:13.5px!important;font-weight:700!important;color:#142848!important;opacity:1!important}
+html #rxs .rxs-chip:not(#zx9){font-size:12.5px!important;font-weight:700!important}
+html #rxs .rxs-sub:not(#zx9){font-size:12.5px!important;opacity:.92!important}
+html #rxs .rxs-freq:not(#zx9){font-size:15px!important;font-weight:800!important}
+html #rxs .rxs-nm:not(#zx9){font-size:17px!important;font-weight:800!important}
