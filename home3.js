@@ -1,67 +1,28 @@
+
 (function(){
 var HTML=`<div class="v3">
-      <div class="v3-hello">
-        <h1>السلام عليكم</h1>
-        <div class="v3-div"><i></i><s></s><s></s><s></s><i></i></div>
-        <div class="v3-tag">نورٌ على نور — صفحة كل يوم</div>
-      </div>
-
-      <div class="v3-hero">
-        <div class="v3-hp"></div>
-        <div class="v3-dpill" id="v3Date">—</div>
-        <div class="v3-main">
-          <div class="v3-ring">
-            <svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
-              <circle cx="43" cy="43" r="37" fill="none" stroke="rgba(201,162,94,.20)" stroke-width="5"></circle>
-              <circle id="v3Ring" cx="43" cy="43" r="37" fill="none" stroke="#D9B673" stroke-width="5" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="232.5"></circle>
-            </svg>
-            <div class="v3-rt"><b id="v3Count">—</b><span>باقي على الأذان</span></div>
-          </div>
-          <div class="v3-hr">
-            <span class="v3-lb">الصلاة القادمة</span>
-            <div class="v3-nm" id="homeNextName">—</div>
-            <div class="v3-tm" id="homeNextTime">—</div>
-            <div class="v3-after" id="homeAfter">—</div>
-          </div>
-        </div>
-        <div class="v3-prow" id="homePrayers"></div>
-        <div class="v3-meth" id="v3Meth">طريقة حساب المواقيت: الهيئة المصرية العامة للمساحة</div>
-        <button class="v3-hbtn" data-view="prayer" id="v3AllBtn">عرض جميع المواقيت ‹</button>
-      </div>
-
-      <div class="v3-rows">
-        <div class="v3-card" id="contCard" style="display:none">
-          <div class="v3-ch">
-            <div class="v3-ci"><div class="v3-ct">متابعة القرآن</div><div class="v3-cs" id="v3ContSub">—</div></div>
-            <button class="v3-cb" data-view="quran" aria-label="المصحف">◫</button>
-          </div>
-          <div class="v3-prog">
-            <div class="v3-pbar"><i id="v3Bar"></i></div>
-            <div class="v3-pf"><span id="v3Pct">—</span><span class="v3-more" data-view="quran">متابعة ›</span></div>
-          </div>
-          <div id="contRows" class="v3-hide"></div>
-        </div>
-
-        <div class="v3-card">
-          <div class="v3-ch">
-            <div class="v3-ci"><div class="v3-ct" id="v3AdhTitle">أذكار</div><div class="v3-cs" id="v3AdhSub">عداد وصوت</div></div>
-            <button class="v3-cb" data-view="adhkar" aria-label="الأذكار">▶</button>
-          </div>
-        </div>
-
-        <div class="v3-card">
-          <div class="v3-ch">
-            <div class="v3-ci"><div class="v3-ct" id="homeNowName">—</div><div class="v3-cs"><span id="homeNowState">متوقف</span> · بث مباشر</div></div>
-            <button class="v3-cb" id="homePlayBtn" aria-label="تشغيل أو إيقاف">
-              <svg id="homePlayIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg>
-              <svg id="homePauseIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="v3-hide"><div id="homeRecent"></div><div id="homeFavs"></div></div>
-    </div>`;
+<div class="sky" id="v3Sky"></div>
+<div class="hello"><h1 id="v3Hello">السلام عليكم</h1></div>
+<div class="rule"></div>
+<div class="hero">
+<div class="hrow">
+<div class="hl"><div class="k">الصلاة القادمة</div><div class="n" id="homeNextName">—</div><div class="t" id="homeNextTime">—</div></div>
+<div class="hr"><div class="l" id="v3Date">—</div><div class="b" id="v3Count">—</div><div class="s" id="v3Meth">—</div></div>
+</div>
+<div class="prow" id="homePrayers"></div>
+</div>
+<div class="v3-rows">
+<div class="v3-card" id="contCard" style="display:none">
+<div class="v3-ch"><div class="v3-ci"><div class="v3-ct">متابعة القرآن</div><div class="v3-cs" id="v3ContSub">—</div></div><button class="v3-cb" data-view="quran" aria-label="المصحف">&#9654;</button></div>
+<div class="v3-prog"><div class="v3-pbar"><i id="v3Bar"></i></div><div class="v3-pf"><span id="v3Pct">—</span><span class="v3-more" data-view="quran">متابعة &#8250;</span></div></div>
+<div id="contRows" class="v3-hide"></div>
+</div>
+<div class="v3-card"><div class="v3-ch"><div class="v3-ci"><div class="v3-ct" id="v3AdhTitle">أذكار</div><div class="v3-cs" id="v3AdhSub">عداد وصوت</div></div><button class="v3-cb" data-view="adhkar" aria-label="الأذكار">&#9654;</button></div></div>
+<div class="v3-card"><div class="v3-ch"><div class="v3-ci"><div class="v3-ct" id="homeNowName">—</div><div class="v3-cs"><span id="homeNowState">متوقف</span> · بث مباشر</div></div><button class="v3-cb" id="homePlayBtn" aria-label="تشغيل"><svg id="homePlayIcon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg><svg id="homePauseIcon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="display:none"><path d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg></button></div></div>
+</div>
+<span id="homeAfter" class="v3-hide">—</span>
+<div class="v3-hide"><div id="homeRecent"></div><div id="homeFavs"></div></div>
+</div>`;
 var host=document.getElementById('view-home');
 if(host){ host.innerHTML=HTML; }
 
@@ -126,7 +87,7 @@ if(host){ host.innerHTML=HTML; }
     var left=Math.max(0,best.at-now);
     var h=Math.floor(left/3600000), m=Math.floor(left%3600000/60000), s=Math.floor(left%60000/1000);
     var p2=function(n){ return (n<10?"0":"")+n; };
-    var txt=ar(p2(h)+":"+p2(m)+":"+p2(s));
+    var txt="باقي "+ar(p2(h)+":"+p2(m)+":"+p2(s))+" على الأذان";
     var cnt=$("v3Count"); if(cnt && cnt.textContent!==txt) cnt.textContent=txt;
     var ring=$("v3Ring");
     if(ring){
@@ -178,6 +139,32 @@ if(host){ host.innerHTML=HTML; }
   document.addEventListener("DOMContentLoaded",run);
   setTimeout(run,1200);
 
+var SKY={night:["#04060F","#1C2350","#3A3560"],dawn:["#2A2145","#A85A55","#F6C98A"],day:["#EAF1F7","#FBF8F1"],sunset:["#2A1030","#B23E28","#F2A45C"],isha:["#02030A","#0D1230"]};
+function lum(hex){var r=parseInt(hex.substr(1,2),16)/255,g=parseInt(hex.substr(3,2),16)/255,b=parseInt(hex.substr(5,2),16)/255;return 0.2126*r+0.7152*g+0.0722*b;}
+function atFor(t,re,now){var ks=Object.keys(t);for(var i=0;i<ks.length;i++){if(re.test(ks[i])){try{return window.QRTimes.at(t,ks[i],now);}catch(e){return null;}}}return null;}
+function setSky(){
+  var el=document.getElementById("v3Sky"); if(!el) return;
+  var key="day", c=cacheTimings();
+  if(c && window.QRTimes && window.QRTimes.at){
+    var now=new Date(), t=c.timings;
+    var f=atFor(t,/fajr/i,now), s=atFor(t,/sunrise/i,now), a=atFor(t,/asr/i,now), i2=atFor(t,/isha/i,now);
+    if(f&&s&&a&&i2){
+      if(now<f) key="night";
+      else if(now<s) key="dawn";
+      else if(now<a) key="day";
+      else if(now<i2) key="sunset";
+      else key="isha";
+    }
+  }
+  var cols=SKY[key]||SKY.day;
+  var bg="linear-gradient(180deg,"+cols.join(",")+")";
+  if(el.dataset.k!==key){ el.dataset.k=key; el.style.background=bg; }
+  var avg=cols.reduce(function(a2,c2){return a2+lum(c2);},0)/cols.length;
+  var h=document.getElementById("v3Hello");
+  if(h){ var col = avg<0.45 ? "#F7EFE1" : "#1C1A17"; if(h.style.color!==col) h.style.color=col; }
+}
+
+setSky(); setInterval(setSky,30000);
 
 var hostEl=document.getElementById('view-home');
 function reorderHome(){
@@ -187,12 +174,10 @@ function reorderHome(){
     var rowsEl=v3.querySelector('.v3-rows');
     if(!rowsEl) return;
     var kids=[].slice.call(hostEl.children);
-    for(var i=0;i<kids.length;i++){
-      var c=kids[i];
-      if(c!==v3){ rowsEl.appendChild(c); }
-    }
+    for(var i=0;i<kids.length;i++){ if(kids[i]!==v3){ rowsEl.appendChild(kids[i]); } }
   }catch(e){}
 }
+
 if(hostEl){
   reorderHome();
   try{ new MutationObserver(reorderHome).observe(hostEl,{childList:true}); }catch(e){}
