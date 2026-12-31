@@ -200,6 +200,12 @@
 
   function open(){
     build(); injectCSS(); stationRows();
+    if(!rows.length){
+      var keep=prevView;
+      try{ window.QR.showView('radio'); }catch(e){}
+      stationRows();
+      if(keep){ try{ window.QR.showView(keep.replace('view-','')); }catch(e){} }
+    }
     var d=document.getElementById('rxs'); if(!d) return;
     d.classList.add('on'); d.setAttribute('aria-hidden','false'); isOpen=true;
     sync();
@@ -220,12 +226,13 @@
     document.addEventListener('click',function(e){
       var t=e.target&&e.target.closest?e.target.closest('[data-view="radio"]'):null;
       if(!t) return;
+      e.preventDefault(); e.stopPropagation();
       var a=document.querySelector('.view.active');
       prevView=a?a.id:null;
-      setTimeout(open,80);
+      open();
     },true);
     var mo=document.getElementById('miniOpen');
-    if(mo) mo.addEventListener('click',function(){ var a=document.querySelector('.view.active'); prevView=a?a.id:null; setTimeout(open,80); },true);
+    if(mo) mo.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); var a=document.querySelector('.view.active'); prevView=a?a.id:null; open(); },true);
     window.__rxSheet={open:open,close:close};
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();

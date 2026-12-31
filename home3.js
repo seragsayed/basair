@@ -97,9 +97,10 @@ var AR='٠١٢٣٤٥٦٧٨٩';
 function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});}
 /* أوقات الصلاة بأرقام لاتينية: ٥ و٠ بيتشابهوا في الخط العربي والتوقيت بيتقرأ غلط */
 function t12(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; var mer=(H<12?'\u0635':'\u0645'); return h+':'+M+' '+mer;}
+function t24(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1]; return (H<10?'0':'')+H+':'+m[2];}
 function t12b(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/); if(!m) return String(v||''); var H=+m[1],M=m[2]; var h=H%12; if(h===0)h=12; return h+':'+M;}
 function toMin(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(Number(m[1])*60+Number(m[2])):null;}
-var NAMES=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
+var NAMES=['فجر','شروق','ظهر','عصر','مغرب','عشاء'];
 var ICONS=[
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18h16"/><path d="M8 18a4 4 0 0 1 8 0"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></svg>',
@@ -234,7 +235,7 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   /* تحويل مرة واحدة بعد الرسم — بدون أي interval */
   function once(){
     mark();
-    var nodes=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmCount, #homeNextTime, #hmStreak, #hmPct, #pxPostProg, #pxPostList .cnt, #view-adhkar .cnt');
+    var nodes=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmCount, #homeNextTime, #hmStreak, #hmPct, #pxPostProg, #pxPostList .cnt, #view-adhkar .cnt, #plist .t, #nextTime, .vf-prayer-stamp span, #prayerPlace');
     for(var i=0;i<nodes.length;i++){
       var t=nodes[i].textContent;
       if(/[\u0660-\u0669]/.test(t)) nodes[i].textContent=lat(t);
@@ -255,7 +256,7 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   }
   function boot(){
     once();
-    ['hmPrayers','pxPostProg','pxPostList','hmStreak'].forEach(watch);
+    ['hmPrayers','pxPostProg','pxPostList','hmStreak','view-adhkar','plist','nextprayer','view-prayer'].forEach(watch);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
   else setTimeout(boot,400);

@@ -86,20 +86,22 @@
   function hide(e) { if (e) e.classList.add("lx-hide"); }
   function nav(v) { try { if (window.QR && QR.showView) QR.showView(v); } catch (e) { } }
 
-  /* ---------------- 1) الشريط السفلي: «القرآن» و«مباشر» ---------------- */
+  /* ---------------- 1) الشريط السفلي: الرئيسية · المصحف · الاستماع · الأذكار · المزيد ---------------- */
   function fixNav() {
     var n = $("nav.nav");
     if (!n) return;
     var q = n.querySelector('[data-view="quran"]');
-    var r = n.querySelector('[data-view="radio"]');
     if (q) {
-      var l = q.querySelector(".lbl"); if (l) l.textContent = "القرآن";
-      q.setAttribute("aria-label", "القرآن");
+      var l = q.querySelector(".lbl"); if (l) l.textContent = "المصحف";
+      q.setAttribute("aria-label", "المصحف");
     }
+    var r = n.querySelector('[data-view="radio"]');
     if (r) {
-      var l2 = r.querySelector(".lbl"); if (l2) l2.textContent = "مباشر";
-      r.setAttribute("aria-label", "مباشر");
+      var l2 = r.querySelector(".lbl"); if (l2) l2.textContent = "الاستماع";
+      r.setAttribute("aria-label", "الاستماع");
     }
+    var f = n.querySelector('[data-view="favorites"]');
+    if (f && f.parentNode) f.parentNode.removeChild(f);
   }
 
   /* ---------------- 2) الرئيسية: ترتيب وضغط ---------------- */
@@ -297,7 +299,7 @@
     ".onbov{pointer-events:none!important}",
     ".onbov .onbcard{pointer-events:auto!important}",
     /* «تخطي» واضح من أول خطوة */
-    ".onbskip{opacity:1!important;color:#142848!important;background:#fff!important;"
+    ".onbskip{opacity:1!important;color:#0a5c61!important;background:#fff!important;"
       + "border:1px solid rgba(10,92,97,.35)!important;border-radius:999px!important;"
       + "padding:8px 16px!important;min-height:40px!important;font-weight:700!important;"
       + "font-size:13px!important;box-shadow:0 2px 6px rgba(0,0,0,.12)!important;z-index:2!important}",
