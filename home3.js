@@ -98,7 +98,8 @@ function paint(){
     var wd=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
     var g=new Date();
     var hj=document.getElementById('hijri');
-    var s=wd[g.getDay()]+' '+g.getDate()+' '+(g.getMonth()+1);
+    var GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var s=wd[g.getDay()]+' '+g.getDate()+' '+GM[g.getMonth()];
     if(hj&&hj.textContent&&hj.textContent!=='—') s+=' · '+hj.textContent;
     dt.textContent=s;
   }
@@ -123,6 +124,11 @@ function paint(){
   var hb=$('hmBar'); if(hb) hb.style.width=pct+'%';
   var hp=$('hmPct'); if(hp) hp.textContent=pct+'٪ من هدف اليوم';
 }
-function all(){ mtBuild(); paint(); }
-all(); setTimeout(all,800); setTimeout(all,2500); setInterval(paint,1000);
+function syncHead(){
+  var v=document.querySelector('.view.active');
+  var isHome = !!(v && v.id==='view-home');
+  document.documentElement.classList.toggle('mt-home', isHome);
+}
+function all(){ mtBuild(); paint(); syncHead(); }
+all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){paint();syncHead();},1000);
 })();
