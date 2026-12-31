@@ -589,7 +589,7 @@
       inp.placeholder = "اكتب كلمة أو جزء منها…";
       inp.setAttribute("enterkeyhint", "search");
       box.appendChild(inp);
-      var cnt = mk("div", "dp-empty", "أول بحث بيحمّل التفسير مرة واحدة (محتاج نت).");
+      var cnt = mk("div", "dp-empty", "أول بحث يحمّل التفسير مرة واحدة (يتطلب اتصالًا بالإنترنت).");
       box.appendChild(cnt);
       var res = mk("div", "dp-res");
       box.appendChild(res);
@@ -608,7 +608,7 @@
             if (out.length < 40) out.push({ k: k, at: at, n: N[k].length, raw: String(taf[k] || "") });
           }
           if (!total) { cnt.textContent = "لا نتيجة لهذه الكلمة في التفسير."; return; }
-          cnt.textContent = total + " نتيجة" + (total > out.length ? " — بيظهر أول " + out.length : "");
+          cnt.textContent = total + " نتيجة" + (total > out.length ? " — يظهر أولًا " + out.length : "");
           out.forEach(function (o) {
             var pos = Math.round(o.at / Math.max(1, o.n) * o.raw.length);
             var s = Math.max(0, pos - 55), e = Math.min(o.raw.length, pos + 165);
@@ -635,7 +635,7 @@
       box.appendChild(wrap);
       if (isW) {
         loadWaqf(function (list) {
-          if (!list || !list.length) { wrap.appendChild(mk("div", "dp-empty", "تعذّر تحميل الدليل — محتاج نت أول مرة.")); return; }
+          if (!list || !list.length) { wrap.appendChild(mk("div", "dp-empty", "تعذّر تحميل الدليل — يتطلب اتصالًا بالإنترنت أول مرة.")); return; }
           list.forEach(function (it) {
             var row = mk("div", "dp-lrow");
             row.appendChild(mk("div", "sym", it.c));
@@ -792,7 +792,7 @@
     hd.appendChild(mk("div", "stitle", "المصحف أعمق"));
     hd.appendChild(mk("div", "smeta", "اختياري"));
     card.appendChild(hd);
-    card.appendChild(swRow("tajweed", "ألوان التجويد", "أحمر للمد، أخضر للغنة والإخفاء، أزرق للقلقلة — بتظهر في طبقة النص."));
+    card.appendChild(swRow("tajweed", "ألوان التجويد", "أحمر للمد، أخضر للغنة والإخفاء، أزرق للقلقلة — تظهر في طبقة النص."));
     card.appendChild(swRow("tafkheem", "تفخيم الحروف", "حروف الاستعلاء والراء بلون أزرق غامق (تفصيل إضافي)."));
     card.appendChild(swRow("waqf", "علامات الوقف بوضوح", "خلفية ذهبية للعلامة في طبقة النص، والضغط عليها يشرح معناها."));
     card.appendChild(swRow("trans", "الترجمة تحت الآية", "ترجمة إنجليزية لمعاني كل آية (Saheeh International)."));
@@ -804,7 +804,7 @@
     b2.addEventListener("click", function () { legendSheet("waqf"); });
     row.appendChild(b1); row.appendChild(b2);
     card.appendChild(row);
-    card.appendChild(mk("div", "noterow", "النص العثماني من مشروع تنزيل، الترجمة Saheeh International، والتفسير الميسر من quran.com. ألوان التجويد بتتحسب من النص نفسه — راجعها مع متخصص قبل النشر."));
+    card.appendChild(mk("div", "noterow", "النص العثماني من مشروع تنزيل، الترجمة Saheeh International، والتفسير الميسر من quran.com. ألوان التجويد تُحسَب من النص نفسه — راجعها مع متخصص قبل النشر."));
     var anchor = $("resetBtn");
     var before = anchor ? anchor.closest(".card") : null;
     if (before && before.parentNode) before.parentNode.insertBefore(card, before);

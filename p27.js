@@ -13,7 +13,7 @@
      ٣) تصدير الإحصائيات CSV — الاستماع والورد والأذكار بالتواريخ
      ٤) مزامنة الإعدادات — تصدير/استيراد JSON انتقائي بدون سيرفر
      ٥) وضع عدم الاتصال الكامل — تنزيل كل ملفات التطبيق + مؤشر مساحة
-     ٦) إعادة تحميل المحتوى — تحديث الكاش من غير مسح الإعدادات
+     ٦) إعادة تحميل المحتوى — تحديث الكاش دون مسح الإعدادات
 
    أرقام لاتينية في كل الواجهة. عربي RTL. الكارت بيتحط في شاشة الإعدادات
    بكارت من نوع .card و data-sh-sec عشان settings-hub يرتّبه معاه من غير لوب.
@@ -267,7 +267,7 @@
     pick("search", "زر البحث", "البحث في السور والقراء والأذكار", function (e) {
       return e.id === "homeSearchBtn";
     });
-    pick("cont", "كمّل من حيث وقفت", "آخر موضع قراءة", function (e) {
+    pick("cont", "أكمل من حيث وقفت", "آخر موضع قراءة", function (e) {
       return e.id === "contCard";
     });
     pick("duo", "مؤخرًا والمفضلة", "آخر ما سمعته وما حفظته", function (e) {
@@ -798,9 +798,9 @@
     return "quran-settings-sync-" + d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + ".json";
   }
   function checkBundle(obj) {
-    if (!isObj(obj)) return { ok: false, why: "الملف مش JSON صالح" };
-    if (obj.app && obj.app !== "quran-radio") return { ok: false, why: "الملف ده لتطبيق تاني" };
-    if (obj.kind !== "settings-sync") return { ok: false, why: "الملف مش ملف مزامنة إعدادات" };
+    if (!isObj(obj)) return { ok: false, why: "الملف ليس JSON صالحًا" };
+    if (obj.app && obj.app !== "quran-radio") return { ok: false, why: "هذا الملف لتطبيق آخر" };
+    if (obj.kind !== "settings-sync") return { ok: false, why: "الملف ليس ملف مزامنة إعدادات" };
     if (!isObj(obj.groups)) return { ok: false, why: "الملف مفيهوش إعدادات" };
     return { ok: true, at: obj.at || "", build: obj.build || "", count: Object.keys(obj.groups).length };
   }
@@ -869,7 +869,7 @@
     var picked = {};
     SYNC_GROUPS.forEach(function (g) { picked[g.id] = true; });
     openSheet("مزامنة الإعدادات", function (box) {
-      box.appendChild(mk("div", "p27-p", "اختر ما تريده في الملف. الملف يُصدَّر إلى جهازك فقط — لا سيرفر ولا حساب، ويمكنك فتحه على هاتف آخر بالبند نفسه."));
+      box.appendChild(mk("div", "p27-p", "اختر ما تريده في الملف. الملف يُصدَّر إلى جهازك فقط — لا خادم ولا حساب، ويمكنك فتحه على هاتف آخر بالبند نفسه."));
       var rows = [];
       SYNC_GROUPS.forEach(function (g) {
         var c = groupCount(buildBundle([g.id]).groups[g.id] || {});
@@ -1079,7 +1079,7 @@
       var bar = mk("i");
       barWrap.appendChild(bar);
       var stat = mk("div", "p27-kv");
-      var a1 = mk("span", null, "بيتحسب…");
+      var a1 = mk("span", null, "جارٍ الحساب…");
       var a2 = mk("b", null, "");
       stat.appendChild(a1); stat.appendChild(a2);
       box.appendChild(big); box.appendChild(barWrap); box.appendChild(stat);
@@ -1144,7 +1144,7 @@
           go.disabled = false;
           go.textContent = "حدّث التنزيل";
           if (res.failed.length) {
-            toast("خلص مع " + filesWord(res.failed.length) + " فشل — جرّب تاني");
+            toast("خلص مع " + filesWord(res.failed.length) + " فشل — حاول مرة أخرى");
           } else {
             toast("التطبيق جاهز للعمل بدون نت");
           }
@@ -1152,10 +1152,10 @@
         }).catch(function () {
           go.disabled = false;
           go.textContent = "نزّل كل شيء";
-          toast("التنزيل ما كملش — جرّب تاني");
+          toast("لم يكتمل التنزيل — حاول مرة أخرى");
         });
       });
-      box.appendChild(row2(btn("افحص تاني", "", refresh), go));
+      box.appendChild(row2(btn("افحص مرة أخرى", "", refresh), go));
 
       var p21 = window.P21;
       var audioRow = mk("div", "p27-chk");
@@ -1178,7 +1178,7 @@
   }
 
   /* ================================================================
-     ٦) إعادة تحميل المحتوى — تحديث الكاش من غير مسح الإعدادات
+     ٦) إعادة تحميل المحتوى — تحديث الكاش دون مسح الإعدادات
      ================================================================ */
   function refreshSheet() {
     openSheet("إعادة تحميل المحتوى", function (box) {
@@ -1192,7 +1192,7 @@
       var go = btn("ابدأ التحديث", "pri", function () {
         if (!navigator.onLine) { toast("يلزم اتصال لتحديث المحتوى"); return; }
         go.disabled = true;
-        st.textContent = "بيقرا قائمة الملفات…";
+        st.textContent = "جارٍ قراءة قائمة الملفات…";
         swInfo().then(function (info) {
           st.textContent = "بيمسح النسخة القديمة…";
           return shellCaches().then(function (names) {
@@ -1218,7 +1218,7 @@
           setTimeout(function () { location.reload(); }, 600);
         }).catch(function () {
           go.disabled = false;
-          st.textContent = "حصلت مشكلة في التحديث — جرّب تاني";
+          st.textContent = "حدثت مشكلة في التحديث — حاول مرة أخرى";
         });
       });
       box.appendChild(row2(btn("إلغاء", "", closeSheet), go));
@@ -1244,7 +1244,7 @@
     { k: "csv", ic: IC.csv, t: "تصدير الإحصائيات CSV", d: "الاستماع والورد والأذكار بالتواريخ", open: statsSheet },
     { k: "sync", ic: IC.sync, t: "مزامنة الإعدادات", d: "تصدير/استيراد ملف JSON على جهازك", open: exportSyncSheet },
     { k: "offline", ic: IC.offline, t: "عدم الاتصال الكامل", d: "نزّل كل ملفات التطبيق ومؤشر المساحة", open: offlineSheet },
-    { k: "refresh", ic: IC.refresh, t: "إعادة تحميل المحتوى", d: "تحديث الكاش من غير مسح الإعدادات", open: refreshSheet }
+    { k: "refresh", ic: IC.refresh, t: "إعادة تحميل المحتوى", d: "تحديث الكاش دون مسح الإعدادات", open: refreshSheet }
   ];
   var offlineCache = null;
 
@@ -1273,7 +1273,7 @@
       b.addEventListener("click", function () { buzz(6); r.open(); });
       c.appendChild(b);
     });
-    c.appendChild(mk("div", "noterow", "كل هذه الأدوات تعمل على جهازك — لا سيرفر ولا حساب."));
+    c.appendChild(mk("div", "noterow", "كل هذه الأدوات تعمل على جهازك — لا خادم ولا حساب."));
     return c;
   }
 

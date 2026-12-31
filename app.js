@@ -145,7 +145,7 @@ var QRLazy = (function(){
     var st = state(host);
     return {total:st.items.length, drawn:st.drawn};
   }
-  /* الصفحة اتفتحت/اتغيرت: بنكمّل رسم اللي باين على طول (من غير ما نستنى
+  /* الصفحة اتفتحت/اتغيرت: بنأكمل رسم اللي باين على طول (من غير ما نستنى
      IntersectionObserver) عشان ما يبقاش فيه فريم فاضي */
   function refresh(){
     for(var i=0;i<states.length;i++){
@@ -650,7 +650,7 @@ function setRadioState(s, msg){
   var mini = $("mini");
   mini.classList.toggle("show", (s==="playing" || s==="loading") && ["home","radio"].indexOf(currentView()) === -1);
   $("miniName").textContent = isReciter() ? (currentStation().name + " — " + surahName(surahNo())) : currentStation().name;
-  $("miniState").textContent = s==="playing" ? (isReciter() ? "شغال" : "على الهواء") : "جارٍ الاتصال";
+  $("miniState").textContent = s==="playing" ? (isReciter() ? "يعمل" : "على الهواء") : "جارٍ الاتصال";
   $("miniIcon").style.display = s==="playing" ? "none":"block";
   $("miniPause").style.display = s==="playing" ? "block":"none";
 }
@@ -1713,7 +1713,7 @@ function stopQuranAudio(){
 qAudio.addEventListener("ended", function(){
   /* v177: التكرار (آية/سورة) بياخد القرار الأول — لو رجّع true مفيش تقدّم */
   try{ if(window.QREP && QREP.onEnded()) return; }catch(e){ }
-  /* v253: مؤقت الإيقاف الذكي — يسأل قبل ما يكمّل للآية اللي بعدها */
+  /* v253: مؤقت الإيقاف الذكي — يسأل قبل ما يأكمل للآية التاليا */
   try{
     var _cur = (curAyahs && playIdx > -1) ? curAyahs[playIdx] : null;
     var _nx  = (curAyahs && playIdx > -1) ? curAyahs[playIdx+1] : null;
@@ -1938,7 +1938,7 @@ function renderQibla(){
   $("qiblaFrom").textContent = c.name;
   $("qiblaDist").textContent = arNum(Math.round(distanceTo(c.lat, c.lon, KAABA.lat, KAABA.lon)).toLocaleString("en-US").replace(/,/g,","))+" كم";
   $("needle").style.transform = "rotate("+qiblaBearing+"deg)";
-  $("qiblaHint").textContent = "من الشمال، لفّ الهاتف نحو "+arNum(Math.round(qiblaBearing))+"°";
+  $("qiblaHint").textContent = "من الشمال، أدر الهاتف نحو "+arNum(Math.round(qiblaBearing))+"°";
 }
 function onOrientation(e){
   var heading = null;
@@ -2601,7 +2601,7 @@ function msHandlers(){
   safe("play", function(){
     var k = msActive();
     if(k === "story"){
-      /* لو فيه ملف محمّل ومتقدّم في التشغيل: كمّل من نفس المكان — ممنوع load() أو src جديد */
+      /* لو فيه ملف محمّل ومتقدّم في التشغيل: أكمل من نفس المكان — ممنوع load() أو src جديد */
       if(stEl && stEl.getAttribute("src") && stEl.currentTime > 0.2){
         var pr0 = stEl.play(); if(pr0 && pr0.catch) pr0.catch(function(){});
         msState("playing"); msPosition();
@@ -2760,7 +2760,7 @@ function stBuildList(){
 }
 var STORY_LIST = stBuildList();
 var stEl = null;
-/* ===== مشغّل واحد بس: أي تشغيل جديد يوقف اللي قبله، ولما المستخدم يقفله يرجع اللي قبله ===== */
+/* ===== مشغّل واحد بس: أي تشغيل جديد يوقف السابق، ولما المستخدم يقفله يرجع السابق ===== */
 var PL = { active: null, stack: [], busy: false, userPause: null };
 function plEl(kind){
   if(kind === "story") return (typeof stEl !== "undefined" ? stEl : null);
@@ -3163,7 +3163,7 @@ function stWordWrap(id){
   });
 }
 
-/* الكلمة الحالية بس هي المتظللة؛ اللي قبلها باهت. بحث ثنائي على وقت البداية. */
+/* الكلمة الحالية بس هي المتظللة؛ السابقا باهت. بحث ثنائي على وقت البداية. */
 function stWordSync(t, h, id){
   var ws = ST_WORDS[id];
   if(!ws || !ws.length) return false;
@@ -4618,7 +4618,7 @@ function stepAyah(delta){
   save();
 }
 
-/* v187: بعد تقليب الصفحة — نعلّم طرفها، ولو كان يشغّل نكمّل تلاوة من طرفها الجديد */
+/* v187: بعد تقليب الصفحة — نعلّم طرفها، ولو كان يشغّل نأكمل تلاوة من طرفها الجديد */
 function edgeAfter(page, d, play){
   var ps = PAGE_STARTS && PAGE_STARTS[page-1];
   if(!ps) return;
@@ -4828,7 +4828,7 @@ document.addEventListener("click", function(e){
 
 
 /* ======================================================================
-   دفعة 3 — «كمّل من حيث ما وقفت» + زر أعلى الصفحة + البحث الموحّد
+   دفعة 3 — «أكمل من حيث ما وقفت» + زر أعلى الصفحة + البحث الموحّد
    ====================================================================== */
 function L(){ if(!S.last || typeof S.last !== "object") S.last = {}; return S.last; }
 function markStation(){
@@ -4845,7 +4845,7 @@ function markView(v){
   updateToTop();
 }
 
-/* ---------- كمّل من حيث ما وقفت ---------- */
+/* ---------- أكمل من حيث ما وقفت ---------- */
 function stationById(id){
   for(var i=0;i<STATIONS.length;i++) if(STATIONS[i].id === id) return STATIONS[i];
   return null;
@@ -5280,7 +5280,7 @@ function renderStats(){
   if(m) m.textContent = tot.days ? (tot.days === 1 ? "يوم واحد فيه قراءة" : tot.days + " أيام فيها قراءة") : "لم تبدأ بعد";
   var f = $("statFoot");
   if(f) f.textContent = st >= 2 ? ("متتابع " + st + " يوم — استمر على هذا.")
-    : (tot.pages ? "افتح صفحة كل يوم وسيزيد العدّاد." : "أول ما تفتح صفحة من المصحف، الحساب يبدأ من هنا.");
+    : (tot.pages ? "افتح صفحة كل يوم وسيزيد العدّاد." : "بمجرد أن تفتح صفحة من المصحف، يبدأ الحساب من هنا.");
 }
 
 /* ---------- مشاركة الآية ---------- */

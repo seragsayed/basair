@@ -272,15 +272,15 @@
     all(".noterow, .snote", v).forEach(function (e) { if (e.getBoundingClientRect().height > 40 && /وضع الحفظ|الحفظ/.test(T(e))) e.classList.add("lx-note"); });
   }
 
-  /* ---------------- 6) الإعدادات: اختصارات الكيبورد مش للموبايل ---------------- */
+  /* ---------------- 6) الإعدادات: اختصارات لوحة المفاتيح مش للموبايل ---------------- */
   function fixSettings() {
     var v = document.getElementById("view-settings");
     if (!v || window.innerWidth > 820) return;
-    all(".card", v).forEach(function (c) { if (/اختصارات الكيبورد/.test(T(c))) hide(c); });
+    all(".card", v).forEach(function (c) { if (/اختصارات لوحة المفاتيح/.test(T(c))) hide(c); });
     /* حذف نهائي من الـDOM لأي عنصر بيحمل النص ده (مش مجرد إخفاء) */
     all(".kbd-row-btn", v).forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
     all("*", v).forEach(function (el) {
-      if (el.children.length === 0 && /اختصارات الكيبورد/.test(T(el))) {
+      if (el.children.length === 0 && /اختصارات لوحة المفاتيح/.test(T(el))) {
         var row = el.closest ? el.closest(".card, .srow, .srow2, li, .sx-row") : null;
         if (row && row.parentNode) row.parentNode.removeChild(row);
         else if (el.parentNode) el.parentNode.removeChild(el);

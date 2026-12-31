@@ -512,7 +512,7 @@
           b.addEventListener("click", function () { closeSheet(); openAyah(Number(x.s), Number(x.a)); });
           list.appendChild(b);
           if (!txt) {
-            /* النص لسه بيتحمّل: نكمّله أول ما يوصل من غير ما نلمس الصف */
+            /* النص لسه بيتحمّل: نأكمله أول ما يوصل من غير ما نلمس الصف */
             loadText(function () {
               if (!tx.parentNode) return;
               var t2 = ayahSnippet(x.s, x.a);

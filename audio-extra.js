@@ -346,7 +346,7 @@ setInterval(function(){
     else renderSleepNote();
   }
 }, 1000);
-/* v253: app.js بينده الدالة دي لما آية تخلص، وقبل ما يكمّل للي بعدها */
+/* v253: app.js بينده الدالة دي لما آية تخلص، وقبل ما يأكمل للي بعدها */
 window.__qaBoundary = function(info){
   if(SL.mode === "off" && !SL.pending) return false;
   if(SL.mode === "ayah"){ slFire(); return true; }
@@ -358,7 +358,7 @@ window.__qaBoundary = function(info){
   if(SL.pending){ slFire(); return true; }
   return false;
 };
-/* «بعد آخر سورة»: التطبيق نفسه لما يخلص سورة بيقلب على اللي بعدها — بنوقفه */
+/* «بعد آخر سورة»: التطبيق نفسه لما يخلص سورة بيقلب على التاليا — بنوقفه */
 try{
   B.audio.addEventListener("ended", function(){
     if(SL.mode === "item" && !axPlaying()){ slFire(); }
@@ -409,7 +409,7 @@ var VIEWS_HTML =
 var MINI_HTML =
   '<div class="ax-mini" id="axMini">' +
     '<button class="ax-mb play" id="axMiniPlay" aria-label="تشغيل/إيقاف">' + IC_PLAY + '</button>' +
-    '<button class="ax-mb" id="axMiniNext" aria-label="اللي بعده">' + IC_NEXT + '</button>' +
+    '<button class="ax-mb" id="axMiniNext" aria-label="التالي">' + IC_NEXT + '</button>' +
     '<div class="ax-mt" id="axMiniOpen"><b id="axMiniTitle">—</b><span id="axMiniSub">—</span></div>' +
     '<button class="ax-mb ax-x" id="axMiniClose" aria-label="إيقاف وإخفاء المشغّل">✕</button>' +
     '<div class="ax-prog"><i id="axMiniProg"></i></div>' +
@@ -667,9 +667,9 @@ function renderQueue(){
         '<div class="ax-bar' + (live ? " live" : "") + '"><i id="axNowProg"></i></div>' +
         '<div class="ax-times"><span id="axNowCur">' + (live ? "" : "0:00") + '</span><span id="axNowDur">' + (live ? "بث مباشر" : "0:00") + '</span></div>' +
         '<div class="ax-nctl">' +
-          '<button class="ax-mb" id="axPrevBtn" aria-label="اللي قبله">' + IC_PREV + '</button>' +
+          '<button class="ax-mb" id="axPrevBtn" aria-label="السابق">' + IC_PREV + '</button>' +
           '<button class="ax-mb play" id="axPlayBtn" aria-label="تشغيل/إيقاف">' + (axPlaying() ? IC_PAUSE : IC_PLAY) + '</button>' +
-          '<button class="ax-mb" id="axNextBtn" aria-label="اللي بعده">' + IC_NEXT + '</button>' +
+          '<button class="ax-mb" id="axNextBtn" aria-label="التالي">' + IC_NEXT + '</button>' +
         '</div>';
       $("axPlayBtn").addEventListener("click", function(){ if(ax.paused) axPlay(); else axPause(); });
       $("axNextBtn").addEventListener("click", function(){ axNext(); });
@@ -726,7 +726,7 @@ function paintMini(){
   var m = $("axMini");
   if(!m) return;
   /* v250: الشريط بيفضل ظاهر طول ما فيه حاجة متحمّلة — قبل كده كان بيختفي
-     أول ما المستخدم يعمل إيقاف مؤقت، فمكانش يلاقي زرار يكمّل بيه. */
+     أول ما المستخدم يعمل إيقاف مؤقت، فمكانش يلاقي زرار يأكمل بيه. */
   var show = !!Q.now && !(document.querySelector("#view-queue") || {}).classList.contains("active");
   if(show && document.querySelector(".view.active") && document.querySelector(".view.active").id === "view-queue") show = false;
   m.classList.toggle("show", !!show);
@@ -1003,7 +1003,7 @@ function wire(){
   var mx = $("axMiniClose");
   if(mx) mx.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); axStop(); });
   /* «شغّل القائمة» = ابدأ من أول عنصر في القائمة (مش تبديل تشغيل/إيقاف).
-     لو القائمة فارغة وفيه حاجة شغالة، بنكمّلها بدل ما نعمل حاجة غريبة. */
+     لو القائمة فارغة وفيه حاجة شغالة، بنأكملها بدل ما نعمل حاجة غريبة. */
   if(qp) qp.addEventListener("click", function(){
     if(Q.queue.length){ var n = Q.queue.shift(); saveQ(); playNow(n); return; }
     if(Q.now){ if(ax.paused) axPlay(); return; }

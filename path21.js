@@ -165,7 +165,7 @@
 
   function start(it) {
     var u = urlFor(it.rid, it.s), k = it.k;
-    if (!u) { it.state = "err"; it.err = "قارئ مش معروف"; return; }
+    if (!u) { it.state = "err"; it.err = "قارئ غير معروف"; return; }
     var ac = new AbortController(); ctrl[k] = ac;
     var acc = null, chunks = [], total = it.total || 0, lastFlush = 0;
     it.state = "run"; it.err = ""; active++;
@@ -249,7 +249,7 @@
     paintQueue(); paint();
   }
 
-  /* السورة اللي بعدها تتجدول لوحدها (بيتقفل في موفّر البيانات) */
+  /* السورة التاليا تتجدول لوحدها (بيتقفل في موفّر البيانات) */
   var lastPlayed = null;
   function autoNext(it) {
     var s = it.s + 1;
@@ -365,7 +365,7 @@
     return '<div class="p21-strip' + (on ? ' on' : '') + '">' +
       '<span class="p21-stripic">' + (on ? IC_CHECK : IC_DL) + '</span>' +
       '<span class="p21-striptx"><b>' + (on ? 'موفّر البيانات مفعّل' : 'موفّر البيانات مُعطَّل') + '</b>' +
-      '<span>' + (on ? ((window.innerWidth <= 360 ? 'التحميل التلقائي مُعطَّل · ' : 'التحميل التلقائي والجماعي مُعطَّل · ') + num(CAP_KBPS) + ' ك.ب/ث · الإذاعة توفّر ~٨٠٪ من الداتا') : 'بيسمح بالتحميل التلقائي والجماعي') + '</span></span>' +
+      '<span>' + (on ? ((window.innerWidth <= 360 ? 'التحميل التلقائي مُعطَّل · ' : 'التحميل التلقائي والجماعي مُعطَّل · ') + num(CAP_KBPS) + ' ك.ب/ث · الإذاعة توفّر ~٨٠٪ من الداتا') : 'يسمح بالتحميل التلقائي والجماعي') + '</span></span>' +
       '<button type="button" class="p21-sw' + (on ? ' on' : '') + '" data-act="saver" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="موفّر البيانات"><i></i></button>' +
       '</div>';
   }
@@ -637,7 +637,7 @@
       if (it && (it.state === "pause" || it.state === "err")) { resumeItem(k); paint(); return; }
       if (it) return;
       if (saver() && kbpsOf(rid) > CAP_KBPS) {
-        ask({ title: "جودة " + num(kbpsOf(rid)) + " ك.ب/ث", text: "موفّر البيانات شغال والسقف " + num(CAP_KBPS) + " ك.ب/ث. أتنزّل هذه السورة على أي حال؟", ok: "نزّلها", cancel: "بلاش" })
+        ask({ title: "جودة " + num(kbpsOf(rid)) + " ك.ب/ث", text: "موفّر البيانات مُفعَّل والسقف " + num(CAP_KBPS) + " ك.ب/ث. أتنزّل هذه السورة على أي حال؟", ok: "نزّلها", cancel: "بلاش" })
           .then(function (ok) { if (ok) { enqueue(rid, s); paint(); } });
         return;
       }
@@ -645,12 +645,12 @@
     }
 
     if (act === "all" || act === "juzdo") {
-      if (saver()) { toast("موفّر البيانات شغال — التحميل الجماعي مقفول", "err"); return; }
+      if (saver()) { toast("موفّر البيانات مُفعَّل — التحميل الجماعي مغلق", "err"); return; }
       var list;
       if (act === "all") { list = []; for (var i = 1; i <= 114; i++) list.push(i); }
       else list = juzSurahs(+t.getAttribute("data-j"));
       var todo = list.filter(function (x) { return !idxHas(rid, x) && !byKey[rid + ":" + x]; });
-      if (!todo.length) { toast("كله محمّل خلاص", "info"); return; }
+      if (!todo.length) { toast("تم تحميل الكل", "info"); return; }
       var bytes = todo.reduce(function (a, x) { return a + sizeKB(rid, x) * 1024; }, 0);
       ask({
         title: (act === "all" ? "تحميل القرآن كامل" : "تحميل الجزء") + " — " + recName(rid),
@@ -698,7 +698,7 @@
       w.on = w.on ? 0 : 1;
       if (w.on && permState() === "default") { try { Notification.requestPermission().then(function () { paint(); }); } catch (err) { } }
       wirdSave(w); paint(); checkWird();
-      toast(w.on ? "إشعار الورد شغال" : "إشعار الورد اتقفل", w.on ? "ok" : "info");
+      toast(w.on ? "إشعار الورد مُفعَّل" : "إشعار الورد اتقفل", w.on ? "ok" : "info");
       return;
     }
     if (act === "wirdperm") { try { Notification.requestPermission().then(function () { paint(); }); } catch (err) { toast("المتصفح لا يدعم هذا الإذن", "err"); } return; }

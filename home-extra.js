@@ -177,7 +177,7 @@
       '<span class="cic">' + IC.story + '</span>' +
       '<span class="ctxt"><b>' + esc(l.storyName || "قصة") + '</b>' +
       '<span>قصة' + relTime(l.storyTs) + '</span></span>' +
-      '<span class="cgo">كمّل</span>' +
+      '<span class="cgo">أكمل</span>' +
       '</button>';
     on($("hnStoryBtn"), "click", function () { openStoryById(l.story, l.storySeries); });
     syncResume();
@@ -207,12 +207,12 @@
     storyRow();
     labelContinue();
   }
-  /* صفوف التطبيق (صفحة/سورة/إذاعة) تاخد نفس زرار «كمّل» بتاع صف القصة */
+  /* صفوف التطبيق (صفحة/سورة/إذاعة) تاخد نفس زرار «أكمل» بتاع صف القصة */
   function labelContinue() {
     var host = $("contRows");
     if (!host) return;
     all(".crow .cgo", host).forEach(function (c) {
-      if (c.textContent !== "كمّل") c.textContent = "كمّل";
+      if (c.textContent !== "أكمل") c.textContent = "أكمل";
     });
   }
 
