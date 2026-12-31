@@ -52,9 +52,18 @@ function timings(){
   }catch(e){}
   return null;
 }
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(x){return String(x).replace(/[0-9]/g,function(d){return AR[+d];});}
 function toMin(v){var m=String(v||'').match(/(\d{1,2}):(\d{2})/);return m?(Number(m[1])*60+Number(m[2])):null;}
 var NAMES=['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
-var ICONS=['\u263D','\u2600','\u2600','\u25D0','\u263D','\u263D'];
+var ICONS=[
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18h16"/><path d="M8 18a4 4 0 0 1 8 0"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16h16"/><path d="M8 16a4 4 0 0 1 8 0"/><path d="M12 9V5"/><path d="M9.5 6.5 12 4l2.5 2.5"/></svg>',
+ '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 4.5 18 6l1.5.4-1 1.2.2 1.5-1.4-.6-1.3.7.1-1.5-1-1.2L17 6z"/></svg>'
+];
 var IDS=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
 function paint(){
   var t=timings(); if(!t) return;
@@ -68,7 +77,7 @@ function paint(){
     var h='';
     for(var j=0;j<NAMES.length;j++){
       if(mins[j]===null) continue;
-      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+(t[IDS[j]]||'')+'</div></div>';
+      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+ar(t[IDS[j]]||'')+'</div></div>';
     }
     pr.innerHTML=h; pr.setAttribute('data-built','1');
   } else if(pr){
@@ -78,7 +87,7 @@ function paint(){
   if(mins[target]!==null){ secsLeft=(mins[target]-nowMin)*60-nowSec; if(secsLeft<0) secsLeft+=86400; }
   var hh=Math.floor(secsLeft/3600), mm=Math.floor(secsLeft%3600/60), ss=secsLeft%60;
   var p=function(n){return (n<10?'0':'')+n;};
-  var c=$('hmCount'); if(c) c.textContent=p(hh)+':'+p(mm)+':'+p(ss);
+  var c=$('hmCount'); if(c) c.textContent=ar(p(hh)+':'+p(mm)+':'+p(ss));
   var arc=$('hmArc');
   if(arc){ var tot=6*3600, frac=Math.min(1,Math.max(0,secsLeft/tot)); arc.setAttribute('stroke-dashoffset', String((270*(1-frac)).toFixed(1))); }
   var dots=$('hmDots');
@@ -99,7 +108,7 @@ function paint(){
     var g=new Date();
     var hj=document.getElementById('hijri');
     var GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-    var s=wd[g.getDay()]+' '+g.getDate()+' '+GM[g.getMonth()];
+    var s=wd[g.getDay()]+' '+ar(g.getDate())+' '+GM[g.getMonth()];
     if(hj&&hj.textContent&&hj.textContent!=='—') s+=' · '+hj.textContent;
     dt.textContent=s;
   }
@@ -110,9 +119,9 @@ function paint(){
   var st=null; try{ st=JSON.parse(localStorage.getItem('qr_v2')||'null'); }catch(e){}
   var page=st&&st.quran&&Number(st.quran.page)||0;
   var qs=$('hmQsub'), qb=$('hmQbar'), qp=$('hmQpct');
-  if(qs&&page){ var qq='صفحة '+page+' من المصحف'; if(qs.textContent!==qq) qs.textContent=qq; }
+  if(qs&&page){ var qq='صفحة '+ar(page)+' من المصحف'; if(qs.textContent!==qq) qs.textContent=qq; }
   if(qb&&page){ qb.style.width=Math.max(1,Math.round(page/604*100))+'%'; }
-  if(qp&&page){ qp.textContent=Math.max(1,Math.round(page/604*100))+'٪'; }
+  if(qp&&page){ qp.textContent=ar(Math.max(1,Math.round(page/604*100)))+'٪'; }
   var w=st&&st.wird||{}, days=w.days||{};
   var k2=function(d){var z=new Date(d); return z.getFullYear()+'-'+('0'+(z.getMonth()+1)).slice(-2)+'-'+('0'+z.getDate()).slice(-2);};
   var streak=0, cur=new Date();
@@ -120,9 +129,9 @@ function paint(){
   var todayN=Number(days[k2(new Date())]||0);
   var tgt=Number(w.target)||20;
   var pct=Math.min(100,Math.round(todayN/tgt*100));
-  var hs=$('hmStreak'); if(hs){ var ss='سلسلة الورد: '+streak+' يوم'; if(hs.textContent!==ss) hs.textContent=ss; }
+  var hs=$('hmStreak'); if(hs){ var ss='سلسلة الورد: '+ar(streak)+' يوم'; if(hs.textContent!==ss) hs.textContent=ss; }
   var hb=$('hmBar'); if(hb) hb.style.width=pct+'%';
-  var hp=$('hmPct'); if(hp) hp.textContent=pct+'٪ من هدف اليوم';
+  var hp=$('hmPct'); if(hp) hp.textContent=ar(pct)+'٪ من هدف اليوم';
 }
 function syncHead(){
   var v=document.querySelector('.view.active');
