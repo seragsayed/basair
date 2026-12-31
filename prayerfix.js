@@ -29,8 +29,23 @@
     var list=h.querySelector('.plist'); if(!list) return [];
     return [].slice.call(list.children).filter(function(c){ return !!timeEl(c); });
   }
+  function ensureSunrise(src){
+    var cs=chips(); if(!cs.length || !src.Sunrise) return;
+    var has=false;
+    cs.forEach(function(c){ var lab=((c.querySelector('.n')||c).textContent||'').replace(/\s+/g,''); if(lab==='الشروق') has=true; });
+    if(has || cs.length!==5) return;
+    var tmpl=cs[0].cloneNode(true);
+    tmpl.classList.remove('now');
+    var n=tmpl.querySelector('.n'), t=tmpl.querySelector('.t');
+    if(!n||!t) return;
+    n.textContent='الشروق';
+    var v=to12(src.Sunrise); if(!v) return;
+    t.textContent=v;
+    cs[0].parentNode.insertBefore(tmpl, cs[0].nextSibling);
+  }
   function sync(){
     var src=stripTimes(); if(!src) return;
+    ensureSunrise(src);
     var cs=chips(); if(!cs.length) return;
     var keys;
     if(cs.length===ORDER.length){ keys=ORDER; }
