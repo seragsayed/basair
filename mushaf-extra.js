@@ -476,14 +476,14 @@
       if (n <= 10) return n + " " + many;
       return n + " " + one;
     }
-    if (sec < 60) return "من " + q(sec, "ثانية", "ثانيتين", "ثواني");
+    if (sec < 60) return "منذ " + q(sec, "ثانية", "ثانيتين", "ثواني");
     var mn = Math.floor(sec / 60);
-    if (mn < 60) return "من " + q(mn, "دقيقة", "دقيقتين", "دقائق");
+    if (mn < 60) return "منذ " + q(mn, "دقيقة", "دقيقتين", "دقائق");
     var h = Math.floor(mn / 60);
     if (h < 24) return "منذ " + q(h, "ساعة", "ساعتين", "ساعات");
     var dy = Math.floor(h / 24);
     if (dy === 1) return "أمس";
-    return "من " + q(dy, "يوم", "يومين", "أيام");
+    return "منذ " + q(dy, "يوم", "يومين", "أيام");
   }
   function ayahSnippet(s, a) {
     if (!TEXT || !TEXT[s] || !TEXT[s].verses) return "";

@@ -175,11 +175,11 @@
     card.className = 'card';
     card.id = 'aqsaCard';
     card.innerHTML = '<div class="shead"><div class="stitle">صفحة المصحف</div>' +
-                     '<div class="smeta" id="aqsaNow">\u062a\u0646\u0632\u064a\u0644</div></div>' +
-                     '<div class="darkrow" id="aqsaRow" role="group" aria-label="\u0633\u062a\u0627\u064a\u0644 \u0635\u0641\u062d\u0629 \u0627\u0644\u0645\u0635\u062d\u0641">' +
-                     '<button type="button" data-aqsa="tanzil">\u062a\u0646\u0632\u064a\u0644</button>' +
-                     '<button type="button" data-aqsa="aqsa">\u0627\u0644\u0623\u0642\u0635\u0649</button></div>' +
-                     '<div class="noterow">\u00ab\u0627\u0644\u0623\u0642\u0635\u0649\u00bb \u0628\u064a\u062d\u0627\u0643\u064a \u0645\u0635\u062d\u0641 \u0627\u0644\u0645\u0633\u062c\u062f \u0627\u0644\u0623\u0642\u0635\u0649 \u0627\u0644\u0645\u0637\u0628\u0648\u0639: \u0648\u0631\u0642 \u0643\u0631\u064a\u0645\u064a\u060c \u0628\u0631\u0648\u0627\u0632 \u0623\u062e\u0636\u0631 \u0648\u0648\u0631\u062f\u064a\u060c \u0648\u0643\u0627\u0631\u062a\u0648\u0646\u0629 \u0627\u0633\u0645 \u0627\u0644\u0633\u0648\u0631\u0629. \u0645\u0642\u0627\u0633 \u0627\u0644\u0635\u0641\u062d\u0629 \u0648\u0627\u0644\u062e\u0637 \u0632\u064a \u0645\u0627 \u0647\u0645\u0627 \u0628\u0627\u0644\u0638\u0628\u0637.</div>';
+                     '<div class="smeta" id="aqsaNow">تنزيل</div></div>' +
+                     '<div class="darkrow" id="aqsaRow" role="group" aria-label="نمط صفحة المصحف">' +
+                     '<button type="button" data-aqsa="tanzil">تنزيل</button>' +
+                     '<button type="button" data-aqsa="aqsa">الأقصى</button></div>' +
+                     '<div class="noterow">«الأقصى» يحاكي مصحف المسجد الأقصى المطبوع: ورق كريمي، برواز أخضر ووردي، وإطار اسم السورة. مقاس الصفحة والخط كما هما تمامًا.</div>';
     var btns = card.querySelectorAll('[data-aqsa]');
     for (var b = 0; b < btns.length; b++) {
       (function (btn) {

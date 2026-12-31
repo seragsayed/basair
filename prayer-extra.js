@@ -120,7 +120,7 @@ function buildCountdown(){
   var box = el("div", "px-cd");
   box.id = "pxCd";
   box.innerHTML =
-    '<div class="px-cd-l"><span class="px-cd-lb">باقي على</span>' +
+    '<div class="px-cd-l"><span class="px-cd-lb">المتبقي على</span>' +
       '<b class="px-cd-name" id="pxCdName">—</b></div>' +
     '<div class="px-cd-t" id="pxCdTime" dir="ltr">--:--:--</div>';
   strip.appendChild(box);

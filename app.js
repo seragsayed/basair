@@ -4854,9 +4854,9 @@ function relTime(ts){
   if(!ts) return "";
   var m = Math.floor((Date.now() - ts) / 60000);
   if(m < 1) return " · الآن";
-  if(m < 60) return " · من " + toAr(m) + " دقيقة";
+  if(m < 60) return " · منذ " + toAr(m) + " دقيقة";
   var h = Math.floor(m/60);
-  if(h < 24) return " · من " + toAr(h) + " ساعة";
+  if(h < 24) return " · منذ " + toAr(h) + " ساعة";
   var d = Math.floor(h/24);
   if(d === 1) return " · أمس";
   if(d < 30) return " · منذ " + toAr(d) + " يوم";

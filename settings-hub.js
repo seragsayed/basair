@@ -9,7 +9,7 @@
      ١) يقسّم شاشة الإعدادات لستة أقسام: المظهر · الصوت · التنبيهات ·
         البيانات · الخصوصية · حول — بترتيب ثابت، وبيحط سطر شرح تحت كل إعداد.
      ٢) إعادة تعيين لكل قسم لوحده.
-     ٣) إدارة التخزين: حجم المحفوظات والكاش + مسح الكاش.
+     ٣) إدارة التخزين: حجم المحفوظات والذاكرة المؤقتة + مسح الذاكرة المؤقتة.
      ٤) وضع توفير البيانات (جودة آيات 64 بدل 128).
      ٥) تصدير/استيراد الإعدادات كملف JSON — محلي بالكامل، مفيش أي خادم.
      ٦) مشاركة التطبيق · الإبلاغ عن مشكلة (واتساب/إيميل) · تقييم مؤقت.
@@ -390,10 +390,10 @@
     var host = mk("div");
     host.id = "shStorageRows";
     c.appendChild(host);
-    var btn = mk("button", "btn", "مسح الكاش (الملفات المحفوظة)");
+    var btn = mk("button", "btn", "مسح الذاكرة المؤقتة (الملفات المحفوظة)");
     btn.addEventListener("click", clearCache);
     c.appendChild(btn);
-    c.appendChild(desc("الكاش هو نسخة التطبيق المحفوظة للعمل بدون إنترنت. مسحه لا يمسح إعداداتك ولا المفضلة، لكن التطبيق يحتاج اتصالًا في أول مرة بعد المسح."));
+    c.appendChild(desc("الذاكرة المؤقتة هي نسخة التطبيق المحفوظة للعمل بدون إنترنت. مسحه لا يمسح إعداداتك ولا المفضلة، لكن التطبيق يحتاج اتصالًا في أول مرة بعد المسح."));
     return c;
   }
   function renderStorage() {
@@ -408,7 +408,7 @@
     r1.appendChild(b1);
     host.appendChild(r1);
     var r2 = mk("div", "srow2");
-    r2.appendChild(mk("label", null, "ملفات التطبيق (الكاش)"));
+    r2.appendChild(mk("label", null, "ملفات التطبيق (الذاكرة المؤقتة)"));
     var b2 = mk("b", null, "…");
     r2.appendChild(b2);
     host.appendChild(r2);
@@ -429,13 +429,13 @@
     } else { b3.textContent = "—"; }
   }
   function clearCache() {
-    openSheet("مسح الكاش", function (box) {
+    openSheet("مسح الذاكرة المؤقتة", function (box) {
       box.appendChild(mk("div", "sx-p", "ستُزال نسخة التطبيق المحفوظة للعمل بدون إنترنت. إعداداتك والمفضلة وآخر موضع لن تُمس."));
       box.appendChild(mk("div", "sx-p", "بعد المسح، تحتاج أول فتحة للتطبيق اتصالًا لتحميل الملفات من جديد."));
       var row = mk("div", "sx-row");
       var no = mk("button", "btn", "إلغاء");
       no.addEventListener("click", closeSheet);
-      var yes = mk("button", "btn gold", "امسح الكاش");
+      var yes = mk("button", "btn gold", "امسح الذاكرة المؤقتة");
       yes.addEventListener("click", function () {
         closeSheet();
         if (!window.caches || !caches.keys) { toast("هذا المتصفح لا يحفظ تخزينًا مؤقتًا"); return; }
@@ -444,7 +444,7 @@
         }).then(function () {
           toast("تم مسح التخزين المؤقت");
           renderStorage();
-        }).catch(function () { toast("تعذّر مسح الكاش"); });
+        }).catch(function () { toast("تعذّر مسح الذاكرة المؤقتة"); });
       });
       row.appendChild(no); row.appendChild(yes);
       box.appendChild(row);

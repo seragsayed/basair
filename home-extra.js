@@ -102,9 +102,9 @@
     if (!ts) return "";
     var m = Math.floor((Date.now() - ts) / 60000);
     if (m < 1) return " · الآن";
-    if (m < 60) return " · من " + m + " دقيقة";
+    if (m < 60) return " · منذ " + m + " دقيقة";
     var h = Math.floor(m / 60);
-    if (h < 24) return " · من " + h + " ساعة";
+    if (h < 24) return " · منذ " + h + " ساعة";
     var d = Math.floor(h / 24);
     if (d === 1) return " · أمس";
     if (d < 30) return " · منذ " + d + " يوم";
