@@ -1361,10 +1361,8 @@
     if (!stamp) return;
     var d = new Date();
     var hh = d.getHours(), mm = d.getMinutes();
-    var ap = hh < 12 ? 'ص' : 'م';
-    var h12 = hh % 12 || 12;
     stamp.querySelector('span').textContent = ok === false ? 'يحتاج اتصالًا للتحديث'
-      : 'آخر تحديث ' + h12 + ':' + ('0' + mm).slice(-2) + ' ' + ap;
+      : 'آخر تحديث ' + ('0' + hh).slice(-2) + ':' + ('0' + mm).slice(-2);
   }
 
   function buildPrayerStamp() {

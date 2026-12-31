@@ -335,9 +335,7 @@
     if (p.length < 2) return "—";
     var h = Number(p[0]), mm = p[1];
     if (isNaN(h)) return "—";
-    var half = h < 12 ? "ص" : "م";
-    var h12 = h % 12; if (h12 === 0) h12 = 12;
-    return h12 + ":" + mm + " " + half;
+    return ("0" + h).slice(-2) + ":" + mm;
   }
 
   function cdText(ms) {

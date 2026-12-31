@@ -165,9 +165,7 @@ function arClock(hhmm){
   var p = clean(hhmm).split(":");
   if(p.length < 2) return "—";
   var h = Number(p[0]), m = p[1];
-  var half = h < 12 ? "ص" : "م";
-  var h12 = h % 12; if(h12 === 0) h12 = 12;
-  return h12 + ":" + m + " " + half;
+  return ("0" + h).slice(-2) + ":" + m;
 }
 
 /* ---------------- التقويم الهجري ---------------- */
