@@ -314,17 +314,17 @@
     stage.innerHTML =
       '<div class="qz-hero">' +
       '<div class="qz-kicker">10 أسئلة · 100 نقطة</div>' +
-      '<div class="qz-title">قد إيه تعرف عن كتاب الله؟</div>' +
-      '<p class="qz-lead">أسئلة من جوّه التطبيق: عدد آيات السور، مكية ولا مدنية، الترتيب، أول آية، ومعنى الآية من التفسير الميسر.</p>' +
+      '<div class="qz-title">كم تعرف عن كتاب الله؟</div>' +
+      '<p class="qz-lead">أسئلة من داخل التطبيق: عدد آيات السور، مكية ولا مدنية، الترتيب، أول آية، ومعنى الآية من التفسير الميسر.</p>' +
       '<div class="qz-stats">' +
       '<div class="qz-stat"><span>أفضل نتيجة</span><b id="qzBest">' + (st.best ? st.best + " / 100" : "—") + '</b></div>' +
-      '<div class="qz-stat"><span>جولات خلّصتها</span><b>' + st.plays + '</b></div>' +
+      '<div class="qz-stat"><span>جولات أكملتها</span><b>' + st.plays + '</b></div>' +
       '<div class="qz-stat"><span>إجابات صح</span><b>' + (st.asked ? acc + "٪" : "—") + '</b></div>' +
       '</div>' +
       '<button class="qz-btn qz-primary" id="qzStart" type="button">ابدأ المسابقة</button>' +
       '</div>' +
       medalsHTML(st) +
-      '<div class="qz-note"><b>الأسئلة من بيانات التطبيق.</b> كل سؤال يُولَّد من نص المصحف والتفسير الميسر الموجودين داخل التطبيق — لا سؤال مكتوب بالإيد. نتيجتك بتتخزن على جهازك بس، مفيش سيرفر ولا حساب.</div>';
+      '<div class="qz-note"><b>الأسئلة من بيانات التطبيق.</b> كل سؤال يُولَّد من نص المصحف والتفسير الميسر الموجودين داخل التطبيق — لا سؤال مكتوب يدويًا. نتيجتك تُحفظ على جهازك فقط، دون خادم أو حساب.</div>';
 
     var b = $("qzStart");
     if (b) { b.addEventListener("click", startRound); }
@@ -451,7 +451,7 @@
     else if (right >= 8) { msg = "ممتاز، قريب جدًا من العلامة الكاملة."; }
     else if (right >= 5) { msg = "نتيجة جيدة، وفيها مجال للتحسّن."; }
     else if (right >= 3) { msg = "بداية جيدة — حاول مرة أخرى."; }
-    else { msg = "متزعلش، الأسئلة بتيجي من نص المصحف — جرّب جولة تانية."; }
+    else { msg = "متزعلش، الأسئلة بتيجي من نص المصحف — جرّب جولة أخرى."; }
 
     stage.innerHTML =
       '<div class="qz-res">' +
@@ -460,11 +460,11 @@
       '<div class="qz-res-msg">' + esc(msg) + '</div>' +
       '<div class="qz-res-pts">' + score + " من " + (total * PTS) + " نقطة</div>" +
       (fresh.length ? '<div class="qz-res-new">شارة جديدة: ' + esc(fresh.join(" · ")) + '</div>' : "") +
-      '<button class="qz-btn qz-primary" id="qzAgain" type="button">جولة تانية</button>' +
+      '<button class="qz-btn qz-primary" id="qzAgain" type="button">جولة أخرى</button>' +
       '<button class="qz-btn" id="qzHome" type="button">ارجع</button>' +
       '</div>' +
       medalsHTML(st) +
-      '<div class="qz-note">أفضل نتيجة ليك: <b>' + (st.best ? st.best + " من " + (total * PTS) : "—") + '</b>. النتيجة محفوظة على جهازك.</div>';
+      '<div class="qz-note">أفضل نتيجة لك: <b>' + (st.best ? st.best + " من " + (total * PTS) : "—") + '</b>. النتيجة محفوظة على جهازك.</div>';
 
     var a = $("qzAgain");
     if (a) { a.addEventListener("click", startRound); }
