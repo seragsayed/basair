@@ -365,3 +365,20 @@ html body #vfTintRow button{width:100%!important;justify-content:center!importan
 html body .vf-prayer-stamp{border-top-style:solid!important;border-top-width:1px!important;
   border-top-color:rgba(20,40,72,.14)!important}
 html[data-theme="navy"] body .vf-prayer-stamp,html[data-dark] body .vf-prayer-stamp{border-top-color:rgba(244,238,223,.16)!important}
+
+
+/* ٦٨) مشغل القصة: تباين سليم وخلفية كحلية نظيفة */
+html body .feat .gl{display:none!important}
+html body .feat .pb{background:#E0B024!important;border:0!important;box-shadow:none!important}
+html body .feat .pb svg{fill:#142848!important;stroke:none!important;width:24px!important;height:24px!important}
+html body .feat .k b{background:#E0B024!important;color:#142848!important;border:0!important}
+html body .feat .k span,html body .feat .t i{color:rgba(244,240,232,.82)!important}
+html body .feat .t h2,html body .feat h2{color:#F4F0E8!important}
+html body .feat .stbtn{background:rgba(244,240,232,.12)!important;border:1px solid rgba(244,240,232,.38)!important;
+  color:#F4F0E8!important;font-weight:600!important}
+html body .feat .stbtn svg{stroke:#F4F0E8!important}
+html body .feat .strow2,html body .feat .strow2 span{color:#F4F0E8!important}
+html body .feat .stbar{background:rgba(244,240,232,.24)!important;height:8px!important;border-radius:999px!important;
+  overflow:hidden!important;box-shadow:none!important}
+html body .feat .stbar:after{display:none!important}
+html body .feat .stfill{background:#E0B024!important;border-radius:999px!important;height:100%!important}

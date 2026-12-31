@@ -3260,7 +3260,7 @@ function stHeroRender(){
     '<div class="strow2"><span id="storyCur">0:00</span>' +
       '<button class="stbtn" id="storyBack">'+IC_CCW+' 10 ث</button>' +
       '<button class="stbtn" id="storyFwd">10 ث '+IC_CW+'</button>' +
-      '<span id="storyDur">' + toEn(s.duration || "—") + '</span></div>' +
+      '<span id="storyDur">' + toEn(/^\.+$/.test(String(s.duration || "")) ? "—" : (s.duration || "—")) + '</span></div>' +
     '</section>';
   var sp = $("storyPlay");
   if(sp) sp.addEventListener("click", stToggle);
