@@ -39,3 +39,5 @@ html #rxs .rxs-actions button.on:not(#zx9){border-color:#E0B024!important;box-sh
 html #rxs .rxs-actions:not(#zx9){background:transparent!important;margin:12px 0 4px!important}
 html #rxs .rxs-actions button:not(#zx9){background:rgba(20,40,72,.04)!important}
 html #rxs .rxs-foot:not(#zx9),html #rxs .rxs-batt:not(#zx9),html #rxs .rxs-star:not(#zx9){display:none!important}
+
+html #rxs .rxs-sheet:not(#zx9){max-height:88vh!important;overflow-y:auto!important;padding-bottom:14px!important}

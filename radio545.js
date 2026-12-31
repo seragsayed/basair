@@ -26,7 +26,7 @@
         bt.innerHTML='<span style="font-size:15px">'+p[1]+'</span><span>'+p[0]+'</span>';
         bar.appendChild(bt);
       });
-      s.appendChild(bar);
+      (s.querySelector('.rxs-sheet')||s).appendChild(bar);
     }
   }
   function sync(){
@@ -34,6 +34,8 @@
     var au=document.getElementById('audio');
     var st=s.querySelector('.rxs-st-state');
     if(st && au) st.textContent = au.paused ? 'متوقف' : 'يعمل الآن';
+    var ti=s.querySelector('.rxs-title'); if(ti && ti.textContent.trim()!=='الإذاعة') ti.textContent='الإذاعة';
+    var sb=document.getElementById('rxsSub'); if(sb && sb.textContent.indexOf('FM')<0) sb.textContent='FM · بث مباشر';
     var chip=document.getElementById('rxsChip'); if(chip && au) chip.textContent = au.paused ? 'متوقف' : 'يعمل الآن';
     if(!s.__hid){
       s.querySelectorAll('*').forEach(function(e){
