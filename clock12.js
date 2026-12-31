@@ -25,6 +25,13 @@
   }
   function apply() {
     paint();
+    /* نجبر كارت الصلاة يتبني من جديد بالأرقام الجديدة */
+    try {
+      var pr = document.getElementById("hmPrayers");
+      if (pr) pr.setAttribute("data-sig", "");
+      var vp = document.getElementById("view-prayer");
+      if (vp) vp.setAttribute("data-sig", "");
+    } catch (e) { }
     /* إعادة رسم الشاشات اللي فيها أوقات */
     try { if (window.QR && QR.showView) { QR.showView("home"); } } catch (e) { }
     try { if (window.QR && QR.showView) { QR.showView("settings"); } } catch (e) { }
