@@ -267,3 +267,11 @@ html body .nav .cfab .cfc svg{display:block!important;margin:0!important;transfo
 
 /* ٤٥) «الشكل»: الزر المختار ذهبي بنص كحلي (قاعدته كانت بتتغلب بقاعدة كروت المزيد) */
 html body button[data-mt].on{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important;font-weight:700!important}
+
+
+/* ٤٦) «تلاوة»: الأحمر #8C2F2F خارج البالِت → كحلي/ذهبي */
+html body #tlStatus{color:#142848!important}
+html body .tlplay #tlPlay.on{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
+
+/* ٤٧) هالة عناوين الشاشات: مفيش ظل */
+html body .viewhead .vhtitle,html body .vhtitle{text-shadow:none!important}
