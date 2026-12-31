@@ -18,7 +18,7 @@
     if(!ms || ms < 0) ms = 0;
     var s = Math.floor(ms/1000), m = Math.floor(s/60);
     s = s % 60;
-    return ar(m) + ":" + (s < 10 ? "٠" : "") + ar(s);
+    return ar(m) + ":" + (s < 10 ? "0" : "") + ar(s);
   }
 
   function loadIdx(cb){
