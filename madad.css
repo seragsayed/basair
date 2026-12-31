@@ -566,3 +566,9 @@ html body:has(#view-adhkar.active){padding-bottom:0 !important}
 html body #view-more .morelist{gap:2px !important}
 html body #view-more .morelist .secttl{height:12px !important;line-height:12px !important;font-size:10px !important;margin:0 !important}
 html body #view-more .hsearch{height:38px !important;min-height:38px !important}
+
+/* ===== ٨٨ — أرقام المواقيت بنظام ١٢ ساعة: مساحة كافية ومفيش تلاصق ===== */
+html body #hmPrayers{gap:2px !important}
+html body #hmPrayers .hm-pc{min-width:0 !important;padding:0 1px !important}
+html body #hmPrayers .hm-pc .v{font-size:10.5px !important;letter-spacing:-0.2px !important;white-space:nowrap !important}
+html body #hmPrayers .hm-pc .n{font-size:9.5px !important}
