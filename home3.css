@@ -242,3 +242,11 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 #pxPostWrap .shead{border-bottom:1px solid rgba(14,33,51,.08)!important}
 #pxPostWrap .px-track{background:rgba(14,33,51,.08)!important;height:5px!important}
 .st-hero .pb,.sthero .pb{background:#0E2133!important}
+
+/* ===== build 414: ألوان الحبر القديم + الشيب ===== */
+.snote{background:#0E2133!important;color:#F3EBDD!important;border-radius:12px!important;padding:10px 12px!important}
+.snote svg{stroke:#D9A85C!important;fill:none!important}
+.snote *{color:#F3EBDD!important}
+#view-adhkar .shead,#pxPostWrap .shead{border-bottom:1px solid rgba(14,33,51,.10)!important}
+#busyBtn{background:rgba(217,168,92,.16)!important;color:#0E2133!important;border:1px solid rgba(217,168,92,.35)!important}
+#busyBtn svg{stroke:#0E2133!important;fill:#0E2133!important}
