@@ -176,3 +176,21 @@ html[data-mt] #view-radio .card.player>*{background-color:transparent!important}
 /* ===== build 403 ===== */
 html[data-mt] #view-radio{width:100%!important;max-width:none!important;padding:0!important}
 html[data-mt] #view-radio #rxGrille{opacity:1!important;visibility:visible!important;position:relative!important;z-index:2!important;border:0!important;box-shadow:none!important}
+
+/* ===== build 404 ===== */
+html[data-mt] .nav .cfc{background:#0E2133!important;color:#D9A85C!important;box-shadow:0 6px 16px -8px rgba(14,33,51,.65)!important}
+html[data-mt] .nav .cfc svg,html[data-mt] .nav .cfc svg *{fill:#D9A85C!important;stroke:#D9A85C!important;color:#D9A85C!important}
+html[data-mt] .nav .lbl{color:#0E2133!important;opacity:.7}
+html[data-mt] .nav button.on .lbl{color:#fff!important;opacity:1}
+html[data-mt] .nav button{color:#0E2133!important}
+html[data-mt] .nav button svg,html[data-mt] .nav button svg *{fill:currentColor!important;stroke:currentColor!important}
+html[data-mt] #view-radio{background:var(--mt-paper)!important}
+html[data-mt] #view-radio .card.player{margin-left:2px!important;margin-right:2px!important;padding-bottom:96px!important;border:0!important;box-shadow:0 10px 26px -18px rgba(14,33,51,.5)!important}
+html[data-mt] #view-radio #rxName,html[data-mt] #view-radio #rxSub{display:none!important}
+html[data-mt] #view-radio #rxGrille{width:100%!important;align-self:stretch!important;background:repeating-linear-gradient(90deg,rgba(14,33,51,.5) 0 3px,transparent 3px 11px),repeating-linear-gradient(0deg,rgba(14,33,51,.5) 0 3px,transparent 3px 11px)!important;background-size:11px 11px!important;background-blend-mode:multiply!important}
+html[data-mt] #view-home .hm-ring{width:124px!important;height:124px!important}
+html[data-mt] #view-home .hm-ring svg{width:124px!important;height:124px!important}
+html[data-mt] #view-home .hm-rt b{font-size:13px!important;max-width:76px!important;overflow:visible!important}
+html[data-mt] #view-home .hm-rt span{font-size:8px!important}
+html[data-mt] #view-home .hm-pc{min-width:0!important}
+html[data-mt] #view-home .hm-pc .v{font-size:11px!important;white-space:nowrap!important;overflow:visible!important}
