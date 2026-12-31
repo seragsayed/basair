@@ -211,7 +211,7 @@
       if (listening) { reset(); setState(""); return; }
 
       if (!SR) {
-        setState("هذا المتصفح لا يدعم البحث الصوتي. البحث النصي يعمل عاديًا — اكتب في الخانة.");
+        setState("هذا المتصفح لا يدعم البحث الصوتي. البحث النصي متاح — اكتب في الخانة.");
         toast("البحث الصوتي غير مدعوم في هذا المتصفح");
         if (inp) { try { inp.focus(); } catch (e) { } }
         return;
@@ -228,7 +228,7 @@
         rec.onstart = function () {
           listening = true;
           btn.classList.add("on");
-          setState("<b>بسمع…</b> تحدّث الآن وسمِّ السورة أو الآية.");
+          setState("<b>أستمع…</b> تحدّث الآن وسمِّ السورة أو الآية.");
         };
         rec.onresult = function (e) {
           var txt = "", fin = false;
@@ -241,20 +241,20 @@
           fill(txt);
           if (fin) {
             finalText = txt;
-            setState("<b>سمعت:</b> «" + txt + "»");
+            setState("<b>سُمع:</b> «" + txt + "»");
           } else {
-            setState("<b>بسمع…</b> " + txt);
+            setState("<b>أستمع…</b> " + txt);
           }
         };
         rec.onerror = function (e) {
           listening = false;
           btn.classList.remove("on");
           var map = {
-            "not-allowed": "المايك مرفوض. اسمح للموقع بالمايك من إعدادات المتصفح، أو اكتب في الخانة.",
+            "not-allowed": "الميكروفون مرفوض. اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، أو اكتب في الخانة.",
             "service-not-allowed": "خدمة الصوت غير متاحة في هذا المتصفح — اكتب في الخانة.",
             "no-speech": "لم أسمع شيئًا. اضغط الميكروفون مرة أخرى وتحدّث بوضوح.",
             "audio-capture": "لا يوجد ميكروفون متاح على الجهاز.",
-            "network": "البحث الصوتي محتاج نت — اكتب في الخانة.",
+            "network": "البحث الصوتي يحتاج اتصالًا بالإنترنت — اكتب في الخانة.",
             "aborted": ""
           };
           var msg = (e && e.error in map) ? map[e.error] : "تعذّر البحث الصوتي — اكتب في الخانة.";
@@ -264,13 +264,13 @@
           listening = false;
           btn.classList.remove("on");
           if (!finalText && st.classList.contains("on")) {
-            setState("خلص التسجيل من غير كلام واضح. جرّب تاني أو اكتب في الخانة.");
+            setState("انتهى التسجيل دون كلام واضح. أعد المحاولة أو اكتب في الخانة.");
           }
         };
         rec.start();
       } catch (e) {
         reset();
-        setState("تعذّر تشغيل المايك — اكتب في الخانة.");
+        setState("تعذّر تشغيل الميكروفون — اكتب في الخانة.");
       }
     });
 
@@ -368,7 +368,7 @@
         body.appendChild(grid);
 
         loadQuarters(function (q) {
-          if (!q) { hint.textContent = "تعذّر تحميل بيانات الأجزاء — اتأكد من النت وحاول تاني."; return; }
+          if (!q) { hint.textContent = "تعذّر تحميل بيانات الأجزاء — تحقق من الاتصال بالإنترنت وأعد المحاولة."; return; }
           var total = kind === "juz" ? 30 : (kind === "hizb" ? 60 : 240);
           for (var i = 1; i <= total; i++) {
             (function (i) {
@@ -472,7 +472,7 @@
 
   function markSheet() {
     var key = currentKey();
-    if (!key) { toast("افتح صفحة من المصحف الأول"); return; }
+    if (!key) { toast("افتح صفحة من المصحف أولًا"); return; }
     openSheet({
       title: "علامة حفظ",
       build: function (body) {
@@ -490,11 +490,11 @@
           body.appendChild(btnEl("احفظ الاسم", "gold", function () {
             var v = (inp.value || "").trim();
             if (v) m.name = v;
-            saveMarks(); renderMarks(); toast("اتحفظ اسم العلامة"); closeSheet();
+            saveMarks(); renderMarks(); toast("تم حفظ اسم العلامة"); closeSheet();
           }));
-          body.appendChild(btnEl("شيل العلامة", "danger", function () {
+          body.appendChild(btnEl("أزل العلامة", "danger", function () {
             F.marks = F.marks.filter(function (x) { return x.key !== key; });
-            saveMarks(); decorate(); renderMarks(); toast("اتشالت العلامة"); closeSheet();
+            saveMarks(); decorate(); renderMarks(); toast("أُزيلت العلامة"); closeSheet();
           }));
         } else {
           var def = "علامة " + arN(F.marks.length + 1);
@@ -504,7 +504,7 @@
           body.appendChild(btnEl("احفظ العلامة", "gold", function () {
             var v = (inp2.value || "").trim() || def;
             F.marks.unshift({ key: key, name: v, ts: Date.now() });
-            saveMarks(); decorate(); renderMarks(); toast("اتحفظت العلامة: " + v); closeSheet();
+            saveMarks(); decorate(); renderMarks(); toast("تم حفظ العلامة: " + v); closeSheet();
           }));
         }
       }
@@ -531,7 +531,7 @@
       del.addEventListener("click", function () {
         F.marks = F.marks.filter(function (x) { return x.key !== m.key; });
         saveMarks(); decorate(); renderMarks();
-        toast("اتشالت العلامة");
+        toast("أُزيلت العلامة");
       });
       row.appendChild(del);
     }
@@ -577,7 +577,7 @@
      ================================================================ */
   function noteSheet(key) {
     key = key || currentKey();
-    if (!key) { toast("افتح صفحة من المصحف الأول"); return; }
+    if (!key) { toast("افتح صفحة من المصحف أولًا"); return; }
     openSheet({
       title: "ملاحظة على الآية",
       build: function (body) {
@@ -593,14 +593,14 @@
         body.appendChild(a);
         body.appendChild(btnEl("احفظ الملاحظة", "gold", function () {
           var v = (a.value || "").trim();
-          if (!v) { toast("اكتب الملاحظة الأول"); return; }
+          if (!v) { toast("اكتب الملاحظة أولًا"); return; }
           F.notes[key] = { t: v, ts: Date.now() };
-          saveNotes(); decorate(); renderNotes(); toast("اتحفظت الملاحظة"); closeSheet();
+          saveNotes(); decorate(); renderNotes(); toast("تم حفظ الملاحظة"); closeSheet();
         }));
         if (cur) {
           body.appendChild(btnEl("امسح الملاحظة", "danger", function () {
             delete F.notes[key];
-            saveNotes(); decorate(); renderNotes(); toast("اتمسحت الملاحظة"); closeSheet();
+            saveNotes(); decorate(); renderNotes(); toast("تم حذف الملاحظة"); closeSheet();
           }));
         }
       }
@@ -636,7 +636,7 @@
       if (anchor.nextSibling) card.insertBefore(box, anchor.nextSibling); else card.appendChild(box);
     }
     box.innerHTML = "";
-    box.appendChild(mk("div", "f-pntitle", keys.length === 1 ? "ملاحظتك في الصفحة دي" : "ملاحظاتك في الصفحة دي"));
+    box.appendChild(mk("div", "f-pntitle", keys.length === 1 ? "ملاحظتك في هذه الصفحة" : "ملاحظاتك في هذه الصفحة"));
     keys.forEach(function (k) {
       var b = mk("button", "f-pnitem");
       b.type = "button";
@@ -687,7 +687,7 @@
       del.innerHTML = "✕";
       del.addEventListener("click", function () {
         delete F.notes[k];
-        saveNotes(); decorate(); renderNotes(); toast("اتمسحت الملاحظة");
+        saveNotes(); decorate(); renderNotes(); toast("تم حذف الملاحظة");
       });
       row.appendChild(del);
       list.appendChild(row);
@@ -775,9 +775,9 @@
 
   function markMemorized() {
     var k = currentKey();
-    if (!k) { toast("افتح صفحة من المصحف الأول"); return; }
-    if (F.memo[k]) { delete F.memo[k]; toast("اتشالت من المحفوظ"); }
-    else { F.memo[k] = Date.now(); toast("اتسجلت محفوظة — " + verseLabel(k)); }
+    if (!k) { toast("افتح صفحة من المصحف أولًا"); return; }
+    if (F.memo[k]) { delete F.memo[k]; toast("أُزيلت من المحفوظ"); }
+    else { F.memo[k] = Date.now(); toast("سُجّلت محفوظة — " + verseLabel(k)); }
     saveMemo(); decorate(); renderMemoCard(); renderMemoStat();
   }
 
@@ -804,7 +804,7 @@
     hd.appendChild(mk("div", "smeta", cnt ? arN(cnt) + (cnt === 1 ? " آية محفوظة" : " آيات محفوظة") : "لم تبدأ بعد"));
     card.appendChild(hd);
     var tabs = mk("div", "f-tabs");
-    [["off", "مقفول"], ["verse", "إخفاء الآيات"], ["word", "إخفاء الكلمات"]].forEach(function (p) {
+    [["off", "مُعطَّل"], ["verse", "إخفاء الآيات"], ["word", "إخفاء الكلمات"]].forEach(function (p) {
       var b = mk("button", F.prefs.mode === p[0] ? "on" : "");
       b.type = "button";
       b.textContent = p[1];
@@ -813,13 +813,13 @@
         savePrefs();
         reveal = {};
         renderMemoCard(); updateMemoFab(); applyMemo();
-        toast(p[0] === "off" ? "وضع الحفظ مقفول" : "وضع الحفظ شغال — " + p[1]);
+        toast(p[0] === "off" ? "وضع الحفظ مُعطَّل" : "وضع الحفظ مفعّل — " + p[1]);
       });
       tabs.appendChild(b);
     });
     card.appendChild(tabs);
     card.appendChild(mk("div", "f-hint", F.prefs.mode === "off"
-      ? "اختر «إخفاء الآيات» أو «إخفاء الكلمات»، ثم اضغط على الآية في المصحف لتظهر. في وضع الكلمات كل دوسة بتظهر كلمة."
+      ? "اختر «إخفاء الآيات» أو «إخفاء الكلمات»، ثم اضغط على الآية في المصحف لتظهر. في وضع الكلمات كل ضغطة تُظهر كلمة."
       : "اضغط على أي آية في الصفحة لتظهر. زر «محفوظة» يسجّل الآية في الإحصائيات."));
   }
 
