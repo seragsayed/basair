@@ -141,7 +141,7 @@ function paint(){
     var h='';
     for(var j=0;j<NAMES.length;j++){
       if(mins[j]===null) continue;
-      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+t12(t[IDS[j]])+'</div></div>';
+      h+='<div class="hm-pc'+(j===next?' on':'')+'" data-k="'+IDS[j]+'"><div class="ic">'+ICONS[j]+'</div><div class="n">'+NAMES[j]+'</div><div class="v">'+t24(t[IDS[j]])+'</div></div>';
     }
     pr.innerHTML=h; pr.setAttribute('data-sig',sig); fitRow(pr);
   } else if(pr){
