@@ -266,3 +266,20 @@ html body:not(#zz).mfx-night #view-adhkar button,
 html body:not(#zz).mfx-night #view-worship button{background-color:#142848!important;color:#F4F0E8!important;border:1px solid rgba(244,240,232,.35)!important}
 html body:not(#zz).mfx-night #view-duas button *,
 html body:not(#zz).mfx-night #view-adhkar button *{color:#F4F0E8!important;fill:#F4F0E8!important;stroke:#F4F0E8!important}
+
+/* ===== 577: «المزيد» على الموك — عمودين وخمس مجموعات ===== */
+html body:not(#zz) #view-more .m2-wrap{display:block!important}
+html body:not(#zz) #view-more .m2-sec{margin:0 0 16px!important}
+html body:not(#zz) #view-more .m2-h{display:flex!important;align-items:center!important;gap:10px!important;margin:12px 4px 10px!important}
+html body:not(#zz) #view-more .m2-h span{color:#8A6A12!important;font-size:12px!important;font-weight:700!important;white-space:nowrap!important}
+html body:not(#zz) #view-more .m2-h::after{content:""!important;flex:1!important;height:1px!important;background:rgba(224,176,36,.55)!important}
+html body:not(#zz) #view-more .m2-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body:not(#zz) #view-more .m2-card{display:flex!important;flex-direction:row-reverse!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;padding:14px 12px!important;border-radius:16px!important;width:100%!important;min-height:56px!important;text-align:right!important}
+html body:not(#zz) #view-more .m2-navy .m2-card{background:#142848!important;color:#F4F0E8!important;border:1px solid rgba(224,176,36,.40)!important}
+html body:not(#zz) #view-more .m2-navy .m2-card *{color:#F4F0E8!important}
+html body:not(#zz) #view-more .m2-cream .m2-card{background:#F4F0E8!important;color:#142848!important;border:1px solid rgba(224,176,36,.60)!important}
+html body:not(#zz) #view-more .m2-cream .m2-card *{color:#142848!important}
+html body:not(#zz) #view-more .m2-wide{grid-column:1 / -1!important}
+html body:not(#zz).mfx-night #view-more .m2-cream .m2-card{background:#1B2F4F!important;color:#F4F0E8!important;border-color:rgba(224,176,36,.40)!important}
+html body:not(#zz).mfx-night #view-more .m2-cream .m2-card *{color:#F4F0E8!important}
+html body:not(#zz).mfx-night #view-more .m2-h span{color:#E0B024!important}
