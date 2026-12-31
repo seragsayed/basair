@@ -2743,13 +2743,16 @@ function storyEps(p){
 }
 /* القصة المفتوحة دلوقتي. المشغل بيمشي على دي، مش على آدم ثابت. */
 var stCur = "adam";
-var STORY_LIST = STORY_ORDER.map(function(p){
-  var eps = storyEpisodes(p.id);
-  var first = eps[0] || storyFirstId(p);
-  var data = storyById(first);
-  return {id:p.id, first:first, name:p.name, epithet:p.epithet, eps:(eps.length || p.eps || 1),
-          live: !!(data && data.audio), duration: (data && data.duration) || ""};
-});
+function stBuildList(){
+  return STORY_ORDER.map(function(p){
+    var eps = storyEpisodes(p.id);
+    var first = eps[0] || storyFirstId(p);
+    var data = storyById(first);
+    return {id:p.id, first:first, name:p.name, epithet:p.epithet, eps:(eps.length || p.eps || 1),
+            live: !!(data && data.audio), duration: (data && data.duration) || ""};
+  });
+}
+var STORY_LIST = stBuildList();
 var stEl = null;
 /* ===== مشغّل واحد بس: أي تشغيل جديد يوقف اللي قبله، ولما المستخدم يقفله يرجع اللي قبله ===== */
 var PL = { active: null, stack: [], busy: false, userPause: null };
@@ -3288,6 +3291,7 @@ function renderStories(){
     return;
   }
   window.__stWait = 0;
+  STORY_LIST = stBuildList();   /* نعيد بناء القايمة بعد وصول بيانات الصوت */
   stHeroRender();
   /* بند ١٣٣: القصص بتترسم على دفعات (٢٠ + الباقي مع السكرول) */
   stChips(list); QRLazy.render(list, window.__stShort ? STORY_LIST.filter(function(p){ return stSec(p.duration || (storyById(p.first) || {}).duration) <= 240; }) : STORY_LIST, function(p, i){
