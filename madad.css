@@ -378,7 +378,7 @@ html body .feat .stbtn{background:rgba(244,240,232,.12)!important;border:1px sol
   color:#F4F0E8!important;font-weight:600!important}
 html body .feat .stbtn svg{stroke:#F4F0E8!important}
 html body .feat .strow2,html body .feat .strow2 span{color:#F4F0E8!important}
-html body .feat .stbar{background:rgba(244,240,232,.24)!important;height:8px!important;border-radius:999px!important;
+html body .feat .stbar{background:#243B5E!important;height:8px!important;border-radius:999px!important;
   overflow:hidden!important;box-shadow:none!important}
 html body .feat .stbar:after{display:none!important}
 html body .feat .stfill{background:#E0B024!important;border-radius:999px!important;height:100%!important}

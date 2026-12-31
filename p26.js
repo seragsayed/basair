@@ -466,7 +466,7 @@
       "#p26Jumu .p26-j-row2{border-bottom:0;padding-bottom:4px}" +
       "#p26Jumu .p26-j-row label{font-size:14px;opacity:.85;white-space:nowrap}" +
       "#p26Jumu .p26-sel{min-width:112px;padding:6px 10px;border-radius:10px;background:transparent;" +
-        "color:inherit;border:1px solid rgba(128,128,128,.35);font:inherit;font-size:14px}" +
+        "color:inherit;border:1px solid rgba(20,40,72,.20);font:inherit;font-size:14px}" +
       "#p26Jumu .p26-j-state{font-size:13px;opacity:.8;line-height:1.6;padding-inline-end:8px}" +
       "#p26Jumu .p26-j-note{font-size:12px;opacity:.6;padding:10px 2px 0;line-height:1.7}" +
       "#p26Jumu .p26-j-src{font-size:11px;opacity:.5;padding:6px 2px 2px;line-height:1.6}";
@@ -577,7 +577,7 @@
       "#p26Cities .p26-chip.on{border-color:rgba(20,40,72,.75);background:rgba(20,40,72,.14)}" +
       "#p26Cities .p26-c-add{display:flex;gap:8px;align-items:center;padding:10px 2px 2px}" +
       "#p26Cities .p26-c-add select{flex:1;min-width:0;padding:8px 10px;border-radius:10px;" +
-      "background:transparent;color:inherit;border:1px solid rgba(128,128,128,.35);font:inherit;font-size:13px}" +
+      "background:transparent;color:inherit;border:1px solid rgba(20,40,72,.20);font:inherit;font-size:13px}" +
       "#p26Cities .p26-c-add button{padding:8px 14px;border-radius:10px;border:0;font:inherit;font-size:13px;" +
       "font-weight:700;background:rgba(20,40,72,.22);color:inherit}" +
       "#p26Cities .p26-c-empty{font-size:12px;opacity:.65;padding:6px 2px}";
