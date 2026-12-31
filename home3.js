@@ -270,3 +270,23 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
 
 /* build 419: وسم أرقام الراديو لاتينية مرة واحدة بعد البناء */
 (function(){window.__tagRx419=function(){var r=document.getElementById('rxScreen');if(!r)return;var ns=r.querySelectorAll('*');for(var i=0;i<ns.length;i++){if(ns[i].children.length===0&&!ns[i].hasAttribute('data-latin'))ns[i].setAttribute('data-latin','1');}};window.__rx419=1;})();
+
+/* preview-fixes: صفوف «المزيد» — حقن مرة واحدة فقط، بدون observer وبدون مستمعات */
+(function(){
+  function put(){
+    if(window.__rowsOnce) return true;
+    var list=document.querySelector('#sxMoreList')||document.querySelector('#view-more .morelist');
+    if(!list) return false;
+    if(list.querySelector('[data-axgo="recitations"]')){ window.__rowsOnce=1; return true; }
+    var secs=[].slice.call(list.querySelectorAll('.secttl'));
+    var listen=null;
+    for(var i=0;i<secs.length;i++){ if(/الاستماع/.test(secs[i].textContent)){ listen=secs[i]; break; } }
+    if(!listen && secs.length) listen=secs[0];
+    var mk=function(label,view){ var b=document.createElement('button'); b.setAttribute('data-axgo',view); b.innerHTML=label+'<span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>'; return b; };
+    var arr=[mk('تلاوات كاملة','recitations'),mk('استمع لاحقاً','queue'),mk('قارن القرّاء','compare')];
+    if(listen){ var n=listen.nextSibling; for(var j=0;j<arr.length;j++) list.insertBefore(arr[j],n); }
+    else { for(var k=0;k<arr.length;k++) list.appendChild(arr[k]); }
+    window.__rowsOnce=1; return true;
+  }
+  setTimeout(function(){ if(!put()) setTimeout(put,3000); },2200);
+})();
