@@ -262,4 +262,4 @@ html body .nav .cfab .cfc svg path,html body .nav .cfab .cfc svg circle,html bod
 
 /* ٤٤) توسيط مثلث زر التشغيل جوه الدايرة */
 html body .nav .cfab .cfc{display:flex!important;align-items:center!important;justify-content:center!important}
-html body .nav .cfab .cfc svg{display:block!important;margin:0!important;transform:translateX(1.5px)!important}
+html body .nav .cfab .cfc svg{display:block!important;margin:0!important;transform:translateX(-1.7px)!important}
