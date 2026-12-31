@@ -429,7 +429,7 @@ html body #view-stories .trow .pb svg{fill:#142848!important}
 html body .fwcard{background:#F4F0E8!important;border:1px solid rgba(20,40,72,.16)!important;color:#142848!important}
 html body .fwcard,html body .fwcard *{color:#142848!important}
 html body .fwcard .fwlink{color:#142848!important;text-decoration:underline;text-underline-offset:2px}
-html body .fwcard .fwcat{color:rgba(20,40,72,.65)!important}
+html body .fwcard .fwcat{color:rgba(20,40,72,.72)!important;opacity:1!important}
 html body .fwcard summary{color:#142848!important}
 html body .s-today-card{background:#F4F0E8!important;border:1px solid rgba(224,176,36,.55)!important}
 html body .s-today-card,html body .s-today-card *{color:#142848!important}
