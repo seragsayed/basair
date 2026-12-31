@@ -540,3 +540,8 @@ html body #view-more .morelist .secttl{height:14px !important;line-height:14px !
 html body #view-more .morelist button:not([data-mt]){height:44px !important;min-height:44px !important}
 html body #view-settings .mt-switch{margin:0 0 10px !important;padding:6px 8px !important;height:auto !important;min-height:0 !important;display:flex !important;align-items:center !important;gap:8px !important;flex-wrap:wrap !important}
 html body #view-settings .mt-switch button{min-height:44px !important;flex:1 1 auto !important}
+
+/* ===== ٨٥ — «المزيد» بلا سكرول: شيل الحشو اللي تحت الصفحة ===== */
+html body:has(#view-more.active){padding-bottom:0 !important}
+html body:has(#view-more.active) .wrap{padding-bottom:0 !important}
+html body:has(#view-more.active) #view-more{padding-bottom:0 !important;margin-bottom:0 !important}
