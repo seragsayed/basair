@@ -219,6 +219,7 @@
     var deg=-135+v*270;
     var k=document.querySelector('#rxsVol i'); if(k) k.style.transform='translate(-50%,0) rotate('+deg+'deg)';
     var p=document.querySelector('#rxsPct'); if(p) p.textContent=Math.round(v*100)+'%';
+    var vpb=document.querySelector('#rxs .rxs-volpct'); if(vpb) vpb.textContent=Math.round(v*100)+'%';
   }
   function setStation(v){
     stationRows(); var n=rows.length; if(!n) return;
@@ -241,7 +242,7 @@
     var eF=document.getElementById('rxsFreq'); if(eF) eF.textContent=realF?realF:'بث';
     var bigEl=document.querySelector('#rxs .rxs-bigfreq'); if(bigEl) bigEl.textContent=realF?realF:'بث';
     var fuEl=document.querySelector('#rxs .rxs-fmunit'); if(fuEl) fuEl.textContent=realF?'FM':'';
-    var rgEl=document.querySelector('#rxs .rxs-range'); if(rgEl) rgEl.style.display=realF?'':'none';
+    var rgEl=document.querySelector('#rxs .rxs-range'); if(rgEl&&!realF) rgEl.textContent='';
     /* المؤشر على التردد الحقيقي المعروض (88–108)، مش على ترتيب المحطة في القايمة */
     var nd=document.getElementById('rxsNeedle');
     if(nd){
