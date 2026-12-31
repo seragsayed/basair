@@ -654,3 +654,58 @@ html[data-mt="fajr"] .vhsub{color:#F4F0E8!important}
 html[data-mt="fajr"] #fNavRow{color:#F4F0E8!important}
 html[data-mt="fajr"] #fNavRow button,html[data-mt="fajr"] #fNavRow button *{color:#142848!important}
 html[data-mt="fajr"] #surahSearch::placeholder,html[data-mt="fajr"] .searchbox input::placeholder,html[data-mt="fajr"] .qsearch input::placeholder{color:rgba(20,40,72,.62)!important}
+
+/* ==== build 542: fajr text token — cream on navy surfaces, navy on light/gold, gold accents kept ==== */
+html[data-mt="fajr"] .view,html[data-mt="fajr"] .view *{color:#F4F0E8!important}
+html[data-mt="fajr"] button,html[data-mt="fajr"] button *{color:#142848!important}
+html[data-mt="fajr"] #view-home,html[data-mt="fajr"] #view-home .v3,html[data-mt="fajr"] #view-home .lx-cnt{background:#142848!important}
+/* gold accents kept */
+html[data-mt="fajr"] div#hmPrayers>div.hm-pc.on>div.n{color:#E0B024!important}
+html[data-mt="fajr"] div.hm-card>div.hm-ch>button.hm-play{color:#E0B024!important}
+html[data-mt="fajr"] div.nextprayer>div>div#nextTime{color:#E0B024!important}
+html[data-mt="fajr"] div.card.player>div.rxrow>button#rxStation{color:#E0B024!important}
+html[data-mt="fajr"] div.card.player>div.rxrow>button#rxVolume{color:#E0B024!important}
+/* light + gold surfaces need navy text */
+html[data-mt="fajr"] div#view-adhkar>div.v2-phead>span#adhkarChip,html[data-mt="fajr"] div#view-adhkar>div.v2-phead>span#adhkarChip *{color:#142848!important}
+html[data-mt="fajr"] div.card>div.ax-cmp-picks>select#axCmpSurah,html[data-mt="fajr"] div.card>div.ax-cmp-picks>select#axCmpSurah *{color:#142848!important}
+html[data-mt="fajr"] div.card>div.ax-cmp-picks>select#axCmpAyah,html[data-mt="fajr"] div.card>div.ax-cmp-picks>select#axCmpAyah *{color:#142848!important}
+html[data-mt="fajr"] div.card>div#axCmpList>div.ax-cmp-row,html[data-mt="fajr"] div.card>div#axCmpList>div.ax-cmp-row *{color:#142848!important}
+html[data-mt="fajr"] div.v3.lx-cnt>div.hm-head>div.hm-loc,html[data-mt="fajr"] div.v3.lx-cnt>div.hm-head>div.hm-loc *{color:#142848!important}
+html[data-mt="fajr"] div.v3.lx-cnt>div.hm-cards>div.hm-card,html[data-mt="fajr"] div.v3.lx-cnt>div.hm-cards>div.hm-card *{color:#142848!important}
+html[data-mt="fajr"] div#view-names>div.v2-phead>span.v2-cnt,html[data-mt="fajr"] div#view-names>div.v2-phead>span.v2-cnt *{color:#142848!important}
+html[data-mt="fajr"] div#view-prayer>div.viewhead>div.vhglyph,html[data-mt="fajr"] div#view-prayer>div.viewhead>div.vhglyph *{color:#142848!important}
+html[data-mt="fajr"] div#view-qibla>div.viewhead>div.vhglyph,html[data-mt="fajr"] div#view-qibla>div.viewhead>div.vhglyph *{color:#142848!important}
+html[data-mt="fajr"] div#view-qibla>div.card>div.dial,html[data-mt="fajr"] div#view-qibla>div.card>div.dial *{color:#142848!important}
+html[data-mt="fajr"] div.qz-hero>div.qz-stats>div.qz-stat,html[data-mt="fajr"] div.qz-hero>div.qz-stats>div.qz-stat *{color:#142848!important}
+html[data-mt="fajr"] div#qzStage>div.qz-medals>div.qz-medal,html[data-mt="fajr"] div#qzStage>div.qz-medals>div.qz-medal *{color:#142848!important}
+html[data-mt="fajr"] div#view-quiz>div#qzStage>div.qz-note,html[data-mt="fajr"] div#view-quiz>div#qzStage>div.qz-note *{color:#142848!important}
+html[data-mt="fajr"] div#view-quran>div#pxJuzBar,html[data-mt="fajr"] div#view-quran>div#pxJuzBar *{color:#142848!important}
+html[data-mt="fajr"] div#view-quran>div.viewhead>div.vhglyph,html[data-mt="fajr"] div#view-quran>div.viewhead>div.vhglyph *{color:#142848!important}
+html[data-mt="fajr"] div#surahListView>div#fMemoCard>div.f-tabs,html[data-mt="fajr"] div#surahListView>div#fMemoCard>div.f-tabs *{color:#142848!important}
+html[data-mt="fajr"] div#view-quran>div#surahListView>div#qSeg,html[data-mt="fajr"] div#view-quran>div#surahListView>div#qSeg *{color:#142848!important}
+html[data-mt="fajr"] div#surahListView>div.qidx>div#qRail,html[data-mt="fajr"] div#surahListView>div.qidx>div#qRail *{color:#142848!important}
+html[data-mt="fajr"] div#view-radio>div.card.player,html[data-mt="fajr"] div#view-radio>div.card.player *{color:#142848!important}
+html[data-mt="fajr"] div#view-radio>div#qplCard,html[data-mt="fajr"] div#view-radio>div#qplCard *{color:#142848!important}
+html[data-mt="fajr"] div#view-radio>div#qplCard>div.qpl-seg,html[data-mt="fajr"] div#view-radio>div#qplCard>div.qpl-seg *{color:#142848!important}
+html[data-mt="fajr"] div#qplCard>div#qplBody>div.qpl-empty,html[data-mt="fajr"] div#qplCard>div#qplBody>div.qpl-empty *{color:#142848!important}
+html[data-mt="fajr"] div#view-radio>div.card,html[data-mt="fajr"] div#view-radio>div.card *{color:#142848!important}
+html[data-mt="fajr"] div#view-recitations>div#axRecList>div.ax-rec,html[data-mt="fajr"] div#view-recitations>div#axRecList>div.ax-rec *{color:#142848!important}
+html[data-mt="fajr"] div#view-settings>div#mtSwitchBox,html[data-mt="fajr"] div#view-settings>div#mtSwitchBox *{color:#142848!important}
+html[data-mt="fajr"] div#view-settings>div.viewhead>div.vhglyph,html[data-mt="fajr"] div#view-settings>div.viewhead>div.vhglyph *{color:#142848!important}
+html[data-mt="fajr"] div.card>div.srow2>select#citySel,html[data-mt="fajr"] div.card>div.srow2>select#citySel *{color:#142848!important}
+html[data-mt="fajr"] div.card>div.srow2>select#methodSel,html[data-mt="fajr"] div.card>div.srow2>select#methodSel *{color:#142848!important}
+html[data-mt="fajr"] div.card>div.srow2>select#asrSel,html[data-mt="fajr"] div.card>div.srow2>select#asrSel *{color:#142848!important}
+html[data-mt="fajr"] div.card>div.srow2>select#minBefore,html[data-mt="fajr"] div.card>div.srow2>select#minBefore *{color:#142848!important}
+html[data-mt="fajr"] div#q24Chal>div.q24-ms>span,html[data-mt="fajr"] div#q24Chal>div.q24-ms>span *{color:#142848!important}
+html[data-mt="fajr"] div#vfStats>div.hd>div.seg,html[data-mt="fajr"] div#vfStats>div.hd>div.seg *{color:#142848!important}
+html[data-mt="fajr"] div#view-settings>div#clockCard>div.seg,html[data-mt="fajr"] div#view-settings>div#clockCard>div.seg *{color:#142848!important}
+html[data-mt="fajr"] div#view-sira>div.si-note,html[data-mt="fajr"] div#view-sira>div.si-note *{color:#142848!important}
+html[data-mt="fajr"] div.si-card>div.si-h>span.si-d,html[data-mt="fajr"] div.si-card>div.si-h>span.si-d *{color:#142848!important}
+html[data-mt="fajr"] ul.si-evs>li>span.si-y,html[data-mt="fajr"] ul.si-evs>li>span.si-y *{color:#142848!important}
+html[data-mt="fajr"] div#view-stories>div#storyList>div.trow.on,html[data-mt="fajr"] div#view-stories>div#storyList>div.trow.on *{color:#142848!important}
+html[data-mt="fajr"] article.tj-rule>div.tj-rh>span.tj-m,html[data-mt="fajr"] article.tj-rule>div.tj-rh>span.tj-m *{color:#142848!important}
+html[data-mt="fajr"] section.tj-sec>article.tj-rule>div.tj-ex,html[data-mt="fajr"] section.tj-sec>article.tj-rule>div.tj-ex *{color:#142848!important}
+html[data-mt="fajr"] div#view-tilawa>div.v2-phead>span#tlChip,html[data-mt="fajr"] div#view-tilawa>div.v2-phead>span#tlChip *{color:#142848!important}
+html[data-mt="fajr"] div#view-worship>div#pxWTabs,html[data-mt="fajr"] div#view-worship>div#pxWTabs *{color:#142848!important}
+/* install banner must not cover the list */
+body:has(#iosInstall.on:not(.ios-hide)) #surahList,body:has(#iosInstall.on:not(.ios-hide)) #view-home .v3{padding-bottom:120px!important}
