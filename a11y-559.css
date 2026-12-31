@@ -290,3 +290,17 @@ html body:not(#zz) #view-more .m2-wrap{width:100%!important;display:block!import
 html body:not(#zz) #view-more .m2-grid{width:100%!important;grid-auto-flow:row!important}
 html body:not(#zz) #view-more .m2-card{width:100%!important;max-width:none!important;flex:initial!important;font-size:13px!important;line-height:1.45!important}
 html body:not(#zz) #view-more .m2-card > *{white-space:normal!important}
+
+/* 579: أيقونات «المزيد» + السطر التعريفي + شريط التشغيل */
+html body:not(#zz) #view-more .m2-lead{text-align:center!important;color:rgba(20,40,72,.72)!important;font-size:12.5px!important;margin:2px 0 6px!important}
+html body:not(#zz).mfx-night #view-more .m2-lead{color:rgba(244,240,232,.75)!important}
+html body:not(#zz) #view-more .m2-ic{width:30px!important;height:30px!important;flex:0 0 30px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:9px!important;border:1px solid rgba(224,176,36,.55)!important}
+html body:not(#zz) #view-more .m2-ic svg{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linejoin:round!important;stroke-linecap:round!important}
+html body:not(#zz) #view-more .m2-navy .m2-ic{color:#E0B024!important}
+html body:not(#zz) #view-more .m2-cream .m2-ic{color:#8A6A12!important}
+html body:not(#zz).mfx-night #view-more .m2-cream .m2-ic{color:#E0B024!important}
+html body:not(#zz) #view-more .m2-bar{position:sticky!important;bottom:78px!important;display:flex!important;align-items:center!important;gap:10px!important;background:#142848!important;border:1px solid rgba(224,176,36,.40)!important;border-radius:16px!important;padding:10px 12px!important;margin:14px 0 8px!important}
+html body:not(#zz) #view-more .m2-bar-t{color:#F4F0E8!important;font-size:13px!important;font-weight:700!important;flex:1!important;text-align:right!important}
+html body:not(#zz) #view-more .m2-bar-s{color:rgba(244,240,232,.72)!important;font-size:11px!important}
+html body:not(#zz) #view-more .m2-bar-b{width:38px!important;height:38px!important;border-radius:50%!important;background:#E0B024!important;border:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+html body:not(#zz) #view-more .m2-bar-b svg{width:16px!important;height:16px!important;fill:#142848!important}
