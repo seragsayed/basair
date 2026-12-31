@@ -1331,7 +1331,9 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
     var els = document.querySelectorAll('[id^="wn"],[class^="wn"],[class*=" wn"]');
     for(var k=0;k<els.length;k++){
       var el = els[k];
+      if(el.id === "splash" || el.id === "iosInstall" || el.id === "iosGuide") continue;
       if(getComputedStyle(el).position !== "fixed") continue;
+      if(getComputedStyle(el).display === "none") continue;
       var r = el.getBoundingClientRect();
       if(r.height > 200 && r.width > 200) return true;
     }

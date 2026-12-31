@@ -273,3 +273,7 @@ button.vback{border-color:rgba(14,33,51,.10)!important;color:#0E2133!important}
 .onbov{z-index:100000!important}
 body:has(.onbov) #iosInstall,body:has(.onbov) #iosGuide,body:has(.onbov) #splash,body:has(.onbov) .wn2-back{display:none!important;pointer-events:none!important}
 #iosInstall:not(.on),#iosGuide:not(.on){pointer-events:none!important}
+
+/* ===== build 425: الترحيب ياخد اللمس فعلاً ===== */
+.onbov{pointer-events:auto!important}
+.onbov .onbcard,.onbov .onbcard *{pointer-events:auto!important}
