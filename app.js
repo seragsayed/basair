@@ -441,7 +441,7 @@ function toArNum(n){
 function toAr(n){ return String(n); }   /* أرقام لاتينية في كل الواجهة */
 /* أرقام لاتينية للأوقات والعدادات: ٥ و٠ في خط Cairo نفس الشكل، فالتوقيت كان بيتقرأ غلط */
 function toEn(v){
-  return String(v == null ? "" : v).replace(/[٠-٩]/g, function(c){ return String("0123456789".indexOf(c)); }).replace(/./g, ".");
+  return String(v == null ? "" : v).replace(/[٠-٩]/g, function(c){ return String("0123456789".indexOf(c)); });
 }
 function sleepRemain(){
   if(!S.sleepEnd) return 0;
