@@ -1,23 +1,23 @@
 /* هوية «المداد» — إصلاحات شاملة. آخر ملف ستايل في التحميل. */
-html body{--ink:#0E2133;--gold:#D9A85C;--cream:#FAF5EC}
+html body{--ink:#142848;--gold:#E0B024;--cream:#F4F0E8}
 
 /* ١) زر تشغيل السورة: كحلي بأيقونة ذهبية، الأيقونة في نص الدايرة */
 html body .qplay,html[data-theme="teal"] body .qplay,html[data-theme="navy"] body .qplay{
-  background:#0E2133!important;border:1px solid #0E2133!important;color:#D9A85C!important;
+  background:#142848!important;border:1px solid #142848!important;color:#E0B024!important;
   width:44px!important;height:44px!important;padding:0!important;line-height:1!important;
   display:flex!important;align-items:center!important;justify-content:center!important}
-html body .qplay svg{width:18px!important;height:18px!important;fill:#D9A85C!important;margin:0!important;display:block!important}
+html body .qplay svg{width:18px!important;height:18px!important;fill:#E0B024!important;margin:0!important;display:block!important}
 html body .qplay:active{transform:scale(.96)}
 
 /* ٢) زرار «مباشر» في الشريط السفلي: دايرة كحلي + مثلث ذهبي واحد بس */
-html body .nav .cfab .cfc{background:#0E2133!important;border-radius:50%!important;
-  box-shadow:0 10px 22px -10px rgba(14,33,51,.7),0 0 0 6px #FAF5EC!important}
+html body .nav .cfab .cfc{background:#142848!important;border-radius:50%!important;
+  box-shadow:0 10px 22px -10px rgba(20,40,72,.7),0 0 0 6px #F4F0E8!important}
 html body .nav .cfab .cfc svg circle{display:none!important}
-html body .nav .cfab .cfc svg{width:20px!important;height:20px!important;margin:0!important;fill:#D9A85C!important}
+html body .nav .cfab .cfc svg{width:20px!important;height:20px!important;margin:0!important;fill:#E0B024!important}
 
 /* ٣) #toTop: حدود كحلي بهامش مش حبر */
-html body #toTop[aria-label]{border:1px solid rgba(14,33,51,.16)!important;background:#FAF5EC!important;color:#0E2133!important}
-html body #toTop[aria-label] svg{stroke:#0E2133!important;fill:none!important}
+html body #toTop[aria-label]{border:1px solid rgba(20,40,72,.16)!important;background:#F4F0E8!important;color:#142848!important}
+html body #toTop[aria-label] svg{stroke:#142848!important;fill:none!important}
 
 /* ٤) نقاط مسار العد التنازلي: تتشال خالص */
 html body #hmDots{display:none!important}
@@ -35,11 +35,23 @@ html body #view-home .hm-ch{align-items:center!important;gap:12px!important;padd
 html body #view-home .hm-play{position:static!important;inset:auto!important;margin:0!important;
   flex:0 0 40px!important;width:40px!important;height:40px!important;padding:0!important;line-height:1!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
-  background:#0E2133!important;color:#D9A85C!important;font-size:0!important;border:0!important;box-shadow:none!important}
+  background:#142848!important;color:#E0B024!important;font-size:0!important;border:0!important;box-shadow:none!important}
 html body #view-home .hm-play:before{content:""!important;display:block!important;width:0!important;height:0!important;
   border-style:solid!important;border-width:7px 0 7px 11px!important;
-  border-color:transparent transparent transparent #D9A85C!important;margin-left:3px!important}
+  border-color:transparent transparent transparent #E0B024!important;margin-left:3px!important}
 
 /* ٧) عناوين الأقسام: كحلي مش تيل */
-html body .stitle{color:#0E2133!important}
+html body .stitle{color:#142848!important}
 html[data-theme="navy"] body .stitle,html[data-dark] body .stitle{color:#F4EEDF!important}
+
+/* ٨) تباين إلزامي: ممنوع كحلي على كحلي أو رمادي على كحلي */
+html body .qplay svg,html body .nav .cfab .cfc svg{fill:#E0B024!important}
+html body .nav .cfab .cfc{background:#142848!important;color:#E0B024!important}
+html body .nav .cfab .lbl{color:#142848!important}
+html body #toTop[aria-label]{background:#F4F0E8!important;color:#142848!important;border-color:rgba(20,40,72,.18)!important}
+html body #toTop[aria-label] svg{stroke:#142848!important}
+/* شيب «الصلاة القادمة» ذهبي بنص كحلي */
+html body .hm-lb{background:#E0B024!important;color:#142848!important}
+html body .btn.gold,html body .hm-btn,html body .wbtn.primary{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
+/* الأزرار الذهبية المليانة: نص كحلي */
+html body button[class*="gold"],html body .gold{color:#142848!important}
