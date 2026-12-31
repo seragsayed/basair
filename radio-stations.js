@@ -184,7 +184,7 @@
 (function(){
   if(!document.getElementById('rstationCss')){
     var l=document.createElement('link'); l.id='rstationCss'; l.rel='stylesheet';
-    l.href='./radio-stations.css?v=2'; document.head.appendChild(l);
+    l.href='./radio-stations.css?v=3'; document.head.appendChild(l);
   }
   function hook(){
     if(!window.__rxSheet || window.__rxSheet.__stationSkin) return;
@@ -197,8 +197,17 @@
     window.__rxSheet.__stationSkin=1;
   }
   hook();
+  function fitSheet(){
+    var sh=document.querySelector('#rxs .rxs-sheet'); if(!sh) return;
+    sh.style.setProperty('top','44px','important');
+    sh.style.setProperty('height','calc(100% - 44px)','important');
+    sh.style.setProperty('max-height','calc(100% - 44px)','important');
+    sh.style.setProperty('margin','0 auto','important');
+    sh.style.setProperty('border-radius','28px 28px 0 0','important');
+  }
   setInterval(function(){
     hook();
+    fitSheet();
     var r=document.getElementById('rxs');
     var open=!!(r && getComputedStyle(r).display!=='none');
     if(document.body.classList.contains('r3-open')!==open) document.body.classList.toggle('r3-open',open);
