@@ -2270,13 +2270,21 @@ function locTree(root){
 function locStart(){
   try{ locTree(document.body); }catch(e){ }
   if(!window.MutationObserver) return;
-  new MutationObserver(function(muts){
-    for(var i=0;i<muts.length;i++){
-      var m = muts[i];
-      if(m.type === "characterData"){ try{ locText(m.target); }catch(e){} continue; }
-      for(var j=0;j<m.addedNodes.length;j++){ try{ locTree(m.addedNodes[j]); }catch(e){} }
-    }
-  }).observe(document.body, {childList:true, subtree:true, characterData:true});
+  /* perf: المراقب ده كان بيكتب في نفس الـtext nodes اللي بيراقبها، فكل كتابة
+     بتولّد mutation جديدة والمراقب بيرد عليها = حلقة بتشغل الـmain thread.
+     الحل: نفك الارتباط قبل أي كتابة، ونعالج العُقد المضافة بس. */
+  var __o = {childList:true, subtree:true, characterData:true};
+  var __m = new MutationObserver(function(muts){
+    __m.disconnect();
+    try{
+      for(var i=0;i<muts.length;i++){
+        var m = muts[i];
+        if(m.type === "characterData"){ try{ locText(m.target); }catch(e){} continue; }
+        for(var j=0;j<m.addedNodes.length;j++){ try{ locTree(m.addedNodes[j]); }catch(e){} }
+      }
+    } finally { try{ __m.observe(document.body, __o); }catch(e){} }
+  });
+  __m.observe(document.body, __o);
 }
 
 window.QR = {
