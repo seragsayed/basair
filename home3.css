@@ -1,7 +1,7 @@
 /* ===== home v3 — تصميم الرئيسية المعتمد (El Messiri) ===== */
 @import url("https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap");
 #view-home{background:#F6F1E8;font-family:'El Messiri',system-ui,sans-serif;padding:0!important}
-#view-home .v3{padding:0!important;margin:0 -14px!important;padding-bottom:18px!important}
+#view-home .v3,#view-home .v3.lx-cnt{padding:0!important;margin:0 -14px!important;padding-bottom:18px!important}
 #view-home .v3 *{box-sizing:border-box}
 /* top */
 #view-home .v3-top{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 0}
