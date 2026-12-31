@@ -30,12 +30,17 @@
     stopHls();
     try{ internal=true; a.src=mp3; internal=false; a.load(); a.play().catch(function(){}); }catch(e){ internal=false; }
   }
+  /* تنضيف كامل: مفيش حالة بتورث من التشغيل اللي قبله */
+  function clearState(a){
+    try{ if(hls){ internal=true; hls.destroy(); internal=false; } }catch(e){ internal=false; }
+    hls=null; usingHls=false;
+    try{ internal=true; a.pause(); a.removeAttribute('src'); a.load(); internal=false; }catch(e){ internal=false; }
+  }
   function startHls(a, mp3){
     original=mp3;
     starting=true;
+    clearState(a);
     setTimeout(function(){ starting=false; },2500);
-    /* امسح أي حالة/خطأ قديم على العنصر قبل ما نركّب HLS */
-    try{ internal=true; a.removeAttribute('src'); a.load(); internal=false; }catch(e){ internal=false; }
     var native=a.canPlayType('application/vnd.apple.mpegurl');
     if(native && !window.MediaSource){
       usingHls=true;
@@ -70,6 +75,9 @@
         }
       });
     }catch(e){}
+    /* أي إيقاف بينضّف كل حاجة، فالتشغيل اللي بعده يبدأ من الأول */
+    var pause0=a.pause.bind(a);
+    a.pause=function(){ if(!internal){ clearState(a); } return pause0(); };
     a.addEventListener('stalled',function(){ retry(a); });
     a.addEventListener('error',function(){
       if(!usingHls || starting) return;                 /* خطأ قديم من محاولة سابقة */
@@ -90,7 +98,7 @@
       if(!usingHls) return;
       if(a.paused && a.currentTime===0){ fallback(a); }
     },6000);
-    window.__radioHls={usingHls:function(){ return usingHls; },url:function(){ return HLS_URL; },fallback:function(){ fallback(a); }};
+    window.__radioHls={stop:function(){ clearState(a); try{ pause0(); }catch(e){} },usingHls:function(){ return usingHls; },url:function(){ return HLS_URL; },fallback:function(){ fallback(a); }};
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
