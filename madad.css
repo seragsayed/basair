@@ -717,3 +717,10 @@ html[data-mt="fajr"] body svg,html[data-mt="fajr"] body svg *{stroke:#142848!imp
 html[data-mt="fajr"] body [class*="gold"],html[data-mt="fajr"] body .badge,
 html[data-mt="fajr"] body .hm-pc,html[data-mt="fajr"] body .btn-gold{background:#E0B024!important;color:#142848!important}
 html[data-mt="fajr"] body .muted,html[data-mt="fajr"] body small{color:rgba(20,40,72,.72)!important}
+
+/* ===== 593: «الفجر» — قاعدة حاكمة بأولوية id عشان تغلب أي قاعدة كلاس قديمة ===== */
+html[data-mt="fajr"] body *:not(#zz){color:#142848!important}
+html[data-mt="fajr"] body *:not(#zz)::placeholder{color:rgba(20,40,72,.55)!important}
+html[data-mt="fajr"] body .muted:not(#zz),html[data-mt="fajr"] body small:not(#zz){color:rgba(20,40,72,.72)!important}
+html[data-mt="fajr"] body [class*="gold"]:not(#zz),html[data-mt="fajr"] body .badge:not(#zz),
+html[data-mt="fajr"] body .hm-pc:not(#zz),html[data-mt="fajr"] body .btn-gold:not(#zz){background:#E0B024!important;color:#142848!important}
