@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap");
-html[data-mt="teal"]{--mt-paper:#FAF5EC;--mt-card:#FFFDF8;--mt-ink:#152A3F;--mt-muted:#6E817E;--mt-main:#152A3F;--mt-acc:#D6B36F;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#1E3A56 0%,#152A3F 55%,#0D1B29 100%);--mt-ambrand:"Amiri",serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
+html[data-mt="teal"]{--mt-paper:#FAF5EC;--mt-card:#FFFDF8;--mt-ink:#0E2133;--mt-muted:#6E817E;--mt-main:#0E2133;--mt-acc:#D9A85C;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#0E2133 58%,#081624 100%);--mt-ambrand:"Amiri",serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
 html[data-mt="fajr"]{--mt-paper:#FBF7F1;--mt-card:#FFFFFF;--mt-ink:#1A1F33;--mt-muted:#6E7488;--mt-main:#1A1F33;--mt-acc:#E9A05A;--mt-hair:rgba(26,31,51,.12);--mt-r:24px;--mt-hero:linear-gradient(165deg,#101A38 0%,#2A2140 30%,#6B3F45 58%,#C97A3A 82%,#E9A05A 100%);--mt-ambrand:"El Messiri",sans-serif;--mt-shadow:0 8px 22px -16px rgba(26,31,51,.5)}
 html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302F)}
 .brand,.brand b{font-family:var(--mt-ambrand)!important;font-weight:700!important}
@@ -68,3 +68,29 @@ html.mt-home body > .wrap > .top{display:none!important}
 #view-home .hm-pc .ic svg{width:16px;height:16px;display:block;margin:0 auto}
 #view-home #hmArc{stroke:var(--mt-acc)!important}
 #view-home .hm-pc.on .ic svg{color:var(--mt-acc)}
+
+/* ===== شاشة الراديو ===== */
+html[data-mt] #view-radio{background:#0E2133!important;min-height:100vh}
+#view-radio .viewhead,#view-radio .hsearch,#view-radio .radar-btn-main{display:none!important}
+#view-radio .card.player{background:#F3EAD8!important;border:0!important;border-radius:26px!important;margin:14px 14px 0!important;padding:14px!important;box-shadow:0 18px 40px -22px rgba(0,0,0,.65)!important;color:#0E2133}
+#view-radio .card.player>*{background:transparent!important}
+#view-radio #rxScreen{background:#0E2133!important;border-radius:16px;padding:14px;color:#F3EAD8;margin-bottom:12px}
+#view-radio #rxDial{position:relative;height:34px;margin-bottom:8px}
+#view-radio #rxDial .tk{position:absolute;top:0;width:1px;height:9px;background:rgba(243,234,216,.45)}
+#view-radio #rxDial .tk.b{height:15px;background:rgba(243,234,216,.8)}
+#view-radio #rxDial .nd{position:absolute;top:-3px;width:3px;height:26px;background:#D9A85C;border-radius:2px;box-shadow:0 0 8px rgba(217,168,92,.8)}
+#view-radio #rxName{font-size:16px;font-weight:700;color:#F3EAD8;text-align:center}
+#view-radio #rxSub{font-size:11px;color:rgba(243,234,216,.6);text-align:center;margin-top:3px}
+#view-radio #scrub{width:100%!important;margin:8px 0 0!important;accent-color:#D9A85C!important}
+#view-radio #rxGrille{height:44px;margin:10px 2px;border-radius:8px;background-image:radial-gradient(circle,rgba(14,33,51,.55) 1.1px,transparent 1.3px);background-size:9px 9px}
+#view-radio .rxrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+#view-radio .rxknob{width:74px;height:74px;border-radius:50%;background:#0E2133;border:0;position:relative;flex:none;box-shadow:inset 0 -3px 8px rgba(0,0,0,.5)}
+#view-radio .rxknob:after{content:'';position:absolute;left:50%;top:10px;width:2px;height:18px;background:#D9A85C;transform:translateX(-50%);border-radius:2px}
+#view-radio .rxknob span{position:absolute;bottom:-18px;left:0;right:0;font-size:10px;color:#0E2133;font-family:'El Messiri',sans-serif}
+#view-radio #playBtn{width:76px!important;height:76px!important;border-radius:50%!important;background:#D9A85C!important;border:0!important;color:#0E2133!important;font-size:0!important;box-shadow:0 8px 18px -10px rgba(217,168,92,.9)!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#view-radio #playBtn svg{width:26px;height:26px;fill:#0E2133!important}
+#view-radio .skipbtn,#view-radio .retry{background:transparent!important;border:1px solid rgba(14,33,51,.22)!important;color:#0E2133!important;border-radius:12px!important}
+#view-radio .card{background:#F3EAD8!important;border:0!important;border-radius:22px!important;margin:10px 14px 0!important;color:#0E2133}
+#view-radio .spchip{border:1px solid rgba(14,33,51,.2)!important;background:transparent!important;color:#0E2133!important;border-radius:10px!important}
+#view-radio .spchip.sel{background:#D9A85C!important;border-color:#D9A85C!important;color:#0E2133!important}
+#view-radio .strow,#view-radio .card .strow{background:transparent!important;color:#0E2133!important}
