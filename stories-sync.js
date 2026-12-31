@@ -103,11 +103,37 @@
       })
       .catch(function () { });
   }
+  /* Cloudflare Pages بيرجّع 206 لكن من غير Accept-Ranges، وكروم بيعتبر الملف غير قابل للسحب.
+     الحل: نحمّل الملف blob محلي ونبدّل src — الـblob دايمًا قابل للسحب. */
+  function ensureSeekable(a) {
+    if (!a || a.__ssBlob) return;
+    var src = a.currentSrc || a.src || "";
+    if (!src || /^blob:/i.test(src)) return;
+    if (a.seekable && a.seekable.length && a.seekable.end(0) > 0) return;
+    a.__ssBlob = true;
+    var t0 = a.currentTime || 0, wasPlaying = !a.paused;
+    fetch(src, { cache: "force-cache" })
+      .then(function (r) { return r.ok ? r.blob() : null; })
+      .then(function (b) {
+        if (!b) { a.__ssBlob = false; return; }
+        var url = URL.createObjectURL(b);
+        var onMeta = function () {
+          a.removeEventListener("loadedmetadata", onMeta);
+          try { if (t0 > 0) a.currentTime = t0; } catch (e) { }
+          if (wasPlaying) { try { a.play(); } catch (e) { } }
+        };
+        a.addEventListener("loadedmetadata", onMeta);
+        a.src = url;
+        try { a.load(); } catch (e) { }
+      })
+      .catch(function () { a.__ssBlob = false; });
+  }
   function check() {
     var a = audioEl();
     if (!a) return;
     var id = epId(a);
     if (id && id !== key) load(id);
+    if (id) ensureSeekable(a);
   }
   setInterval(check, 700);
   setInterval(tick, 120);
