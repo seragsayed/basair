@@ -3281,6 +3281,13 @@ function stHeroRender(){
 function renderStories(){
   var feat = $("storyFeat"), list = $("storyList");
   if(!feat || !list) return;
+  /* بيانات القصص بتوصل بعد الرسم أحيانًا — بنستناها ونعيد الرسم بدل ما كل الصفوف تطلع «قريبًا» */
+  if(!(window.STORIES || []).length){
+    if(!window.__stWait){ window.__stWait = 0; }
+    if(window.__stWait < 20){ window.__stWait++; setTimeout(renderStories, 300); }
+    return;
+  }
+  window.__stWait = 0;
   stHeroRender();
   /* بند ١٣٣: القصص بتترسم على دفعات (٢٠ + الباقي مع السكرول) */
   stChips(list); QRLazy.render(list, window.__stShort ? STORY_LIST.filter(function(p){ return stSec(p.duration || (storyById(p.first) || {}).duration) <= 240; }) : STORY_LIST, function(p, i){
