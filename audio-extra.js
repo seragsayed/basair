@@ -34,6 +34,7 @@ var QRLazy = window.QRLazy || { render: function(host, items, build){
 function pic(src, alt, lazy){ return (window.QR_PIC || function(s, a){ return '<img src="./' + s + '" alt="' + (a || '') + '">'; })(src, alt, lazy); }
 
 var AR = (window.AX_RECITERS || []).slice();
+function syncAR(){ AR = (window.AX_RECITERS || []).slice(); return AR; }
 var AY = (window.AX_AYAH || []).slice();
 var STORIES = window.STORIES || [];
 
@@ -567,6 +568,7 @@ function surahOptions(sel, picked, max){
 
 var RARE_ONLY = false;                       /* بند ٧٦: فلتر «نادر وقديم» */
 function renderRecList(){
+  syncAR();
   var host = $("axRecList");
   if(!host) return;
   var q = String(($("axRecSearch") && $("axRecSearch").value) || "").trim();
@@ -647,6 +649,7 @@ function moveAt(i, d){
 }
 
 function renderQueue(){
+  syncAR();
   var card = $("axNowCard");
   if(card){
     var it = Q.now;

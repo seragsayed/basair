@@ -16,6 +16,7 @@
   "use strict";
 
   var D = window.P26_DATA || {};
+  function syncD(){ D = window.P26_DATA || {}; return D; }
   var Q = window.Q26 = window.Q26 || {};
 
   function $(id) { return document.getElementById(id); }
@@ -151,6 +152,7 @@
   }
 
   function renderTab(k) {
+    syncD();
     tabNow = k;
     var host = $("p26Body");
     if (!host) return;
@@ -358,6 +360,7 @@
   }
 
   function paintJumu() {
+    syncD();
     var box = $("p26Jumu");
     if (!box) return;
     var c = cityInfo();
@@ -584,6 +587,7 @@
     (document.head || document.documentElement).appendChild(st);
   }
   function paintCities() {
+    syncD();
     var box = document.getElementById("p26CitiesList");
     if (!box) return;
     citiesCss();

@@ -21,12 +21,14 @@
   if (!B) return;                              /* من غير جسر app.js: الملف بيسكت */
 
   var REC = (window.AX_RECITERS || []).slice();
+  function syncREC(){ REC = (window.AX_RECITERS || []).slice(); return REC; }
   /* بند ١٣٦: نفس helper الصور بتاع app.js (WebP + JPG احتياطي) */
   function p21pic(src){
     if(window.QR_PIC) return window.QR_PIC(src, "");
     return '<img src="' + esc(src) + '" alt="" loading="lazy">';
   }
   var DATA = window.P21_DATA || {};
+  function syncDATA(){ DATA = window.P21_DATA || {}; return DATA; }
 
   var CACHE_NAME = "qr-offline-v1";
   var DB_NAME = "qr21", STORE = "parts";
@@ -328,6 +330,7 @@
   }
 
   function paint() {
+    syncREC(); syncDATA();
     headChip();
     var body = $("p21Body");
     if (!body) return;
@@ -373,6 +376,7 @@
   }
 
   function paintQueue() {
+    syncREC(); syncDATA();
     var box = $("p21Q");
     if (!box) return;
     if (!queue.length) { box.parentNode && box.parentNode.removeChild(box); return; }
@@ -475,6 +479,7 @@
 
   /* ---------------------------- تبويب التخزين ---------------------------- */
   function paintStore() {
+    syncREC(); syncDATA();
     var body = $("p21Body");
     if (!body) return;
     var recs = REC.filter(function (r) { return idxList(r.id).length; });
@@ -527,6 +532,7 @@
 
   /* ----------------------------- تبويب الورد ----------------------------- */
   function paintWird() {
+    syncREC(); syncDATA();
     var body = $("p21Body"), w = wirdCfg(), p = permState();
     var pTxt = p === "granted" ? "مسموح" : p === "denied" ? "مرفوض من إعدادات الموبايل" : p === "default" ? "مطلوب بعد" : "المتصفح لا يدعمه";
     body.innerHTML = '<div class="card">' +

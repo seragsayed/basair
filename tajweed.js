@@ -6,6 +6,7 @@
 
 var D = window.QRTJ || {};
 var AYAT = window.QRTJ_AYAT || {};
+function syncTJ(){ D = window.QRTJ || {}; AYAT = window.QRTJ_AYAT || {}; return D; }
 
 /* ---------- الدروس ---------- */
 var LESSONS = [
