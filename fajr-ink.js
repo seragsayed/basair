@@ -28,10 +28,20 @@
   var busy = false;
   function run() {
     if (busy) return;
-    if (document.documentElement.getAttribute("data-mt") !== "fajr") return;
     busy = true;
+    var isFajr = document.documentElement.getAttribute("data-mt") === "fajr";
     try {
       var els = document.body.querySelectorAll("*"), fixed = 0;
+      /* في «الفجر»: ممنوع أي أسود. أي سطح قريب من الأسود يتحوّل لكحلي التطبيق. */
+      if (isFajr) {
+        for (var s = 0; s < els.length; s++) {
+          var se = els[s], sc = px(getComputedStyle(se).backgroundColor);
+          if (!sc || sc[3] < 0.9) continue;
+          if (sc[0] < 70 && sc[1] < 70 && sc[2] < 70 && lum(sc) < 0.02) {
+            se.style.setProperty("background-color", "rgb(20,40,72)", "important");
+          }
+        }
+      }
       for (var i = 0; i < els.length && fixed < 400; i++) {
         var e = els[i];
         if (e.offsetParent === null && e !== document.body) continue;

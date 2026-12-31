@@ -19,6 +19,8 @@
        قبل كده كانت الدالة بتشوف الخلفية اللي المحرك نفسه غمّقها، فتقول «ليلي»
        للأبد حتى لو المستخدم قافل الوضع الليلي. */
     var de=document.documentElement;
+    /* 604: ثيم «الفجر» ليه ألوانه الخاصة — محرك الليل مبيشتغلش فيه خالص */
+    if(de.getAttribute('data-mt')==='fajr') return false;
     if(document.body && document.body.classList.contains('mfx-night')) return true;
     if(de.getAttribute('data-dark')==='on') return true;
     try{
