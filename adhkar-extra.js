@@ -118,7 +118,7 @@ function progress(){
   var s = postState(), done = 0;
   for(var i = 0; i < POST.length; i++) if((s.counts[POST[i].id] || 0) >= POST[i].n) done++;
   var p = $("pxPostProg"), b = $("pxPostBar");
-  if(p) p.textContent = done + " من " + POST.length;
+  if(p) p.innerHTML = '<span data-latin="1">'+done+'</span> من <span data-latin="1">'+POST.length+'</span>';
   if(b) b.style.width = Math.round(done / POST.length * 100) + "%";
 }
 

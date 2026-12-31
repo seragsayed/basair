@@ -1844,7 +1844,7 @@ function adhCard(item, counts){
   card.className = "dhikr" + (c >= item.n ? " done":"");
   card.setAttribute("data-dh", item.id);
   card.innerHTML = '<p>'+item.t+'</p>' + (item.k ? '<div class="dtakh">' + item.k + '</div>' : '') + '<div class="dfoot"><div class="cnt">'+
-    (c >= item.n ? "تم ✓" : "التكرار: "+c+" من "+item.n)+'</div><button class="tap">'+
+    (c >= item.n ? "تم ✓" : "التكرار: <span data-latin='1'>"+c+"</span> من <span data-latin='1'>"+item.n+"</span>")+'</div><button class="tap">'+
     (c >= item.n ? "تم" : "اذكر")+'</button></div>';
   card.querySelector(".tap").addEventListener("click", function(){
     var st2 = adhkarToday();
@@ -1852,7 +1852,7 @@ function adhCard(item, counts){
     if(cc > item.n) cc = item.n;
     st2[adhPeriod][item.id] = cc; save();
     card.classList.toggle("done", cc >= item.n);
-    card.querySelector(".cnt").textContent = cc >= item.n ? "تم ✓" : "التكرار: "+cc+" من "+item.n;
+    card.querySelector(".cnt").textContent = cc >= item.n ? "تم ✓" : "التكرار: <span data-latin='1'>"+cc+"</span> من <span data-latin='1'>"+item.n+"</span>";
     card.querySelector(".tap").textContent = cc >= item.n ? "تم" : "اذكر";
     adhProgress();
     if(cc >= item.n) toast("تم ✓");

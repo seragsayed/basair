@@ -254,3 +254,10 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 /* ===== build 417: حدود الحبر القديم ===== */
 .secttl,.shead,#view-home .shead,.viewhead{border-bottom-color:rgba(14,33,51,.10)!important}
 .secttl{border-bottom:1px solid rgba(14,33,51,.10)!important}
+
+/* ===== build 420: عناصر الحبر القديم ===== */
+#placeLabel.hijri,.hijri{border-color:rgba(14,33,51,.10)!important}
+button.vback{border-color:rgba(14,33,51,.10)!important;color:#0E2133!important}
+.sx-chipst{border-color:rgba(14,33,51,.10)!important;color:rgba(14,33,51,.65)!important}
+#toTop{background:#0E2133!important;border-color:rgba(14,33,51,.10)!important;color:#D9A85C!important}
+#toast,.toast{background:#0E2133!important;color:#F3EBDD!important;border-color:rgba(217,168,92,.35)!important}
