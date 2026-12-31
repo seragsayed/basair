@@ -710,3 +710,10 @@ html[data-mt="fajr"]:not([data-theme="navy"]) #view-home,#view-home .v3{backgrou
 html body:not(#zz):not(.mfx-night) [style*="#E0B024"],html body:not(#zz):not(.mfx-night) [style*="#e0b024"]{color:#8A6A12!important}
 html body:not(#zz):not(.mfx-night) [style*="#E0B024"] svg,html body:not(#zz):not(.mfx-night) [style*="#e0b024"] svg{stroke:#8A6A12!important;fill:#8A6A12!important}
 html body:not(#zz):not(.mfx-night) .gold,html body:not(#zz):not(.mfx-night) .gold *{color:#142848!important}
+
+/* ===== 591: «الفجر» نهاري — كل نص كحلي، والذهبي خلفية بس والنص فوقه كحلي ===== */
+html[data-mt="fajr"] body,html[data-mt="fajr"] body *{color:#142848!important}
+html[data-mt="fajr"] body svg,html[data-mt="fajr"] body svg *{stroke:#142848!important}
+html[data-mt="fajr"] body [class*="gold"],html[data-mt="fajr"] body .badge,
+html[data-mt="fajr"] body .hm-pc,html[data-mt="fajr"] body .btn-gold{background:#E0B024!important;color:#142848!important}
+html[data-mt="fajr"] body .muted,html[data-mt="fajr"] body small{color:rgba(20,40,72,.72)!important}
