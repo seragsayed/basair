@@ -13,7 +13,7 @@ window.__mt=mtApply;
 function mtBuild(){
   var v=$('view-more'); if(!v||$('mtSwitchBox')) return;
   var d=document.createElement('div'); d.className='mt-switch'; d.id='mtSwitchBox';
-  d.innerHTML='<div class="mt-lbl">الشكل</div><button type="button" data-mt="teal">تيل + فيروزي</button><button type="button" data-mt="fajr">الفجر</button>';
+  d.innerHTML='<div class="mt-lbl">الشكل</div><button type="button" data-mt="teal">كحلي + ذهبي</button><button type="button" data-mt="fajr">الفجر</button>';
   v.insertBefore(d,v.firstChild);
   [].forEach.call(d.querySelectorAll('button[data-mt]'),function(x){x.addEventListener('click',function(){mtApply(x.getAttribute('data-mt'));});});
   mtApply(document.documentElement.getAttribute('data-mt')||'teal');
