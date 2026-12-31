@@ -15,11 +15,7 @@
     if(st){ for(var j=0;j<st.childNodes.length;j++){ var n=st.childNodes[j]; if(n.nodeType===3 && n.nodeValue.trim().length>1){ n.nodeValue=(playing?'يعمل الآن':'متوقف')+' '; break; } } }
     var hd=document.querySelector('.rxs-head');
     if(hd){ for(var k=hd.childNodes.length-1;k>=0;k--){ var m=hd.childNodes[k]; if(m.nodeType===3 && m.nodeValue.trim().length>1){ m.nodeValue=(playing?'يعمل':'متوقف'); break; } } }
-    var mini=document.querySelector('.mini');
-    if(mini && name){
-      var t=mini.querySelector('b,strong,span');
-      if(t){ var want=name+(playing?' · بث مباشر':' · متوقف'); setText(t,want); }
-    }
+    /* شريط .mini بيدار من التطبيق نفسه — ممنوع نكتب فيه (كان بيكرر الاسم ويركب على النص) */
     var badge=document.querySelector('.rxs-live,.rxs-dot');
     if(badge) badge.classList.toggle('on',playing);
   }
