@@ -261,3 +261,10 @@ button.vback{border-color:rgba(14,33,51,.10)!important;color:#0E2133!important}
 .sx-chipst{border-color:rgba(14,33,51,.10)!important;color:rgba(14,33,51,.65)!important}
 #toTop{background:#0E2133!important;border-color:rgba(14,33,51,.10)!important;color:#D9A85C!important}
 #toast,.toast{background:#0E2133!important;color:#F3EBDD!important;border-color:rgba(217,168,92,.35)!important}
+
+/* ===== build 423: بانر iOS مش بياكل اللمس + إخفاء تلقائي ===== */
+#iosInstall{pointer-events:none!important}
+#iosInstall > *{pointer-events:auto!important}
+#iosInstall.ios-hide,#iosInstall[hidden]{display:none!important;pointer-events:none!important}
+#iosGuide:not(.on):not(.show):not([open]){display:none!important;pointer-events:none!important}
+#iosGuide .iosg-bd{pointer-events:auto}

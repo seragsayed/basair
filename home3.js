@@ -270,3 +270,24 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
 
 /* build 419: وسم أرقام الراديو لاتينية مرة واحدة بعد البناء */
 (function(){window.__tagRx419=function(){var r=document.getElementById('rxScreen');if(!r)return;var ns=r.querySelectorAll('*');for(var i=0;i<ns.length;i++){if(ns[i].children.length===0&&!ns[i].hasAttribute('data-latin'))ns[i].setAttribute('data-latin','1');}};window.__rx419=1;})();
+
+/* build 423: بانر التثبيت يختفي بعد ٦ ثواني وميظهرش تاني في نفس الجلسة */
+(function(){
+  function hide(){
+    var b=document.getElementById('iosInstall');
+    if(!b) return;
+    b.classList.add('ios-hide');
+    b.style.pointerEvents='none';
+    b.style.display='none';
+    try{ sessionStorage.setItem('ios_inst_hidden','1'); }catch(e){}
+  }
+  function boot(){
+    var b=document.getElementById('iosInstall');
+    if(!b) return;
+    try{ if(sessionStorage.getItem('ios_inst_hidden')==='1'){ hide(); return; } }catch(e){}
+    b.style.pointerEvents='none';
+    setTimeout(hide,6000);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+  window.__ios423=1;
+})();
