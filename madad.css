@@ -734,3 +734,7 @@ html[data-mt="fajr"] .vhshade:not(#zz),html[data-mt="fajr"] .view:not(#zz){backg
 html[data-mt="fajr"] .hm-pc:not(#zz),html[data-mt="fajr"] .badge:not(#zz),
 html[data-mt="fajr"] .hm-hero .hm-pc:not(#zz),html[data-mt="fajr"] .hm-hero .badge:not(#zz),
 html[data-mt="fajr"] .hm-cta:not(#zz){background:#E0B024!important;color:#142848!important}
+
+/* ===== 595: قاعدة حاكمة نهائية للفجر (أولوية أعلى من أي كلاس أو id قديم) ===== */
+html[data-mt="fajr"] body *:not(#zz):not(#zy){color:#142848!important}
+html[data-mt="fajr"] body .hm-hello:not(#zz):not(#zy),html[data-mt="fajr"] body h1:not(#zz):not(#zy){color:#142848!important}
