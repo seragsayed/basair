@@ -579,3 +579,8 @@ html body #hmPrayers .hm-pc{min-width:0 !important;overflow:hidden !important}
 html.t12 #hmPrayers .hm-pc .v{font-size:10px !important;letter-spacing:-0.2px !important;white-space:nowrap !important}
 html.t12 #hmPrayers .hm-pc .n{font-size:10px !important;opacity:.9}
 html.t12 #hmPrayers .hm-pc .ic svg{width:14px !important;height:14px !important}
+
+/* ===== ٩٠ — أيقونة التواشيح: كانت كحلي على كحلي (مربع فاضي) ===== */
+html body #view-tawashih .tw-ic{background:#142848 !important;border-color:rgba(20,40,72,.35) !important;color:#E0B024 !important;
+ width:42px !important;height:42px !important;flex:0 0 42px !important;border-radius:12px !important}
+html body #view-tawashih .tw-ic svg{width:18px !important;height:18px !important;fill:#E0B024 !important;color:#E0B024 !important}
