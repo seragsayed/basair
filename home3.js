@@ -37,19 +37,18 @@ function rfLine(){
 }
 function rfDraw(){
   var b=document.querySelector('.brand');
-  if(!b||document.getElementById('rfLine')) return;
+  var ex=document.getElementById('rfLine');
+  if(ex){ var nx=rfLine(); if(nx&&nx!==ex.textContent) ex.textContent=nx; return; }
+  if(!b) return;
   var d=document.createElement('div');
   d.id='rfLine'; d.className='rf-line'; d.textContent=rfLine();
   if(b.parentNode) b.parentNode.appendChild(d);
 }
-/* ---- دايرة اليوم ---- */
+/* ---- دايرة اليوم (نقط على حلقة العدّاد) ---- */
 function ringMarks(){
-  var svg=document.querySelector('#ring') || document.querySelector('.ring svg');
-  if(!svg||svg.getAttribute('data-marks')==='1') return;
-  var c=svg.querySelector('circle');
-  if(!c) return;
-  var cx=Number(c.getAttribute('cx')||0), cy=Number(c.getAttribute('cy')||0), r=Number(c.getAttribute('r')||0);
-  if(!r) return;
+  var el=document.getElementById('ring');
+  if(!el) return;
+  if(el.getAttribute('data-marks')==='1') return;
   var t=null;
   try{
     var keys=Object.keys(localStorage).filter(function(k){return k.indexOf('qr_prayer_')===0;});
@@ -57,29 +56,24 @@ function ringMarks(){
   }catch(e){}
   if(!t) return;
   var order=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
-  var now=new Date(), nowMin=now.getHours()*60+now.getMinutes(), passed=0, nextIdx=-1;
-  var mins=[];
+  var now=new Date(), nowMin=now.getHours()*60+now.getMinutes(), passed=0, mins=[];
   for(var i=0;i<order.length;i++){
-    var v=String(t[order[i]]||'');
-    var m=v.match(/(\d{1,2}):(\d{2})/);
+    var v=String(t[order[i]]||''), m=v.match(/(\d{1,2}):(\d{2})/);
     mins.push(m?(Number(m[1])*60+Number(m[2])):null);
   }
   for(var j=0;j<mins.length;j++){ if(mins[j]!==null&&mins[j]<=nowMin) passed=j+1; }
-  nextIdx=passed<order.length?passed:0;
-  var NS='http://www.w3.org/2000/svg';
+  var nextIdx=passed<order.length?passed:0;
+  if(getComputedStyle(el).position==='static') el.style.position='relative';
   for(var k=0;k<mins.length;k++){
     if(mins[k]===null) continue;
     var ang=(mins[k]/1440)*360-90, rad=ang*Math.PI/180;
-    var x=cx+r*Math.cos(rad), y=cy+r*Math.sin(rad);
-    var dot=document.createElementNS(NS,'circle');
-    dot.setAttribute('cx',x.toFixed(2)); dot.setAttribute('cy',y.toFixed(2));
-    dot.setAttribute('r', k===nextIdx?'3.2':'2.2');
-    dot.setAttribute('class','rf-dot'+(k<passed?' done':'')+(k===nextIdx?' next':''));
-    dot.setAttribute('fill', k<passed?'var(--mt-acc,#2FA39B)':(k===nextIdx?'#ffffff':'rgba(255,255,255,.35)'));
-    if(k===nextIdx){ dot.setAttribute('stroke','var(--mt-acc,#2FA39B)'); dot.setAttribute('stroke-width','1.6'); }
-    svg.appendChild(dot);
+    var x=50+44*Math.cos(rad), y=50+44*Math.sin(rad);
+    var d=document.createElement('i');
+    d.className='rf-dot'+(k<passed?' done':'')+(k===nextIdx?' next':'');
+    d.style.cssText='position:absolute;left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%;width:'+(k===nextIdx?'8px':'5px')+';height:'+(k===nextIdx?'8px':'5px')+';border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:'+(k<passed?'var(--mt-acc,#2FA39B)':(k===nextIdx?'#fff':'rgba(255,255,255,.35)'))+';'+(k===nextIdx?'box-shadow:0 0 0 2px var(--mt-acc,#2FA39B);':'');
+    el.appendChild(d);
   }
-  svg.setAttribute('data-marks','1');
+  el.setAttribute('data-marks','1');
 }
 function all(){ mtBuild(); rfDraw(); ringMarks(); }
 all(); setTimeout(all,1200); setTimeout(all,3000); setInterval(all,5000);
