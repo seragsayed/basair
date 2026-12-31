@@ -171,6 +171,7 @@ function arClock(hhmm){
   var p = clean(hhmm).split(":");
   if(p.length < 2) return "—";
   var h = Number(p[0]), m = p[1];
+  if(window.QR12 && QR12.hm) return QR12.hm(h, m);
   return ("0" + h).slice(-2) + ":" + m;
 }
 
