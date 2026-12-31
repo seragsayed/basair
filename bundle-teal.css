@@ -779,21 +779,21 @@ body.paper .top .hijri{color:#142848;border-color:rgba(14,33,51,.10);background:
 .v2-phead b{font-family:'Amiri Quran',serif;font-size:21px;font-weight:400;color:#142848}
 .v2-phead .v2-back{width:36px;height:36px;border-radius:50%;border:1px solid rgba(14,33,51,.10);background:#FFFFFF;color:#142848;
   font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer}
-.v2-phead .v2-cnt{font-size:10px;color:#7d8a82;border:1px solid rgba(14,33,51,.10);border-radius:99px;padding:5px 10px;background:#FFFFFF}
+.v2-phead .v2-cnt{font-size:10px;color:rgba(20,40,72,.70);border:1px solid rgba(14,33,51,.10);border-radius:99px;padding:5px 10px;background:#FFFFFF}
 body.paper #view-adhkar .seg{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:14px;padding:3px;display:flex;gap:3px}
-body.paper #view-adhkar .seg button{flex:1;color:#7d8a82;background:none;border:0;border-radius:11px;font-size:11.5px;
+body.paper #view-adhkar .seg button{flex:1;color:rgba(20,40,72,.70);background:none;border:0;border-radius:11px;font-size:11.5px;
   padding:8px 6px;cursor:pointer}
 body.paper #view-adhkar .seg button.on{background:#142848;color:#F4F0E8}
 body.paper #view-adhkar .card{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:20px;color:#142848;
   box-shadow:0 16px 34px -30px rgb(20,40,72)}
 body.paper #view-adhkar .stitle{color:#142848}
-body.paper #view-adhkar .smeta{color:#7d8a82}
+body.paper #view-adhkar .smeta{color:rgba(20,40,72,.70)}
 body.paper #view-adhkar .chip{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);color:#142848}
 body.paper #adhkarBar{background:#142848 !important}
 body.paper .dhikr{background:#FFFFFF;border:1px solid rgba(14,33,51,.10);border-radius:20px;padding:18px 16px;
   box-shadow:0 16px 34px -30px rgb(20,40,72)}
 body.paper .dhikr p{font-family:'Amiri Quran',serif;font-size:19px;line-height:2.05;text-align:center;color:#142848}
-body.paper .dhikr .cnt{color:#7d8a82}
+body.paper .dhikr .cnt{color:rgba(20,40,72,.70)}
 body.paper .dhikr .tap{background:#142848;border:0;color:#F4F0E8;border-radius:14px}
 body.paper .dhikr.done{opacity:1}
 body.paper .dhikr.done .tap{background:rgb(20,40,72);border:1px solid rgb(20,40,72);color:#142848}
@@ -5570,7 +5570,7 @@ body.p25-lock { overflow: hidden; }
    شاشة الأذكار «ورق كريمي» في الوضع الفاتح والغامق الاتنين (body.paper)،
    فكل ألوان التبويبات والكروت مكتوبة صريحة على الكريمي/الأبيض:
      نص أساسي  #142848 على #FFFFFF  ≈ 13.6:1
-     نص ثانوي  #55655d على #FFFFFF  ≈ 6.1:1
+     نص ثانوي  rgba(20,40,72,.78) على #FFFFFF  ≈ 6.1:1
      نص صغير   #5f6f67 على #FFFFFF  ≈ 5.3:1
    كارت الجمعة في شاشة الراديو بياخد ألوان الثيم، وله قيم صريحة للوضع الغامق:
      #F4F0E8 / #F4F0E8 على كارت #142848–#142848
@@ -5596,7 +5596,7 @@ body.paper #p26Portal .p26-portal-t{
   display:block;font-size:13px;font-weight:700;color:#142848;white-space:nowrap
 }
 body.paper #p26Portal .p26-portal-s{
-  display:block;font-size:11px;line-height:1.6;color:#55655d;margin-top:3px
+  display:block;font-size:11px;line-height:1.6;color:rgba(20,40,72,.78);margin-top:3px
 }
 body.paper #p26Portal .p26-portal-c{
   flex:0 0 auto;margin-inline-start:auto;width:22px;height:22px;display:grid;place-items:center;color:#142848
@@ -5631,13 +5631,13 @@ html[data-dark] #p26Wrap .p26-top-t{color:#F4F0E8}
 body.paper #p26Wrap .p26-tab{
   flex:0 0 auto;white-space:nowrap;cursor:pointer;font-family:inherit;
   font-size:11.5px;padding:9px 10px;border-radius:99px;min-height:40px;
-  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);color:#55655d
+  background:#FFFFFF;border:1px solid rgba(14,33,51,.10);color:rgba(20,40,72,.78)
 }
 body.paper #p26Wrap .p26-tab.on{
   background:#142848;border-color:#142848;color:#F4F0E8;font-weight:600
 }
 body.paper #p26Wrap .p26-hd{
-  font-size:11.5px;line-height:1.9;color:#55655d;margin:0 2px 12px
+  font-size:11.5px;line-height:1.9;color:rgba(20,40,72,.78);margin:0 2px 12px
 }
 /* في الوضع الغامق خلفية شاشة الأذكار نفسها غامقة، فالسطر ده بياخد لون فاتح */
 html[data-dark] #p26Wrap .p26-hd{color:#F4F0E8}
@@ -5652,7 +5652,7 @@ body.paper #p26Wrap .p26-t{
   color:#142848;margin:0
 }
 body.paper #p26Wrap .p26-rep{
-  font-size:11.5px;line-height:1.8;color:#55655d;text-align:center;margin-top:10px
+  font-size:11.5px;line-height:1.8;color:rgba(20,40,72,.78);text-align:center;margin-top:10px
 }
 body.paper #p26Wrap .p26-src{
   font-size:10.5px;line-height:1.7;color:#5f6f67;text-align:center;
@@ -5673,7 +5673,7 @@ body.paper #p26Wrap .p26-krow{
   display:flex;align-items:baseline;justify-content:space-between;gap:8px;
   font-size:12px;color:#142848;margin:2px 0 6px
 }
-body.paper #p26Wrap .p26-klb{color:#55655d}
+body.paper #p26Wrap .p26-klb{color:rgba(20,40,72,.78)}
 body.paper #p26Wrap .p26-kv{font-variant-numeric:tabular-nums;font-weight:700}
 body.paper #p26Wrap .p26-bar{
   height:8px;border-radius:99px;background:rgba(14,33,51,.10);overflow:hidden;margin-bottom:12px

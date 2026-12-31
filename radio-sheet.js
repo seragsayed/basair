@@ -1,6 +1,6 @@
 /* راديو بصائر — شاشة منبثقة من تحت بشكل المرجع، وقرصين بيتلفّوا بالصبع (الصوت/المحطة). */
 (function(){
-  var NAVY='#0E2133', GOLD='#D9A85C', CREAM='#FAF5EC', HAIR='rgba(14,33,51,.14)';
+  var NAVY='#142848', GOLD='#E0B024', CREAM='#F4F0E8', HAIR='rgba(14,33,51,.14)';
   var CSS=[
   '#rxs{position:fixed;inset:0;z-index:99990;display:none;direction:rtl}',
   '#rxs.on{display:block}',

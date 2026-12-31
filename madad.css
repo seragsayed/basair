@@ -130,3 +130,16 @@ html body .nextprayer .pname{font-size:14px!important;line-height:1.45!important
 html body .nextprayer .ptime{font-size:15px!important;line-height:1.45!important;margin:2px 0 0!important}
 /* ١٩) عنوان «المواقيت» كحلي مش تيل */
 html body #view-prayer .vhtitle,html body #view-prayer .vhkicker,html body .vhtitle{color:#142848!important}
+
+/* ٢٠) أيقونة هيرو الأقسام: كحلي على ورق (كانت كريمي على كريمي) */
+html body .viewhead .vhglyph{background:#F4F0E8!important;color:#142848!important;border-color:rgba(20,40,72,.18)!important}
+html body .viewhead .vhglyph svg{stroke:#142848!important;fill:#142848!important}
+/* ٢١) مودال «ما الجديد»: رقم النسخة أبيض على كحلي */
+html body .wn2-vb,html body #wnVersion{background:#142848!important;color:#FFFFFF!important;border-radius:999px!important;padding:2px 8px!important}
+/* ٢٢) أي تاب/شريحة مختارة: ذهبي بنص كحلي (ممنوع كريمي على ذهبي) */
+html body .seg button.on,html body .qseg button.on,html body .chip.sel,html body .tab.on,html body .mt-switch button.on{
+  background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
+html body .seg button.on *,html body .qseg button.on *{color:#142848!important}
+/* ٢٣) نص ثانوي رمادي قديم → كحلي بشفافية */
+html body .smeta,html body .cnt,html body .pxc-n,html body .dhikr .src,html body .p21-mchip{color:rgba(20,40,72,.70)!important}
+html body .hm-hero .smeta,html body .hm-hero .cnt{color:rgba(255,255,255,.78)!important}

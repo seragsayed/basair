@@ -16,7 +16,7 @@
     var cs = getComputedStyle(document.documentElement);
     var v = cs.getPropertyValue("--acc") || cs.getPropertyValue("--accent") || cs.getPropertyValue("--brand");
     v = (v || "").trim();
-    return v || "#2E9A90";
+    return v || "#142848";
   }
   function rgba(h, a) {
     var m = /^#([0-9a-f]{6})$/i.exec(String(h || "").trim());

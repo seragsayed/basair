@@ -43,15 +43,15 @@
       "#dcCard .dcsub{font-size:12px;opacity:.72;margin-bottom:12px}",
       "#dcDir{display:flex;gap:8px;margin-bottom:12px}",
       "#dcDir button{flex:1;padding:9px 6px;border-radius:12px;border:1px solid var(--line,rgba(46,154,144,.22));background:transparent;color:inherit;font:inherit;font-size:12.5px;cursor:pointer}",
-      "#dcDir button.on{background:var(--gold,#2E9A90);color:#04231d;font-weight:800;border-color:transparent}",
+      "#dcDir button.on{background:var(--gold,#142848);color:#04231d;font-weight:800;border-color:transparent}",
       "#dcRow{display:flex;gap:8px;margin-bottom:12px}",
       "#dcRow .fld{flex:1;min-width:0}",
       "#dcRow label{display:block;font-size:11px;opacity:.7;margin-bottom:4px}",
       "#dcRow input,#dcRow select{width:100%;box-sizing:border-box;padding:10px 8px;border-radius:12px;border:1px solid var(--line,rgba(46,154,144,.22));background:var(--card2,#0f3529);color:inherit;font:inherit;font-size:14px}",
       "#dcOut{background:var(--card2,#0f3529);border:1px solid var(--line,rgba(46,154,144,.22));border-radius:14px;padding:12px;font-size:14px;line-height:1.7;min-height:22px}",
-      "#dcOut b{color:var(--gold,#2E9A90)}",
+      "#dcOut b{color:var(--gold,#142848)}",
       "#dcErr{color:#ff9a8a;font-size:12.5px;margin-top:8px;min-height:16px}",
-      "#dcClose{margin-top:12px;width:100%;padding:12px;border-radius:14px;border:0;background:var(--gold,#2E9A90);color:#04231d;font:inherit;font-weight:800;font-size:14px;cursor:pointer}"
+      "#dcClose{margin-top:12px;width:100%;padding:12px;border-radius:14px;border:0;background:var(--gold,#142848);color:#04231d;font:inherit;font-weight:800;font-size:14px;cursor:pointer}"
     ].join("\n");
     document.head.appendChild(st);
   }
