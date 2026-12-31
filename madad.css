@@ -280,7 +280,3 @@ html body .viewhead .vhtitle,html body .vhtitle{text-shadow:none!important}
 /* ٤٨) زرار «إضافة»: كحلي صريح بدل الرمادي الشفاف */
 html body #vfPrayerStamp button,html body #view-prayer .vf-stamp button{background:#142848!important;color:#F4F0E8!important;border-color:#142848!important;font-weight:600!important}
 html body #vfPrayerStamp button:active{background:#E0B024!important;color:#142848!important}
-
-/* ٥٠) شريط تقدم التلاوة: مسار فاتح وراه */
-html body #view-tilawa .tlbar{background:rgba(20,40,72,.14)!important;border-radius:99px!important;height:6px!important;overflow:hidden!important;position:relative!important}
-html body #view-tilawa .tlbar > i,html body #view-tilawa .tlbar > span{background:#142848!important;height:100%!important;border-radius:99px!important}
