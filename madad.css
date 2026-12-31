@@ -390,3 +390,15 @@ html body .feat .stbtn{background:rgba(244,240,232,.10)!important;border:1px sol
   display:inline-flex!important;align-items:center!important;justify-content:center!important}
 html body .feat .stbtn bdi{color:#F4F0E8!important;font-variant-numeric:tabular-nums}
 html body .feat .stbtn svg{stroke:#F4F0E8!important;width:13px!important;height:13px!important;flex:0 0 auto}
+
+
+/* ٧٠) القصص: صفوف «قريبًا» مش قابلة للضغط · نقط الراديو الزخرفية اتشالت · التوست من البالِت */
+html body .trow.soon{opacity:.6!important;cursor:default!important;pointer-events:none!important}
+html body .trow.soon .pb{display:none!important}
+html body #rxGrille,html body #rxs .rxs-grille{display:none!important}
+html body .toast{position:fixed!important;inset-inline:16px!important;
+  bottom:calc(var(--nav-h) + var(--mini-h) + 16px + env(safe-area-inset-bottom))!important;
+  background:#142848!important;color:#F4F0E8!important;border:1px solid rgba(224,176,36,.38)!important;
+  border-radius:14px!important;padding:12px 16px!important;font-size:12.5px!important;font-weight:600!important;
+  text-align:center!important;box-shadow:0 10px 24px -14px rgba(20,40,72,.8)!important;z-index:9999!important}
+html body .toast.show{opacity:1!important}

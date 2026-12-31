@@ -3293,15 +3293,12 @@ function renderStories(){
     el.className = "trow" + (p.live ? " on" : " soon") + (p.id === curBase ? " cur" : "");
     el.setAttribute("data-story", p.id);
     el.innerHTML =
-      '<div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg></div>' +
+      (p.live ? '<div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg></div>' : '') +
       '<div class="tt"><b>' + p.name + '</b><span>' + sub + '</span></div>' +
       '<div class="td">' + (i+1) + '</div>';
-    el.addEventListener("click", function(){
+    if(p.live) el.addEventListener("click", function(){
       var id = el.getAttribute("data-story");
-      var q = null;
-      for(var k=0;k<STORY_LIST.length;k++) if(STORY_LIST[k].id === id) q = STORY_LIST[k];
-      if(q && q.live){ openStory(q.first, true); return; }
-      toast("هذه القصة لم تكتمل بعد — تستكمل السلسلة واحدة تلو الأخرى");
+      for(var k=0;k<STORY_LIST.length;k++) if(STORY_LIST[k].id === id){ openStory(STORY_LIST[k].first, true); return; }
     });
     return el;
   }, {key:function(p){ return p.id; }});
@@ -3354,7 +3351,7 @@ function renderHomeShelves(){
       var el = document.createElement("article");
       el.className = "story";
       el.innerHTML = '<div class="gl"></div>' + (p.live ? '<div class="new">جديد</div>' : '') +
-        '<div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg></div>' +
+        (p.live ? '<div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg></div>' : '') +
         '<div class="tx"><b>' + p.name + '</b><span>' + (p.live ? 'صوت · ' + toEn(p.duration || '—') : 'قريبًا') + '</span></div>';
       el.addEventListener("click", function(){
         showView("stories");
@@ -3441,7 +3438,7 @@ function openReciter(id){
     var html = "";
     surahList.slice().forEach(function(su){
       html += '<div class="trow' + (S.station===st.id && Number(S.reciterSurah)===su.number ? ' on' : '') + '" data-surah="' + su.number + '">' +
-        '<div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg></div>' +
+        (p.live ? '<div class="pb"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z"/></svg></div>' : '') +
         '<div class="tt"><b>سورة ' + su.name + '</b><span>' + ayahCount(su.numberOfAyahs) + '</span></div></div>';
     });
     rows.innerHTML = html;
