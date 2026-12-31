@@ -83,14 +83,7 @@
   function boot() {
     run();
     try {
-      var opts = { childList: true, subtree: true, characterData: true };
-      var mo = new MutationObserver(function () {
-        /* fix: افصل المراقب قبل أي كتابة وأعد وصله بعدها — وإلا أي تعديل بيعمله run()
-           بيولّد mutation جديدة والمراقب بيرد عليها = حلقة لا نهائية بتجمّد الصفحة */
-        mo.disconnect();
-        try { run(); } finally { try { mo.observe(document.body, opts); } catch (e) {} }
-      });
-      mo.observe(document.body, opts);
+      new MutationObserver(function () { run(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
     setInterval(run, 2500);
   }
