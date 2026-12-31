@@ -18,16 +18,6 @@
       st.appendChild(b); st.appendChild(sp);
       knobs.parentNode.insertBefore(st, knobs.nextSibling);
     }
-    if(!s.querySelector('.rxs-actions')){
-      var names=[['المفضلة','♥'],['القائمة','☰'],['عشوائي','⤢'],['مشاركة','⤴'],['استمع لاحقًا','⏱']];
-      var bar=document.createElement('div'); bar.className='rxs-actions';
-      names.forEach(function(p){
-        var bt=document.createElement('button'); bt.type='button';
-        bt.innerHTML='<span style="font-size:15px">'+p[1]+'</span><span>'+p[0]+'</span>';
-        bar.appendChild(bt);
-      });
-      (s.querySelector('.rxs-sheet')||s).appendChild(bar);
-    }
   }
   function sync(){
     var s=document.getElementById('rxs'); if(!s) return;

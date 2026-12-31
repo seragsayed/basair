@@ -152,11 +152,17 @@
   /* لو الجهاز مش بيسمح بتغيير الصوت برمجيًا (iOS) القرص يبقى كتم/إلغاء كتم بدل ما يبقى ميت */
   function muteMode(el){
     if(!el) return; el.__mute=1;
+    var sv=el.querySelector('svg');
+    if(sv) sv.innerHTML='<path d="M4 9.5h3L11.5 6v12L7 14.5H4z"/><path d="M15.5 9.5l4 5M19.5 9.5l-4 5"/>';
+    el.setAttribute('aria-label','كتم الصوت');
+    var lb=el.parentNode?el.parentNode.querySelector('span'):null;
+    if(lb) lb.textContent='كتم';
     el.addEventListener('pointerup',function(){
       var a=audio(); if(!a) return;
       a.muted=!a.muted;
       var k=el.querySelector('i'); if(k) k.style.transform='translate(-50%,0) rotate('+(-135+(a.muted?0:270))+'deg)';
       var p=document.getElementById('rxsPct'); if(p) p.textContent=a.muted?'مكتوم':'صوت';
+      var vb2=document.querySelector('#rxs .rxs-volpct'); if(vb2) vb2.textContent=a.muted?'مكتوم':'شغال';
       el.setAttribute('aria-label',a.muted?'إلغاء الكتم':'كتم الصوت');
     });
   }
