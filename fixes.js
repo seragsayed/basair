@@ -83,26 +83,7 @@
   function boot() {
     run();
     try {
-      var opts = { childList: true, subtree: true, characterData: true };
-      /* إصلاح الأداء: قبل كده كل mutation كانت بتعمل TreeWalker على الصفحة كلها
-         (٦١ سكربت بيغيّروا الـDOM باستمرار) → الـmain thread بيقعد مشغول.
-         دلوقتي بنمشي على العُقد اللي اتضافت بس، وبفصل المراقب أثناء الكتابة. */
-      var mo = new MutationObserver(function (muts) {
-        var targets = [];
-        for (var i = 0; i < muts.length; i++) {
-          var m = muts[i];
-          if (m.type === "childList") {
-            for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1) targets.push(m.addedNodes[j]);
-          } else if (m.target && m.target.nodeType === 1) targets.push(m.target);
-        }
-        if (!targets.length) return;
-        mo.disconnect();
-        try {
-          for (var k = 0; k < targets.length; k++) { try { fixDigits(targets[k]); } catch (e) {} }
-          try { fixTasbih(); } catch (e) {}
-        } finally { try { mo.observe(document.body, opts); } catch (e) {} }
-      });
-      mo.observe(document.body, opts);
+      var mo = new MutationObserver(function (muts) { var targets = []; for (var i = 0; i < muts.length; i++) { var m = muts[i]; if (m.type === "childList") { for (var j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j].nodeType === 1) targets.push(m.addedNodes[j]); } else if (m.target && m.target.nodeType === 1) targets.push(m.target); } if (!targets.length) return; mo.disconnect(); try { for (var k = 0; k < targets.length; k++) { try { fixDigits(targets[k]); } catch (e) {} } try { fixTasbih(); } catch (e) {} } finally { try { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} } }); mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) {}
     setInterval(run, 2500);
   }
