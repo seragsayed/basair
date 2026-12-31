@@ -15,11 +15,17 @@
   function unmark(el){ if(!el.__nf) return; for(var k in el.__nf){ if(el.__nf[k]) el.style.setProperty(k,el.__nf[k]); else el.style.removeProperty(k); } el.__nf=null; }
   function area(el){ var r=el.getBoundingClientRect(); return r.width*r.height; }
   function isNight(){
-    if(document.body && document.body.classList.contains('mfx-night')) return true;
+    /* 589: القرار من إعداد المستخدم فقط — ممنوع نقرأ لون الخلفية.
+       قبل كده كانت الدالة بتشوف الخلفية اللي المحرك نفسه غمّقها، فتقول «ليلي»
+       للأبد حتى لو المستخدم قافل الوضع الليلي. */
     var de=document.documentElement;
+    if(document.body && document.body.classList.contains('mfx-night')) return true;
     if(de.getAttribute('data-dark')==='on') return true;
-    var c=pc(getComputedStyle(de).backgroundColor)||pc(getComputedStyle(document.body).backgroundColor);
-    if(c && c.a>=0.5 && lum(c)<0.10 && (c.r+c.g+c.b)>6) return true;
+    try{
+      var v=localStorage.getItem('qrvf_night');
+      if(v==='0' || v==='false' || v==='off') return false;
+      if(v==='1' || v==='true' || v==='on') return true;
+    }catch(e){}
     return false;
   }
   function surfaces(){
