@@ -55,3 +55,48 @@ html body .hm-lb{background:#E0B024!important;color:#142848!important}
 html body .btn.gold,html body .hm-btn,html body .wbtn.primary{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
 /* الأزرار الذهبية المليانة: نص كحلي */
 html body button[class*="gold"],html body .gold{color:#142848!important}
+
+/* ٩) متغيرات الهوية الرسمية */
+:root{--navy:#142848;--gold:#E0B024;--cream:#F4F0E8;--white:#FFFFFF;--ink2:rgba(20,40,72,.70);--ink3:rgba(20,40,72,.55)}
+
+/* ١٠) صف المواقيت في كارت الرئيسية: ٦ أعمدة متساوية، اسم فوق ووقت تحت */
+html body #view-home .hm-prow{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:2px!important;align-items:start!important}
+html body #view-home .hm-prow>*{min-width:0!important;text-align:center!important;padding:6px 0!important;border-radius:10px!important}
+html body #view-home .hm-prow .n,html body #view-home .hm-prow .v{white-space:nowrap!important;overflow:visible!important;line-height:1.35!important}
+html body #view-home .hm-prow .n{font-size:10.5px!important;color:rgba(255,255,255,.78)!important}
+html body #view-home .hm-prow .v{font-size:11.5px!important;font-weight:700!important;color:#FFFFFF!important;margin-top:2px!important}
+html body #view-home .hm-prow .now,html body #view-home .hm-prow .on{background:rgba(224,176,36,.18)!important;box-shadow:inset 0 0 0 1px #E0B024!important}
+html body #view-home .hm-prow .now .n,html body #view-home .hm-prow .on .n{color:#E0B024!important}
+html body #view-home .hm-prow .now .v,html body #view-home .hm-prow .on .v{color:#FFFFFF!important}
+@media (max-width:374px){
+  html body #view-home .hm-prow .n{font-size:9.5px!important}
+  html body #view-home .hm-prow .v{font-size:10.5px!important}
+}
+
+/* ١١) شاشة المواقيت: الخانة المختارة كحلي بنص أبيض (كانت كحلي على كحلي) */
+html body .pitem.now{background:#142848!important}
+html body .pitem.now .n{color:#FFFFFF!important;opacity:.86}
+html body .pitem.now .t{color:#FFFFFF!important}
+html body .pitem .n{color:rgba(20,40,72,.70)!important}
+html body .pitem .t{color:#142848!important}
+html body .pitem.now .n,html body .pitem.now .t{color:#FFFFFF!important}
+
+/* ١٢) نص ثانوي: كحلي بشفافية بدل الرمادي/التيل */
+html body .smeta,html body .hm-cs,html body .hm-meth,html body .hm-tag,html body .vhsub,
+html body .noterow,html body .note,html body .station-mode,html body .grouphead,
+html body .sleepnote,html body .tlabel,html body .sub,html body .muted,html body .small{
+  color:rgba(20,40,72,.70)!important}
+html body .hm-hero .hm-meth,html body .hm-hero .hm-cs{color:rgba(255,255,255,.78)!important}
+html body .secttl{color:#142848!important}
+
+/* ١٣) ممنوع الذهبي كنص على فاتح */
+html body .hm-more,html body .sall,html body .hm-cf .hm-more{color:#142848!important}
+html body .hm-hero .hm-more,html body .hm-hero .sall{color:#E0B024!important}
+
+/* ١٤) لينكات المتصفح الأزرق */
+html body a,html body a.cp-src{color:#142848!important;text-decoration:underline!important;text-underline-offset:2px}
+
+/* ١٥) مودال «ما الجديد»: رقم النسخة والزر */
+html body .wn2-vb{color:#FFFFFF!important;background:#142848!important;border-radius:999px;padding:2px 8px}
+html body .wn2-screen{background:#F4F0E8!important}
+html body .wn2-x{color:#142848!important;border-color:rgba(20,40,72,.18)!important}
