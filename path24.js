@@ -91,7 +91,7 @@
     }).join("");
     var foot = streak >= CH ? "٣٠ يوم ورا بعض — ثبتهم بورد كل يوم." :
       streak ? ("فاضل " + (CH - streak) + " يوم وتوصل ٣٠ يوم متتابع. أطول سلسلة عندك: " + best + " يوم.") :
-      "افتح صفحة من المصحف النهاردة، وأول مربّع هيولّع.";
+      "افتح صفحة من المصحف اليوم، وأول مربّع سيضيء.";
     return '<div class="q24-chal-h"><div class="q24-chal-t">أيام متتابعة</div>' +
       '<div class="q24-chal-b' + (streak >= CH ? " win" : "") + '">' + esc(badge) + "</div></div>" +
       '<div class="q24-ms">' + ms + "</div>" +
@@ -358,7 +358,7 @@
       '<div class="card" id="q24KhEmpty" style="display:none">' +
         '<div class="shead"><div class="stitle">ابدأ ختمة</div></div>' +
         '<div class="q24-note">المصحف 30 جزءًا. اقسمها على من معك، وليعلّم كل واحد جزأه بمجرد أن ينتهي. لا خادم ولا حساب — والحالة تنتقل في رابط.</div>' +
-        '<div class="srow2"><label>اسم الختمة</label><input class="q24-in" id="q24KhNewName" placeholder="ختمة العيلة"></div>' +
+        '<div class="srow2"><label>اسم الختمة</label><input class="q24-in" id="q24KhNewName" placeholder="ختمة العائلة"></div>' +
         '<div class="srow2"><label>اسمك</label><input class="q24-in" id="q24KhNewMe" placeholder="اسمك"></div>' +
         '<button class="btn gold" id="q24KhNew">ابدأ الختمة</button>' +
       "</div>" +

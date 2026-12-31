@@ -1,7 +1,7 @@
 /* ============================================================================
    v177 — تلات أدوات مستقلة (مفيش لمس لمنطق التطبيق غير سطر واحد في app.js)
    ١) تكرار الآية/السورة في مشغل المصحف  ٢) مقارنة قارئين A/B على نفس الآية
-   ٣) اختصارات الكيبورد للويب + شاشة مساعدة
+   ٣) اختصارات لوحة المفاتيح للويب + شاشة مساعدة
    ========================================================================== */
 (function () {
   "use strict";
@@ -87,7 +87,7 @@
     paintRep();
   }
 
-  /* بينادي عليه app.js عند نهاية الآية — لو رجّع true يبقى التطبيق ميكمّلش */
+  /* بينادي عليه app.js عند نهاية الآية — لو رجّع true يبقى التطبيق ميأكملش */
   function onEnded() {
     var m = repMode();
     if (m.n === 1) return false;
@@ -99,7 +99,7 @@
       if (rep.c < m.n) { write(K_REP, rep); qa.currentTime = 0; qa.play(); return true; }
       rep.c = 0; write(K_REP, rep); return false;
     }
-    /* السورة: لو دي آخر آية في السورة نرجّعها من أول آية ونكمّل */
+    /* السورة: لو دي آخر آية في السورة نرجّعها من أول آية ونأكمل */
     var cur = document.querySelector("#qtext .cur");
     var key = cur ? cur.getAttribute("data-ayah") : null;
     if (!key || key.indexOf(":") < 0) return false;
@@ -233,7 +233,7 @@
   function openAB() { buildAB(); try { QR.showView("cmpab"); } catch (e) { } paintAB(); }
 
   /* ========================================================================
-     ٣) اختصارات الكيبورد
+     ٣) اختصارات لوحة المفاتيح
      ====================================================================== */
   var muted = false, prevVol = 1;
 
@@ -314,9 +314,9 @@
     if (!back) {
       back = el("div", "kbd-back");
       back.id = "kbdBack";
-      back.innerHTML = '<div class="kbd-card" role="dialog" aria-modal="true" aria-label="اختصارات الكيبورد">' +
+      back.innerHTML = '<div class="kbd-card" role="dialog" aria-modal="true" aria-label="اختصارات لوحة المفاتيح">' +
         '<button class="kbd-x" id="kbdX" aria-label="إغلاق">✕</button>' +
-        '<div class="kbd-h">اختصارات الكيبورد</div>' +
+        '<div class="kbd-h">اختصارات لوحة المفاتيح</div>' +
         '<div class="kbd-s">تعمل على الكمبيوتر في المتصفح.</div>' +
         '<div class="kbd-list" id="kbdList"></div>' +
         '<button class="kbd-ok" id="kbdOk" type="button">حسنًا</button></div>';
@@ -351,7 +351,7 @@
       var row = el("button", "sx-arow kbd-row-btn");
       row.id = "kbdRow";
       row.type = "button";
-      row.innerHTML = '<span>اختصارات الكيبورد</span><b>؟</b>';
+      row.innerHTML = '<span>اختصارات لوحة المفاتيح</span><b>؟</b>';
       row.addEventListener("click", openHelp);
       var card = set.querySelector(".card");
       if (card && card.parentNode) card.parentNode.insertBefore(row, card.nextSibling); else set.appendChild(row);

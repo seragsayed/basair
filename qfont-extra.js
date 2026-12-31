@@ -54,7 +54,7 @@
     wrap.innerHTML =
       '<div class="shead"><div class="stitle">خط النص القرآني</div><div class="smeta" id="qfName">أميري قرآن</div></div>' +
       '<div class="themes" id="qfRow"></div>' +
-      '<p class="smeta" style="margin:8px 2px 0;line-height:1.7">الخطوط الثلاثة بترخيص SIL Open Font License 1.1. الاختيار يؤثر على نص القرآن في القراءة والتلاوة والتفاسير، مش على صفحات المصحف.</p>';
+      '<p class="smeta" style="margin:8px 2px 0;line-height:1.7">الخطوط الثلاثة بترخيص SIL Open Font License 1.1. الاختيار يؤثر على نص القرآن في القراءة والتلاوة والتفاسير، لا على صفحات المصحف.</p>';
     card.parentNode.insertBefore(wrap, card.nextSibling);
     var row = $("qfRow");
     FONTS.forEach(function (f) {

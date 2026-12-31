@@ -87,7 +87,7 @@
     p += '<path d="M' + x + ' ' + y + ' h' + (sx * s * 1.7) + ' v' + (sy * s * 1.7) + ' h' + (-sx * s * 1.7) + ' z" fill="#fbf7ee" stroke="' + GOLD + '" stroke-width=".9"/>';
     /* وردة صغيرة جوّاه */
     p += rosette(x + sx * s * 0.85, y + sy * s * 0.85, s * 0.5);
-    /* خط رفيع مكمّل على الضلعين */
+    /* خط رفيع مأكمل على الضلعين */
     p += '<path d="M' + (x + sx * s * 2.4) + ' ' + y + ' h' + (sx * s * 2.2) + '" stroke="' + GOLD2 + '" stroke-width=".8"/>';
     p += '<path d="M' + x + ' ' + (y + sy * s * 2.4) + ' v' + (sy * s * 2.2) + '" stroke="' + GOLD2 + '" stroke-width=".8"/>';
     return p;
