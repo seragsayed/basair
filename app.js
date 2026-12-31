@@ -1345,12 +1345,12 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
     ov.setAttribute("aria-label", "جولة تعريفية");
     ov.innerHTML =
       '<div class="onbcard">' +
-        '<button class="onbskip" type="button">تخطي</button>' +
+        '<button class="onbskip" type="button" onclick="try{window.__onbDone&&window.__onbDone()}catch(e){this.parentNode.parentNode.remove()}">تخطي</button>' +
         '<div class="onbico"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="onbPath" d=""/></svg></div>' +
         '<div class="onbt" id="onbT"></div>' +
         '<div class="onbd" id="onbD"></div>' +
         '<div class="onbdots" id="onbDots"></div>' +
-        '<button class="onbnext" type="button" id="onbNext">التالي</button>' +
+        '<button class="onbnext" type="button" id="onbNext" onclick="try{window.__onbNext&&window.__onbNext()}catch(e){}">التالي</button>' +
       '</div>';
     document.body.appendChild(ov);
     var path = ov.querySelector("#onbPath"), t = ov.querySelector("#onbT"), d = ov.querySelector("#onbD"),
@@ -1370,11 +1370,13 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
       ov.classList.add("out");
       setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }, 220);
     }
-    next.addEventListener("click", function(){
-      if(i < SLIDES.length - 1){ i++; paint(); return; }
-      done();
-    });
+    function advance(){ if(i < SLIDES.length - 1){ i++; paint(); return; } done(); }
+    window.__onbNext = advance;
+    window.__onbDone = done;
+    next.addEventListener("click", advance);
     skip.addEventListener("click", done);
+    /* لو حصل أي خطأ في الجافاسكريبت، الشاشة تقفل لوحدها بعد ٨ ثواني */
+    setTimeout(function(){ try{ done(); }catch(e){} }, 8000);
     paint();
     return ov;
   }

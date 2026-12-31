@@ -7510,7 +7510,7 @@ html[data-dark] .qgook,html[data-theme="navy"] .qgook{background:#0E2133;color:#
 #wirdStreakBox.wird-nudge{box-shadow:0 0 0 2px #0E2133,0 0 0 7px rgb(28,26,23);transition:box-shadow .35s}
 
 /* v216: جولة أول مرة */
-.onbov{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;
+.onbov{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
   background:rgb(28,26,23);backdrop-filter:blur(3px);padding:20px;opacity:1;transition:opacity .22s}
 .onbov.out{opacity:0}
 .onbcard{position:relative;width:100%;max-width:360px;background:#fffdf8;color:#0E2133;border-radius:20px;

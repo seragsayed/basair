@@ -268,3 +268,8 @@ button.vback{border-color:rgba(14,33,51,.10)!important;color:#0E2133!important}
 #iosInstall.ios-hide,#iosInstall[hidden]{display:none!important;pointer-events:none!important}
 #iosGuide:not(.on):not(.show):not([open]){display:none!important;pointer-events:none!important}
 #iosGuide .iosg-bd{pointer-events:auto}
+
+/* ===== build 424: شاشة الترحيب فوق كل حاجة ===== */
+.onbov{z-index:100000!important}
+body:has(.onbov) #iosInstall,body:has(.onbov) #iosGuide,body:has(.onbov) #splash,body:has(.onbov) .wn2-back{display:none!important;pointer-events:none!important}
+#iosInstall:not(.on),#iosGuide:not(.on){pointer-events:none!important}
