@@ -254,6 +254,7 @@ html body #view-more .morelist .chev svg{stroke:#142848!important;opacity:1!impo
 html body button[data-mt].on{background:#E0B024!important;color:#142848!important;border-color:#E0B024!important}
 
 /* ٤٣) زر التشغيل العايم: مثلث كحلي على ذهبي نضيف، والحلقة الرمادية تتشال */
-html body .nav .cfab{background:#E0B024!important;border:0!important;box-shadow:0 8px 20px rgba(20,40,72,.20)!important}
-html body .nav .cfab svg{color:#142848!important}
-html body .nav .cfab svg path,html body .nav .cfab svg polygon{fill:#142848!important;stroke:#142848!important}
+html body .nav .cfab{background:transparent!important;border:0!important;box-shadow:none!important}
+html body .nav .cfab .cfc{background:#E0B024!important;border:0!important;box-shadow:0 6px 16px rgba(20,40,72,.18)!important}
+html body .nav .cfab .cfc svg{color:#142848!important}
+html body .nav .cfab .cfc svg path,html body .nav .cfab .cfc svg circle,html body .nav .cfab .cfc svg polygon{fill:#142848!important;stroke:none!important}
