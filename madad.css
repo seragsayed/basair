@@ -306,3 +306,7 @@ html body .si-d,html body .si-y{background:#F4F0E8!important;color:#142848!impor
 /* ٥٦) عنوان فيه ﷺ: مساحة للسطر ومفيش ظل */
 html body .v2-phead b{line-height:2!important;text-shadow:none!important;filter:none!important}
 html body #view-sira .v2-phead,html body #view-sira .v2-phead *{text-shadow:none!important;filter:none!important}
+
+
+/* ٥٧) عنوان فيه ﷺ: مساحة فوق السطر عشان الرمز ما يتراكبش */
+html body .v2-phead b{display:inline-block!important;padding-top:8px!important;line-height:1.35!important}
