@@ -221,48 +221,49 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
   setInterval(fix,200); setTimeout(fix,900);
 })();
 
-/* ===== build 407 — أرقام لاتينية في المواقيت والعدّاد ===== */
+
+/* ===== build 415: أرقام لاتينية بدون intervals — وسم مرة واحدة + مراقب محدود ===== */
 (function(){
-  var IDS=['hmPrayers','hmCount','homeNextTime','homeNextName'];
   function lat(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});}
-  function tag(){
-    var i,e;
-    for(i=0;i<IDS.length;i++){ e=document.getElementById(IDS[i]); if(e&&!e.hasAttribute('data-latin')) e.setAttribute('data-latin','1'); }
-    var cs=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmPrayers .hm-pc b, #hmPrayers .hm-pc span');
-    for(i=0;i<cs.length;i++){
-      if(!cs[i].hasAttribute('data-latin')) cs[i].setAttribute('data-latin','1');
-      if(/[\u0660-\u0669]/.test(cs[i].textContent)) cs[i].textContent=lat(cs[i].textContent);
+  var IDS=['hmPrayers','hmCount','homeNextTime','homeNextName','hmStreak','hmPct','pxPostProg'];
+  function mark(){
+    for(var i=0;i<IDS.length;i++){ var e=document.getElementById(IDS[i]); if(e && !e.hasAttribute('data-latin')) e.setAttribute('data-latin','1'); }
+    var cs=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmPrayers .hm-pc b, #hmPrayers .hm-pc span, #pxPostList .cnt, #view-adhkar .cnt');
+    for(var j=0;j<cs.length;j++) if(!cs[j].hasAttribute('data-latin')) cs[j].setAttribute('data-latin','1');
+  }
+  /* تحويل مرة واحدة بعد الرسم — بدون أي interval */
+  function once(){
+    mark();
+    var nodes=document.querySelectorAll('#hmPrayers .hm-pc .v, #hmCount, #homeNextTime, #hmStreak, #hmPct, #pxPostProg, #pxPostList .cnt, #view-adhkar .cnt');
+    for(var i=0;i<nodes.length;i++){
+      var t=nodes[i].textContent;
+      if(/[\u0660-\u0669]/.test(t)) nodes[i].textContent=lat(t);
     }
-    var c=document.getElementById('hmCount');
-    if(c&&/[\u0660-\u0669]/.test(c.textContent)) c.textContent=lat(c.textContent);
-    var n=document.getElementById('homeNextTime');
-    if(n&&/[\u0660-\u0669]/.test(n.textContent)) n.textContent=lat(n.textContent);
   }
-  tag(); setInterval(tag,150);
-  window.__lat407=1;
-})();
-
-/* build 410: زر «عرض جميع المواقيت» */
-(function(){document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".hm-btn[data-view]"):null;if(!b)return;var v=b.getAttribute("data-view");if(!v)return;e.preventDefault();if(window.QR&&QR.showView)QR.showView(v);},true);window.__nav410=1;})();
-
-/* ===== build 411: عدادات الأذكار لاتينية + تفويض أزرار data-view ===== */
-(function(){
-  function lat(s){return String(s||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);});}
-  function tag(e){ if(e && !e.hasAttribute('data-latin')) e.setAttribute('data-latin','1'); }
-  function sweep(){
-    tag(document.getElementById('pxPostProg'));
-    tag(document.getElementById('hmPct'));
-    var cs=document.querySelectorAll('#pxPostList .cnt, #view-adhkar .cnt');
-    for(var i=0;i<cs.length;i++){ tag(cs[i]); if(/[\u0660-\u0669]/.test(cs[i].textContent)) cs[i].textContent=lat(cs[i].textContent); }
-    var p=document.getElementById('pxPostProg');
-    if(p && /[\u0660-\u0669]/.test(p.textContent)) p.textContent=lat(p.textContent);
+  /* مراقب محدود على الحاويات فقط + حارس إعادة دخول */
+  var busy=false;
+  function watch(id){
+    var el=document.getElementById(id);
+    if(!el || el.__w415) return;
+    el.__w415=1;
+    var mo=new MutationObserver(function(){
+      if(busy) return;
+      busy=true;
+      try{ once(); } finally { busy=false; }
+    });
+    mo.observe(el,{childList:true,subtree:true,characterData:true});
   }
-  sweep(); setInterval(sweep,250);
-  document.addEventListener('click', function(e){
-    var b = e.target && e.target.closest ? e.target.closest('.hm-btn[data-view], #view-home [data-view]') : null;
-    if(!b) return;
-    var v=b.getAttribute('data-view'); if(!v) return;
-    if(window.QR && QR.showView){ try{ QR.showView(v); }catch(x){} }
-  }, true);
-  window.__fix411=1;
+  function boot(){
+    once();
+    ['hmPrayers','pxPostProg','pxPostList','hmStreak'].forEach(watch);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,400);});
+  else setTimeout(boot,400);
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.hm-btn[data-view], #view-home [data-view]'):null;
+    if(!b) return; var v=b.getAttribute('data-view'); if(!v) return;
+    if(window.QR&&QR.showView){ try{QR.showView(v);}catch(x){} }
+    setTimeout(once,300);
+  },true);
+  window.__fix415=1;
 })();
