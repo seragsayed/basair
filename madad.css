@@ -477,10 +477,10 @@ html body #mini .mm{flex:1 1 auto;min-width:0;text-align:start;line-height:1.25}
 html body #mini .mm b{display:block;font-size:13px;font-weight:800;color:#F4F0E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #mini .mm span{display:block;font-size:11px;color:rgba(244,240,232,.70);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #mini .minisleep{flex:0 0 auto;font-size:11px;color:#E0B024;white-space:nowrap}
-html body #mini #miniOpen{flex:0 0 28px;width:28px;height:28px !important;max-height:28px;min-width:28px;padding:0;border:0;background:transparent;
+html body #mini #miniOpen{flex:0 0 28px;width:28px !important;height:28px !important;min-height:0 !important;max-height:28px !important;min-width:28px;padding:0;border:0;background:transparent;
  color:rgba(244,240,232,.75);display:flex;align-items:center;justify-content:center}
 html body #mini #miniOpen svg{width:16px;height:16px;fill:currentColor}
-html body #mini .mp-close{flex:0 0 26px;width:26px;height:26px !important;min-width:26px;max-height:26px;padding:0;border:0;background:transparent;
+html body #mini .mp-close{flex:0 0 26px;width:26px !important;height:26px !important;min-height:0 !important;min-width:26px;max-height:26px !important;top:50% !important;transform:translateY(-50%) !important;padding:0;border:0;background:transparent;
  color:rgba(244,240,232,.70);display:flex;align-items:center;justify-content:center}
 html body #mini .mp-close svg{width:13px;height:13px;fill:currentColor}
 html body #mini .mp-seek{position:absolute;left:12px;right:12px;bottom:2px;width:auto;height:14px !important;min-height:0 !important;margin:0;padding:0;
@@ -491,7 +491,7 @@ html body #mini .mp-seek::-moz-range-track{height:3px;background:rgba(244,240,23
 html body #mini .mp-seek::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#E0B024}
 
 /* ===== ٧٧ — أزرار ترتيب القائمة: أيقونات واضحة بدل ▲▼ ===== */
-html body #axQList .ax-mv{width:28px;height:28px;min-width:28px;padding:0;border:1px solid rgba(20,40,72,.18);
+html body #axQList .ax-mv{width:28px !important;height:28px !important;min-height:0 !important;max-height:28px !important;min-width:28px;box-sizing:border-box;padding:0;border:1px solid rgba(20,40,72,.18);
  border-radius:9px;background:transparent;color:#142848;display:inline-flex;align-items:center;justify-content:center}
 html body #axQList .ax-mv svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
 html body .ax-rp span{color:#E0B024;font-size:22px;line-height:1}
