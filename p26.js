@@ -338,13 +338,23 @@
     return ("0" + h).slice(-2) + ":" + mm;
   }
 
+  /* عدّ عربي سليم: 1 «يوم» · 2 «يومين» · 3–10 «أيام» · 11+ «يومًا» */
+  function arUnit(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return n + " " + few;
+    return n + " " + many;
+  }
   function cdText(ms) {
     if (ms <= 0) return "دخل وقتها";
     var m = Math.floor(ms / 60000);
     var d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
-    if (d > 0) return "باقي " + d + (d === 1 ? " يوم" : " أيام") + " و" + h + (h === 1 ? " ساعة" : " ساعات");
-    if (h > 0) return "باقي " + h + (h === 1 ? " ساعة" : " ساعات") + " و" + mm + (mm === 1 ? " دقيقة" : " دقيقة");
-    return "باقي " + mm + (mm === 1 ? " دقيقة" : " دقيقة");
+    var parts = [];
+    if (d > 0) parts.push(arUnit(d, "يوم", "يومين", "أيام", "يومًا"));
+    if (h > 0) parts.push(arUnit(h, "ساعة", "ساعتين", "ساعات", "ساعة"));
+    if (mm > 0) parts.push(arUnit(mm, "دقيقة", "دقيقتين", "دقائق", "دقيقة"));
+    if (!parts.length) parts.push("أقل من دقيقة");
+    return "باقي " + parts.join(" و");
   }
 
   function paintJumu() {
