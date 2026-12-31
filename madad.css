@@ -724,3 +724,13 @@ html[data-mt="fajr"] body *:not(#zz)::placeholder{color:rgba(20,40,72,.55)!impor
 html[data-mt="fajr"] body .muted:not(#zz),html[data-mt="fajr"] body small:not(#zz){color:rgba(20,40,72,.72)!important}
 html[data-mt="fajr"] body [class*="gold"]:not(#zz),html[data-mt="fajr"] body .badge:not(#zz),
 html[data-mt="fajr"] body .hm-pc:not(#zz),html[data-mt="fajr"] body .btn-gold:not(#zz){background:#E0B024!important;color:#142848!important}
+
+/* ===== 594: «الفجر» — الكروت والهيرو أبيض، والحبر كحلي عليها ===== */
+html[data-mt="fajr"] .hm-hero:not(#zz),html[data-mt="fajr"] .nextprayer:not(#zz),
+html[data-mt="fajr"] .card:not(#zz),html[data-mt="fajr"] [class*="card"]:not(#zz),
+html[data-mt="fajr"] .hm-cards:not(#zz),html[data-mt="fajr"] .sheet:not(#zz),
+html[data-mt="fajr"] .hm-verse:not(#zz),html[data-mt="fajr"] .s-hero:not(#zz){background:#FFFFFF!important;color:#142848!important;border-color:rgba(20,40,72,.14)!important}
+html[data-mt="fajr"] .vhshade:not(#zz),html[data-mt="fajr"] .view:not(#zz){background:#FBF7F1!important}
+html[data-mt="fajr"] .hm-pc:not(#zz),html[data-mt="fajr"] .badge:not(#zz),
+html[data-mt="fajr"] .hm-hero .hm-pc:not(#zz),html[data-mt="fajr"] .hm-hero .badge:not(#zz),
+html[data-mt="fajr"] .hm-cta:not(#zz){background:#E0B024!important;color:#142848!important}
