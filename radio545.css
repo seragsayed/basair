@@ -12,13 +12,14 @@ html #rxs .rxs-fm:not(#zx9){background:transparent!important;border-radius:0!imp
 html #rxs .rxs-scale:not(#zx9){position:relative!important;height:56px!important;margin:6px 4px 0!important}
 html #rxs .rxs-ticks:not(#zx9) i,html #rxs .rxs-ticks:not(#zx9) .b{background:#142848!important;opacity:.55!important}
 html #rxs .rxs-needle:not(#zx9){background:#E0B024!important;width:3px!important}
-html #rxs .rxs-fmrow:not(#zx9){display:none!important}
+html #rxs .rxs-fmrow:not(#zx9){display:block!important}
+html #rxs .rxs-freq:not(#zx9){display:none!important}
 html #rxs .rxs-nm:not(#zx9){display:block!important;text-align:center!important;font-size:22px!important;font-weight:800!important;color:#142848!important;margin:14px 0 4px!important}
 html #rxs .rxs-sub:not(#zx9){display:block!important;text-align:center!important;font-size:12.5px!important;color:rgba(20,40,72,.62)!important;margin:0 0 6px!important}
 html #rxs .rxs-grille:not(#zx9){display:none!important}
 html #rxs .rxs-bigfreq:not(#zx9){display:block!important;text-align:center!important;font-size:62px!important;font-weight:900!important;color:#142848!important;line-height:1.05!important;margin:10px 0 2px!important;letter-spacing:-1px!important}
 html #rxs .rxs-fmunit:not(#zx9){display:block!important;text-align:center!important;font-size:12px!important;font-weight:800!important;color:#E0B024!important;letter-spacing:1px!important}
-html #rxs .rxs-range:not(#zx9){display:block!important;text-align:center!important;font-size:11.5px!important;color:rgba(20,40,72,.55)!important;margin:6px 0 0!important}
+html #rxs .rxs-range:not(#zx9){direction:ltr!important;display:block!important;text-align:center!important;font-size:11.5px!important;color:rgba(20,40,72,.55)!important;margin:6px 0 0!important}
 html #rxs .rxs-div:not(#zx9){height:1px!important;background:rgba(20,40,72,.14)!important;margin:14px 6px 6px!important}
 html #rxs .rxs-knobs:not(#zx9){display:flex!important;align-items:flex-end!important;justify-content:space-between!important;padding:6px 8px 0!important}
 html #rxs .rxs-kw:not(#zx9){font-size:12.5px!important;font-weight:700!important;color:#142848!important;text-align:center!important}
@@ -34,3 +35,7 @@ html #rxs .rxs-actions:not(#zx9){display:flex!important;gap:8px!important;margin
 html #rxs .rxs-actions button:not(#zx9){flex:1!important;background:rgba(20,40,72,.05)!important;border:1px solid rgba(20,40,72,.18)!important;
   border-radius:14px!important;color:#142848!important;font-size:11px!important;font-weight:700!important;padding:10px 2px!important;display:flex!important;flex-direction:column!important;gap:4px!important;align-items:center!important}
 html #rxs .rxs-actions button.on:not(#zx9){border-color:#E0B024!important;box-shadow:inset 0 0 0 1px #E0B024!important}
+
+html #rxs .rxs-actions:not(#zx9){background:transparent!important;margin:12px 0 4px!important}
+html #rxs .rxs-actions button:not(#zx9){background:rgba(20,40,72,.04)!important}
+html #rxs .rxs-foot:not(#zx9),html #rxs .rxs-batt:not(#zx9),html #rxs .rxs-star:not(#zx9){display:none!important}

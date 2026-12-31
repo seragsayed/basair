@@ -26,7 +26,7 @@
         bt.innerHTML='<span style="font-size:15px">'+p[1]+'</span><span>'+p[0]+'</span>';
         bar.appendChild(bt);
       });
-      (s.querySelector('.rxs-status')||knobs||s).appendChild(bar);
+      s.appendChild(bar);
     }
   }
   function sync(){
@@ -35,6 +35,13 @@
     var st=s.querySelector('.rxs-st-state');
     if(st && au) st.textContent = au.paused ? 'متوقف' : 'يعمل الآن';
     var chip=document.getElementById('rxsChip'); if(chip && au) chip.textContent = au.paused ? 'متوقف' : 'يعمل الآن';
+    if(!s.__hid){
+      s.querySelectorAll('*').forEach(function(e){
+        var t=(e.textContent||'').trim();
+        if(/^d{1,3}%$/.test(t) && e.children.length===0){ var row=e.parentElement; if(row && row!==s) row.style.display='none'; s.__hid=1; }
+      });
+      s.querySelectorAll('[class*=star],[class*=batt]').forEach(function(e){ e.style.display='none'; });
+    }
   }
   var n=0;
   var iv=setInterval(function(){ build(); sync(); if(++n>2400) clearInterval(iv); }, 1000);
