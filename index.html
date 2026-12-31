@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بَصَائِر</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="434";</script>
+<script>window.QR_BUILD="435";</script>
 <script>(function(){if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){});},1800000);}).catch(function(){});}catch(e){}}})();</script>
-<meta name="description" content="إذاعة المصحف الكريم من القاهرة، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة.">
+<meta name="description" content="إذاعة القرآن الكريم من القاهرة، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة.">
 <!-- معاينة اللينك (og/twitter) — المسارات نسبية لحد ما الدومين النهائي يتأكد -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="بَصَائِر">
@@ -62,10 +62,10 @@ if(_th!=="teal")document.documentElement.setAttribute("data-dark","");
 #splash .spload{font-size:13px;letter-spacing:1px;color:rgba(243,237,224,.78)}
 @keyframes spSpin{to{transform:rotate(360deg)}}
 </style>
-<link id="mtCss" rel="stylesheet" href="./bundle-teal.css?v=5"><link rel="stylesheet" href="./home3.css?v=47"><script>(function(){try{var t=localStorage.getItem("mt_theme")||"teal";document.documentElement.setAttribute("data-mt",t);if(t!=="teal"){var l=document.getElementById("mtCss");if(l)l.href="./bundle-"+t+".css?v=1";}}catch(e){}})();</script><link rel="stylesheet" href="./geo-loc.css?v=1"><link rel="stylesheet" href="./mini-player.css?v=4">
+<link id="mtCss" rel="stylesheet" href="./bundle-teal.css?v=6"><link rel="stylesheet" href="./home3.css?v=48"><script>(function(){try{var t=localStorage.getItem("mt_theme")||"teal";document.documentElement.setAttribute("data-mt",t);if(t!=="teal"){var l=document.getElementById("mtCss");if(l)l.href="./bundle-"+t+".css?v=2";}}catch(e){}})();</script><link rel="stylesheet" href="./geo-loc.css?v=2"><link rel="stylesheet" href="./mini-player.css?v=5">
 
-<script src="./geo-loc.js?v=1" defer></script>
-<script src="./mini-player.js?v=1" defer></script>
+<script src="./geo-loc.js?v=2" defer></script>
+<script src="./mini-player.js?v=2" defer></script>
 </head>
 <body>
 <div id="splash">
@@ -95,7 +95,7 @@ setTimeout(hide,30000);})();</script>
   <div class="view active" id="view-home">
     <div class="v2-strip">
       <div class="v2-row" id="homePrayers"></div>
-      <div class="v2-next"><i></i><span>الصلاة القادمة: <b id="homeNextName">—</b> <span id="homeNextTime">—</span> · <span class="v2-after" id="homeAfter">—</span></span></div>
+      <div class="v2-next"><i></i><span>الصلاة الجاية: <b id="homeNextName">—</b> <span id="homeNextTime">—</span> · <span class="v2-after" id="homeAfter">—</span></span></div>
     </div>
 
     <section class="hero">
@@ -122,11 +122,11 @@ setTimeout(hide,30000);})();</script>
 
     <button class="hsearch" id="homeSearchBtn" aria-label="بحث">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
-      <span>ابحث عن سورة، آية، قارئ، ذكر أو قصة…</span>
+      <span>دوّر على سورة، آية، قارئ، ذكر أو قصة…</span>
     </button>
 
     <div class="contcard" id="contCard" style="display:none">
-      <div class="conthd"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.6V9h4.4"/><path d="M12 8.4V12l2.6 1.6"/></svg><span>أكمل من حيث توقفت</span></div>
+      <div class="conthd"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.6V9h4.4"/><path d="M12 8.4V12l2.6 1.6"/></svg><span>كمّل من حيث ما وقفت</span></div>
       <div id="contRows"></div>
     </div>
 
@@ -190,7 +190,7 @@ setTimeout(hide,30000);})();</script>
   <!-- ============ RECITERS ============ -->
   <div class="view" id="view-reciters">
     <div class="vhead"><button class="vback" data-view="home" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>رواد الإذاعة</b><span class="vsp"></span></div>
-    <div class="rnote">نبذة عن كل قارئ وتلاواته — اضغط على الاسم لعرض التفاصيل.</div>
+    <div class="rnote">نبذة عن كل قارئ وتلاواته — اضغط على الاسم تفتح التفاصيل.</div>
     <div id="reciterList"></div>
   </div>
 
@@ -205,7 +205,7 @@ setTimeout(hide,30000);})();</script>
     <div class="vhead"><button class="vback" data-view="home" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b>قصص الأنبياء</b><span class="vsp"></span></div>
     <div class="snote">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v.1M12 11v5"/></svg>
-      <div>قصص الأنبياء بصوت هادئ، دون أي صور. النص من القرآن الكريم ويعتمد تفسيرًا معتمدًا، ولا تفاصيل من خارجه.</div>
+      <div>قصص الأنبياء بصوت هادي، من غير أي صور. النص من القرآن الكريم وماشي على تفسير معتمد، ومفيش تفاصيل من برّه.</div>
     </div>
     <div id="storyFeat"></div>
     <div class="secttl">كل القصص</div>
@@ -330,23 +330,23 @@ setTimeout(hide,30000);})();</script>
       <div class="shead"><div class="stitle">ورد اليوم</div><div class="smeta" id="wirdStreak">—</div></div>
       <div class="wirdtop">
         <div class="wirdnum"><span id="wirdCount">0</span><small>صفحة</small></div>
-        <div class="ring" id="ring"><i id="ringLabel">0%</i></div>
+        <div class="ring" id="ring"><i id="ringLabel">0٪</i></div>
       </div>
       <div class="wstrk" id="wirdStreakBox">
         <div class="wstrk-top">
           <svg class="wflame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 2.4 2.2 3.6 3.4 5.2A6.6 6.6 0 0 1 17 12a5 5 0 0 1-10 0c0-1.4.4-2.6 1.2-3.6.5 1 1.2 1.6 2 1.9-.3-2.4.3-5 1.8-7.3z"/></svg>
-          <div class="wstrk-num" id="wirdStreakNum">0</div>
-          <div class="wstrk-lbl"><b>يوم متتابع</b><span>آخر 7 أيام</span></div>
-          <div class="wstrk-best" id="wirdBest">أطول سلسلة <b>0</b> يوم</div>
+          <div class="wstrk-num" id="wirdStreakNum">٠</div>
+          <div class="wstrk-lbl"><b>يوم متتابع</b><span>آخر ٧ أيام</span></div>
+          <div class="wstrk-best" id="wirdBest">أطول سلسلة <b>٠</b> يوم</div>
         </div>
         <div class="wstrk-cols" id="wirdWeek"></div>
-        <div class="wstrk-note" id="wirdNote" hidden>انقطعت أمس، ابدأ من جديد</div>
+        <div class="wstrk-note" id="wirdNote" hidden>اتقطعت امبارح، ابدأ من جديد</div>
       </div>
       <div class="wirdbtns">
         <button class="wbtn primary" id="wirdPlus">+ صفحة</button>
         <button class="wbtn" id="wirdMinus">− صفحة</button>
       </div>
-      <div class="wirdfoot"><div>الأسبوع <b id="wirdWeekTotal">0</b> صفحة</div><div><b id="wirdWeekDays">0</b> أيام من 7</div></div>
+      <div class="wirdfoot"><div>الأسبوع <b id="wirdWeekTotal">٠</b> صفحة</div><div><b id="wirdWeekDays">٠</b> أيام من ٧</div></div>
     </div>
   </div>
 
@@ -447,12 +447,12 @@ setTimeout(hide,30000);})();</script>
         <div class="qgobody">
           <label class="qgolbl" for="qMkName">اسم العلامة</label>
           <input id="qMkName" class="qgoin" type="text" autocomplete="off" placeholder="مثال: آية الكرسي للحفظ">
-          <button id="qMkAdd" class="pri qgook">احفظ الصفحة الحالية</button>
+          <button id="qMkAdd" class="pri qgook">احفظ الصفحة اللي أنا فيها</button>
           <div id="qMkList" class="qmklist"></div>
         </div>
       </div>
       <div id="qGoBack" class="tafback" style="display:none"></div>
-      <div id="qGoPanel" class="tafpanel qgopanel" style="display:none" role="dialog" aria-modal="true" aria-label="انتقل إلى آية برقم">
+      <div id="qGoPanel" class="tafpanel qgopanel" style="display:none" role="dialog" aria-modal="true" aria-label="روح لآية برقم">
         <div class="tafhd">
           <b>روح لآية</b>
           <span id="qGoWhere">برقم السورة والآية</span>
@@ -462,8 +462,8 @@ setTimeout(hide,30000);})();</script>
           <label class="qgolbl" for="qGoSurah">السورة</label>
           <select id="qGoSurah" class="qgoin"></select>
           <label class="qgolbl" for="qGoAyah">رقم الآية</label>
-          <input id="qGoAyah" class="qgoin" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: 255">
-          <button id="qGoOk" class="pri qgook">انتقال</button>
+          <input id="qGoAyah" class="qgoin" type="text" inputmode="numeric" autocomplete="off" placeholder="مثال: ٢٥٥">
+          <button id="qGoOk" class="pri qgook">روح</button>
         </div>
       </div>
     </div>
@@ -498,7 +498,7 @@ setTimeout(hide,30000);})();</script>
       <button data-period="sleep">أذكار النوم</button>
     </div>
     <div class="card">
-      <div class="shead"><div class="stitle">انتهيت <span id="adhkarProgress">0 من 0</span></div><button class="chip" id="adhkarReset">تصفير</button></div>
+      <div class="shead"><div class="stitle">خلصت <span id="adhkarProgress">0 من 0</span></div><button class="chip" id="adhkarReset">تصفير</button></div>
       <div style="height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden">
         <div id="adhkarBar" style="height:100%;width:0;background:var(--gold);transition:width .3s"></div>
       </div>
@@ -523,7 +523,7 @@ setTimeout(hide,30000);})();</script>
     <div class="card tlplay">
       <button id="tlPlay" type="button">تشغيل</button>
       <div class="tlprog" id="tlProg"><div id="tlBar"></div></div>
-      <span id="tlTime">0:00 / —</span>
+      <span id="tlTime">٠:٠٠ / —</span>
     </div>
     <div id="tlStatus"></div>
     <div id="tlText" class="tltext"></div>
@@ -561,7 +561,7 @@ setTimeout(hide,30000);})();</script>
         <div style="margin-top:6px">المسافة إلى مكة: <b id="qiblaDist">—</b></div>
       </div>
       <button class="btn gold" id="compassBtn">تشغيل البوصلة</button>
-      <div class="noterow">البوصلة تحتاج إذنًا من سفاري، ويجب إبعاد الهاتف عن أي معدن. وإذا لم يكن في الجهاز بوصلة، فاستخدم الرقم أعلاه مع بوصلة عادية.</div>
+      <div class="noterow">البوصلة محتاجة إذن من سفاري، وبتحتاج تبعّد الموبايل عن أي معدن. لو الجهاز مش فيه بوصلة، استخدم الرقم فوق مع بوصلة عادية.</div>
     </div>
   </div>
 
@@ -572,7 +572,7 @@ setTimeout(hide,30000);})();</script>
       <div class="vhshade"></div>
       <div class="vhglyph">⚙</div>
       <div class="vhtxt">
-        <div class="vhkicker">اضبط التطبيق كما يناسبك</div>
+        <div class="vhkicker">اضبط التطبيق على مزاجك</div>
         <div class="vhtitle">الإعدادات</div>
         <div class="vhsub">المدينة وطريقة الحساب، التنبيه قبل الأذان، والمظهر.</div>
       </div>
@@ -586,17 +586,17 @@ setTimeout(hide,30000);})();</script>
       <div class="darkrow" id="darkRow" role="group" aria-label="الوضع الليلي">
         <button data-dark="auto">تلقائي</button>
         <button data-dark="on">مفعّل</button>
-        <button data-dark="off">مُعطَّل</button>
+        <button data-dark="off">مقفول</button>
       </div>
-      <div class="noterow">«تلقائي» يتبع إعداد الهاتف، و«مفعّل/مُعطَّل» يثبّتان اختيارك مهما كان إعداد الجهاز.</div>
+      <div class="noterow">«تلقائي» بيمشي على إعداد الموبايل، و«مفعّل/مقفول» بيثبتوا اختيارك مهما كان إعداد الجهاز.</div>
     </div>
 
     <div class="card">
       <div class="shead"><div class="stitle">إحصائيات القراءة</div><div class="smeta" id="statsMeta">—</div></div>
       <div class="statgrid">
-        <div class="stat"><b id="statPagesToday">0</b><span>صفحات اليوم</span></div>
+        <div class="stat"><b id="statPagesToday">0</b><span>صفحة النهاردة</span></div>
         <div class="stat"><b id="statPagesTotal">0</b><span>إجمالي الصفحات</span></div>
-        <div class="stat"><b id="statAyahs">0</b><span>آيات متلوة</span></div>
+        <div class="stat"><b id="statAyahs">0</b><span>آية اتلوت</span></div>
         <div class="stat"><b id="statStreak">0</b><span>يوم متتابع</span></div>
       </div>
       <div class="statfoot" id="statFoot">أول ما تفتح صفحة من المصحف، الحساب يبدأ من هنا.</div>
@@ -614,7 +614,7 @@ setTimeout(hide,30000);})();</script>
       <div class="srow2"><label>وقت التنبيه</label><select id="minBefore" aria-label="وقت التنبيه"></select></div>
       <div id="notifyRows"></div>
       <button class="btn gold" id="notifyBtn">تشغيل التنبيهات</button>
-      <div class="noterow">التنبيه يعمل والتطبيق مفتوح (في الخلفية أو على الشاشة). وعلى الآيفون التنبيهات من الويب محدودة، وإذا أغلقت التطبيق لن يصلك تنبيه.</div>
+      <div class="noterow">التنبيه بيشتغل والتطبيق مفتوح (في الخلفية أو على الشاشة). على الآيفون التنبيهات من الويب محدودة، ولو قفلت التطبيق مش هيوصلك تنبيه.</div>
     </div>
 
     <div class="card">
@@ -626,7 +626,7 @@ setTimeout(hide,30000);})();</script>
     <div class="card">
       <div class="shead"><div class="stitle">النص القرآني</div></div>
       <div class="noterow">النص العثماني: مشروع تنزيل — <a href="https://tanzil.net/" target="_blank" rel="noopener">tanzil.net</a></div>
-      <div class="noterow">النص داخل التطبيق نفسه (يعمل دون اتصال)، ولم يتغيّر أي حرف. الترخيص: CC BY 3.0.</div>
+      <div class="noterow">النص جوّه التطبيق نفسه (بيشتغل بدون نت)، ومفيش حرف اتغيّر. الترخيص: CC BY 3.0.</div>
       <div class="noterow">التفسير: التفسير الميسر — المصدر: <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a> (معرّف 16). النص جوّه التطبيق بعد أول تحميل.</div>
     </div>
 
@@ -635,7 +635,7 @@ setTimeout(hide,30000);})();</script>
       <!-- v189: زرار «صوت التقليب» اتشال — التقليب بقى بدون أي صوت أو حركة -->
       <button class="btn" id="clearPosBtn" style="margin-top:8px">مسح آخر موضع قراءة</button>
       <button class="btn" id="resetStatsBtn" style="margin-top:8px">تصفير إحصائيات القراءة</button>
-      <div class="noterow">«آخر موضع» هو ما يظهر في «أكمل من حيث توقفت». وتصفير الإحصائيات يمسح عدد الصفحات والآيات والأيام المتتابعة.</div>
+      <div class="noterow">«آخر موضع» هو اللي بيظهر في «أكمل من حيث وقفت». تصفير الإحصائيات بيمسح عدد الصفحات والآيات والأيام المتتابعة.</div>
     </div>
 
     <div class="card">
@@ -699,63 +699,63 @@ setTimeout(hide,30000);})();</script>
 
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="qAudio" preload="none" playsinline></audio>
-<script src="./tech-extra.js?v=2" defer></script>
-<script src="./prayer-core.js?v=1" defer></script>
-<script src="./app.js?v=389" defer></script>
-<script src="./features.js?v=11" defer></script>
-<script src="./vf.js?v=33" defer></script>
-<script src="./social-extra.js?v=4" defer></script>
-<script src="./reciters-data.js?v=2" defer></script>
-<script src="./audio-extra.js?v=7" defer></script>
-<script src="./prayer-extra.js?v=4" defer></script>
-<script src="./adhkar-extra.js?v=6" defer></script>
-<script src="./names-extra.js?v=3" defer></script>
-  <script src="./juz-info.js?v=1" defer></script>
-<script src="./mushaf-extra.js?v=5" defer></script>
-<script src="./settings-extra.js?v=5" defer></script>
-<script src="./fixes.js?v=4" defer></script>
-<script src="./settings-hub.js?v=4" defer></script>
-<script src="./design-system.js?v=1" defer></script>
-<script src="./home-extra.js?v=8" defer></script>
-<script src="./duas-data.js?v=1" defer></script>
-<script src="./path24.js?v=2" defer></script>
-<script defer src="./path21-data.js?v=1"></script>
-<script defer src="./path21.js?v=6"></script>
-<script src="./playlists.js?v=2" defer></script>
-<script src="./player-extra.js?v=2" defer></script>
-<script src="./aqsa-theme.js?v=1" defer></script>
-<script defer src="./adhkar-hisn-data.js?v=5"></script>
-<script defer src="./fatwas-data.js?v=1"></script>
-<script defer src="./tilawa.js?v=1"></script>
-<script defer src="./worship-extra.js?v=7"></script>
-<script defer src="./deep-extra.js?v=3"></script>
-<script src="./p28-qibla-ar.js?v=1" defer></script>
-<script src="./radar-ui.js?v=8" defer></script>
-<script src="./p25-ui.js?v=1" defer></script>
-<script src="./p25-home.js?v=3" defer></script>
-<script src="./p25-mushaf.js?v=2" defer></script>
-<script src="./p26-data.js?v=2" defer></script>
-<script src="./p26.js?v=5" defer></script>
-<script defer src="./p27.js?v=4"></script>
-<script src="./audio-resilience.js?v=3" defer></script>
-<script src="./about.js?v=5" defer></script>
-<script src="./whatsnew.js?v=11" defer></script>
-<script src="./lock.js?v=1" defer></script>
-<script src="./badges.js?v=3" defer></script>
-<script src="./companions.js?v=1" defer></script>
-<script defer src="./native-notify.js?v=1"></script>
-<script src="./dnd.js?v=1" defer></script>
-<script src="./polish.js?v=4" defer></script>
-<script src="./identity.js?v=5" defer></script>
-<script src="./path11.js?v=1" defer></script>
-<script src="./v177.js?v=5" defer></script>
-<script src="./mfx.js?v=3" defer></script>
-<script src="./timings.js?v=8" defer></script>
-<script src="./busy-listen.js?v=3" defer></script>
-<script src="./qfont-extra.js?v=1" defer></script>
-<script src="./qword.js?v=1" defer></script>
-<script src="./dateconv.js?v=2" defer></script>
-<script src="./surah-search.js?v=2" defer></script>
+<script src="./tech-extra.js?v=3" defer></script>
+<script src="./prayer-core.js?v=2" defer></script>
+<script src="./app.js?v=390" defer></script>
+<script src="./features.js?v=12" defer></script>
+<script src="./vf.js?v=34" defer></script>
+<script src="./social-extra.js?v=5" defer></script>
+<script src="./reciters-data.js?v=3" defer></script>
+<script src="./audio-extra.js?v=8" defer></script>
+<script src="./prayer-extra.js?v=5" defer></script>
+<script src="./adhkar-extra.js?v=7" defer></script>
+<script src="./names-extra.js?v=4" defer></script>
+  <script src="./juz-info.js?v=2" defer></script>
+<script src="./mushaf-extra.js?v=6" defer></script>
+<script src="./settings-extra.js?v=6" defer></script>
+<script src="./fixes.js?v=5" defer></script>
+<script src="./settings-hub.js?v=5" defer></script>
+<script src="./design-system.js?v=2" defer></script>
+<script src="./home-extra.js?v=9" defer></script>
+<script src="./duas-data.js?v=2" defer></script>
+<script src="./path24.js?v=3" defer></script>
+<script defer src="./path21-data.js?v=2"></script>
+<script defer src="./path21.js?v=7"></script>
+<script src="./playlists.js?v=3" defer></script>
+<script src="./player-extra.js?v=3" defer></script>
+<script src="./aqsa-theme.js?v=2" defer></script>
+<script defer src="./adhkar-hisn-data.js?v=6"></script>
+<script defer src="./fatwas-data.js?v=2"></script>
+<script defer src="./tilawa.js?v=2"></script>
+<script defer src="./worship-extra.js?v=8"></script>
+<script defer src="./deep-extra.js?v=4"></script>
+<script src="./p28-qibla-ar.js?v=2" defer></script>
+<script src="./radar-ui.js?v=9" defer></script>
+<script src="./p25-ui.js?v=2" defer></script>
+<script src="./p25-home.js?v=4" defer></script>
+<script src="./p25-mushaf.js?v=3" defer></script>
+<script src="./p26-data.js?v=3" defer></script>
+<script src="./p26.js?v=6" defer></script>
+<script defer src="./p27.js?v=5"></script>
+<script src="./audio-resilience.js?v=4" defer></script>
+<script src="./about.js?v=6" defer></script>
+<script src="./whatsnew.js?v=12" defer></script>
+<script src="./lock.js?v=2" defer></script>
+<script src="./badges.js?v=4" defer></script>
+<script src="./companions.js?v=2" defer></script>
+<script defer src="./native-notify.js?v=2"></script>
+<script src="./dnd.js?v=2" defer></script>
+<script src="./polish.js?v=5" defer></script>
+<script src="./identity.js?v=6" defer></script>
+<script src="./path11.js?v=2" defer></script>
+<script src="./v177.js?v=6" defer></script>
+<script src="./mfx.js?v=4" defer></script>
+<script src="./timings.js?v=9" defer></script>
+<script src="./busy-listen.js?v=4" defer></script>
+<script src="./qfont-extra.js?v=2" defer></script>
+<script src="./qword.js?v=2" defer></script>
+<script src="./dateconv.js?v=3" defer></script>
+<script src="./surah-search.js?v=3" defer></script>
 <div id="iosInstall" class="iosinst" role="dialog" aria-label="تثبيت التطبيق">
   <img class="iosinst-i" src="./icon-192.png" alt="">
   <div class="iosinst-tx">
@@ -775,17 +775,17 @@ setTimeout(hide,30000);})();</script>
     <div class="iosg-dots"><i class="on"></i><i></i><i></i></div>
 
     <div class="iosg-st on" data-st="1">
-      <div class="iosg-n">الخطوة 1</div>
-      <div class="iosg-t">اضغط على أيقونة <b>المشاركة</b> في شريط سفاري السفلي</div>
+      <div class="iosg-n">الخطوة ١</div>
+      <div class="iosg-t">دوس على أيقونة <b>المشاركة</b> في شريط سفاري اللي تحت</div>
       <div class="iosg-mock">
         <div class="iosg-bar"><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></span><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></span><span class="iosg-ic iosg-sharewrap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 6.5L12 3l4 3.5"/><path d="M5.5 12v6.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V12"/></svg><i class="iosg-ring"></i></span><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5A1.5 1.5 0 0 0 20 18.5z"/></svg></span><span class="iosg-ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span></div>
       </div>
-      <div class="iosg-ft"><span class="iosg-c" data-iosg-count="1"></span><button class="iosg-b2" data-iosg-back="1">رجوع</button><button class="iosg-b" data-iosg-next="1">التالي</button></div>
+      <div class="iosg-ft"><span class="iosg-c" data-iosg-count="1"></span><button class="iosg-b2" data-iosg-back="1">رجوع</button><button class="iosg-b" data-iosg-next="1">اللي بعدها</button></div>
     </div>
 
     <div class="iosg-st" data-st="2">
-      <div class="iosg-n">الخطوة 2</div>
-      <div class="iosg-t">اختر <b>إضافة إلى الشاشة الرئيسية</b> من القائمة</div>
+      <div class="iosg-n">الخطوة ٢</div>
+      <div class="iosg-t">اختار <b>إضافة إلى الشاشة الرئيسية</b> من القايمة</div>
       <div class="iosg-mock">
         <div class="iosg-menu">
           <div class="iosg-row">نسخ</div>
@@ -798,17 +798,17 @@ setTimeout(hide,30000);})();</script>
     </div>
 
     <div class="iosg-st" data-st="3">
-      <div class="iosg-n">الخطوة 3</div>
-      <div class="iosg-t">اضغط <b>إضافة</b> في أعلى اليسار</div>
+      <div class="iosg-n">الخطوة ٣</div>
+      <div class="iosg-t">دوس <b>إضافة</b> فوق على الشمال</div>
       <div class="iosg-mock">
         <div class="iosg-top"><span class="iosg-cancel">إلغاء</span><span>إضافة إلى الشاشة الرئيسية</span><span class="iosg-add hl">إضافة</span></div>
       </div>
-      <div class="iosg-ft"><span class="iosg-c" data-iosg-count="3"></span><button class="iosg-b2" data-iosg-back="1">رجوع</button><button class="iosg-b" data-iosg-done="1">تم</button></div>
+      <div class="iosg-ft"><span class="iosg-c" data-iosg-count="3"></span><button class="iosg-b2" data-iosg-back="1">رجوع</button><button class="iosg-b" data-iosg-done="1">خلصت</button></div>
     </div>
     <div class="iosg-st" data-st="4">
       <div class="iosg-ok">✓</div>
       <div class="iosg-t2">تم التثبيت — افتح بصائر من الأيقونة</div>
-      <div class="iosg-s2">ستجد الأيقونة على شاشتك الرئيسية، وستفتح دون شريط سفاري.</div>
+      <div class="iosg-s2">هتلاقي الأيقونة على شاشتك الرئيسية، وهتفتح من غير شريط سفاري.</div>
       <button class="iosg-b" data-iosg-done="1">تم</button>
     </div>
   </div>
@@ -931,11 +931,11 @@ setTimeout(hide,30000);})();</script>
 })();
 </script>
 
-<script src="./layout.js?v=5" defer></script>
-<script>window.addEventListener("load",function(){setTimeout(function(){var L=["stories.js?v=5", "tawashih-data.js?v=2", "tawashih.js?v=6", "hadith-data.js?v=1", "wudu-data.js?v=1", "wudu.js?v=1", "virtues-data.js?v=1", "virtues.js?v=1", "quiz.js?v=2", "kids.js?v=3", "sira.js?v=2", "tajweed-data.js?v=1", "tajweed.js?v=2"];var i=0;function n(){if(i>=L.length)return;var s=document.createElement("script");s.src="./"+L[i++];s.onload=n;s.onerror=n;document.head.appendChild(s);}setTimeout(n,300);},200);});</script>
-<script src="./home3.js?v=43"></script>
-<link rel="stylesheet" href="./madad.css?v=8">
-<script src="./radio-sheet.js?v=4" defer></script>
-<script src="./radio-hls.js?v=1" defer></script>
+<script src="./layout.js?v=6" defer></script>
+<script>window.addEventListener("load",function(){setTimeout(function(){var L=["stories.js?v=6", "tawashih-data.js?v=3", "tawashih.js?v=7", "hadith-data.js?v=2", "wudu-data.js?v=2", "wudu.js?v=2", "virtues-data.js?v=2", "virtues.js?v=2", "quiz.js?v=3", "kids.js?v=4", "sira.js?v=3", "tajweed-data.js?v=2", "tajweed.js?v=3"];var i=0;function n(){if(i>=L.length)return;var s=document.createElement("script");s.src="./"+L[i++];s.onload=n;s.onerror=n;document.head.appendChild(s);}setTimeout(n,300);},200);});</script>
+<script src="./home3.js?v=44"></script>
+<link rel="stylesheet" href="./madad.css?v=9">
+<script src="./radio-sheet.js?v=5" defer></script>
+<script src="./radio-hls.js?v=2" defer></script>
 </body>
 </html>

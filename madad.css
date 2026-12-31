@@ -143,3 +143,16 @@ html body .seg button.on *,html body .qseg button.on *{color:#142848!important}
 /* ٢٣) نص ثانوي رمادي قديم → كحلي بشفافية */
 html body .smeta,html body .cnt,html body .pxc-n,html body .dhikr .src,html body .p21-mchip{color:rgba(20,40,72,.70)!important}
 html body .hm-hero .smeta,html body .hm-hero .cnt{color:rgba(255,255,255,.78)!important}
+
+/* ٢٤) أي مودال/شيت مفتوح يخفّي شريط التثبيت */
+body:has(.wn2-screen) #iosInstall,body:has(.rxs.on) #iosInstall,body:has(.onbov) #iosInstall,
+body:has(.compmodal.on) #iosInstall,body:has(.sx-sheet) #iosInstall{display:none!important}
+/* ٢٥) شريط الصلاة القادمة: كل جزء في سطر — مفيش تلامس */
+html body .nextprayer{display:grid!important;grid-template-columns:1fr!important;row-gap:2px!important;justify-items:start!important;padding:10px 12px!important}
+html body .nextprayer>*{min-width:0!important;max-width:100%!important;white-space:nowrap!important;position:static!important}
+html body .nextprayer .pname{font-size:13.5px!important;line-height:1.4!important}
+html body .nextprayer .ptime{font-size:15px!important;line-height:1.35!important;margin:0!important}
+/* ٢٦) خانة الصلاة المختارة في الأعمدة: مساحة للنص */
+html body #plist .pitem{padding:6px 3px!important}
+html body #plist .pitem .t{font-size:11.5px!important}
+html body #plist .pitem .n{font-size:10.5px!important}
