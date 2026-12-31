@@ -208,3 +208,15 @@ function all(){ mtBuild(); paint(); syncHead(); rxBuild(); }
 all(); setTimeout(all,800); setTimeout(all,2500); setInterval(function(){paint();syncHead();rxBuild();},1000);
 window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.getAttribute('data-sig')) p.setAttribute('data-sig',''); paint(); } });
 })();
+/* build 406: أوقات الصلاة والعدّاد بأرقام لاتينية (٥ في El Messiri بتتشابه مع ٠) */
+(function(){
+  function lat(t){return String(t).replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);});}
+  function fix(){
+    var v=document.querySelectorAll('#hmPrayers .hm-pc .v'),i;
+    for(i=0;i<v.length;i++){ if(/[\u0660-\u0669]/.test(v[i].textContent)) v[i].textContent=lat(v[i].textContent); }
+    var c=document.getElementById('hmCount'); if(c&&/[\u0660-\u0669]/.test(c.textContent)) c.textContent=lat(c.textContent);
+    var n=document.getElementById('homeNextTime'); if(n&&/[\u0660-\u0669]/.test(n.textContent)) n.textContent=lat(n.textContent);
+    var tm=document.getElementById('hm-tm'); if(tm&&/[\u0660-\u0669]/.test(tm.textContent)) tm.textContent=lat(tm.textContent);
+  }
+  setInterval(fix,200); setTimeout(fix,900);
+})();
