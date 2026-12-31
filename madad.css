@@ -244,7 +244,7 @@ html body #view-more .morelist .secttl{grid-column:1/-1!important;width:100%!imp
 
 /* ٤٠) كروت الصف الواحد بنفس الارتفاع، والنص متوسّط رأسيًا */
 html body #view-more .morelist{align-items:stretch!important}
-html body #view-more .morelist button{height:auto!important;align-self:stretch!important;min-height:86px!important}
+html body #view-more .morelist button{height:auto!important;align-self:stretch!important;min-height:98px!important}
 
 /* ٤١) سهم الصف: كحلي واضح بدل الرمادي الفاتح */
 html body #view-more .morelist .chev{color:#142848!important;opacity:1!important}
@@ -258,3 +258,8 @@ html body .nav .cfab{background:transparent!important;border:0!important;box-sha
 html body .nav .cfab .cfc{background:#E0B024!important;border:0!important;box-shadow:0 6px 16px rgba(20,40,72,.18)!important}
 html body .nav .cfab .cfc svg{color:#142848!important}
 html body .nav .cfab .cfc svg path,html body .nav .cfab .cfc svg circle,html body .nav .cfab .cfc svg polygon{fill:#142848!important;stroke:none!important}
+
+
+/* ٤٤) توسيط مثلث زر التشغيل جوه الدايرة */
+html body .nav .cfab .cfc{display:flex!important;align-items:center!important;justify-content:center!important}
+html body .nav .cfab .cfc svg{display:block!important;margin:0!important;transform:translateX(1.5px)!important}
