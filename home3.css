@@ -172,3 +172,7 @@ html[data-mt] #view-radio .view,html[data-mt] #view-radio .wrap{padding-left:0!i
 html[data-mt] #view-radio .card.player{margin-left:16px!important;margin-right:16px!important;max-width:none!important;width:auto!important}
 html[data-mt] #view-radio #rxGrille{background:radial-gradient(circle,rgba(14,33,51,.55) 1.4px,transparent 1.6px) !important;background-size:11px 11px !important;height:58px!important;margin:0 2px 16px!important;border-radius:10px!important}
 html[data-mt] #view-radio .card.player>*{background-color:transparent!important}
+
+/* ===== build 403 ===== */
+html[data-mt] #view-radio{width:100%!important;max-width:none!important;padding:0!important}
+html[data-mt] #view-radio #rxGrille{opacity:1!important;visibility:visible!important;position:relative!important;z-index:2!important;border:0!important;box-shadow:none!important}
