@@ -63,7 +63,7 @@ var HTML='<div class="v3">'
 +'<div class="hm-meth" id="hmMeth">طريقة حساب المواقيت: —</div>'
 +'<button class="hm-btn" data-view="prayer">عرض جميع المواقيت &#8249;</button></div>'
 +'<div class="hm-cards">'
-+'<div class="hm-card"><div class="hm-ch"><div class="hm-ci"><div class="hm-ct">إنجاز اليوم</div><div class="hm-cs" id="hmStreak">—</div></div></div>'
++'<div class="hm-card"><div class="hm-ch"><div class="hm-ci"><div class="hm-ct">إنجاز اليوم</div><div class="hm-cs" id="hmStreak" data-latin="1">—</div></div></div>'
 +'<div class="hm-bar"><i id="hmBar"></i></div><div class="hm-cf"><span id="hmPct" data-latin="1">—</span><span class="hm-more" data-view="wird">التفاصيل &#8250;</span></div></div>'
 +'<div class="hm-card"><div class="hm-ch"><div class="hm-ci"><div class="hm-ct" id="hmAdh">أذكار</div><div class="hm-cs">عداد وصوت</div></div><button class="hm-play" data-view="adhkar" aria-label="الأذكار">&#9654;</button></div></div>'
 +'<div class="hm-card"><div class="hm-ch"><div class="hm-ci"><div class="hm-ct">متابعة القرآن</div><div class="hm-cs" id="hmQsub">—</div></div></div>'
@@ -195,7 +195,7 @@ function paint(){
   var todayN=Number(days[k2(new Date())]||0);
   var tgt=Number(w.target)||20;
   var pct=Math.min(100,Math.round(todayN/tgt*100));
-  var hs=$('hmStreak'); if(hs){ var ss='سلسلة الورد: '+ar(streak)+' يوم'; if(hs.textContent!==ss) hs.textContent=ss; }
+  var hs=$('hmStreak'); if(hs){ var ss='سلسلة الورد: '+streak+' يوم'; if(hs.textContent!==ss) hs.textContent=ss; }
   var hb=$('hmBar'); if(hb) hb.style.width=pct+'%';
   var hp=$('hmPct'); if(hp) hp.textContent=pct+'٪ من هدف اليوم';
 }

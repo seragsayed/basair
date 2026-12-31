@@ -230,3 +230,15 @@ html[data-mt] #view-radio #playBtn{width:76px!important;height:76px!important}
 #view-radio .volrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:100%!important;max-width:260px!important;margin:14px auto 0!important}
 #view-radio .volrow #vol{flex:1 1 auto!important;width:auto!important;display:inline-block!important}
 #view-radio .volrow svg,#view-radio .volrow .ico{flex:0 0 auto!important}
+
+/* ===== build 413: قصص + أذكار + شيب ===== */
+#stFilterChips button{border-color:rgba(14,33,51,.12)!important;color:#0E2133!important}
+#stFilterChips button.on{background:#D9A85C!important;color:#0E2133!important;border-color:transparent!important;font-weight:800!important}
+.trow .pb{background:rgba(14,33,51,.06)!important;border:1px solid rgba(14,33,51,.10)!important}
+.trow .pb svg{fill:#D9A85C!important;width:13px!important;height:13px!important}
+.trow.on{border-color:rgba(217,168,92,.55)!important}
+#moreBusyListen{background:#FBF7F1!important;color:#0E2133!important;border:1px solid rgba(14,33,51,.08)!important}
+#moreBusyListen .chev svg{stroke:#0E2133!important}
+#pxPostWrap .shead{border-bottom:1px solid rgba(14,33,51,.08)!important}
+#pxPostWrap .px-track{background:rgba(14,33,51,.08)!important;height:5px!important}
+.st-hero .pb,.sthero .pb{background:#0E2133!important}
