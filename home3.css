@@ -1,24 +1,24 @@
 
-@font-face{font-family:'Alexandria';src:url('./alexandria-arabic.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'AmiriApp';src:url('./amiri-bold-arabic.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'ElMessiri';src:url('./elmessiri-arabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 
-html[data-mt="teal"]{--mt-paper:#FAF5EC;--mt-card:#FFFDF8;--mt-ink:#0E2133;--mt-muted:#6E817E;--mt-main:#0E2133;--mt-acc:#D9A85C;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#0E2133 58%,#081624 100%);--mt-ambrand:"AmiriApp",serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
-html[data-mt="fajr"]{--mt-paper:#FBF7F1;--mt-card:#FFFFFF;--mt-ink:#1A1F33;--mt-muted:#6E7488;--mt-main:#1A1F33;--mt-acc:#E9A05A;--mt-hair:rgba(26,31,51,.12);--mt-r:24px;--mt-hero:linear-gradient(165deg,#101A38 0%,#2A2140 30%,#6B3F45 58%,#C97A3A 82%,#E9A05A 100%);--mt-ambrand:"AmiriApp",serif;--mt-shadow:0 8px 22px -16px rgba(26,31,51,.5)}
+
+html[data-mt="teal"]{--mt-paper:#FAF5EC;--mt-card:#FFFDF8;--mt-ink:#0E2133;--mt-muted:#6E817E;--mt-main:#0E2133;--mt-acc:#D9A85C;--mt-hair:rgba(21,42,63,.14);--mt-r:20px;--mt-hero:linear-gradient(165deg,#17324B 0%,#0E2133 58%,#081624 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 6px 18px -12px rgba(10,92,97,.45)}
+html[data-mt="fajr"]{--mt-paper:#FBF7F1;--mt-card:#FFFFFF;--mt-ink:#1A1F33;--mt-muted:#6E7488;--mt-main:#1A1F33;--mt-acc:#E9A05A;--mt-hair:rgba(26,31,51,.12);--mt-r:24px;--mt-hero:linear-gradient(165deg,#101A38 0%,#2A2140 30%,#6B3F45 58%,#C97A3A 82%,#E9A05A 100%);--mt-ambrand:"ElMessiri",sans-serif;--mt-shadow:0 8px 22px -16px rgba(26,31,51,.5)}
 html,body{background:var(--mt-paper,#FAF5EC)!important;color:var(--mt-ink,#12302F)}
-.brand,.brand b{font-family:var(--mt-ambrand)!important;font-weight:700!important}
+.brand,.brand b{font-family:"ElMessiri"!important;font-weight:700!important}
 #view-home{background:var(--mt-paper)!important;padding:0!important}
 #view-home>*:not(.v3){display:none!important}
-#view-home .v3{padding:0 0 16px!important;margin:0 -14px!important;font-family:'Alexandria','Segoe UI',Tahoma,sans-serif}
+#view-home .v3{padding:0 0 16px!important;margin:0 -14px!important;font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif}
 #view-home .v3 *{box-sizing:border-box}
 #view-home .hm-hide{display:none!important}
 /* الهيدر */
 #view-home .hm-head{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 20px 0}
-#view-home .hm-b{font-family:'Alexandria','Segoe UI',Tahoma,sans-serif;font-size:24px;letter-spacing:0;font-weight:700;color:var(--mt-ink);line-height:1.2}
+#view-home .hm-b{font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif;font-size:24px;letter-spacing:0;font-weight:700;color:var(--mt-ink);line-height:1.2}
 #view-home .hm-sub{font-size:10.5px;color:var(--mt-muted);margin-top:2px}
 #view-home .hm-loc{display:flex;align-items:center;gap:5px;border:1px solid var(--mt-hair);background:var(--mt-card);border-radius:99px;padding:7px 14px;font-size:12px;color:var(--mt-ink)}
 /* التحية */
 #view-home .hm-hello{text-align:center;padding:26px 18px 4px}
-#view-home .hm-hello h1{font-family:var(--mt-ambrand);font-size:44px;font-weight:700;color:var(--mt-ink);margin:0;line-height:1.4}
+#view-home .hm-hello h1{font-family:"ElMessiri";font-size:44px;font-weight:700;color:var(--mt-ink);margin:0;line-height:1.4}
 #view-home .hm-tag{font-size:12.5px;color:var(--mt-muted);margin-top:6px}
 #view-home .hm-orn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px}
 #view-home .hm-orn i{display:block;width:46px;height:1px;background:var(--mt-acc);opacity:.7}
@@ -89,7 +89,7 @@ html[data-mt] #view-radio{background:var(--mt-main,#0E2133)!important;min-height
 #view-radio .rxrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 #view-radio .rxknob{width:74px;height:74px;border-radius:50%;background:var(--mt-main,#0E2133);border:0;position:relative;flex:none;box-shadow:inset 0 -3px 8px rgba(0,0,0,.5)}
 #view-radio .rxknob:after{content:'';position:absolute;left:50%;top:10px;width:2px;height:18px;background:#D9A85C;transform:translateX(-50%);border-radius:2px}
-#view-radio .rxknob span{position:absolute;bottom:-18px;left:0;right:0;font-size:10px;color:#0E2133;font-family:'Alexandria','Segoe UI',Tahoma,sans-serif}
+#view-radio .rxknob span{position:absolute;bottom:-18px;left:0;right:0;font-size:10px;color:#0E2133;font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif}
 #view-radio #playBtn{width:76px!important;height:76px!important;border-radius:50%!important;background:var(--mt-acc,#D9A85C)!important;border:0!important;color:#0E2133!important;font-size:0!important;box-shadow:0 8px 18px -10px rgba(217,168,92,.9)!important;display:flex!important;align-items:center!important;justify-content:center!important}
 #view-radio #playBtn svg{width:26px;height:26px;fill:#0E2133!important}
 #view-radio .skipbtn,#view-radio .retry{background:transparent!important;border:1px solid rgba(14,33,51,.22)!important;color:#0E2133!important;border-radius:12px!important}
@@ -98,8 +98,8 @@ html[data-mt] #view-radio{background:var(--mt-main,#0E2133)!important;min-height
 #view-radio .spchip.sel{background:var(--mt-acc,#D9A85C)!important;border-color:var(--mt-acc,#D9A85C)!important;color:#0E2133!important}
 #view-radio .strow,#view-radio .card .strow{background:transparent!important;color:#0E2133!important}
 
-body,.view,#view-home,.nav,button,input,select{font-family:'Alexandria','Segoe UI',Tahoma,sans-serif!important}
-#view-home .hm-b,#view-home .hm-hello h1,.brand,.brand b{font-family:var(--mt-ambrand)!important}
+body,.view,#view-home,.nav,button,input,select{font-family:'ElMessiri','Segoe UI',Tahoma,sans-serif!important}
+#view-home .hm-b,#view-home .hm-hello h1,.brand,.brand b{font-family:"ElMessiri"!important}
 
 .nav{background:var(--mt-card,#FFFDF8)!important;border-top:1px solid var(--mt-hair)!important}
 .nav button.on,.nav .on,.nav button.active{background:var(--mt-main,#0E2133)!important;color:#fff!important;border-radius:12px!important}
@@ -117,8 +117,8 @@ body,.view,#view-home,.nav,button,input,select{font-family:'Alexandria','Segoe U
 #view-home .hm-rt span{font-size:9px!important;line-height:1!important;white-space:nowrap!important;margin:0!important;display:block!important;color:rgba(255,255,255,.8)!important}
 #view-home .hm-main{gap:12px!important}
 /* 4) تحية الفجر بنفس حجم الأساسي */
-html[data-mt="fajr"] #view-home .hm-hello h1{font-family:var(--mt-ambrand)!important;font-size:44px!important;font-weight:700!important;line-height:1.4!important;color:var(--mt-ink)!important}
-html[data-mt="fajr"] #view-home .hm-b{font-family:var(--mt-ambrand)!important;font-size:24px!important}
+html[data-mt="fajr"] #view-home .hm-hello h1{font-family:"ElMessiri"!important;font-size:44px!important;font-weight:700!important;line-height:1.4!important;color:var(--mt-ink)!important}
+html[data-mt="fajr"] #view-home .hm-b{font-family:"ElMessiri"!important;font-size:24px!important}
 /* 3+5) شاشة الراديو: بانل أطول، حواف باينة، سماعة ظاهرة، مفيش تراكب */
 #view-radio{padding-bottom:96px!important}
 #view-radio .card.player{margin:24px 14px 0!important;padding:18px 16px 22px!important;border-radius:30px!important;overflow:visible!important}
