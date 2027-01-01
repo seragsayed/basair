@@ -9924,3 +9924,31 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){setTimeout(row,500);},true);
  window.addEventListener('pageshow',boot);
 })();
+
+/* ===== build 739 ===== */
+(function(){
+ function $(i){return document.getElementById(i);}
+ function stationName(){ var t=document.querySelector('#rxs .r3-card.is-on'); return t?String(t.textContent||'').replace(/مباشر/,'').trim():'بصائر'; }
+ function toast(msg){ var d=$('b739t'); if(!d){ d=document.createElement('div'); d.id='b739t'; d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2147483646;background:#142848;color:#F4F0E8;font:600 12.5px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px'; document.body.appendChild(d); } d.textContent=msg; setTimeout(function(){ try{ d.remove(); }catch(e){} },2200); }
+ function share(){
+   var name=stationName(), url='https://basair-app.pages.dev/';
+   try{ if(navigator.share){ navigator.share({title:'بصائر',text:'إذاعة '+name+' — بصائر',url:url}).catch(function(){}); return; } }catch(e){}
+   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ toast('تم نسخ الرابط'); }).catch(function(){ toast(url); }); return; } }catch(e){}
+   toast(url);
+ }
+ function ensure(){
+   var sh=document.querySelector('#rxs .rxs-sheet'); if(!sh) return;
+   var row=$('b736row'); if(!row) return;
+   if(!$('b736share')){
+     var s=document.createElement('button'); s.type='button'; s.id='b736share';
+     s.style.cssText='font:600 11.5px/1 inherit;padding:6px 11px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit;white-space:nowrap';
+     s.textContent='مشاركة';
+     s.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); share(); });
+     var t=$('b736timer');
+     if(t&&t.parentNode) t.parentNode.appendChild(s); else row.appendChild(s);
+   }
+ }
+ function boot(){ ensure(); setTimeout(ensure,700); setTimeout(ensure,1800); setTimeout(ensure,3200); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(ensure,600);},true);
+})();
