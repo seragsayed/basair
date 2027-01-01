@@ -4067,21 +4067,7 @@ document.addEventListener("pointerup", up);
 document.addEventListener("pointercancel", up);
 }, {passive:false});
 })();
-function stLoadAudio(play){
-var s = stPlayable();
-if(!s) return null;
-stCur = s.id;
-var a = storyAudio();
-var want = new URL(s.audio, location.href).href;
-if(a.src !== want){ a.src = s.audio; a.load(); }
-if(play){
-plStopOthers("story");
-var pr = a.play();
-if(pr && pr.catch) pr.catch(function(){ toast("الصوت غير جاهز — حاول مرة أخرى"); });
-}
-return a;
-}
-function stToggle(){
+function stLoadAudio(play){ var s = stPlayable(); if(!s) return null; stCur = s.id; var a = storyAudio(); var want = new URL(s.audio, location.href).href; if(a.src !== want){ a.src = s.audio; a.load(); } if(play){ plStopOthers("story"); var go = function(){ var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ toast("تعذّر تشغيل الصوت — أعد المحاولة"); }); }; if(a.readyState >= 2){ go(); } else { var done = false; var once = function(){ if(done) return; done = true; go(); }; a.addEventListener("canplay", once); a.addEventListener("loadedmetadata", once); setTimeout(function(){ if(!done){ done = true; go(); } }, 4000); } } return a; } function stToggle(){
 var a = storyAudio();
 if(!a.paused){ plPause("story"); return; }
 stLoadAudio(true);
