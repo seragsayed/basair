@@ -953,7 +953,7 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
  }
  function parseStations(){
    return new Promise(function(res){
-     fetch('/app.js?x='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){
+     fetch('./stations-array.js?x='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){
        try{
          var i=t.indexOf('var STATIONS = ['); var j=t.indexOf('];',i);
          var arr=(new Function('return '+t.slice(i+15,j+1)))();
