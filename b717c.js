@@ -5645,7 +5645,7 @@ var e=root.querySelector(s); if(e&&e.parentNode) e.parentNode.removeChild(e);
 if(sheet.style){
 var set=function(k,v){ try{ sheet.style.setProperty(k,v,'important'); }catch(e){} };
 set('background','#142848'); set('padding','0'); set('margin','0 auto');
-set('width','100%'); set('max-width','390px'); set('height','calc(100% - 44px)'); set('max-height','844px');
+set('width','100%'); set('max-width','390px'); set('height','100%'); set('max-height','844px');
 set('top','0'); set('bottom','auto'); set('border-radius','36px 36px 0 0');
 set('overflow','hidden'); set('box-sizing','border-box');
 set('display','flex'); set('flex-direction','column'); set('justify-content','flex-start');
