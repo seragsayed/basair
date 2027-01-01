@@ -533,7 +533,7 @@ document.getElementById('marksw').setAttribute('aria-checked',MARKS?'true':'fals
 setFs(FSIZE);
 load();
 </script>
-<script>/* hifz on mushaf page - build 674 */
+<script>/* hifz on mushaf page - build 675 */
 (function(){
 try{
  var p={}; try{p=JSON.parse(localStorage.getItem('qr_f_prefs')||'{}');}catch(e){}
@@ -568,7 +568,7 @@ try{
   if(!ay.length)return;
   ay.forEach(function(e){
    e.classList.add('hz');
-   if(!verse)e.classList.add('hzw');
+   if(!verse){e.classList.add('hzw');wrap(e);}
    e.addEventListener('click',function(ev){
     ev.stopPropagation();
     if(verse){e.classList.toggle('on');return;}
@@ -584,5 +584,5 @@ try{
  setTimeout(apply,900);
 }catch(e){}
 })();
-</script></body>
-</html>
+</script>
+</body></html>
