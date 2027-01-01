@@ -899,3 +899,18 @@ html body.mfx-night:not(#zz) #hmPct,
 html body.mfx-night:not(#zz) #hmPct *,
 html body.mfx-night:not(#zz) #hmStreak,
 html body.mfx-night:not(#zz) #hmStreak *{color:#F4F0E8!important;-webkit-text-fill-color:#F4F0E8!important}
+
+/* 648: «المزيد» — خمس ملاحظات الكابتن */
+/* ١) المربع الكحلي الفاضي آخر الصفحة */
+html body:not(#zz) .m2-bar:empty{display:none!important}
+/* ٤) الكارت اللي لوحده في صف: بعرض كامل بدل نص */
+html body:not(#zz) .m2-grid > .m2-card:nth-child(odd):last-child{grid-column:1/-1!important}
+html body:not(#zz) .m2-grid > .m2-card:nth-child(odd):last-child .nm{flex:1 1 auto!important}
+/* ٦) سهم الرجوع في دايرة زي باقي الشاشات */
+html body:not(#zz) .vhback{background:#F4F0E8!important;border:1px solid rgba(20,40,72,.18)!important;border-radius:50%!important;
+  width:40px!important;height:40px!important;min-width:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+html body:not(#zz) .vhback svg{stroke:#142848!important;width:20px!important;height:20px!important}
+html body.mfx-night:not(#zz) .vhback{background:#1B2F4F!important;border-color:rgba(224,176,36,.45)!important}
+html body.mfx-night:not(#zz) .vhback svg{stroke:#E0B024!important}
+/* ٣) كارت «وضع الأطفال» زي باقي الكروت */
+html body:not(#zz) .m2-card .m2-desc{font-size:11px!important;opacity:.72!important;margin-top:2px!important}
