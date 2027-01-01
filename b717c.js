@@ -9741,3 +9741,24 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('change',function(){setTimeout(apply,400);},true);
  setTimeout(apply,900); setTimeout(apply,2000); setTimeout(apply,3200); setTimeout(apply,5000);
 })();
+
+/* ===== build 733 ===== */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ function fixChips(){
+   q('.p26-chip small').forEach(function(el){
+     if(el.getAttribute('data-b733')) return;
+     var t=(el.textContent||'').trim();
+     var m=t.match(/^(.*?)\s*(\d{1,2}:\d{2}(?:\s*[\u0635\u0645])?)$/);
+     if(!m){ return; }
+     el.setAttribute('data-b733','1');
+     el.textContent='';
+     el.appendChild(document.createTextNode(m[1]+' '));
+     var sp=document.createElement('span'); sp.setAttribute('dir','ltr'); sp.style.unicodeBidi='isolate'; sp.textContent=m[2];
+     el.appendChild(sp);
+   });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fixChips); else fixChips();
+ document.addEventListener('click',function(){setTimeout(fixChips,600);},true);
+ setTimeout(fixChips,900); setTimeout(fixChips,2200); setTimeout(fixChips,4000);
+})();
