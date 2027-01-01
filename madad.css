@@ -953,3 +953,9 @@ html body.mfx-night .hm-pc.on,
 html body.mfx-night .hm-prow .hm-pc.on{background:#E0B024!important;border-color:#E0B024!important;box-shadow:inset 0 0 0 1px #E0B024!important}
 html body.mfx-night .hm-pc.on *,
 html body.mfx-night .hm-prow .hm-pc.on *{color:#142848!important;-webkit-text-fill-color:#142848!important;opacity:1!important}
+
+/* 654: قاعدة 653 خسرت قدام #view-home — الأولوية بالـid */
+html body.mfx-night #view-home .hm-prow .hm-pc.on,
+html body.mfx-night #view-home .hm-pc.on{background:#E0B024!important;border-color:#E0B024!important;box-shadow:inset 0 0 0 1px #E0B024!important}
+html body.mfx-night #view-home .hm-prow .hm-pc.on *,
+html body.mfx-night #view-home .hm-pc.on *{color:#142848!important;-webkit-text-fill-color:#142848!important;opacity:1!important}
