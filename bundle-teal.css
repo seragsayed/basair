@@ -313,3 +313,21 @@ button:not(.sw):not(.dp-sw):not(.dp-sw2):not(.p21-sw):not(.ax-add):not(.f-mic):n
 #fFabs > #dpFab svg { width: 16px; height: 16px; }
 #fFabs.m22-row8 .f-fab svg { width: 13px !important; height: 13px !important; }
 html, body, #qtext { text-size-adjust: 100% !important; }
+/* 930 — الحقول والشريط العلوي: ستايل ثابت من أول رسم، مفيش كتابة inline بعد الرندر */
+html body input,html body textarea,html body select{color:#142848!important;background:#F4F0E8!important;border:1.5px solid #7E8798!important;caret-color:#142848!important}
+html body input::placeholder,html body textarea::placeholder{color:rgba(20,40,72,.75)!important;opacity:1!important}
+html[data-theme="navy"] body input,html[data-theme="navy"] body textarea,html[data-theme="navy"] body select,html body.mfx-night input,html body.mfx-night textarea,html body.mfx-night select{color:#F4F0E8!important;background:rgba(244,240,232,.08)!important;border-color:rgba(244,240,232,.55)!important;caret-color:#F4F0E8!important}
+html[data-theme="navy"] body input::placeholder,html body.mfx-night input::placeholder{color:rgba(244,240,232,.75)!important;opacity:1!important}
+html body .searchbox.qsearch input,html body .searchbox.qsearch textarea{border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;padding:1px 2px!important}
+html body .searchbox{border:1.5px solid #7E8798!important}
+html body.mfx-night .searchbox{border:1.5px solid rgba(244,240,232,.55)!important}
+html body .qseg{border:1.5px solid #7E8798!important}
+html body .qseg button:not(.on){border:1.5px solid #7E8798!important}
+html body .qrail{border:1.5px solid #7E8798!important}
+html body .qrail button{border:1.5px solid #7E8798!important}
+html body.mfx-night .qseg{border:1.5px solid rgba(244,240,232,.55)!important}
+html body.mfx-night .qseg button:not(.on){border:1.5px solid rgba(244,240,232,.55)!important}
+html body.mfx-night .qrail{border:1.5px solid rgba(244,240,232,.55)!important}
+html body.mfx-night .qrail button{border:1.5px solid rgba(244,240,232,.55)!important}
+html body .seg button:not(.on){border:1.5px solid #7E8798!important;background:#F4F0E8!important;color:#142848!important}
+html body.mfx-night .seg button:not(.on){border:1.5px solid rgba(244,240,232,.45)!important;background:transparent!important;color:#F4F0E8!important}

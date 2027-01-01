@@ -5184,22 +5184,22 @@ var css=[
 'html body .qcard .qt span{color:rgba(244,240,232,.72)!important}',
 'html body .qcard .qplay{background:transparent!important;border:0!important}',
 'html body .qcard .qplay svg{fill:#E0B024!important;stroke:none!important}',
-'html body .qseg{border:1.5px solid #7E8798!important}',
-'html body .qseg button:not(.on){border:1.5px solid #7E8798!important}',
-'html body .searchbox{border:1.5px solid #7E8798!important}',
-'html body .qrail{border:1.5px solid #7E8798!important}',
-'html body .qrail button{border:1.5px solid #7E8798!important}',
-'html body.mfx-night .qseg{border:1.5px solid rgba(244,240,232,.55)!important}',
-'html body.mfx-night .qseg button:not(.on){border:1.5px solid rgba(244,240,232,.55)!important}',
-'html body.mfx-night .searchbox{border:1.5px solid rgba(244,240,232,.55)!important}',
-'html body.mfx-night .qrail{border:1.5px solid rgba(244,240,232,.55)!important}',
-'html body.mfx-night .qrail button{border:1.5px solid rgba(244,240,232,.55)!important}',
+
+
+
+
+
+
+
+
+
+
 'html body .qrail{background:rgba(244,240,232,.10)!important;border-radius:14px!important;padding:6px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin!important;box-sizing:border-box!important}',
 'html body:not(.mfx-night) .qrail{background:rgba(20,40,72,.05)!important}',
 'html body #toTop{background:#F4F0E8!important;border:1.5px solid #E0B024!important;color:#142848!important;border-radius:14px!important;position:fixed!important;top:auto!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:calc(93px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:0!important}',
 'html body #toTop svg{stroke:#142848!important;fill:none!important;display:block!important;width:18px!important;height:18px!important;margin:0!important;flex:0 0 auto!important}',
-'html body .seg button:not(.on){border:1.5px solid #7E8798!important;background:#F4F0E8!important;color:#142848!important}',
-'html body.mfx-night .seg button:not(.on){border:1.5px solid rgba(244,240,232,.45)!important;background:transparent!important;color:#F4F0E8!important}',
+
+
 
 'html body #rxs .r3-card,html body #rxs .r3-card span,html body #rxs .r3-card .r3-ico{color:#F4F0E8!important}',
 'html body #rxs .r3-card .r3-ico svg{fill:#F4F0E8!important;stroke:#F4F0E8!important}',
@@ -5223,10 +5223,8 @@ var css=[
 'html body.mfx-night .adhksrc,html body.mfx-night .adh-src,html body.mfx-night .adhk-src{color:rgba(244,240,232,.72)!important}',
 'html body #view-adhkar .adh-sec .adh-sec-go{color:rgba(20,40,72,.72)!important}',
 'html body.mfx-night #view-adhkar .adh-sec .adh-sec-go{color:rgba(244,240,232,.72)!important}',
-'html body input,html body textarea,html body select{color:#142848!important;background:#F4F0E8!important;border:1.5px solid #7E8798!important;caret-color:#142848!important}',
-'html body input::placeholder,html body textarea::placeholder{color:rgba(20,40,72,.75)!important;opacity:1!important}',
-'html[data-theme="navy"] body input,html[data-theme="navy"] body textarea,html[data-theme="navy"] body select,html body.mfx-night input,html body.mfx-night textarea,html body.mfx-night select{color:#F4F0E8!important;background:rgba(244,240,232,.08)!important;border-color:rgba(244,240,232,.55)!important;caret-color:#F4F0E8!important}',
-'html[data-theme="navy"] body input::placeholder,html body.mfx-night input::placeholder{color:rgba(244,240,232,.75)!important;opacity:1!important}',
+
+
 'html body #view-settings select,html body select{pointer-events:auto!important;min-height:32px!important;position:relative!important;z-index:2!important}',
 'html body #view-settings .srow,html body #view-settings .srow2{pointer-events:auto!important}',
 'html body #view-adhkar .adh-more-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:12px 0 0!important}',
@@ -5316,7 +5314,7 @@ b.textContent=a.muted?'\u{1F507}':'\u{1F50A}';
 });
 vol.appendChild(b);
 }
-function fixInputs(){
+function fixInputs(){return;/* 930: الحقول بقت ستايل ثابت في bundle-teal.css */
 var night=document.body.className.indexOf('mfx-night')>-1||document.documentElement.getAttribute('data-theme')==='navy';
 var ins=document.querySelectorAll('input,textarea,select');
 for(var i=0;i<ins.length;i++){
@@ -5565,14 +5563,7 @@ var n=isNight();
 var col=n?'#F4F0E8':'#142848';
 var bg=n?'rgba(244,240,232,.08)':'#F4F0E8';
 var bd=n?'1.5px solid rgba(244,240,232,.55)':'1.5px solid #7E8798';
-q('input,textarea,select').forEach(function(e){
-var t=(e.type||'').toLowerCase();
-if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
-e.style.setProperty('color',col,'important');
-e.style.setProperty('background',bg,'important');
-e.style.setProperty('border',bd,'important');
-e.style.setProperty('caret-color',col,'important');
-});
+/* 930: حقول الإدخال ستايلها ثابت في CSS — مفيش كتابة inline بعد الرسم */
 if(!n){
 q('nav .cfab.on .lbl').forEach(function(e){ e.style.setProperty('color','#142848','important'); });
 q('.p26-tile small').forEach(function(e){ e.style.setProperty('color','#142848','important'); });
