@@ -9872,3 +9872,55 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){setTimeout(row,500);},true);
  window.addEventListener('pageshow',boot);
 })();
+
+/* ===== build 738 ===== */
+(function(){
+ var MIN=[0,15,30,60], idx=0, endAt=0, iv=null;
+ function $(i){return document.getElementById(i);}
+ function pauseAll(){ [].slice.call(document.querySelectorAll('audio')).forEach(function(a){ try{ a.pause(); }catch(e){} }); }
+ function paint(){ var b=$('b736timer'); if(!b) return; if(!endAt){ b.textContent='مؤقت'; b.style.background='transparent'; return; } var s=Math.max(0,Math.round((endAt-Date.now())/1000)); var mm=Math.floor(s/60), ss=s%60; b.textContent='مؤقت '+mm+':'+(ss<10?'0':'')+ss; b.style.background='rgba(224,176,36,.18)'; }
+ function tick(){ if(!endAt){ if(iv){clearInterval(iv);iv=null;} paint(); return; } if(Date.now()>=endAt){ pauseAll(); endAt=0; idx=0; if(iv){clearInterval(iv);iv=null;} } paint(); }
+ function cycle(){ idx=(idx+1)%MIN.length; var m=MIN[idx]; if(!m){ endAt=0; if(iv){clearInterval(iv);iv=null;} paint(); return; } endAt=Date.now()+m*60000; if(!iv) iv=setInterval(tick,1000); paint(); }
+ function stationName(){ var t=document.querySelector('#rxs .r3-card.is-on'); return t?String(t.textContent||'').replace(/مباشر/,'').trim():'بصائر'; }
+ function share(){
+   var name=stationName(); var url='https://basair-app.pages.dev/';
+   var txt='إذاعة '+name+' — بصائر';
+   try{ if(navigator.share){ navigator.share({title:'بصائر',text:txt,url:url}).catch(function(){}); return; } }catch(e){}
+   try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ toastShare('تم نسخ الرابط'); }).catch(function(){ toastShare(url); }); return; } }catch(e){}
+   toastShare(url);
+ }
+ function toastShare(msg){ var d=$('b736toast'); if(!d){ d=document.createElement('div'); d.id='b736toast'; d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2147483646;background:#142848;color:#F4F0E8;font:600 12.5px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)'; document.body.appendChild(d); } d.textContent=msg; d.style.opacity='1'; setTimeout(function(){ try{ d.remove(); }catch(e){} },2200); }
+ function row(){
+   var sh=document.querySelector('#rxs .rxs-sheet'); if(!sh) return;
+   var vol=sh.querySelector('.r3-vol'); if(!vol) return;
+   var r=$('b736row');
+   if(!r){
+     r=document.createElement('div'); r.id='b736row';
+     r.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px;direction:rtl;box-sizing:border-box;width:100%;position:relative;z-index:6;border-top:1px solid rgba(244,240,232,.12)';
+     var q=document.createElement('div'); q.style.cssText='display:flex;align-items:center;gap:6px;font-size:11.5px;color:inherit';
+     q.innerHTML='<span style="display:inline-flex;align-items:flex-end;gap:2px;height:12px"><i style="width:3px;height:5px;background:#E0B024;border-radius:1px;display:block"></i><i style="width:3px;height:8px;background:#E0B024;border-radius:1px;display:block"></i><i style="width:3px;height:12px;background:rgba(224,176,36,.30);border-radius:1px;display:block"></i></span><span id="b736qt">الاتصال متوسط</span>';
+     var box=document.createElement('div'); box.style.cssText='display:flex;align-items:center;gap:6px';
+     var t=document.createElement('button'); t.type='button'; t.id='b736timer';
+     t.style.cssText='font:600 11.5px/1 inherit;padding:6px 11px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit;white-space:nowrap';
+     t.textContent='مؤقت';
+     t.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); cycle(); });
+     var s=document.createElement('button'); s.type='button'; s.id='b736share';
+     s.style.cssText='font:600 11.5px/1 inherit;padding:6px 11px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit;white-space:nowrap';
+     s.textContent='مشاركة';
+     s.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); share(); });
+     box.appendChild(t); box.appendChild(s);
+     r.appendChild(q); r.appendChild(box);
+   }
+   if(r.parentNode!==sh || r.nextElementSibling!==vol) sh.insertBefore(r, vol);
+   paint();
+   var lbl=[].slice.call(sh.querySelectorAll('.r3-stations *')).filter(function(e){return e.children.length===0 && /محطات البث/.test(e.textContent||'');})[0];
+   if(lbl){ lbl.style.setProperty('text-align','right','important'); lbl.style.setProperty('padding-right','16px','important'); lbl.style.setProperty('display','block','important'); }
+   var net=sh.querySelector('.rxs-st-net');
+   if(net && net.getAttribute('data-b737')!=='1'){ net.setAttribute('data-b737','1'); net.textContent=String(net.textContent||'').replace(/\s*·\s*24\s*ساعة/,''); }
+   if(document.getElementById('rxs') && document.getElementById('rxs').classList.contains('on')) document.body.style.overflow='hidden'; else document.body.style.overflow='';
+ }
+ function boot(){ row(); setTimeout(row,800); setTimeout(row,2000); setTimeout(row,3500); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(row,500);},true);
+ window.addEventListener('pageshow',boot);
+})();
