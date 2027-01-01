@@ -9994,3 +9994,47 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
  document.addEventListener('click',function(){setTimeout(fix,600);},true);
 })();
+
+/* ===== build 742 ===== */
+(function(){
+ function q(a,r){return [].slice.call((r||document).querySelectorAll(a));}
+ function toast(m){ var d=document.getElementById('b742t'); if(!d){ d=document.createElement('div'); d.id='b742t'; d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2147483646;background:#142848;color:#F4F0E8;font:600 12.5px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px'; document.body.appendChild(d); } d.textContent=m; setTimeout(function(){ try{ d.remove(); }catch(e){} },2000); }
+ function textOf(card){ var p=card.querySelector('p'); return p?String(p.textContent||'').trim():''; }
+ function copy(t){ try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){toast('تم النسخ');}).catch(function(){toast('تعذّر النسخ');}); return; } }catch(e){} toast('تعذّر النسخ'); }
+ function share(t){ try{ if(navigator.share){ navigator.share({title:'بصائر',text:t}).catch(function(){}); return; } }catch(e){} copy(t); }
+ function bar(){
+   var cards=q('#view-adhkar .dhikr'); if(!cards.length) return;
+   var host=cards[0].parentElement; if(!host) return;
+   var total=cards.length, done=cards.filter(function(c){ var b=c.querySelector('.tap'); return b && /تم/.test(b.textContent||''); }).length;
+   var el=document.getElementById('b742bar');
+   if(!el){
+     el=document.createElement('div'); el.id='b742bar';
+     el.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 4px 10px;font-size:11.5px;color:inherit;direction:rtl';
+     el.innerHTML='<span id="b742txt"></span><span style="flex:1;height:6px;border-radius:99px;background:rgba(244,240,232,.16);overflow:hidden"><i id="b742fill" style="display:block;height:100%;background:#E0B024;width:0"></i></span>';
+   }
+   if(el.parentNode!==host || el.nextElementSibling!==cards[0]) host.insertBefore(el, cards[0]);
+   var pct=total?Math.round(100*done/total):0;
+   var tx=document.getElementById('b742txt'); if(tx) tx.textContent='تم '+done+' من '+total;
+   var fl=document.getElementById('b742fill'); if(fl) fl.style.width=pct+'%';
+ }
+ function controls(){
+   q('#view-adhkar .dhikr').forEach(function(c){
+     if(c.querySelector('.b742row')) return;
+     var row=document.createElement('div'); row.className='b742row';
+     row.style.cssText='display:flex;gap:6px;margin-top:8px;direction:rtl';
+     var a=document.createElement('button'); a.type='button'; a.textContent='نسخ';
+     a.style.cssText='font:600 11px/1 inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit';
+     a.addEventListener('click',function(ev){ ev.stopPropagation(); copy(textOf(c)); });
+     var b=document.createElement('button'); b.type='button'; b.textContent='مشاركة';
+     b.style.cssText=a.style.cssText;
+     b.addEventListener('click',function(ev){ ev.stopPropagation(); share(textOf(c)); });
+     row.appendChild(a); row.appendChild(b);
+     c.appendChild(row);
+   });
+ }
+ function apply(){ controls(); bar(); }
+ function boot(){ apply(); setTimeout(apply,800); setTimeout(apply,2000); setTimeout(apply,3500); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){ setTimeout(apply,700); },true);
+ window.addEventListener('pageshow',boot);
+})();
