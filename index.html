@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بصائر — القرآن والأذكار والمواقيت</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="877";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
+<script>window.QR_BUILD="878";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
 (function(){
   "use strict";
   function toast(){
@@ -15,7 +15,7 @@
       if(!want || want !== String(window.QR_BUILD)) return;
       localStorage.removeItem("qr_updated_to");
       var d = document.createElement("div");
-      d.textContent = "اتحدّث لآخر نسخة · " + want;
+      d.textContent = "تم التحديث إلى آخر نسخة · " + want;
       d.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:2147483646;background:#142848;color:#F4F0E8;font:600 12.5px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5);opacity:0;transition:opacity .25s";
       document.body.appendChild(d);
       requestAnimationFrame(function(){ d.style.opacity = "1"; });
@@ -33,7 +33,7 @@
           if(sessionStorage.getItem("qr_selfupd_once") === "1") return;
           sessionStorage.setItem("qr_selfupd_once", "1");
           try{ localStorage.setItem("qr_updated_to", live); }catch(e){}
-          void 0;
+          setTimeout(function(){ location.reload(); }, 60);
         }).catch(function(){});
     }catch(e){}
   }
@@ -1004,9 +1004,9 @@ window.addEventListener("scroll",onScroll,{passive:true});
 
 <script src="./b717b.js?v=817"></script>
 
-<script src="./b717c.js?v=876"></script>
+<script src="./b717c.js?v=878"></script>
 
-<script src="./b819.js?v=877"></script>
+<script src="./b819.js?v=878"></script>
 
 <script src="./path21-data.js?v=842"></script>
 
