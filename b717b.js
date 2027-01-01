@@ -5970,7 +5970,7 @@ clearTimeout(toastTimer);
 toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
 }
 
-var OK_WORDS = ["اتضافت","اتشالت","اتمسح","اتنقل","اتنسخ","اتصدّر","تم النسخ","تم الحفظ","تم","أُضيف","تمت الإضافة","تم الحذف","حُذف","نُقل","نُسخ","حُفظ"];
+var OK_WORDS = ["تم النسخ","تم الحفظ","تم","أُضيف","تمت الإضافة","تم الحذف","حُذف","نُقل","نُسخ","حُفظ"];
 var ERR_WORDS = ["فشل", "تعذّر", "لا يوجد اتصال", "خطأ", "حدثت مشكلة"];
 function classifyToast(){
 var el = document.getElementById("toast");
