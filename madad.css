@@ -923,3 +923,11 @@ html body.mfx-night:not(#zz) .vhback{background:#1B2F4F!important;border-color:r
 html body.mfx-night:not(#zz) .vhback svg{stroke:#E0B024!important}
 /* ٣) كارت «وضع الأطفال» زي باقي الكروت */
 html body:not(#zz) .m2-card .m2-desc{font-size:11px!important;opacity:.72!important;margin-top:2px!important}
+
+/* 650: النهاري بيكسر قاعدة الليلي — لأن data-theme="navy" موجود كمان في النهاري.
+   الفيصل الحقيقي هو body.mfx-night. القاعدة دي بعد الليلية وبأولوية أعلى. */
+html body:not(.mfx-night) #hmPct,
+html body:not(.mfx-night) #hmStreak,
+html body:not(.mfx-night) #hmPct *,
+html body:not(.mfx-night) #hmStreak *{color:#142848!important;-webkit-text-fill-color:#142848!important;opacity:1!important}
+html body:not(.mfx-night) .hm-cf{color:#142848!important;-webkit-text-fill-color:#142848!important}
