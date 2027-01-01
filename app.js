@@ -192,8 +192,18 @@ var STATIONS = [
    urls:["https://l3.itworkscdn.net/smcquranlive/quranradiolive/icecast.audio"]},
   {id:"lebanon", name:"إذاعة القرآن الكريم — لبنان 93.3", tag:"بث مباشر", type:"live",
    urls:["https://audio.osina.cloud:7987/stream"]},
-  {id:"kuwait", name:"إذاعة القرآن الكريم — الكويت", tag:"بث مباشر", type:"live",
+  {id:"kuwait", name:"إذاعة القرآن الكريم", country:"الكويت", tag:"بث مباشر", type:"live",
    urls:["https://radio.mp3islam.com/listen/quran_radio/radio.mp3"]},
+  {id:"saudia",  name:"إذاعة القرآن الكريم", country:"السعودية", tag:"بث مباشر", type:"live",
+   urls:["https://live.kwikmotion.com/sbrksaquranradiolive/ksaquranradio/chunks.m3u8"]},
+  {id:"dubai",   name:"إذاعة القرآن الكريم", country:"الإمارات — دبي", tag:"بث مباشر", type:"live",
+   urls:["https://uk5.internet-radio.com/proxy/dubaiholyquran?mp=/stream"]},
+  {id:"abudhabi",name:"إذاعة القرآن الكريم", country:"الإمارات — أبو ظبي", tag:"بث مباشر", type:"live",
+   urls:["https://admn-radio-cdn-lb.starzplayarabia.com/out/v1/admn_radio_enc/quran/quran_hls_nd/index_quranfm_audio_enc_ara.m3u8"]},
+  {id:"jordan",  name:"إذاعة القرآن الكريم", country:"الأردن", tag:"بث مباشر", type:"live",
+   urls:["https://jrtv-live.ercdn.net/jrradio/quranradiovideo.m3u8"]},
+  {id:"hayat",   name:"إذاعة حياة الدينية", country:"الأردن", tag:"بث مباشر", type:"live",
+   urls:["https://dc1.serverse.com/proxy/kjxwtpdt/stream"]},
   {id:"sanaa",   name:"إذاعة القرآن الكريم — صنعاء", tag:"بث مباشر", type:"live",
    urls:["https://halo.streamerr.co/listen/quran_kareem/radio.mp3"]},
   {id:"tarateel",name:"تلاوات متواصلة", tag:"بث متواصل", type:"live",
@@ -545,7 +555,7 @@ function stationRow(st){
   row.setAttribute("role","button");
   row.setAttribute("aria-label",st.name);
   row.innerHTML = '<div class="ic">'+(st.type==="reciter" ? "۩":"◉")+'</div>'+
-    '<div class="meta"><div class="nm">'+st.name+'</div><div class="tag">'+st.tag+'</div></div>';
+    '<div class="meta"><div class="nm">'+st.name+'</div><div class="tag">'+(st.country||st.tag)+'</div></div>';
   var star = document.createElement("button");
   star.className = "star" + (S.favs.indexOf(st.id)>-1 ? " on":"");
   star.setAttribute("aria-label","مفضلة");
