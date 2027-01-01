@@ -5160,7 +5160,7 @@ if(hj&&hj.textContent&&hj.textContent!=='—') s+=' · '+hj.textContent;
 dt.textContent=s;
 }
 var me=$('hmMeth');
-if(me){ var sel=document.getElementById('methodSel'); if(sel&&sel.options[sel.selectedIndex]){ var _n=sel.options[sel.selectedIndex].text,_c={1:'باكستان',2:'أمريكا الشمالية',4:'السعودية',5:'مصر',8:'الخليج',9:'الكويت',10:'قطر',16:'الإمارات'}[String(sel.value)]||''; var tx='طريقة حساب المواقيت: '+_n+(_c&&_n.indexOf(_c)<0?' — '+_c:''); if(me.textContent!==tx) me.textContent=tx; } }
+if(me){ var sel=document.getElementById('methodSel'); if(sel&&sel.options[sel.selectedIndex]){ var _n=sel.options[sel.selectedIndex].text,_c={1:'باكستان',5:'مصر',8:'الإمارات'}[String(sel.value)]||''; var tx='طريقة حساب المواقيت: '+_n+(_c?' — '+_c:''); if(me.textContent!==tx) me.textContent=tx; } }
 var pl=$('hmPlace'); if(pl){ var pp=document.getElementById('prayerPlace'); if(pp&&pp.textContent&&pp.textContent!=='—'&&pl.textContent!==pp.textContent) pl.textContent=pp.textContent; }
 var ad=$('hmAdh'); if(ad){ var hr=now.getHours(); var tt=(hr>=4&&hr<15)?'أذكار الصباح':'أذكار المساء'; if(ad.textContent!==tt) ad.textContent=tt; }
 var st=null; try{ st=JSON.parse(localStorage.getItem('qr_v2')||'null'); }catch(e){}
@@ -9409,7 +9409,7 @@ return null;
 function methLabel(){
 var me=$('hmMeth'); if(!me) return;
 var n=methName(); if(!n) return;
-var _c={1:'باكستان',2:'أمريكا الشمالية',4:'السعودية',5:'مصر',8:'الخليج',9:'الكويت',10:'قطر',16:'الإمارات'}[String(id)]||''; var tx='طريقة حساب المواقيت: '+n+(_c&&n.indexOf(_c)<0?' — '+_c:'');
+var _c={1:'باكستان',5:'مصر',8:'الإمارات'}[String(id)]||''; var tx='طريقة حساب المواقيت: '+n+(_c?' — '+_c:'');
 if(me.textContent!==tx) me.textContent=tx;
 }
 function adhSub(){ q('.hm-cs').forEach(function(e){ if((e.textContent||'').trim()==='عداد وصوت') e.textContent='عداد'; }); }
