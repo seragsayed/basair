@@ -963,3 +963,20 @@ html body.mfx-night #view-home .hm-pc.on *{color:#142848!important;-webkit-text-
 
 /* v657 — منع التمرير الأفقي: صور الهيدر ١٠٨٠px والـneedle ٥٣٥px */
 html body .view{overflow:clip !important}
+
+
+/* v659 — الفجر: ذهبي كامل من الـCSS (بدون باتش بالكود) */
+html body #view-home #hmPrayers .hm-pc.on,
+html body #view-home #hmPrayers .hm-pc.on:not(#zz){
+  background:#E0B024 !important;
+  background-color:#E0B024 !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  border:0 !important;
+}
+html body #view-home #hmPrayers .hm-pc.on *,
+html body #view-home #hmPrayers .hm-pc.on *:not(#zz){
+  color:#142848 !important;
+  -webkit-text-fill-color:#142848 !important;
+  opacity:1 !important;
+}
