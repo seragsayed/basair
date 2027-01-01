@@ -10664,3 +10664,43 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  document.addEventListener('click',function(){setTimeout(apply,500);},true);
  setTimeout(apply,700); setTimeout(apply,1600); setTimeout(apply,3200);
 })();
+
+/* ===== build 727 ===== */
+/* 727: ٢٤ ساعة بس. مفيش retime() ومفيش إعادة كتابة نصوص — الاتنين كانوا بيزحزحوا وقت الشروق */
+(function(){
+ function apply(){ try{ if(window.QR12&&QR12.set24) QR12.set24(true); }catch(e){} }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ setTimeout(apply,900); setTimeout(apply,2500);
+})();
+
+/* ===== build 728 ===== */
+/* 728: مصدر الحقيقة لأوقات شاشة المواقيت = timings الرسمية، مش النص المعروض */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ var MAP={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+ function timings(){
+   try{ if(window.QRTimes&&QRTimes.today&&QRTimes.today.timings) return QRTimes.today.timings; }catch(e){}
+   try{ var ks=Object.keys(localStorage).filter(function(x){return /^qr_prayer_/.test(x);}).sort(); if(ks.length){ var v=JSON.parse(localStorage.getItem(ks[ks.length-1])); if(v&&v.timings) return v.timings; } }catch(e){}
+   return null;
+ }
+ function sync(){
+   try{ if(window.QR12&&QR12.set24) QR12.set24(true); }catch(e){}
+   var T=timings(); if(!T) return;
+   var touched=false;
+   q('#plist .pitem').forEach(function(row){
+     var nEl=row.querySelector('.n'), tEl=row.querySelector('.t');
+     if(!nEl||!tEl) return;
+     var name=(nEl.textContent||'').trim(), key=null;
+     for(var k in MAP){ if(MAP[k]===name) key=k; }
+     if(!key||!T[key]) return;
+     var m=String(T[key]).match(/(\d{1,2}):(\d{2})/); if(!m) return;
+     var src=(+m[1])+':'+(+m[2]);
+     if(tEl.dataset.qr12src!==src){ tEl.dataset.qr12src=src; touched=true; }
+   });
+   try{ if(window.QR12&&QR12.retime) QR12.retime(); }catch(e){}
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',sync); else sync();
+ window.addEventListener('pageshow',sync);
+ document.addEventListener('click',function(){setTimeout(sync,600);},true);
+ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
+})();
