@@ -7987,6 +7987,20 @@ var cur = document.documentElement.getAttribute('data-vf-font') || 'uthmani';
 b.classList.toggle('on', b.getAttribute('data-f') === cur);
 });
 }
+function applyBg(on) {
+if (on) document.documentElement.setAttribute('data-vf-bg', 'on');
+else document.documentElement.removeAttribute('data-vf-bg');
+setPref('bg', on ? 'on' : 'off');
+paintBgRow();
+}
+function paintBgRow() {
+var row = $('vfBgRow');
+if (!row) return;
+var on = document.documentElement.getAttribute('data-vf-bg') === 'on';
+[].slice.call(row.querySelectorAll('button')).forEach(function (b) {
+b.classList.toggle('on', (b.getAttribute('data-b') === 'on') === on);
+});
+}
 function dayKey(d) {
 return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
@@ -8011,7 +8025,6 @@ return n;
 var ARD = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 function ar(n) { return String(n).replace(/\d/g, function (x) { return ARD[+x]; }); }
 var statsRange = 7;
-try { var _sr = Number(localStorage.getItem('vf_stats_range')); if (_sr === 7 || _sr === 30) statsRange = _sr; } catch (e) { }
 function paintStats() {
 var chart = $('vfChart');
 if (!chart) return;
@@ -8064,7 +8077,7 @@ fbox.innerHTML = '<div class="shead"><div class="stitle">خط المصحف</div>
 '<div class="vf-note">«عثماني» هو خط صفحة المصحف المطبوعة (الحروف مرسومة صفحة صفحة). «أميري» و«نيروز» يغيّرون خط الترويسة والتفسير والأذكار والنصوص — صفحة المصحف نفسها تبقى بالخط العثماني لأن حروفها مرسومة لا مكتوبة.</div>';
 box.parentNode.insertBefore(fbox, box.nextSibling);
 var frow = fbox.querySelector('#vfFontRow');
-[['uthmani', 'عثماني'], ['amiri', 'أميري']].forEach(function (f) {
+[['uthmani', 'عثماني'], ['amiri', 'أميري'], ['nirooz', 'نيروز']].forEach(function (f) {
 var b = document.createElement('button');
 b.type = 'button'; b.setAttribute('data-f', f[0]); b.textContent = f[1];
 b.addEventListener('click', function () {
@@ -8073,15 +8086,30 @@ var nm = $('vfFontName'); if (nm) nm.textContent = f[1];
 });
 frow.appendChild(b);
 });
+var bbox = document.createElement('div');
+bbox.className = 'card';
+bbox.innerHTML = '<div class="shead"><div class="stitle">خلفية زخرفية</div><div class="smeta">خفيفة واختيارية</div></div>' +
+'<div class="vf-row" id="vfBgRow"></div>' +
+'<div class="vf-note">زخرفة نجوم إسلامية خفيفة خلف الكروت. مغلقة افتراضيًا ولا تمس صفحة المصحف.</div>';
+fbox.parentNode.insertBefore(bbox, fbox.nextSibling);
+var brow = bbox.querySelector('#vfBgRow');
+[['off', 'مغلقة'], ['on', 'مفعّلة']].forEach(function (x) {
+var b = document.createElement('button');
+b.type = 'button'; b.setAttribute('data-b', x[0]); b.textContent = x[1];
+b.addEventListener('click', function () { applyBg(x[0] === 'on'); });
+brow.appendChild(b);
+});
+
 var tbox = document.createElement('div');
 tbox.className = 'card';
 tbox.id = 'vfTpCard';
 tbox.innerHTML = '<div class="shead"><div class="stitle">المصحف النصي</div><div class="smeta" id="vfTpSizeLbl">100%</div></div>' +
 '<div class="vf-row" id="vfTpSizeRow"></div>' +
+'<div class="vf-row" id="vfTajRow"></div>' +
 '<div class="vf-row" id="vfWaqfRow"></div>' +
 '<div class="vf-note">هذه إعدادات وضع «نصي» في صفحة المصحف. الحجم يزيد أو يقل عن مقاس الصفحة، وإذا كبر النص أكثر من الصفحة تمرّر بدل أن تُقص. ' +
 'التلوين <b>تقريبي</b> على 4 قواعد: <b class="tj tj-md">مدّ</b> · <b class="tj tj-gn">غنّة</b> · <b class="tj tj-ql">قلقلة</b> · <b class="tj tj-wq">وقف</b> — لا بدقة مصحف تجويد مطبوع، ويُلوَّن موضع واحد في الكلمة كحد أقصى.</div>';
-fbox.parentNode.insertBefore(tbox, fbox.nextSibling);
+bbox.parentNode.insertBefore(tbox, bbox.nextSibling);
 var srow = tbox.querySelector('#vfTpSizeRow');
 [['−', -0.1, 'أصغر'], ['+', 0.1, 'أكبر'], ['', 0, 'مقاس الصفحة']].forEach(function (x) {
 var b = document.createElement('button');
@@ -8098,6 +8126,13 @@ setPref('tpsize', v);
 paintTpRows(); tpRender();
 });
 srow.appendChild(b);
+});
+var jrow = tbox.querySelector('#vfTajRow');
+[['off', 'تجويد مُعطَّل'], ['on', 'تجويد مفعّل']].forEach(function (x) {
+var b = document.createElement('button');
+b.type = 'button'; b.setAttribute('data-j', x[0]); b.textContent = x[1];
+b.addEventListener('click', function () { setPref('tajweed', x[0]); paintTpRows(); tpRender(); });
+jrow.appendChild(b);
 });
 var wrow = tbox.querySelector('#vfWaqfRow');
 [['on', 'علامات الوقف ظاهرة'], ['off', 'مخفية']].forEach(function (x) {
@@ -8120,13 +8155,12 @@ st.querySelector('.seg').addEventListener('click', function (e) {
 var b = e.target.closest('[data-r]');
 if (!b) return;
 statsRange = Number(b.getAttribute('data-r')) || 7;
-try { localStorage.setItem('vf_stats_range', String(statsRange)); } catch (e) { }
 [].slice.call(st.querySelectorAll('.seg button')).forEach(function (x) { x.classList.toggle('on', x === b); });
 paintStats();
 });
 paintStats();
 }
-paintTintRow(); paintFontRow(); paintTpRows();
+paintTintRow(); paintFontRow(); paintBgRow(); paintTpRows();
 }
 function paintTpRows() {
 var p = prefs();
@@ -8149,6 +8183,7 @@ function restoreDesign() {
 var p = prefs();
 if (p.tint) applyTint(p.tint);
 if (p.font && p.font !== 'uthmani') applyFont(p.font);
+if (p.bg === 'on') applyBg(true);
 }
 setTimeout(function () { buildDesign(); restoreDesign(); }, 1200);
 setTimeout(buildDesign, 2500);
@@ -8330,6 +8365,18 @@ try { localStorage.setItem(VFK, JSON.stringify(p)); } catch (e) { }
 paintLockRow();
 }, true);
 }
+function paintLockRow() {
+var nm = $('vfLockName');
+if (nm) nm.textContent = getPin() ? 'مقفول برقم سري' : 'مفتوح';
+var row = $('vfLockRow');
+if (row) {
+[].slice.call(row.querySelectorAll('button')).forEach(function (b) {
+var on = (b.getAttribute('data-l') === 'on') === !!getPin();
+b.classList.toggle('on', on);
+});
+}
+}
+
 function applyPrivacy(on) {
 if (on) document.documentElement.setAttribute('data-vf-privacy', 'on');
 else document.documentElement.removeAttribute('data-vf-privacy');
@@ -8373,7 +8420,7 @@ if (setAppState(st)) location.reload(); else ask('تعذّر', 'التخزين �
 }, true);
 }
 function buildDataCards() {
-var anchor = $('vfTintCard');
+var anchor = $('vfBgRow') ? $('vfBgRow').closest('.card') : $('vfTintCard');
 if (!anchor || $('vfBackupCard')) return;
 var c1 = document.createElement('div');
 c1.className = 'card vf-card';
@@ -8385,6 +8432,7 @@ c1.innerHTML = '<div class="shead"><div class="stitle">نسخة احتياطية
 var c2 = document.createElement('div');
 c2.className = 'card vf-card';
 c2.innerHTML = '<div class="shead"><div class="stitle">قفل التطبيق</div><div class="smeta" id="vfLockName">—</div></div>' +
+'<div class="vf-row" id="vfLockRow"><button type="button" data-l="on">قفل برقم سري</button><button type="button" data-l="off">مفتوح</button></div>' +
 '<div class="vf-mini">الرقم يُخزَّن كتجزئة (SHA-256) لا كنص. وهذا قفل بسيط للتطبيق، لا تشفير للبيانات.</div>';
 var c3 = document.createElement('div');
 c3.className = 'card vf-card';
@@ -8406,6 +8454,12 @@ var f = e.target.files && e.target.files[0];
 if (f) doImport(f);
 e.target.value = '';
 });
+c2.querySelector('#vfLockRow').addEventListener('click', function (e) {
+var b = e.target.closest('[data-l]');
+if (!b) return;
+if (b.getAttribute('data-l') === 'on') changePinFlow();
+else if (getPin()) removePin();
+});
 c3.querySelector('#vfPrivRow').addEventListener('click', function (e) {
 var b = e.target.closest('[data-p]');
 if (!b) return;
@@ -8422,7 +8476,7 @@ if (prefs().privacy === 'on') applyPrivacy(true);
 if (getPin()) setTimeout(lockApp, 60);
 }
 setTimeout(function () { buildDataCards(); bootPrivacy(); }, 1400);
-setInterval(function () { if ($('vfTintCard') && !$('vfBackupCard')) buildDataCards(); }, 3000);
+setInterval(function () { if ($('vfBgRow') && !$('vfBackupCard')) buildDataCards(); }, 3000);
 
 function offMeasure() {
 var b = $('offbar');
