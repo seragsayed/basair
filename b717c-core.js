@@ -5322,6 +5322,7 @@ var ins=document.querySelectorAll('input,textarea,select');
 for(var i=0;i<ins.length;i++){
 var e=ins[i],t=(e.type||'').toLowerCase();
 if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file')continue;
+if(e.closest&&e.closest('.searchbox.qsearch')){e.style.setProperty('border','0','important');e.style.setProperty('background','transparent','important');e.style.setProperty('box-shadow','none','important');continue;}
 if(night){
 e.style.setProperty('color','#F4F0E8','important');
 e.style.setProperty('background','rgba(244,240,232,.08)','important');

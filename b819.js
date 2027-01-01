@@ -1147,14 +1147,13 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
     if($('b777btn')) return;
     var q=$('view-quran'); if(!q) return;
     var h=q.querySelector('.viewhead'); if(!h) return;
-    var row=document.createElement('div'); row.id='b777row';
-    row.style.cssText='display:flex;justify-content:flex-start;padding:10px 14px 2px';
     var b=document.createElement('button'); b.id='b777btn'; b.type='button'; b.textContent='فهرس السور';
     b.setAttribute('aria-label','فهرس السور');
-    b.style.cssText='font:700 12px/1 inherit;padding:9px 16px;border-radius:999px;border:1px solid rgba(224,176,36,.6);background:transparent;color:inherit;cursor:pointer';
+    b.style.cssText='position:absolute;top:10px;inset-inline-start:14px;font:700 11px/1 inherit;padding:7px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.6);background:transparent;color:inherit;cursor:pointer;z-index:3';
     b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(); });
-    row.appendChild(b);
-    if(h.nextSibling) q.insertBefore(row,h.nextSibling); else q.appendChild(row);
+    h.appendChild(b);
+    var gl=h.querySelector('.vhglyph'); if(gl){ gl.style.left='14px'; gl.style.right='auto'; }
+    var vt=h.querySelector('.vhtxt'); if(vt){ vt.style.paddingTop='32px'; }
   }
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   addBtn();
