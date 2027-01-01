@@ -97,12 +97,14 @@
   var n = 0, iv = setInterval(function(){
     n++;
     var ico = document.querySelector(".onbov .onbico");
-    if(ico && !ico.getAttribute("data-b632")){
-      ico.setAttribute("data-b632", "1");
-      ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="46" height="46">' +
-        '<path d="M7 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v11.2A3 3 0 0 1 7 16h12V4H7zm0 14a1 1 0 0 0 0 2h12v-2H7z"/>' +
-        '<path fill="#142848" d="M10.5 6.5h5v6.2l-2.5-1.7-2.5 1.7V6.5z"/></svg>';
+    if(ico && !ico.getAttribute("data-b633")){
+      ico.setAttribute("data-b633", "1");
+      ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="44" height="44">' +
+        '<path d="M6.5 2h12A2.5 2.5 0 0 1 21 4.5v15A2.5 2.5 0 0 1 18.5 22h-12A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' +
+        '<path fill="#142848" d="M9.6 2h4.8v7.4l-2.4-1.7-2.4 1.7V2z"/>' +
+        '<path fill="#142848" d="M7.2 17.4h9.6v1.5H7.2z"/>' +
+        '</svg>'
     }
-    if(n > 200 || (ico && ico.getAttribute("data-b632") && !document.querySelector(".onbov"))) clearInterval(iv);
+    if(n > 200 || (ico && ico.getAttribute("data-b633") && !document.querySelector(".onbov"))) clearInterval(iv);
   }, 200);
 })();
