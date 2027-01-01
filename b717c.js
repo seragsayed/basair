@@ -10732,3 +10732,32 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){ setTimeout(place,450); },true);
  window.addEventListener('pageshow',boot);
 })();
+
+/* ===== build 771 ===== */
+(function(){
+ function $(i){return document.getElementById(i);}
+ function place(){
+   var b=$('b763add'); var st=document.querySelector('#rxs .r3-stations');
+   if(!b||!st) return;
+   var lbl=st.querySelector('.r3-slbl');
+   if(lbl && lbl.getAttribute('style')) lbl.removeAttribute('style');
+   var row=$('b771row');
+   if(!row){
+     row=document.createElement('div'); row.id='b771row';
+     var cb=st.querySelector('.r3-cards');
+     if(cb) st.insertBefore(row,cb); else st.appendChild(row);
+   }
+   row.style.cssText='position:relative;display:block;width:100%;height:26px;box-sizing:border-box';
+   b.style.position='absolute'; b.style.right='4px'; b.style.top='1px'; b.style.left='auto';
+   if(b.parentNode!==row) row.appendChild(b);
+ }
+ function boot(){
+   place();
+   [200,600,1200,2400,4000].forEach(function(t){ setTimeout(place,t); });
+   var rxs=$('rxs');
+   if(rxs && window.MutationObserver){ try{ var mo=new MutationObserver(function(){ if(mo._t) return; mo._t=setTimeout(function(){ mo._t=null; place(); },150); }); mo.observe(rxs,{childList:true,subtree:true}); }catch(e){} }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){ setTimeout(place,450); },true);
+ window.addEventListener('pageshow',boot);
+})();
