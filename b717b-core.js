@@ -1533,7 +1533,7 @@ badge.innerHTML = '<span class="sx-badge"><i></i>وضع الأطفال مفعّ�
 v.body.appendChild(badge);
 var grid = mk("div", "sx-grid");
 var items = [
-{ lb: "إذاعة القرآن", to: "radio", p: '<path d="M4 9.5h16V20H4z"/><path d="M4 9.5 17.5 5v4.5"/><circle cx="12" cy="14.6" r="2.4"/>' },
+{ lb: "البث المباشر", to: "radio", p: '<path d="M4 9.5h16V20H4z"/><path d="M4 9.5 17.5 5v4.5"/><circle cx="12" cy="14.6" r="2.4"/>' },
 { lb: "المصحف", to: "quran", p: '<path d="M4 5.6c3-1 6-1 8 .8 2-1.8 5-1.8 8-.8V19c-3-1-6-1-8 .8-2-1.8-5-1.8-8-.8z"/><path d="M12 6.4v13.4"/>' },
 { lb: "قصص الأنبياء", to: "stories", p: '<path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M8 20a3 3 0 0 1 0-6h9"/>' },
 { lb: "الأذكار", to: "adhkar", p: '<circle cx="12" cy="12" r="8"/><path d="M12 8.6v4.2l2.8 1.8"/>' },
@@ -1963,7 +1963,7 @@ refresh();
 var row = mk("div", "sx-row");
 var ml = mk("button", "btn gold", "إرسال بإيميل");
 ml.addEventListener("click", function () {
-var sub = encodeURIComponent("إبلاغ — إذاعة القرآن — v" + appVersion());
+var sub = encodeURIComponent("إبلاغ — بصائر — v" + appVersion());
 var body = encodeURIComponent(pre.textContent);
 location.href = "mailto:" + REPORT_TO.mail + "?subject=" + sub + "&body=" + body;
 });
