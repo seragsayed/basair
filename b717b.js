@@ -618,7 +618,7 @@ if(i < 0 || i >= Q.queue.length) return;
 var t = itemTitle(Q.queue[i]);
 Q.queue.splice(i, 1);
 saveQ(); renderQueue(); paintMini(); renderNavBadges();
-toast("اتشال · " + t);
+toast("أُزيل · " + t);
 }
 function moveAt(i, d){
 var j = i + d;
@@ -7875,10 +7875,10 @@ if (editing === "__new") {
 var l = { id: newId(), name: name, items: [], at: Date.now() };
 D.lists.push(l);
 D.open = l.id;
-toast("اتعملت «" + name + "»");
+toast("أُنشئت «" + name + "»");
 } else if (editing) {
 var old = listById(editing);
-if (old) { old.name = name; toast("اتغيّر الاسم"); }
+if (old) { old.name = name; toast("تغيّر الاسم"); }
 }
 saveD();
 hideNameEditor();
@@ -7936,7 +7936,7 @@ else if (D.active.i > key.i) { D.active.i -= 1; }
 else if (D.active.i === key.i) { D.active.i = Math.min(D.active.i, list.items.length - 1); }
 }
 saveD();
-toast("اتشالت " + surahTitle(it.s) + " من «" + list.name + "»");
+toast("أُزيلت " + surahTitle(it.s) + " من «" + list.name + "»");
 render();
 }
 

@@ -436,7 +436,7 @@
     if (it && it.state === "run") { st = (it.total ? num(Math.min(100, Math.round(it.got * 100 / it.total))) + "%" : "…"); cls = " run"; }
     else if (it && it.state === "queued") { st = "في الطابور"; cls = " run"; }
     else if (it && it.state === "pause") { st = "متوقفة"; cls = " run"; }
-    else if (it && it.state === "err") { st = "خطأ — دوس"; cls = " err"; }
+    else if (it && it.state === "err") { st = "خطأ — اضغط"; cls = " err"; }
     else if (has) { st = "محمّلة · " + fmtKB(kb); cls = " on"; }
     else st = "تنزيل · " + fmtKB(kb);
     var p = (it && it.total) ? Math.min(100, Math.round((it.got || 0) * 100 / it.total)) : 0;
@@ -629,8 +629,8 @@
     if (act === "toggle") {
       var s = +t.getAttribute("data-s"), k = rid + ":" + s;
       if (idxHas(rid, s)) {
-        ask({ title: "تحذف «" + surahName(s) + "»؟", text: "ستُحذف من الجهاز وستحتاج اتصالًا مرة أخرى للاستماع إليها.", ok: "احذف", cancel: "سيبها" })
-          .then(function (ok) { if (ok) delFile(rid, s).then(function () { toast("اتشالت", "ok"); if (tab === "rec") paint(); }); });
+        ask({ title: "تحذف «" + surahName(s) + "»؟", text: "ستُحذف من الجهاز وستحتاج اتصالًا مرة أخرى للاستماع إليها.", ok: "احذف", cancel: "اتركها" })
+          .then(function (ok) { if (ok) delFile(rid, s).then(function () { toast("أُزيلت", "ok"); if (tab === "rec") paint(); }); });
         return;
       }
       var it = byKey[k];
@@ -668,7 +668,7 @@
     if (act === "qresume") { resumeItem(t.getAttribute("data-k")); return; }
     if (act === "qdel") {
       var kk = t.getAttribute("data-k"), pr = kk.split(":");
-      delFile(pr[0], +pr[1]).then(function () { toast("اتشالت", "ok"); if (tab === "rec") paint(); });
+      delFile(pr[0], +pr[1]).then(function () { toast("أُزيلت", "ok"); if (tab === "rec") paint(); });
       return;
     }
     if (act === "qpauseall") { pauseAll(); toast("الطابور اتوقف", "info"); return; }
@@ -677,9 +677,9 @@
 
     if (act === "delrec") {
       var n = idxList(rid).length;
-      ask({ title: "حذف تلاوات " + recName(rid) + "؟", text: num(n) + " سورة هتتشال من الجهاز.", ok: "احذف", cancel: "سيبها" }).then(function (ok) {
+      ask({ title: "حذف تلاوات " + recName(rid) + "؟", text: num(n) + " سورة هتتشال من الجهاز.", ok: "احذف", cancel: "اتركها" }).then(function (ok) {
         if (!ok) return;
-        Promise.all(idxList(rid).map(function (x) { return delFile(rid, x); })).then(function () { toast("اتشالت", "ok"); paintStore(); });
+        Promise.all(idxList(rid).map(function (x) { return delFile(rid, x); })).then(function () { toast("أُزيلت", "ok"); paintStore(); });
       });
       return;
     }
@@ -751,7 +751,7 @@
       var srow = document.querySelector('[data-srow="' + it.k + '"]');
       if (srow) {
         var stx = srow.querySelector(".p21-st"), spi = srow.querySelector(".p21-sbar i");
-        var s2 = it.state === "done" ? "محمّلة · " + fmtKB(sizeKB(it.rid, it.s)) : it.state === "run" ? num(p) + "%" : it.state === "pause" ? "متوقفة" : it.state === "err" ? "خطأ — دوس" : "في الطابور";
+        var s2 = it.state === "done" ? "محمّلة · " + fmtKB(sizeKB(it.rid, it.s)) : it.state === "run" ? num(p) + "%" : it.state === "pause" ? "متوقفة" : it.state === "err" ? "خطأ — اضغط" : "في الطابور";
         if (stx) stx.textContent = s2;
         if (spi) spi.style.width = p + "%";
         srow.classList.toggle("on", it.state === "done");

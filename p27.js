@@ -973,7 +973,7 @@
                 if (!ok) return;
                 var n = applyBundle(parsed, ids);
                 closeSheet();
-                toast("اتحدّث " + num(n) + " حاجة — جارٍ التحديث");
+                toast("تم تحديث " + num(n) + " عنصرًا — جارٍ التحديث");
                 setTimeout(function () { location.reload(); }, 900);
               });
           });
