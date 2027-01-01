@@ -884,3 +884,13 @@ html body:not(#zz) #view-more{padding-bottom:152px!important}
 /* 638: زرار «فوق» — السهم كان كحلي على كحلي فالزرار كان بيبان دايرة فاضية */
 html body:not(#zz) #toTop{background:#142848!important;border:1.5px solid rgba(224,176,36,.55)!important;color:#E0B024!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06) inset!important}
 html body:not(#zz) #toTop svg{stroke:#E0B024!important;fill:none!important;stroke-width:2.2!important}
+
+/* 640: «٠٪ من هدف اليوم» و«سلسلة الورد» — حبر كريمي في الوضع الليلي الحقيقي (html[data-theme="navy"]) */
+html body:not(#zz) #hmPct,
+html body:not(#zz) #hmPct *,
+html body:not(#zz) #hmStreak,
+html body:not(#zz) #hmStreak *{color:#F4F0E8!important;-webkit-text-fill-color:#F4F0E8!important}
+html[data-theme="navy"] body:not(#zz) #hmPct,
+html[data-theme="navy"] body:not(#zz) #hmPct *,
+html[data-theme="navy"] body:not(#zz) #hmStreak,
+html[data-theme="navy"] body:not(#zz) #hmStreak *{color:#F4F0E8!important;-webkit-text-fill-color:#F4F0E8!important}
