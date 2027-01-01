@@ -91,3 +91,18 @@
   window.addEventListener('scroll',function(){ try{run();}catch(e){} },true);
   setTimeout(function(){try{run();}catch(e){}},400);
 })();
+
+/* 632: أيقونة مصحف واضحة في شاشة التعريف بدل الشكل اللي كان بيطلع شرطتين */
+(function(){
+  var n = 0, iv = setInterval(function(){
+    n++;
+    var ico = document.querySelector(".onbov .onbico");
+    if(ico && !ico.getAttribute("data-b632")){
+      ico.setAttribute("data-b632", "1");
+      ico.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="46" height="46">' +
+        '<path d="M7 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v11.2A3 3 0 0 1 7 16h12V4H7zm0 14a1 1 0 0 0 0 2h12v-2H7z"/>' +
+        '<path fill="#142848" d="M10.5 6.5h5v6.2l-2.5-1.7-2.5 1.7V6.5z"/></svg>';
+    }
+    if(n > 200 || (ico && ico.getAttribute("data-b632") && !document.querySelector(".onbov"))) clearInterval(iv);
+  }, 200);
+})();

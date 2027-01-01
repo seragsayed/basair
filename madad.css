@@ -866,3 +866,13 @@ html body:not(#zz):not(#zy):not(#zx) #view-radio .srow.now .meta .nm::after{
   font-size:11px;
   vertical-align:1px;
 }
+
+/* 632: شاشة التعريف — زر ذهبي، نقط ذهبية، تخطي واضح، أيقونة مصحف */
+html body:not(#zz) .onbov .onbcard{position:relative!important;padding:24px 18px 18px!important}
+html body:not(#zz) .onbov .onbskip{position:absolute!important;top:10px!important;left:12px!important;right:auto!important;background:rgba(244,240,232,.10)!important;color:#F4F0E8!important;border:1px solid rgba(244,240,232,.22)!important;border-radius:10px!important;padding:7px 13px!important;font-size:13px!important;font-weight:600!important;line-height:1!important;width:auto!important;min-height:0!important;height:auto!important;opacity:1!important}
+html body:not(#zz) .onbov .onbico{display:flex!important;justify-content:center!important;align-items:center!important;margin:4px 0 12px!important}
+html body:not(#zz) .onbov .onbico svg{width:46px!important;height:46px!important;fill:#E0B024!important}
+html body:not(#zz) .onbov .onbdots{display:flex!important;justify-content:center!important;gap:8px!important;margin:16px 0 18px!important}
+html body:not(#zz) .onbov .onbdots i{display:block!important;width:9px!important;height:9px!important;border-radius:50%!important;background:transparent!important;border:1.5px solid #E0B024!important}
+html body:not(#zz) .onbov .onbdots i.on{width:22px!important;border-radius:99px!important;background:#E0B024!important;border-color:#E0B024!important}
+html body:not(#zz) .onbov .onbnext{width:100%!important;min-height:50px!important;background:#E0B024!important;color:#142848!important;border:0!important;border-radius:14px!important;font-size:16.5px!important;font-weight:800!important;margin-top:4px!important;box-shadow:0 6px 18px rgba(224,176,36,.28)!important}
