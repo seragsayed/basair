@@ -10239,3 +10239,19 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
  document.addEventListener('click',function(){setTimeout(paint,650);},true);
 })();
+
+/* ===== build 750 ===== */
+(function(){
+ function paint(){
+   [].slice.call(document.querySelectorAll('#view-adhkar .dhikr')).forEach(function(c){
+     var b=c.querySelector('.b744star'); if(!b) return;
+     var on=b.getAttribute('data-on')==='1';
+     var want=on?'مختارة ✓':'مختارة';
+     if((b.textContent||'').trim()!==want){ b.textContent=want; }
+     b.setAttribute('aria-label',on?'إزالة من المختارة':'إضافة إلى المختارة');
+   });
+ }
+ function boot(){ paint(); setTimeout(paint,800); setTimeout(paint,2000); setTimeout(paint,3500); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(paint,650);},true);
+})();
