@@ -10255,3 +10255,78 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
  document.addEventListener('click',function(){setTimeout(paint,650);},true);
 })();
+
+/* ===== build 751 ===== */
+(function(){
+ var LKEY='qr_ll_v1';
+ function $(i){return document.getElementById(i);}
+ function q(a,r){return [].slice.call((r||document).querySelectorAll(a));}
+ function ll(){ try{ return JSON.parse(localStorage.getItem(LKEY)||'[]'); }catch(e){ return []; } }
+ function saveLL(a){ try{ localStorage.setItem(LKEY,JSON.stringify(a)); }catch(e){} }
+ function toast(m){ var d=$('b751t'); if(!d){ d=document.createElement('div'); d.id='b751t'; d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2147483646;background:#142848;color:#F4F0E8;font:600 12.5px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px'; document.body.appendChild(d);} d.textContent=m; setTimeout(function(){ try{ d.remove(); }catch(e){} },1800); }
+ function curName(){ var c=document.querySelector('#rxs .r3-card.is-on'); return c?String(c.textContent||'').replace(/مباشر/,'').trim():''; }
+ function groups(){
+   var grid=document.querySelector('#rxs .r3-stations'); if(!grid) return;
+   if(grid.getAttribute('data-b751')==='1') return;
+   grid.setAttribute('data-b751','1');
+   var cards=q('#rxs .r3-card');
+   var map={'القاهرة':'مصر','الشارقة':'الخليج','مكة':'الخليج','صنعاء':'الخليج','لبنان':'لبنان','تلاوات':'تلاوات'};
+   var last='';
+   cards.forEach(function(c){
+     var t=String(c.textContent||'');
+     var g=''; for(var k in map){ if(t.indexOf(k)>-1){ g=map[k]; break; } }
+     if(g && g!==last){
+       last=g;
+       var h=document.createElement('div'); h.className='b751grp';
+       h.textContent=g;
+       h.style.cssText='grid-column:1/-1;font:600 11px/1 inherit;opacity:.75;padding:10px 2px 4px;direction:rtl;text-align:right';
+       c.parentNode.insertBefore(h, c);
+     }
+   });
+ }
+ function addBtn(){
+   var row=$('b736row'); if(!row||$('b751add')) return;
+   var b=document.createElement('button'); b.type='button'; b.id='b751add';
+   b.style.cssText='font:600 11.5px/1 inherit;padding:6px 11px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit;white-space:nowrap';
+   b.textContent='استمع لاحقاً';
+   b.addEventListener('click',function(ev){
+     ev.stopPropagation(); ev.preventDefault();
+     var n=curName(); if(!n){ toast('اختر محطة أولاً'); return; }
+     var a=ll();
+     if(a.indexOf(n)>-1){ a=a.filter(function(x){return x!==n;}); toast('اتشالت من الطابور'); }
+     else { a.push(n); toast('اتضافت للاستماع لاحقاً'); }
+     saveLL(a); render();
+   });
+   row.appendChild(b);
+ }
+ function render(){
+   var v=$('view-queue'); if(!v) return;
+   var a=ll();
+   var host=$('b751q');
+   if(!host){ host=document.createElement('div'); host.id='b751q'; host.style.cssText='padding:8px 16px;direction:rtl'; v.appendChild(host); }
+   host.innerHTML='';
+   var h=document.createElement('div'); h.textContent='استمع لاحقاً ('+a.length+')'; h.style.cssText='font:600 13px/1.6 inherit;padding:6px 0'; host.appendChild(h);
+   if(!a.length){ var e=document.createElement('div'); e.textContent='الطابور فاضي'; e.style.cssText='font-size:12px;opacity:.75;padding:4px 0'; host.appendChild(e); }
+   a.forEach(function(n){
+     var r=document.createElement('div'); r.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(244,240,232,.12)';
+     var s=document.createElement('button'); s.type='button'; s.textContent=n; s.style.cssText='flex:1;text-align:right;background:transparent;border:0;color:inherit;font:600 12.5px/1.4 inherit';
+     s.addEventListener('click',function(){
+       try{ if(window.QR&&QR.showView) QR.showView('radio'); }catch(e){}
+       setTimeout(function(){ q('#rxs .r3-card').forEach(function(c){ if(String(c.textContent||'').indexOf(n.split(' ')[0])>-1) c.click(); }); },700);
+     });
+     var d=document.createElement('button'); d.type='button'; d.textContent='حذف'; d.style.cssText='font:600 11px/1 inherit;padding:5px 10px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit';
+     d.addEventListener('click',function(){ var arr=ll().filter(function(x){return x!==n;}); saveLL(arr); render(); });
+     r.appendChild(s); r.appendChild(d); host.appendChild(r);
+   });
+   if(a.length){
+     var c=document.createElement('button'); c.type='button'; c.textContent='تفريغ الطابور';
+     c.style.cssText='margin-top:10px;font:600 11px/1 inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit';
+     c.addEventListener('click',function(){ saveLL([]); render(); });
+     host.appendChild(c);
+   }
+ }
+ function boot(){ groups(); addBtn(); render(); setTimeout(function(){groups();addBtn();render();},900); setTimeout(function(){groups();addBtn();render();},2200); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(function(){groups();addBtn();},600);},true);
+ window.addEventListener('pageshow',boot);
+})();
