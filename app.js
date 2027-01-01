@@ -1321,7 +1321,7 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
 
 /* ===== v216: onboarding — ٣ شاشات أول مرة بس ===== */
 (function onboarding(){
-  var KEY = "mt_onb_seen", OLD_KEY = "qr_onb_v1", tries = 0, i = 0;
+  var KEY = "mt_onb_seen", OLD_KEY = "qr_onb_v1", tries = 0, i = 0, waiting = false;
   var SLIDES = [
     { t: "المصحف", d: "اقرأ بالرسم العثماني، مع تظليل الآية وتفسير ميسر.", p: "M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5z" },
     { t: "اسمع", d: "إذاعة القرآن الكريم، قرّاء، وقصص الأنبياء بصوت واضح.", p: "M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z" },
@@ -1389,6 +1389,17 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
        وبعدها بنسيبها للجلسة الجاية بدل ما تنطّ فوق الشاشة. */
     if(wnOpen()){
       if(tries < 5){ tries++; setTimeout(run, 1200); return; }
+      /* 631: لو فيه شيت لسه مفتوح، بنستنى يقفل وبعدها بنعرض — مش بنرميها ومش بنطّ فوق الرئيسية */
+      if(!waiting){
+        waiting = true;
+        var mo = new MutationObserver(function(){
+          if(wnOpen()) return;
+          try{ mo.disconnect(); }catch(e){}
+          waiting = false; tries = 0; run();
+        });
+        try{ mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class","style","hidden","aria-hidden"] }); }catch(e){}
+        setTimeout(function(){ try{ mo.disconnect(); }catch(e){} waiting = false; }, 45000);
+      }
       return;
     }
     if(!document.body) return;
