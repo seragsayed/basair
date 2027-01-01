@@ -10169,3 +10169,42 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
  document.addEventListener('click',function(){setTimeout(paint,700);},true);
 })();
+
+/* ===== build 747 ===== */
+(function(){
+ var KEY='qr_adh_rem_v1';
+ function css(){ var s=document.getElementById('b747'); var t='html body .b744star[data-on="1"] svg{fill:#E0B024!important;stroke:#E0B024!important}html body .b744star svg{fill:none!important;stroke:currentColor!important}'; if(!s){ s=document.createElement('style'); s.id='b747'; document.head.appendChild(s);} if(s.textContent!==t) s.textContent=t; }
+ function perm(){ try{ return Notification.permission; }catch(e){ return 'unsupported'; } }
+ function ensureBtn(){
+   var tools=document.getElementById('b744tools'); if(!tools) return;
+   if(document.getElementById('b747rem')) return;
+   var b=document.createElement('button'); b.type='button'; b.id='b747rem';
+   b.style.cssText='font:600 11px/1 inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit;white-space:nowrap';
+   var p=perm();
+   b.textContent = p==='granted' ? 'تذكير: مقفول' : (p==='denied' ? 'الإشعارات مقفولة' : 'تذكير');
+   b.addEventListener('click',function(ev){
+     ev.stopPropagation(); ev.preventDefault();
+     var pp=perm();
+     if(pp==='denied'||pp==='unsupported'){ try{ alert('الإشعارات مقفولة من إعدادات المتصفح — افتح إعدادات الموقع وفعّل الإشعارات'); }catch(e){} return; }
+     if(pp==='default'){ try{ Notification.requestPermission().then(function(){ setTimeout(ensureBtn,300); }); }catch(e){} return; }
+     var cur=null; try{ cur=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+     if(cur){ localStorage.removeItem(KEY); b.textContent='تذكير'; return; }
+     var h=8; try{ var inp=prompt('الساعة (0-23) لتذكير الأذكار؟','8'); if(inp===null) return; h=Number(inp); if(!(h>=0&&h<=23)) h=8; }catch(e){}
+     var next=new Date(); next.setHours(h,0,0,0); if(next.getTime()<=Date.now()) next.setDate(next.getDate()+1);
+     localStorage.setItem(KEY,JSON.stringify({h:h,at:next.getTime()}));
+     b.textContent='تذكير '+h+':00';
+     check();
+   });
+   tools.appendChild(b);
+ }
+ function check(){
+   var d=null; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+   if(!d||!d.at) return;
+   if(Date.now()<d.at) return;
+   try{ if(perm()==='granted'){ new Notification('بصائر — أذكار', {body:'وقت أذكار الصباح/المساء', icon:'/favicon-32.png'}); } }catch(e){}
+   var nx=new Date(d.at); nx.setDate(nx.getDate()+1); d.at=nx.getTime(); localStorage.setItem(KEY,JSON.stringify(d));
+ }
+ function boot(){ css(); ensureBtn(); setTimeout(ensureBtn,900); setTimeout(ensureBtn,2200); setTimeout(check,1500); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(function(){css();ensureBtn();},700);},true);
+})();
