@@ -876,3 +876,5 @@ html body:not(#zz) .onbov .onbdots{display:flex!important;justify-content:center
 html body:not(#zz) .onbov .onbdots i{display:block!important;width:9px!important;height:9px!important;border-radius:50%!important;background:transparent!important;border:1.5px solid #E0B024!important}
 html body:not(#zz) .onbov .onbdots i.on{width:22px!important;border-radius:99px!important;background:#E0B024!important;border-color:#E0B024!important}
 html body:not(#zz) .onbov .onbnext{width:100%!important;min-height:50px!important;background:#E0B024!important;color:#142848!important;border:0!important;border-radius:14px!important;font-size:16.5px!important;font-weight:800!important;margin-top:4px!important;box-shadow:0 6px 18px rgba(224,176,36,.28)!important}
+
+html body:not(#zz) .onbov .onbico{width:100%!important;margin-left:auto!important;margin-right:auto!important}
