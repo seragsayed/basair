@@ -758,7 +758,7 @@ n.textContent = "سيتوقف الصوت بعد آخر صفحة";
 } else {
 n.textContent = "";
 }
-if(SL.pending) n.textContent = "المؤقت خلص — هيوقف بعد آخر آية";
+if(SL.pending) n.textContent = "انتهى المؤقت — سيتوقف بعد آخر آية";
 }
 function renderRate(){
 $$("#axSpeedRow .spchip").forEach(function(c){
@@ -9372,7 +9372,7 @@ body.appendChild(row);
 }
 function progressScreen() {
 return sheet("جارٍ تنزيل نموذج التعرّف", function (body) {
-body.appendChild(el("p", "radar-p", "أول مرة فقط — حوالي <b>" + MODEL_MB + " ميجا</b>. سيب الصفحة مفتوحة."));
+body.appendChild(el("p", "radar-p", "أول مرة فقط — حوالي <b>" + MODEL_MB + " ميجا</b>. اترك الصفحة مفتوحة."));
 var net = "";
 try {
 var c = navigator.connection || {};

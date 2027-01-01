@@ -1020,7 +1020,7 @@ c.appendChild(head("الأسئلة الشائعة", "8 أسئلة"));
 ["لماذا ينزّل «رادار التلاوة» نموذجًا كبيرًا في المرة الأولى؟",
 "النموذج يعمل <b>داخل جهازك</b>، لا يوجد خادم يستمع إلى البث. حجمه حوالي 106 ميجا وينزل أول مرة فقط، ويُحفظ في ذاكرة المتصفح المؤقتة، فلا ينزل مرة أخرى إلا إذا مسحت تلك الذاكرة. لذلك الأفضل تنزيله وأنت على شبكة واي فاي."],
 ["لماذا الإشعارات على الآيفون محدودة؟",
-"متصفح الآيفون لا يرسل إشعارات إطلاقًا. يجب إضافة التطبيق إلى الشاشة الرئيسية وفتحه من الأيقونة، وعندها فقط (iOS 16.4 وطالع) تصبح الإشعارات متاحة. والتنبيه قبل الأذان يعمل والتطبيق مفتوح، أمامك أو في الخلفية، لكن لو التطبيق مقفول تمامًا مفيش تنبيه: الويب لا يوقظ نفسه."],
+"متصفح الآيفون لا يرسل إشعارات إطلاقًا. يجب إضافة التطبيق إلى الشاشة الرئيسية وفتحه من الأيقونة، وعندها فقط (iOS 16.4 فما فوق) تصبح الإشعارات متاحة. والتنبيه قبل الأذان يعمل والتطبيق مفتوح، أمامك أو في الخلفية، لكن لو التطبيق مقفول تمامًا مفيش تنبيه: الويب لا يوقظ نفسه."],
 ["كيف أضيفه إلى الشاشة الرئيسية؟",
 "آيفون: زر المشاركة ← «إضافة إلى الشاشة الرئيسية». أندرويد أو كروم: قائمة المتصفح ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». بعد ذلك يفتح بملء الشاشة مثل أي تطبيق، وتعمل الإشعارات."],
 ["لماذا القبلة مكتوب عليها «تقديري»؟",
@@ -8904,7 +8904,7 @@ function el(id) { return document.getElementById(id); }
 function showErr(msg) {
 var st = el("status"), lt = el("liveText"), rb = el("retryBtn");
 if (lt) lt.textContent = "تعذّر الاتصال";
-if (st) { st.textContent = msg || "تعذر الاتصال بالمحطة، جرب تاني"; st.style.display = "block"; st.classList.add("err"); }
+if (st) { st.textContent = msg || "تعذر الاتصال بالمحطة، حاول مرة أخرى"; st.style.display = "block"; st.classList.add("err"); }
 if (rb) rb.classList.add("show");
 }
 var origPlay = HTMLMediaElement.prototype.play;
@@ -8914,8 +8914,8 @@ if (p && p.catch) {
 p.catch(function (e) {
 var n = e && e.name;
 if (n === "AbortError") return; 
-if (n === "NotAllowedError") showErr("المتصفح منع التشغيل — دوس تشغيل تاني");
-else showErr("تعذر الاتصال بالمحطة، جرب تاني");
+if (n === "NotAllowedError") showErr("المتصفح منع التشغيل — اضغط تشغيل مرة أخرى");
+else showErr("تعذر الاتصال بالمحطة، حاول مرة أخرى");
 });
 }
 return p;
@@ -8924,7 +8924,7 @@ function bind() {
 var a = document.querySelector("audio");
 if (!a) return setTimeout(bind, 600);
 a.addEventListener("error", function () {
-if (a.error) showErr("تعذر الاتصال بالمحطة، جرب تاني");
+if (a.error) showErr("تعذر الاتصال بالمحطة، حاول مرة أخرى");
 });
 a.addEventListener("stalled", function () {  });
 }
@@ -8957,13 +8957,13 @@ var h = new window.Hls({ enableWorker: true });
 h.loadSource(v);
 h.attachMedia(this);
 h.on(window.Hls.Events.ERROR, function (ev, data) {
-if (data && data.fatal) say("تعذر الاتصال بالمحطة، جرب تاني");
+if (data && data.fatal) say("تعذر الاتصال بالمحطة، حاول مرة أخرى");
 });
 this.__hls = h;
 return;
-} catch (e) { say("تعذر الاتصال بالمحطة، جرب تاني"); return; }
+} catch (e) { say("تعذر الاتصال بالمحطة، حاول مرة أخرى"); return; }
 }
-say("المحطة غير مدعومة على المتصفح ده");
+say("المحطة غير مدعومة على هذا المتصفح");
 return;
 }
 if (this.__hls) { try { this.__hls.destroy(); } catch (e) {} this.__hls = null; }

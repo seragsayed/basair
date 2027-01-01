@@ -9492,7 +9492,7 @@ v.appendChild(row);
 var setCard = mk("div", "card");
 setCard.innerHTML =
 '<div class="shead"><div class="stitle">إشعار يومي</div></div>' +
-'<div class="s-toggle"><div class="s-tl"><b>آية الصبح</b><span>إشعار فيه آية النهاردة مع مصدرها</span></div><div class="s-sw" id="sVerseSw" role="switch" aria-checked="false" tabindex="0"><i></i></div></div>' +
+'<div class="s-toggle"><div class="s-tl"><b>آية الصبح</b><span>إشعار فيه آية اليوم مع مصدرها</span></div><div class="s-sw" id="sVerseSw" role="switch" aria-checked="false" tabindex="0"><i></i></div></div>' +
 '<div class="s-toggle"><div class="s-tl"><b>وقت الإشعار</b><span>يظهر وأنت فاتح التطبيق (مثل تنبيه الأذان)</span></div><input class="s-time" id="sVerseTime" type="time" value="08:00" aria-label="وقت إشعار آية اليوم"></div>' +
 '<div class="s-note" id="sVersePerm" style="margin-top:10px"></div>' +
 '<button class="s-btn" id="sVerseTry" style="margin-top:2px">جرّب الإشعار الآن</button>';
