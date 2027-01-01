@@ -10651,3 +10651,16 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  document.addEventListener('click',function(){setTimeout(apply,500);},true);
  setTimeout(apply,700); setTimeout(apply,1600); setTimeout(apply,3000);
 })();
+
+/* ===== build 726 ===== */
+/* 726: إرجاع نظام ٢٤ ساعة زي ما الكابتن شافه — وإلغاء إعادة كتابة نصوص الأوقات (كانت بتكتب وقت الصلاة الغلط في صف الشروق) */
+(function(){
+ function apply(){
+   try{ if(window.QR12&&QR12.set24) QR12.set24(true); }catch(e){}
+   try{ if(window.QR12&&QR12.retime) QR12.retime(); }catch(e){}
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('click',function(){setTimeout(apply,500);},true);
+ setTimeout(apply,700); setTimeout(apply,1600); setTimeout(apply,3200);
+})();
