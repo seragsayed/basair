@@ -843,3 +843,26 @@ body.mfx-night:not(#zz):not(#zy):not(#zx) #hmPct,
 body.mfx-night:not(#zz):not(#zy):not(#zx) #hmStreak,
 body.mfx-night:not(#zz):not(#zy):not(#zx) #hmPct *,
 body.mfx-night:not(#zz):not(#zy):not(#zx) #hmStreak *{color:#F4F0E8!important}
+
+/* ===== ٦٢٨ — قائمة المحطات: اسم كامل مش مقصوص + الصف المختار باين ===== */
+html body:not(#zz):not(#zy):not(#zx) #view-radio .srow .meta .nm{
+  white-space:normal!important;
+  text-overflow:clip!important;
+  overflow:visible!important;
+  display:-webkit-box!important;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  line-height:1.3!important;
+}
+html body:not(#zz):not(#zy):not(#zx) #view-radio .srow.now{
+  background:rgba(224,176,36,.14)!important;
+  box-shadow:inset 0 0 0 1.5px #E0B024!important;
+  border-radius:12px!important;
+}
+html body:not(#zz):not(#zy):not(#zx) #view-radio .srow.now .meta .nm{font-weight:700!important}
+html body:not(#zz):not(#zy):not(#zx) #view-radio .srow.now .meta .nm::after{
+  content:"  ▶";
+  color:#E0B024!important;
+  font-size:11px;
+  vertical-align:1px;
+}
