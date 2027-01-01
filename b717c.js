@@ -10547,3 +10547,13 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  }
  document.addEventListener('click',on,true);
 })();
+
+/* ===== build 722 ===== */
+(function(){
+ var css='html body .top .brand #hijri{display:none!important}';
+ function apply(){ var s=document.getElementById('b722'); if(!s){s=document.createElement('style');s.id='b722';document.head.appendChild(s);} if(s.textContent!==css)s.textContent=css; }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('click',function(){setTimeout(apply,600);},true);
+ setTimeout(apply,800); setTimeout(apply,2200);
+})();
