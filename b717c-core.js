@@ -1008,7 +1008,7 @@ net.appendChild(para("لكي يعمل الصوت والمواقيت، التطب
 out.push(net);
 var del = card();
 del.appendChild(head("حذف البيانات"));
-del.appendChild(para("حذف بيانات المتصفح يمسح كل شيء. وفي الإعدادات ← البيانات فيه <b>«تصفير كل البيانات والإعدادات»</b>. ولو التطبيق مثبّت على الشاشة الرئيسية، مسح بياناته من إعدادات النظام يمسح كل شيء أيضًا."));
+del.appendChild(para("حذف بيانات المتصفح يمسح كل شيء. وفي الإعدادات ← البيانات فيه <b>«تصفير كل البيانات والإعدادات»</b>. وإذا كان التطبيق مثبتًا على الشاشة الرئيسية، فمسح بياناته من إعدادات النظام يمسح كل شيء أيضًا."));
 del.appendChild(note("آخر تحديث للصفحة: 27 ديسمبر 2026. هذه الصفحة نص ثابت داخل التطبيق، ولا يُحمَّل أي جزء منها من خادم."));
 out.push(del);
 return out;
@@ -4115,8 +4115,7 @@ var duo = $(".duo", h);
 var search = $(".hsearch", h);
 
 var cnt = null;
-all(":scope > *", h).forEach(function (c) { if (!cnt && /باقي على/.test(T(c))) cnt = c; });
-if (cnt) { cnt.classList.add("lx-cnt"); }
+
 
 if (cont) {
 var rows = all("#contRows > *", cont);
