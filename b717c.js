@@ -10052,3 +10052,66 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){setTimeout(apply,700);},true);
  setTimeout(apply,1200); setTimeout(apply,3000);
 })();
+
+/* ===== build 744 ===== */
+(function(){
+ var KEY='qr_adh_star_v1', filterMode='all';
+ function q(a,r){return [].slice.call((r||document).querySelectorAll(a));}
+ function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+ function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+ function idOf(c){ return c.getAttribute('data-dh')||''; }
+ function applyFilter(){
+   var st=load();
+   q('#view-adhkar .dhikr').forEach(function(c){
+     var on=!!st[idOf(c)];
+     c.style.display=(filterMode==='star'&&!on)?'none':'';
+   });
+   var b=document.getElementById('b744star'); if(b) b.style.background=(filterMode==='star')?'rgba(224,176,36,.22)':'transparent';
+   var a=document.getElementById('b744all'); if(a) a.style.background=(filterMode==='all')?'rgba(224,176,36,.22)':'transparent';
+ }
+ function chip(txt,id,fn){ var b=document.createElement('button'); b.type='button'; b.id=id; b.textContent=txt; b.style.cssText='font:600 11px/1 inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit;white-space:nowrap'; b.addEventListener('click',function(ev){ ev.stopPropagation(); fn(); }); return b; }
+ function stars(){
+   var st=load();
+   q('#view-adhkar .dhikr').forEach(function(c){
+     var row=c.querySelector('.b742row'); if(!row||row.querySelector('.b744star')) return;
+     var id=idOf(c); if(!id) return;
+     var s=document.createElement('button'); s.type='button'; s.className='b744star';
+     s.style.cssText='font:600 12px/1 inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.45);background:transparent;color:inherit';
+     s.textContent=st[id]?'★':'☆';
+     s.addEventListener('click',function(ev){ ev.stopPropagation(); var o=load(); if(o[id]) delete o[id]; else o[id]=1; save(o); s.textContent=o[id]?'★':'☆'; applyFilter(); stats(); });
+     row.appendChild(s);
+   });
+ }
+ function stats(){
+   var cards=q('#view-adhkar .dhikr'); if(!cards.length) return;
+   var st=load();
+   var done=cards.filter(function(c){var b=c.querySelector('.tap');return b&&/تم/.test(b.textContent||'');}).length;
+   var starred=cards.filter(function(c){return !!st[idOf(c)];}).length;
+   var el=document.getElementById('b744stats');
+   if(!el){ el=document.createElement('div'); el.id='b744stats'; el.style.cssText='font-size:11.5px;padding:4px 4px 8px;opacity:.9'; }
+   el.textContent='أُنجز '+done+' من '+cards.length+' · مختارة: '+starred;
+   var host=cards[0].parentElement; if(host&&el.parentNode!==host) host.insertBefore(el, host.firstChild);
+ }
+ function tools(){
+   var cards=q('#view-adhkar .dhikr'); if(!cards.length) return;
+   var host=cards[0].parentElement; if(!host) return;
+   if(!document.getElementById('b744tools')){
+     var r=document.createElement('div'); r.id='b744tools';
+     r.style.cssText='display:flex;gap:6px;padding:2px 4px 8px;direction:rtl;flex-wrap:wrap';
+     r.appendChild(chip('الكل','b744all',function(){ filterMode='all'; applyFilter(); }));
+     r.appendChild(chip('المختارة','b744star',function(){ filterMode='star'; applyFilter(); }));
+     r.appendChild(chip('ترتيب: غير المنجز أولاً','b744sort',function(){
+       var done=[],undone=[];
+       q('#view-adhkar .dhikr').forEach(function(c){ var b=c.querySelector('.tap'); (b&&/تم/.test(b.textContent||'')?done:undone).push(c); });
+       undone.concat(done).forEach(function(c){ host.appendChild(c); });
+       applyFilter();
+     }));
+     host.insertBefore(r, host.firstChild);
+   }
+ }
+ function apply(){ tools(); stars(); stats(); applyFilter(); }
+ function boot(){ apply(); setTimeout(apply,800); setTimeout(apply,2000); setTimeout(apply,3500); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){ setTimeout(apply,700); },true);
+ window.addEventListener('pageshow',boot);
+})();
