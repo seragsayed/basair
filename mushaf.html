@@ -533,7 +533,7 @@ document.getElementById('marksw').setAttribute('aria-checked',MARKS?'true':'fals
 setFs(FSIZE);
 load();
 </script>
-<script>/* hifz on mushaf page - build 675 */
+<script>/* hifz on mushaf page - build 676 */
 (function(){
 try{
  var p={}; try{p=JSON.parse(localStorage.getItem('qr_f_prefs')||'{}');}catch(e){}
@@ -541,8 +541,8 @@ try{
  var verse=(mode==='verse');
  var st=document.createElement('style');
  st.textContent='#inner .ay.hz{cursor:pointer;-webkit-tap-highlight-color:transparent}'+
- '#inner .ay.hz:not(.on){color:transparent!important;text-shadow:none!important;background:rgba(20,40,72,.10);border-radius:6px}'+
- 'body.mfx-night #inner .ay.hz:not(.on),.night #inner .ay.hz:not(.on){background:rgba(244,240,232,.12)}'+
+ '#inner .ay.hz:not(.hzw):not(.on){color:transparent!important;text-shadow:none!important;background:rgba(20,40,72,.10);border-radius:6px}'+'#inner .ay.hzw .wd:not(.on){background:rgba(20,40,72,.10);border-radius:4px}'+
+ 'body.mfx-night #inner .ay.hz:not(.hzw):not(.on),.night #inner .ay.hz:not(.hzw):not(.on){background:rgba(244,240,232,.12)}'+'body.mfx-night #inner .ay.hzw .wd:not(.on),.night #inner .ay.hzw .wd:not(.on){background:rgba(244,240,232,.12)}'+
  '#inner .ay.hz .num{color:inherit!important}'+
  '#inner .ay.hzw .wd{color:transparent!important}#inner .ay.hzw .wd.on{color:inherit!important}';
  document.head.appendChild(st);
