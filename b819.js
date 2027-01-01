@@ -1260,3 +1260,85 @@
 
 /* build 829: hide scrollbar */
 (function(){var e=document.createElement('style');e.id='b829css';e.textContent='html,body{overflow-x:hidden}html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}';var hd=document.head||document.documentElement;hd.appendChild(e);})();
+
+/* build 830: pickers instead of select */
+(function(){
+  var IDS=['citySel','methodSel','asrSel','minBefore'];
+  var TITLES={citySel:'المدينة',methodSel:'طريقة حساب المواقيت',asrSel:'مذهب حساب العصر',minBefore:'وقت التنبيه'};
+  function addCss(){
+    if(document.getElementById('b830css'))return;
+    var st=document.createElement('style'); st.id='b830css';
+    st.textContent=
+      '.pkRow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:8px 12px;border:1px solid #D8D2C4;border-radius:10px;background:#FFFFFF;color:#142848;font-family:inherit;font-size:15px;line-height:1.4;text-align:right;cursor:pointer}'
+      +'.pkRow .pkVal{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+      +'.pkRow svg{flex:0 0 auto;stroke:#142848;fill:none}'
+      +'html[data-mt="teal"] .pkRow{background:#1B2B45;border-color:#3A4A66;color:#F4F0E8}'
+      +'html[data-mt="teal"] .pkRow svg{stroke:#F4F0E8}'
+      +'.pkOv{position:fixed;inset:0;z-index:9998;background:rgba(11,21,38,.55);display:flex;align-items:flex-end;justify-content:center;direction:rtl}'
+      +'.pkSh{width:100%;max-width:440px;max-height:72vh;overflow:auto;background:#FFFFFF;color:#142848;border-radius:18px 18px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 34px rgba(0,0,0,.28);font-family:inherit}'
+      +'html[data-mt="teal"] .pkSh{background:#16233B;color:#F4F0E8}'
+      +'.pkHd{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:10px}'
+      +'.pkX{background:transparent;border:0;color:#8A6A00;font-family:inherit;font-size:15px;font-weight:700;padding:6px 4px;cursor:pointer}'
+      +'html[data-mt="teal"] .pkX{color:#E0B024}'
+      +'.pkIt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(20,40,72,.12);padding:13px 4px;font-family:inherit;font-size:15px;text-align:right;color:inherit;cursor:pointer}'
+      +'html[data-mt="teal"] .pkIt{border-bottom-color:rgba(244,240,232,.16)}'
+      +'.pkIt.on{color:#8A6A00;font-weight:700}'
+      +'html[data-mt="teal"] .pkIt.on{color:#E0B024}'
+      +'.pkTick{font-size:13px}';
+    (document.head||document.documentElement).appendChild(st);
+  }
+  function label(row,sel){
+    var o=sel.options[sel.selectedIndex];
+    var v=row.querySelector('.pkVal');
+    v.textContent=o?o.textContent.trim():'—';
+  }
+  function openSheet(sel,row){
+    var ov=document.createElement('div'); ov.className='pkOv';
+    var sh=document.createElement('div'); sh.className='pkSh';
+    var hd=document.createElement('div'); hd.className='pkHd';
+    var tt=document.createElement('span'); tt.textContent=TITLES[sel.id]||'اختر';
+    var x=document.createElement('button'); x.type='button'; x.className='pkX'; x.textContent='إلغاء';
+    hd.appendChild(tt); hd.appendChild(x); sh.appendChild(hd);
+    function close(){ if(ov.parentNode)ov.parentNode.removeChild(ov); document.removeEventListener('keydown',esc); }
+    function esc(e){ if(e.key==='Escape')close(); }
+    for(var i=0;i<sel.options.length;i++){
+      (function(op){
+        var b=document.createElement('button'); b.type='button'; b.className='pkIt'+(op.selected?' on':'');
+        var t=document.createElement('span'); t.textContent=op.textContent.trim();
+        var k=document.createElement('span'); k.className='pkTick'; k.textContent=op.selected?'✓':'';
+        b.appendChild(t); b.appendChild(k);
+        b.addEventListener('click',function(){
+          if(sel.value!==op.value){ sel.value=op.value; sel.dispatchEvent(new Event('change',{bubbles:true})); }
+          label(row,sel); close();
+        });
+        sh.appendChild(b);
+      })(sel.options[i]);
+    }
+    ov.appendChild(sh);
+    x.addEventListener('click',close);
+    ov.addEventListener('click',function(e){ if(e.target===ov)close(); });
+    document.addEventListener('keydown',esc);
+    document.body.appendChild(ov);
+  }
+  function make(sel){
+    if(!sel||sel.__pk)return; sel.__pk=1;
+    var row=document.createElement('button');
+    row.type='button'; row.className='pkRow';
+    row.innerHTML='<span class="pkVal">—</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    sel.style.display='none'; sel.setAttribute('aria-hidden','true'); sel.tabIndex=-1;
+    sel.parentNode.insertBefore(row, sel.nextSibling);
+    label(row,sel);
+    row.addEventListener('click',function(){ openSheet(sel,row); });
+    sel.addEventListener('change',function(){ label(row,sel); });
+    try{ new MutationObserver(function(){ label(row,sel); }).observe(sel,{childList:true,subtree:true}); }catch(e){}
+    var n=0, iv=setInterval(function(){ label(row,sel); if(++n>40)clearInterval(iv); },500);
+  }
+  function build(){
+    addCss();
+    for(var i=0;i<IDS.length;i++) make(document.getElementById(IDS[i]));
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build);
+  build();
+  window.addEventListener('pageshow',build);
+  setInterval(build,1500);
+})();
