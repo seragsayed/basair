@@ -104,6 +104,9 @@ html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'QuranHa
 body.reading #top,body.reading #rule,body.reading #foot{display:none!important}
 body.reading #wrap{padding-top:calc(env(safe-area-inset-top) + 4px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 4px)!important;padding-left:6px!important;padding-right:6px!important}
 body.reading #page{flex:1 1 auto!important;margin:0!important;border:0!important;border-radius:0!important;padding:6px 4px!important;max-height:none!important}
+/* 935 — مؤشر التقدم المدمج: الجزء + النسبة */
+#prog{font-variant-numeric:tabular-nums;white-space:nowrap}
+#prog #pct{color:var(--teal)}
 </style>
 </head>
 <body>
@@ -111,7 +114,8 @@ body.reading #page{flex:1 1 auto!important;margin:0!important;border:0!important
   <div id="top">
     <span id="sizer"><button id="fmin" aria-label="تصغير الخط">−</button><button id="fplus" aria-label="تكبير الخط">+</button></span>
     <span id="tail"></span>
-    <span><span id="juz">—</span> · <span id="pno">—</span></span>
+    <span id="prog"><span id="juz">—</span> · <span id="pct">—</span></span>
+    <span id="pno" hidden>—</span>
     <button id="info">علامات</button>
     <button id="idxbtn" aria-label="فهرس">☰</button>
     <button id="rmode" aria-label="وضع القراءة">قراءة</button>
@@ -240,6 +244,7 @@ function render(){
 
   document.getElementById('pno').textContent='صفحة '+ar(page);
   document.getElementById('juz').textContent='جزء '+ar(juzOf(page));
+  try{ document.getElementById('pct').textContent = ar(Math.max(1,Math.round(page/604*100)))+'٪'; }catch(e){}
 
   var html='';
   ITEMS.forEach(function(x){
