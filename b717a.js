@@ -1,3 +1,4 @@
+(function(){var __of=window.fetch;var __up=null;window.fetch=function(u,o){try{var s=(typeof u==="string")?u:((u&&u.url)||"");if(s.indexOf("uthmani.json")>=0){if(!__up){__up=__of.call(window,u,o).catch(function(e){__up=null;throw e;});}return __up.then(function(r){return r.clone();});}}catch(e){}return __of.call(window,u,o);};})();
 
 
 
