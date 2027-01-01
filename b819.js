@@ -3,9 +3,6 @@
 (function(){
  function q(a){return [].slice.call(document.querySelectorAll(a));}
  function isDay(){
-   var mt=(document.documentElement.getAttribute('data-mt')||'').toLowerCase();
-   if(mt==='fajr'||mt==='teal'||mt==='sand') return true;
-   if(mt==='navy'||mt==='green'||mt==='amber'||mt==='dark') return false;
    return document.body.className.indexOf('mfx-night')<0;
  }
  function apply(){
@@ -42,9 +39,6 @@
 (function(){
  function q(a){return [].slice.call(document.querySelectorAll(a));}
  function isDay(){
-   var mt=(document.documentElement.getAttribute('data-mt')||'').toLowerCase();
-   if(mt==='fajr'||mt==='teal'||mt==='sand') return true;
-   if(mt==='navy'||mt==='green'||mt==='amber'||mt==='dark') return false;
    return document.body.className.indexOf('mfx-night')<0;
  }
  function apply(){
@@ -113,7 +107,7 @@
 /* ===== build 735 ===== */
 (function(){
  function q(a){return [].slice.call(document.querySelectorAll(a));}
- function isDay(){ return document.documentElement.getAttribute('data-mt')==='fajr'; }
+ function isDay(){ return document.body.className.indexOf('mfx-night')<0; }
  function apply(){
    var day=isDay();
    var col=day?'#142848':'#F4F0E8';
@@ -1543,3 +1537,16 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
 ;(function(){function tick(){try{var t=document.getElementById('toTop');if(t){t.style.setProperty('display','none','important');}var q=document.getElementById('hmQpct');if(q){q.style.setProperty('font-size','12px','important');}}catch(e){}}tick();setInterval(tick,150);if(window.MutationObserver){new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}})();
 
 ;(function(){try{var C={benisuef:5,cairo:5,giza:5,alex:5,mansoura:5,tanta:5,minya:5,assiut:5,sohag:5,luxor:5,aswan:5,kuwait:9,riyadh:4,jeddah:4,makkah:4,madinah:4,dubai:16,doha:10};var AR={5:'مصر',9:'الكويت',4:'السعودية',16:'الإمارات',10:'قطر',3:'رابطة العالم الإسلامي'};function S0(){try{return JSON.parse(localStorage.getItem('qr_v2')||'{}')||{};}catch(e){return {};}}function go(){var s=S0();if(!s.settings)return;var c=s.settings.city;if(!c||c==='geo')return;var want=(C[c]!=null)?C[c]:3;if(String(s.settings.method)!==String(want)){s.settings.method=want;try{localStorage.setItem('qr_v2',JSON.stringify(s));}catch(e){}try{for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&k.indexOf('qr_prayer_')===0)localStorage.removeItem(k);}}catch(e){}if(!sessionStorage.getItem('qr_mfix')){try{sessionStorage.setItem('qr_mfix','1');}catch(e){}setTimeout(function(){try{location.reload();}catch(e){}},300);}}}function lbl(){try{var s=S0();var c=s.settings&&s.settings.city;if(!c||c==='geo')return;var want=(C[c]!=null)?C[c]:3;var m=document.getElementById('hmMeth');if(!m)return;var nm=(window.METHODS||[]).filter(function(x){return String(x.id)===String(want);})[0];if(!nm)return;var tx='طريقة حساب المواقيت: '+nm.name+' — '+(AR[want]||'');if(m.textContent!==tx)m.textContent=tx;}catch(e){}}go();lbl();setInterval(lbl,400);setTimeout(go,1500);}catch(e){}})();
+
+/* build 896: placeholder + field colours scoped to the real theme */
+(function(){
+ if(window.__b896)return; window.__b896=1;
+ function paint(){
+  var s=document.getElementById('b896');
+  var c='body.mfx-night input::placeholder,body.mfx-night textarea::placeholder{color:rgba(244,240,232,.78)!important;-webkit-text-fill-color:rgba(244,240,232,.78)!important;opacity:1!important}'
+   +'body:not(.mfx-night) input::placeholder,body:not(.mfx-night) textarea::placeholder{color:rgba(20,40,72,.70)!important;-webkit-text-fill-color:rgba(20,40,72,.70)!important;opacity:1!important}';
+  if(!s){ s=document.createElement('style'); s.id='b896'; document.head.appendChild(s); }
+  if(s.textContent!==c) s.textContent=c;
+ }
+ paint(); setInterval(paint,300); window.addEventListener('pageshow',paint);
+})();
