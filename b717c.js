@@ -2059,15 +2059,7 @@ if (kill) { c.style.display = "none"; c.__idHidden = true; }
 }
 }
 
-function normalizeTheme() {
-var h = document.documentElement;
-var t = h.getAttribute("data-theme");
-if (t && t !== "teal" && t !== "navy") {
-h.setAttribute("data-theme", "teal");
-h.removeAttribute("data-dark");
-}
-}
-function run() { css(); hideThemeEntries(); hideLookCards(); normalizeTheme(); }
+function run() { css(); hideThemeEntries(); hideLookCards(); }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
 else run();
 setTimeout(run, 1200);
