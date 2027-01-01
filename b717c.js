@@ -9973,3 +9973,24 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
  document.addEventListener('click',function(){setTimeout(fix,600);},true);
 })();
+
+/* ===== build 741 ===== */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ function fix(){
+   var sh=document.querySelector('#rxs .rxs-sheet'); if(!sh) return;
+   var lbl=q('#rxs .r3-stations *').filter(function(e){return e.children.length===0 && /محطات البث/.test(e.textContent||'');})[0];
+   if(lbl){
+     lbl.style.setProperty('position','relative','important');
+     lbl.style.setProperty('z-index','20','important');
+     lbl.style.setProperty('text-align','right','important');
+     lbl.style.setProperty('padding-right','16px','important');
+     lbl.style.setProperty('display','block','important');
+     lbl.style.setProperty('margin','0 0 12px 0','important');
+     lbl.style.setProperty('background','transparent','important');
+   }
+ }
+ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fix,3200); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(fix,600);},true);
+})();
