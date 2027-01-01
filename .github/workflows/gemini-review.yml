@@ -1,7 +1,7 @@
 name: Gemini review
 on:
-  push:
-    branches: [main]
+  schedule:
+    - cron: '7 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,35 +15,76 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
       - run: npm install -g @google/gemini-cli
-      - name: Review changed files
+      - name: Review last hour of changes
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
-          git diff --name-only HEAD^ HEAD > /tmp/changed.txt || true
+          SINCE="75 minutes ago"
+          git log --since="$SINCE" --pretty=format:'- %h %s' > /tmp/commits.txt || true
+          git log --since="$SINCE" --name-only --pretty=format: | sort -u | grep -v '^$' \
+            | grep -Ei '\.(html|css|js|json|md|txt|yml|yaml)$' > /tmp/changed.txt || true
+          if [ ! -s /tmp/commits.txt ]; then echo "لا كوميتات في الفترة"; exit 0; fi
           {
-            echo "راجع التغييرات دي في تطبيق ويب ثابت، واكتب ملاحظاتك في صورة قائمة مرقمة قصيرة:"
-            echo "١) أي خطأ برمجي أو كود ميت"
-            echo "٢) أي مشكلة تباين ألوان (نص قريب من لون خلفيته)"
-            echo "٣) أي نص عربي مكتوب بلهجة عامية أو فيه خطأ إملائي"
-            echo "اكتب بالفصحى، من غير كلام زيادة."
+            echo "أنت تراجع تغييرات آخر ساعة في تطبيق ويب ثابت (بصائر — قرآن وأذكار ومواقيت، HTML/CSS/JS)."
+            echo "قواعد إلزامية:"
+            echo "١) كل ملاحظة لازم يكون معاها: الملف + السطر أو اسم البلوك + درجة الخطورة (عالية/متوسطة/منخفضة) + اقتباس السطر من الكود كإثبات."
+            echo "٢) ممنوع أي ملاحظة عن تباين الألوان من غير حساب النسبة رقميًا وكتابتها (مثال: 4.2:1)."
+            echo "٣) ممنوع التعليق على اللهجة العامية في تعليقات الكود؛ اللهجة ممنوعة فقط في النصوص التي تظهر للمستخدم."
+            echo "٤) كل ملف بين <FILE path=\"...\"> و </FILE>. لو مكتوب truncated=\"true\" فالنص مقصوص قصدًا لطول الملف — لا تعتبر نهايته خطأ برمجي."
+            echo "٥) راجع الملفات المذكورة فقط، ولا تخترع أسماء ملفات أو قواعد غير موجودة."
+            echo "٦) اكتب بالفصحى، قائمة مرقمة قصيرة، بلا كلام زائد. لو ما فيش ملاحظات اكتب: لا ملاحظات."
             echo
-            while read -r f; do [ -f "$f" ] && echo "=== $f ===" && head -c 12000 "$f"; done < /tmp/changed.txt
+            echo "الكوميتات في الفترة:"
+            cat /tmp/commits.txt
+            echo
+            total=0
+            while read -r f; do
+              [ -f "$f" ] || continue
+              sz=$(wc -c < "$f")
+              if [ $((total + sz)) -gt 180000 ]; then
+                echo "<FILE path=\"$f\" bytes=\"$sz\" skipped=\"over-budget\"/>"
+                continue
+              fi
+              total=$((total + sz))
+              if [ "$sz" -le 40000 ]; then
+                echo "<FILE path=\"$f\" bytes=\"$sz\">"
+                cat "$f"
+                echo
+                echo "</FILE>"
+              else
+                echo "<FILE path=\"$f\" bytes=\"$sz\" truncated=\"true\">"
+                head -c 40000 "$f"
+                echo
+                echo "</FILE>"
+              fi
+            done < /tmp/changed.txt
           } > /tmp/prompt.txt
           gemini --skip-trust -m gemini-3.5-flash-lite -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
           grep -viE '256-color|Ripgrep is not available|\[STARTUP\]|terminal with at least' /tmp/out.md > /tmp/clean.md || true
-          head -c 50000 /tmp/clean.md > /tmp/final.md
-      - name: Post as issue
+          head -c 60000 /tmp/clean.md > /tmp/final.md
+      - name: Post as one issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ ! -s /tmp/final.md ]; then echo "Gemini returned nothing; skipping issue."; exit 0; fi
-          if grep -qiE 'TerminalQuotaError|ApiError|ModelNotFoundError|Error when talking to Gemini API|exhausted your daily quota|fetch failed|status 503|UNAVAILABLE|quota' /tmp/final.md; then
+          if [ ! -s /tmp/final.md ]; then echo "Gemini returned nothing; skipping."; exit 0; fi
+          if grep -qiE 'TerminalQuotaError|ApiError|ModelNotFoundError|Error when talking to Gemini API|exhausted your daily quota|fetch failed|status 503|UNAVAILABLE' /tmp/final.md; then
             echo "Gemini API error; skipping issue."; exit 0
           fi
-          gh issue create --title "مراجعة Gemini — ${GITHUB_SHA::7}" --body-file /tmp/final.md || true
+          if grep -q 'لا ملاحظات' /tmp/final.md; then echo "No notes; skipping issue."; exit 0; fi
+          {
+            echo "الفترة: آخر 75 دقيقة — حتى $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo
+            echo "الكوميتات المشمولة:"
+            cat /tmp/commits.txt
+            echo
+            echo "---"
+            echo
+            cat /tmp/final.md
+          } > /tmp/body.md
+          gh issue create --title "مراجعة Gemini — $(date -u '+%Y-%m-%d %H:%M UTC')" --body-file /tmp/body.md || true
