@@ -1971,9 +1971,11 @@ var diff = Math.max(0, target-now);
 var leftMin = Math.floor(diff/60000);
 var _pl = $("prayerPlace"); 
 if(_pl) _pl.textContent = city().name;
-$("nextName").textContent = obj.name;
-$("nextTime").textContent = fmtTimeAr(tstr);
-$("countdown").textContent = "المتبقي " + arDur(leftMin);
+var _nn=$("nextName"), _nt=$("nextTime"), _cd=$("countdown");
+if(!_nn || !_nt || !_cd) return;
+_nn.textContent = obj.name;
+_nt.textContent = fmtTimeAr(tstr);
+_cd.textContent = "المتبقي " + arDur(leftMin);
 }
 
 function notifySupported(){ return ("Notification" in window); }
