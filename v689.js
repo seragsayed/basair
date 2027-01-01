@@ -1,4 +1,4 @@
-/* build 691 - toTop: strip app inline style, all layout/colors from CSS; borders 1.5px explicit */
+/* build 692 - toTop: strip app inline style, all layout/colors from CSS; borders 1.5px explicit */
 (function(){
   var css=[
    'html body .qcard{background:#142848!important;border:1px solid rgba(224,176,36,.28)!important}',
@@ -48,14 +48,38 @@
       }
     }
   }
+
+  function enforce(){
+    var t=document.getElementById('toTop');
+    if(t){
+      t.style.setProperty('background','#F4F0E8','important');
+      t.style.setProperty('border','1.5px solid #E0B024','important');
+      t.style.setProperty('color','#142848','important');
+      var sv=t.querySelector('svg');
+      if(sv){sv.style.setProperty('stroke','#142848','important');sv.style.setProperty('fill','none','important');}
+    }
+    var nb=document.querySelectorAll('.f-navrow button');
+    var night=document.body.className.indexOf('mfx-night')>-1;
+    for(var i=0;i<nb.length;i++){
+      nb[i].style.setProperty('border','1.5px solid '+(night?'rgba(244,240,232,.30)':'rgba(20,40,72,.30)'),'important');
+    }
+  }
+  function watchTop(){
+    var t=document.getElementById('toTop');
+    if(!t||t.__b692w)return;
+    t.__b692w=1;
+    try{
+      new MutationObserver(function(){enforce();}).observe(t,{attributes:true,attributeFilter:['style','class']});
+    }catch(e){}
+  }
   function apply(){
-    var s=document.getElementById('b691');
-    if(!s){s=document.createElement('style');s.id='b691';document.head.appendChild(s);}
+    var s=document.getElementById('b692');
+    if(!s){s=document.createElement('style');s.id='b692';document.head.appendChild(s);}
     s.textContent=css;
-    stripTop(); markNav();
+    stripTop(); markNav(); enforce(); watchTop(); setTimeout(function(){enforce();watchTop();},800); setTimeout(function(){enforce();},2200);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
   window.addEventListener('pageshow',apply);
   document.addEventListener('click',function(){setTimeout(function(){stripTop();markNav();},600);},true);
-  window.addEventListener('scroll',stripTop,{passive:true});
+  window.addEventListener('scroll',function(){stripTop();enforce();},{passive:true});
 })();
