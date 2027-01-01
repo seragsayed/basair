@@ -1544,7 +1544,9 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
  function paint(){
   var s=document.getElementById('b896');
   var c='body.mfx-night input::placeholder,body.mfx-night textarea::placeholder{color:rgba(244,240,232,.78)!important;-webkit-text-fill-color:rgba(244,240,232,.78)!important;opacity:1!important}'
-   +'body:not(.mfx-night) input::placeholder,body:not(.mfx-night) textarea::placeholder{color:rgba(20,40,72,.70)!important;-webkit-text-fill-color:rgba(20,40,72,.70)!important;opacity:1!important}';
+   +'body:not(.mfx-night) input::placeholder,body:not(.mfx-night) textarea::placeholder{color:rgba(20,40,72,.70)!important;-webkit-text-fill-color:rgba(20,40,72,.70)!important;opacity:1!important}'
+   +'body:not(.mfx-night) .hm-meth{color:#3A4760!important}'
+   +'body.mfx-night .hm-meth{color:rgba(244,240,232,.82)!important}';
   if(!s){ s=document.createElement('style'); s.id='b896'; document.head.appendChild(s); }
   if(s.textContent!==c) s.textContent=c;
  }
