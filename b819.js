@@ -1257,3 +1257,6 @@
   document.addEventListener('click',function(){ setTimeout(tick,300); },true);
   window.addEventListener('pageshow',function(){ loadAt(); tick(); });
 })();
+
+/* build 829: hide scrollbar */
+(function(){var e=document.createElement('style');e.id='b829css';e.textContent='html,body{overflow-x:hidden}html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}';var hd=document.head||document.documentElement;hd.appendChild(e);})();
