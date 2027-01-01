@@ -49,27 +49,9 @@ jobs:
             echo "الكوميتات في الفترة:"
             cat /tmp/commits.txt
             echo
-            total=0
-            while read -r f; do
-              [ -f "$f" ] || continue
-              sz=$(wc -c < "$f")
-              if [ $((total + sz)) -gt 180000 ]; then
-                echo "<FILE path=\"$f\" bytes=\"$sz\" skipped=\"over-budget\"/>"
-                continue
-              fi
-              total=$((total + sz))
-              if [ "$sz" -le 40000 ]; then
-                echo "<FILE path=\"$f\" bytes=\"$sz\">"
-                cat "$f"
-                echo
-                echo "</FILE>"
-              else
-                echo "<FILE path=\"$f\" bytes=\"$sz\" truncated=\"true\">"
-                head -c 40000 "$f"
-                echo
-                echo "</FILE>"
-              fi
-            done < /tmp/changed.txt
+            echo "الديف (git log -p) لآخر ٧٥ دقيقة — قد ينتهي في منتصف سطر، لا تعتبر ذلك خطأ:"
+            git log --since="$SINCE" -p --unified=3 --no-color -- \
+              '*.html' '*.css' '*.js' '*.json' '*.yml' '*.yaml' | head -c 180000
           } > /tmp/prompt.txt
           gemini --skip-trust -m gemini-3.5-flash-lite -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
           grep -viE '256-color|Ripgrep is not available|\[STARTUP\]|terminal with at least' /tmp/out.md > /tmp/clean.md || true
