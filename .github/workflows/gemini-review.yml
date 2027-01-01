@@ -57,7 +57,7 @@ jobs:
           grep -viE '256-color|Ripgrep is not available|\[STARTUP\]|terminal with at least' /tmp/out.md > /tmp/clean.md || true
           head -c 60000 /tmp/clean.md > /tmp/raw.md
           python3 .github/scripts/verify_notes.py
-          echo "verifier: $(head -1 /tmp/final.md)" >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/summary.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Post as one issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
