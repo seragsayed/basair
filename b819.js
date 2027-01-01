@@ -1349,3 +1349,6 @@
 
 /* build 836: strip inline colors inside radio sheet */
 (function(){function strip(){var root=document.getElementById('rxs');if(!root)return;var els=root.querySelectorAll('.r3-card,.r3-card *,.b751grp,.r3-freq,.r3-title,.r3-bc,.r3-nm');for(var i=0;i<els.length;i++){var e=els[i];if(e.style){e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color');}if(e.tagName==='svg'||e.tagName==='SVG'){e.style.removeProperty('stroke');e.style.removeProperty('fill');}var ch=e.children;for(var j=0;j<ch.length;j++){if(ch[j].style){ch[j].style.removeProperty('color');ch[j].style.removeProperty('stroke');ch[j].style.removeProperty('fill');}}}}strip();setInterval(strip,600);window.addEventListener('pageshow',strip);})();
+
+/* build 844: radio stations row starts at the first card */
+(function(){function start(){var c=document.querySelector('#rxs .r3-cards');if(!c)return;var max=c.scrollWidth-c.clientWidth;if(max>0&&c.scrollLeft!==max)c.scrollLeft=max;}var r=document.getElementById('rxs');if(!r)return;var was=r.classList.contains('on');try{new MutationObserver(function(){var on=r.classList.contains('on');if(on&&!was){setTimeout(start,350);setTimeout(start,900);}was=on;}).observe(r,{attributes:true,attributeFilter:['class']});}catch(e){}if(r.classList.contains('on')){setTimeout(start,350);}})();
