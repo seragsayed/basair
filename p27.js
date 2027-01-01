@@ -1194,7 +1194,7 @@
         go.disabled = true;
         st.textContent = "جارٍ قراءة قائمة الملفات…";
         swInfo().then(function (info) {
-          st.textContent = "بيمسح النسخة القديمة…";
+          st.textContent = "جارٍ مسح النسخة القديمة…";
           return shellCaches().then(function (names) {
             return Promise.all(names.map(function (n) { return caches.delete(n); })).then(function () {
               return info;
@@ -1214,7 +1214,7 @@
           }
         }).then(function () {
           lsSet(K_FLASH, "تم تحديث المحتوى — إعداداتك كما هي");
-          st.textContent = "خلص — بيعيد التحميل…";
+          st.textContent = "انتهى — جارٍ إعادة التحميل…";
           setTimeout(function () { location.reload(); }, 600);
         }).catch(function () {
           go.disabled = false;
