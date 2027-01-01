@@ -1539,3 +1539,5 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
  function boot(){ st(); fix(); setInterval(function(){st();fix();},200); try{new MutationObserver(fix).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style']});}catch(e){} }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+;(function(){function tick(){try{var t=document.getElementById('toTop');if(t){t.style.setProperty('display','none','important');}var q=document.getElementById('hmQpct');if(q){q.style.setProperty('font-size','12px','important');}}catch(e){}}tick();setInterval(tick,150);if(window.MutationObserver){new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}})();
