@@ -980,3 +980,10 @@ html body #view-home #hmPrayers .hm-pc.on *:not(#zz){
   -webkit-text-fill-color:#142848 !important;
   opacity:1 !important;
 }
+
+
+
+/* v695 — جزء/حزب/ربع: حد صريح من الـCSS (الـJS بيتمسح) */
+html body .f-navrow button{border:1.5px solid rgba(20,40,72,.30)!important}
+html[data-theme="navy"] body .f-navrow button{border:1.5px solid rgba(244,240,232,.30)!important}
+html body.mfx-night .f-navrow button{border:1.5px solid rgba(244,240,232,.30)!important}
