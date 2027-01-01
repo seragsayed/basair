@@ -894,3 +894,7 @@ html[data-theme="navy"] body:not(#zz) #hmPct,
 html[data-theme="navy"] body:not(#zz) #hmPct *,
 html[data-theme="navy"] body:not(#zz) #hmStreak,
 html[data-theme="navy"] body:not(#zz) #hmStreak *{color:#F4F0E8!important;-webkit-text-fill-color:#F4F0E8!important}
+
+/* 641: زر «فوق» — مسافة آمنة: ملتصق فوق شريط المشغل بـ12px بدل ما يعوم في نص المحتوى */
+html body:not(#zz) #toTop{position:fixed!important;bottom:152px!important;right:14px!important;z-index:28!important;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 1.5px #E0B024!important}
+html body:not(#zz) #toTop svg{stroke:#E0B024!important;color:#E0B024!important}
