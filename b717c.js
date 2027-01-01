@@ -10390,3 +10390,22 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){ setTimeout(fix,400); },true);
  window.addEventListener('pageshow',boot);
 })();
+
+/* ===== build 761 ===== */
+(function(){
+ var n=0;
+ function fix(){
+   var s=document.querySelector('#rxs .rxs-sheet');
+   if(s && s.style.getPropertyValue('overflow-y')!=='auto'){ try{ s.style.setProperty('overflow-y','auto','important'); }catch(e){} }
+ }
+ function boot(){
+   fix();
+   var iv=setInterval(function(){ n++; fix(); if(n>240) clearInterval(iv); },500);
+   var rxs=document.getElementById('rxs');
+   if(rxs && window.MutationObserver){
+     try{ var mo=new MutationObserver(fix); mo.observe(rxs,{attributes:true,attributeFilter:['class'],childList:true,subtree:false}); }catch(e){}
+   }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ window.addEventListener('pageshow',boot);
+})();
