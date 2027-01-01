@@ -176,7 +176,7 @@ var LS={
 var VFP=(function(){try{return JSON.parse(localStorage.getItem('vf_prefs_v1')||'{}')||{}}catch(e){return {}}})();
 var MARKS = (VFP.waqf ? VFP.waqf!=='off' : LS.get('mtxmarks','0')==='1');
 var _tp=Number(VFP.tpsize); if(!(_tp>=0.7&&_tp<=1.6)) _tp=1;
-var FSIZE = Math.round(30*_tp), USERFS = LS.get('mtxfsuser','0')==='1';
+var FSIZE = Math.round(30*_tp), USERFS = (typeof VFP.tpsize !== 'undefined') ? true : (LS.get('mtxfsuser','0')==='1');
 var RECITER = LS.get('mtxreciter','ar.alafasy');
 if(VFP.font==='amiri'){var st=document.createElement('style');st.id='mfxAmiri';st.textContent='#page{font-family:AmiriQ,QuranHafs,serif}';document.head.appendChild(st);var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/400.css';document.head.appendChild(lk);}
 var REPEAT = parseInt(LS.get('mtxrepeat','0'),10)||0;
