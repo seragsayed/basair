@@ -1,4 +1,4 @@
-/* build 692 - toTop: strip app inline style, all layout/colors from CSS; borders 1.5px explicit */
+/* build 693 - toTop: strip app inline style, all layout/colors from CSS; borders 1.5px explicit */
 (function(){
   var css=[
    'html body .qcard{background:#142848!important;border:1px solid rgba(224,176,36,.28)!important}',
@@ -66,20 +66,20 @@
   }
   function watchTop(){
     var t=document.getElementById('toTop');
-    if(!t||t.__b692w)return;
-    t.__b692w=1;
+    if(!t||t.__b693w)return;
+    t.__b693w=1;
     try{
       new MutationObserver(function(){enforce();}).observe(t,{attributes:true,attributeFilter:['style','class']});
     }catch(e){}
   }
   function apply(){
-    var s=document.getElementById('b692');
-    if(!s){s=document.createElement('style');s.id='b692';document.head.appendChild(s);}
+    var s=document.getElementById('b693');
+    if(!s){s=document.createElement('style');s.id='b693';document.head.appendChild(s);}
     s.textContent=css;
     stripTop(); markNav(); enforce(); watchTop(); setTimeout(function(){enforce();watchTop();},800); setTimeout(function(){enforce();},2200);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
   window.addEventListener('pageshow',apply);
-  document.addEventListener('click',function(){setTimeout(function(){stripTop();markNav();},600);},true);
+  document.addEventListener('click',function(){setTimeout(function(){stripTop();markNav();enforce();},600);setTimeout(function(){enforce();},1600);},true);
   window.addEventListener('scroll',function(){stripTop();enforce();},{passive:true});
 })();
