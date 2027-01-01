@@ -9762,3 +9762,14 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){setTimeout(fixChips,600);},true);
  setTimeout(fixChips,900); setTimeout(fixChips,2200); setTimeout(fixChips,4000);
 })();
+
+/* ===== build 734 ===== */
+(function(){
+ var css='#view-home .hm-hello h1{font-size:44px!important}'
+ +'html[data-mt] #view-home .hm-hello h1{font-size:44px!important;line-height:1.45!important}'
+ +'html[data-mt="fajr"] #view-home .hm-hello h1{font-size:44px!important}';
+ function apply(){ var s=document.getElementById('b734'); if(!s){s=document.createElement('style');s.id='b734';document.head.appendChild(s);} if(s.textContent!==css)s.textContent=css; }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ setTimeout(apply,900); setTimeout(apply,2500);
+})();
