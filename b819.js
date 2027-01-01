@@ -9,15 +9,7 @@
    var day=isDay();
    var col=day?'#142848':'#F4F0E8';
    var bg=day?'#FFFFFF':'rgba(244,240,232,.10)';
-   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';
-   q('input,textarea,select').forEach(function(e){
-     var t=(e.type||'').toLowerCase();
-     if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
-     e.style.setProperty('color',col,'important');
-     e.style.setProperty('background',bg,'important');
-     e.style.setProperty('border',bd,'important');
-     e.style.setProperty('caret-color',col,'important');
-   });
+   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';/* 931: حقول الإدخال ستايلها ثابت في bundle-teal.css — مفيش كتابة inline بعد الرسم */
    q('nav .cfab.on .lbl').forEach(function(e){ e.style.setProperty('color',col,'important'); });
    q('.p26-tile.sel small').forEach(function(e){ e.style.setProperty('color',col,'important'); });
    var s=document.getElementById('b730');
@@ -45,15 +37,7 @@
    var day=isDay();
    var col=day?'#142848':'#F4F0E8';
    var bg=day?'#FFFFFF':'#1D3559';
-   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';
-   q('input,textarea,select').forEach(function(e){
-     var t=(e.type||'').toLowerCase();
-     if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
-     e.style.setProperty('color',col,'important');
-     e.style.setProperty('background',bg,'important');
-     e.style.setProperty('border',bd,'important');
-     e.style.setProperty('caret-color',col,'important');
-   });
+   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';/* 931: حقول الإدخال ستايلها ثابت في bundle-teal.css — مفيش كتابة inline بعد الرسم */
    q('nav .cfab.on .lbl').forEach(function(e){ e.style.setProperty('color',col,'important'); });
    q('.p26-tile.sel small').forEach(function(e){ e.style.setProperty('color',col,'important'); });
    var s=document.getElementById('b732');
@@ -112,15 +96,7 @@
    var day=isDay();
    var col=day?'#142848':'#F4F0E8';
    var bg=day?'#FFFFFF':'#1D3559';
-   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';
-   q('input,textarea,select').forEach(function(e){
-     var t=(e.type||'').toLowerCase();
-     if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
-     e.style.setProperty('color',col,'important');
-     e.style.setProperty('background',bg,'important');
-     e.style.setProperty('border',bd,'important');
-     e.style.setProperty('caret-color',col,'important');
-   });
+   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';/* 931: حقول الإدخال ستايلها ثابت في bundle-teal.css — مفيش كتابة inline بعد الرسم */
    q('nav .cfab.on .lbl').forEach(function(e){ e.style.setProperty('color',col,'important'); });
    q('.p26-tile.sel small').forEach(function(e){ e.style.setProperty('color',col,'important'); });
    q('select option').forEach(function(e){ e.style.setProperty('color',col,'important'); e.style.setProperty('background',bg,'important'); });
