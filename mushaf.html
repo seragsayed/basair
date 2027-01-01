@@ -173,9 +173,12 @@ var LS={
   set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 };
 
-var MARKS = LS.get('mtxmarks','0')==='1';
-var FSIZE = parseInt(LS.get('mtxfs','30'),10)||30, USERFS = LS.get('mtxfsuser','0')==='1';
+var VFP=(function(){try{return JSON.parse(localStorage.getItem('vf_prefs_v1')||'{}')||{}}catch(e){return {}}})();
+var MARKS = (VFP.waqf ? VFP.waqf!=='off' : LS.get('mtxmarks','0')==='1');
+var _tp=Number(VFP.tpsize); if(!(_tp>=0.7&&_tp<=1.6)) _tp=1;
+var FSIZE = Math.round(30*_tp), USERFS = LS.get('mtxfsuser','0')==='1';
 var RECITER = LS.get('mtxreciter','ar.alafasy');
+if(VFP.font==='amiri'){var st=document.createElement('style');st.id='mfxAmiri';st.textContent='#page{font-family:AmiriQ,QuranHafs,serif}';document.head.appendChild(st);var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://cdn.jsdelivr.net/npm/@fontsource/amiri@5/400.css';document.head.appendChild(lk);}
 var REPEAT = parseInt(LS.get('mtxrepeat','0'),10)||0;
 var BOOKS = (LS.get('mtxbooks','')||'').split(',').filter(Boolean).map(Number);
 var READ = parseInt(LS.get('mtxread','0'),10)||0;
@@ -267,7 +270,7 @@ var BASE=30;
 function setFs(v,manual){
   FSIZE=Math.max(16,Math.min(44,v));
   document.getElementById('wrap').style.setProperty('--fs',FSIZE+'px');
-  if(manual){USERFS=true;LS.set('mtxfs',FSIZE);LS.set('mtxfsuser','1');}
+  if(manual){USERFS=true;LS.set('mtxfs',FSIZE);LS.set('mtxfsuser','1');try{var _p=JSON.parse(localStorage.getItem('vf_prefs_v1')||'{}')||{};_p.tpsize=Math.round(FSIZE/30*100)/100;localStorage.setItem('vf_prefs_v1',JSON.stringify(_p));}catch(e){}}
 }
 
 /* ---------- تلاوة ---------- */
@@ -465,7 +468,7 @@ document.getElementById('info').addEventListener('click',function(){document.get
 document.getElementById('ok').addEventListener('click',function(){document.getElementById('sheet').classList.remove('open')});
 document.getElementById('marksw').addEventListener('click',function(){
   MARKS=!MARKS; this.setAttribute('aria-checked',MARKS?'true':'false');
-  LS.set('mtxmarks',MARKS?'1':'0'); render();
+  LS.set('mtxmarks',MARKS?'1':'0'); try{var _p2=JSON.parse(localStorage.getItem('vf_prefs_v1')||'{}')||{};_p2.waqf=MARKS?'on':'off';localStorage.setItem('vf_prefs_v1',JSON.stringify(_p2));}catch(e){} render();
 });
 document.getElementById('idxbtn').addEventListener('click',function(){openIdx(curTab)});
 document.getElementById('idxclose').addEventListener('click',closeSheets);
