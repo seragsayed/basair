@@ -10547,3 +10547,76 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){ setTimeout(tick,500); },true);
  window.addEventListener('pageshow',boot);
 })();
+
+/* ===== build 766 ===== */
+(function(){
+ var LKEY='qr_ll_v1';
+ function $(i){return document.getElementById(i);}
+ function q(a,r){return [].slice.call((r||document).querySelectorAll(a));}
+ function ll(){ try{ return JSON.parse(localStorage.getItem(LKEY)||'[]'); }catch(e){ return []; } }
+ function saveLL(a){ try{ localStorage.setItem(LKEY,JSON.stringify(a)); }catch(e){} }
+ function toast(m){ var d=$('b763t'); if(!d){ d=document.createElement('div'); d.id='b763t'; d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:2147483646;background:#142848;color:#F4F0E8;font:600 12.5px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px;direction:rtl'; document.body.appendChild(d);} d.textContent=m; clearTimeout(d._t); d._t=setTimeout(function(){ try{ d.remove(); }catch(e){} },1800); }
+ function curName(){ var c=document.querySelector('#rxs .r3-card.is-on'); return c?String(c.textContent||'').replace(/مباشر/g,'').trim():''; }
+ function addBtn(){
+   if($('b763add')) { syncLbl(); return; }
+   var st=document.querySelector('#rxs .r3-stations'); if(!st) return;
+   var b=document.createElement('button'); b.type='button'; b.id='b763add';
+   b.style.cssText='font:600 11px/1 inherit;padding:5px 10px;border-radius:999px;border:1px solid rgba(224,176,36,.5);background:transparent;color:inherit;white-space:nowrap;cursor:pointer';
+   b.textContent='استمع لاحقاً';
+   b.addEventListener('click',function(ev){
+     ev.stopPropagation(); ev.preventDefault();
+     var n=curName(); if(!n){ toast('اختر محطة أولاً'); return; }
+     var a=ll();
+     if(a.indexOf(n)>-1){ a=a.filter(function(x){return x!==n;}); toast('اتشالت من الطابور'); }
+     else { a.push(n); toast('اتضافت للطابور'); }
+     saveLL(a); syncLbl(); render();
+   });
+   var row=document.createElement('div'); row.id='b765row';
+   row.style.cssText='display:flex;justify-content:flex-end;align-items:center;padding:0 2px 4px;direction:ltr';
+   row.appendChild(b);
+   var cb=st.querySelector('.r3-cards');
+   if(cb) st.insertBefore(row,cb); else st.appendChild(row);
+ }
+ function syncLbl(){
+   var b=$('b763add'); if(!b) return;
+   var n=curName(), a=ll();
+   b.textContent = (n && a.indexOf(n)>-1) ? 'في الطابور ✓' : 'استمع لاحقاً';
+ }
+ function render(){
+   var v=$('view-queue'); if(!v) return;
+   var a=ll(), host=$('b763q');
+   if(!host){ host=document.createElement('div'); host.id='b763q'; host.style.cssText='padding:8px 16px;direction:rtl'; v.insertBefore(host, v.firstChild); }
+   host.innerHTML='';
+   var h=document.createElement('div'); h.textContent='استمع لاحقاً ('+a.length+')'; h.style.cssText='font:600 13px/1.6 inherit;padding:6px 0'; host.appendChild(h);
+   if(!a.length){ var e=document.createElement('div'); e.textContent='الطابور فاضي'; e.style.cssText='font-size:12px;opacity:.75;padding:4px 0'; host.appendChild(e); }
+   a.forEach(function(n){
+     var r=document.createElement('div'); r.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(224,176,36,.22)';
+     var s=document.createElement('button'); s.type='button'; s.textContent=n; s.style.cssText='flex:1;text-align:right;background:transparent;border:0;color:inherit;font:600 12.5px/1.4 inherit;cursor:pointer';
+     s.addEventListener('click',function(){
+       try{ if(window.QR&&QR.showView) QR.showView('radio'); }catch(e){}
+       setTimeout(function(){ q('#rxs .r3-card').forEach(function(c){ if(String(c.textContent||'').indexOf(n.split(' ')[0])>-1) c.click(); }); },700);
+     });
+     var d=document.createElement('button'); d.type='button'; d.textContent='حذف'; d.style.cssText='font:600 11px/1 inherit;padding:5px 10px;border-radius:999px;border:1px solid rgba(224,176,36,.5);background:transparent;color:inherit;cursor:pointer';
+     d.addEventListener('click',function(){ saveLL(ll().filter(function(x){return x!==n;})); render(); syncLbl(); });
+     r.appendChild(s); r.appendChild(d); host.appendChild(r);
+   });
+   if(a.length){
+     var c=document.createElement('button'); c.type='button'; c.textContent='تفريغ الطابور';
+     c.style.cssText='margin-top:10px;font:600 11px/1 inherit;padding:6px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.5);background:transparent;color:inherit;cursor:pointer';
+     c.addEventListener('click',function(){ saveLL([]); render(); syncLbl(); });
+     host.appendChild(c);
+   }
+ }
+ function tick(){ addBtn(); render(); }
+ function boot(){
+   tick();
+   [300,900,1800,3000].forEach(function(t){ setTimeout(tick,t); });
+   var rxs=$('rxs');
+   if(rxs && window.MutationObserver){ try{ var mo=new MutationObserver(function(){ if(mo._t) return; mo._t=setTimeout(function(){ mo._t=null; tick(); },200); }); mo.observe(rxs,{childList:true,subtree:true}); }catch(e){} }
+   var vq=$('view-queue');
+   if(vq && window.MutationObserver){ try{ var mo2=new MutationObserver(function(){ if(mo2._t) return; mo2._t=setTimeout(function(){ mo2._t=null; render(); },200); }); mo2.observe(vq,{childList:true}); }catch(e){} }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){ setTimeout(tick,500); },true);
+ window.addEventListener('pageshow',boot);
+})();
