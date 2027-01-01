@@ -980,7 +980,7 @@ try{ ax.pause(); }catch(e){}
 try{ ax.removeAttribute("src"); ax.load(); }catch(e){}
 msHandBack();
 renderAll();
-toast("اتمسحت القائمة");
+toast("تم مسح القائمة");
 });
 var sr = $("axSleepRow");
 if(sr) Array.prototype.forEach.call(sr.querySelectorAll(".chip"), function(c){
@@ -7345,7 +7345,7 @@ return;
 khCopyPlain(link);
 }
 function khCopyPlain(link) {
-function ok() { toast("الرابط اتنسخ — ابعته للي معاك"); }
+function ok() { toast("تم نسخ الرابط — أرسله إلى من معك"); }
 function fb() {
 var ta = el("textarea");
 ta.value = link;
@@ -7429,7 +7429,7 @@ if (!me) { toast("اكتب اسمك"); $("q24KhNewMe").focus(); return; }
 write(ME_KEY, me);
 khSet({ v: 1, id: newId(), name: nm, at: dayKey(), juz: {} });
 khRender();
-toast("الختمة بدأت — ابعت الرابط للي معاك");
+toast("بدأت الختمة — أرسل الرابط إلى من معك");
 });
 $("q24KhShare").addEventListener("click", function () {
 var s = khGet();
@@ -7453,7 +7453,7 @@ $("q24KhReset").addEventListener("click", function () {
 if (!window.confirm("تمسح الختمة من الجهاز؟")) return;
 try { localStorage.removeItem(KH_KEY); } catch (e) { }
 khRender();
-toast("اتمسحت");
+toast("تم المسح");
 });
 }
 
@@ -7960,7 +7960,7 @@ return false;
 }
 list.items.push(item);
 saveD();
-toast("اتضافت " + surahTitle(item.s) + " لـ«" + list.name + "»");
+toast("أُضيفت " + surahTitle(item.s) + " لـ«" + list.name + "»");
 return true;
 }
 function addItem() {

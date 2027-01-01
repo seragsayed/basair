@@ -208,7 +208,7 @@
       inp.addEventListener("change", function () {
         setSimple(inp.checked);
         m.lastChild.textContent = inp.checked ? "مفعّل الآن" : "مقفول الآن";
-        toast(inp.checked ? "الوضع البسيط اتفعّل" : "الوضع البسيط اتقفل");
+        toast(inp.checked ? "تم تفعيل الوضع البسيط" : "تم إيقاف الوضع البسيط");
         paintCard();
       });
       box.appendChild(row);
@@ -502,7 +502,7 @@
           applyHome(true);
           render();
           paintCard();
-          toast("رجعت الشاشة الرئيسية زي الأول");
+          toast("عادت الشاشة الرئيسية إلى حالتها الأولى");
         });
       });
       box.appendChild(row2(btn("تمام", "pri", closeSheet), def));
@@ -698,7 +698,7 @@
       box.appendChild(mk("div", "p27-note", "الأرقام كلها من جهازك — لا يخرج شيء إلى أي خادم. عدّاد الاستماع والأذكار يُسجَّل من يوم تشغيل هذه النسخة؛ القراءة والورد عندهم تاريخ من الأول."));
       var dl = btn("تنزيل CSV", "pri", function () { downloadCsv(); });
       var cp = btn("نسخ", "", function () {
-        copyText(csvText(), "الجدول اتنسخ", "تعذّر النسخ — جرّب التنزيل");
+        copyText(csvText(), "تم نسخ الجدول", "تعذّر النسخ — جرّب التنزيل");
       });
       box.appendChild(row2(cp, dl));
     });

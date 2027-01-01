@@ -620,7 +620,7 @@
       var on = !saver();
       setCfg({ saver: on ? 1 : 0 });
       paint();
-      toast(on ? "موفّر البيانات يعمل — لا تحميل تلقائي أو جماعي" : "موفّر البيانات اتقفل", on ? "info" : "ok");
+      toast(on ? "موفّر البيانات يعمل — لا تحميل تلقائي أو جماعي" : "تم إيقاف موفّر البيانات", on ? "info" : "ok");
       return;
     }
     if (act === "rec") { sub = rid; loadJuz(function () { paint(); }); return; }
@@ -673,7 +673,7 @@
     }
     if (act === "qpauseall") { pauseAll(); toast("الطابور اتوقف", "info"); return; }
     if (act === "qresumeall") { resumeAll(); return; }
-    if (act === "qclear") { clearQueue(); toast("الطابور اتمسح", "ok"); return; }
+    if (act === "qclear") { clearQueue(); toast("تم مسح قائمة الانتظار", "ok"); return; }
 
     if (act === "delrec") {
       var n = idxList(rid).length;
@@ -698,7 +698,7 @@
       w.on = w.on ? 0 : 1;
       if (w.on && permState() === "default") { try { Notification.requestPermission().then(function () { paint(); }); } catch (err) { } }
       wirdSave(w); paint(); checkWird();
-      toast(w.on ? "إشعار الورد مُفعَّل" : "إشعار الورد اتقفل", w.on ? "ok" : "info");
+      toast(w.on ? "إشعار الورد مُفعَّل" : "تم إيقاف إشعار الورد", w.on ? "ok" : "info");
       return;
     }
     if (act === "wirdperm") { try { Notification.requestPermission().then(function () { paint(); }); } catch (err) { toast("المتصفح لا يدعم هذا الإذن", "err"); } return; }
