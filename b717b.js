@@ -8683,10 +8683,7 @@ card.className = 'card';
 card.id = 'aqsaCard';
 card.innerHTML = '<div class="shead"><div class="stitle">صفحة المصحف</div>' +
 '<div class="smeta" id="aqsaNow">تنزيل</div></div>' +
-'<div class="darkrow" id="aqsaRow" role="group" aria-label="نمط صفحة المصحف">' +
-'<button type="button" data-aqsa="tanzil">تنزيل</button>' +
-'<button type="button" data-aqsa="aqsa">الأقصى</button></div>' +
-'<div class="noterow">«الأقصى» يحاكي مصحف المسجد الأقصى المطبوع: ورق كريمي، برواز أخضر ووردي، وإطار اسم السورة. مقاس الصفحة والخط كما هما تمامًا.</div>';
+'';
 var btns = card.querySelectorAll('[data-aqsa]');
 for (var b = 0; b < btns.length; b++) {
 (function (btn) {
