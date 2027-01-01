@@ -1596,3 +1596,55 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
  fix(); setInterval(fix,800);
  document.addEventListener('click',function(){ setTimeout(fix,700); },true);
 })();
+
+/* build 898: radio sheet — duplicate listen-later, active card, live badge, Lebanon label, footer icons */
+(function(){
+ if(window.__b898)return; window.__b898=1;
+ var ICONS={
+  heart:'<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"></path>',
+  live:'<circle cx="12" cy="12" r="1.7"></circle><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8"></path>',
+  box:'<path d="M3.6 7.4h16.8v3.1H3.6z"></path><path d="M5.6 10.5v8.6h12.8v-8.6"></path><path d="M10 14.2h4"></path>'
+ };
+ function css(){
+  var s=document.getElementById('b898');
+  var c='#rxs .r3-card{position:relative!important}'
+  +'html body #rxs.r3.r3 .r3-cards .r3-card.is-on{background:linear-gradient(rgba(224,176,36,.24),rgba(224,176,36,.10)),#23344E!important;border:2px solid #E9C46A!important;color:#F4F0E8!important;box-shadow:0 0 12px rgba(233,196,106,.22)!important}'
+  +'html body #rxs.r3.r3 .r3-cards .r3-card.is-on span{color:#F4F0E8!important}'
+  +'html body #rxs.r3.r3 .r3-cards .r3-card.is-on .r3-ico,html body #rxs.r3.r3 .r3-cards .r3-card.is-on .r3-ico svg{color:#E9C46A!important;stroke:#E9C46A!important}'
+  +'html body #rxs.r3.r3 .r3-cards .r3-card.is-on .r3-badge{position:absolute!important;top:6px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:auto!important;min-width:0!important;max-width:calc(100% - 14px)!important;height:auto!important;padding:1px 6px!important;border-radius:6px!important;font-size:10px!important;line-height:1.5!important;display:inline-block!important;box-sizing:border-box!important;white-space:nowrap!important;background:#C2352E!important;color:#F4F0E8!important}'
+  +'#rxs .r3-tabs svg{fill:none!important;stroke:currentColor!important}';
+
+  if(!s){ s=document.createElement('style'); s.id='b898'; document.head.appendChild(s); }
+  if(s.textContent!==c) s.textContent=c;
+ }
+ function fix(){
+  var r=document.getElementById('rxs'); if(!r) return;
+  var st=r.querySelector('.r3-stations');
+  if(st){
+   [].slice.call(st.querySelectorAll('button')).forEach(function(b){
+    if((b.textContent||'').trim()==='استمع لاحقاً'){ b.style.setProperty('display','none','important'); }
+   });
+  }
+  var cards=[].slice.call(r.querySelectorAll('.r3-card'));
+  cards.forEach(function(c){
+   var sp=[].slice.call(c.querySelectorAll('span')).filter(function(e){return /لبنان/.test(e.textContent||'');})[0];
+   if(sp){ var t=(sp.textContent||'').replace(/\s+/g,' ').trim(); if(t!=='لبنان'){ sp.textContent='لبنان'; } }
+  });
+  var tabs=r.querySelector('.r3-tabs');
+  if(tabs){
+   var bts=[].slice.call(tabs.children);
+   var map={'المفصلة':'heart','البث المباشر':'live','الأرشيف':'box'};
+   bts.forEach(function(b){
+    var key=null;
+    for(var k in map){ if((b.textContent||'').indexOf(k)>=0) key=k; }
+    if(!key) return;
+    var svg=b.querySelector('svg'); if(!svg) return;
+    if(svg.getAttribute('data-i898')===map[key]) return;
+    svg.setAttribute('data-i898',map[key]);
+    svg.innerHTML=ICONS[map[key]];
+   });
+  }
+ }
+ function boot(){ css(); fix(); setInterval(function(){css();fix();},400); window.addEventListener('pageshow',function(){css();fix();}); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
