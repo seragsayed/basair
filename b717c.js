@@ -10557,3 +10557,43 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  document.addEventListener('click',function(){setTimeout(apply,600);},true);
  setTimeout(apply,800); setTimeout(apply,2200);
 })();
+
+/* ===== build 723 ===== */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ function isNight(){
+   var mt=(document.documentElement.getAttribute('data-mt')||'').toLowerCase();
+   if(mt==='fajr'||mt==='teal'||mt==='sand'||mt==='light') return false;
+   if(mt) return true;
+   return document.body.className.indexOf('mfx-night')>-1;
+ }
+ function apply(){
+   var n=isNight();
+   var col=n?'#F4F0E8':'#142848';
+   var bg=n?'rgba(244,240,232,.08)':'#F4F0E8';
+   var bd=n?'1.5px solid rgba(244,240,232,.30)':'1.5px solid rgba(20,40,72,.30)';
+   q('input,textarea,select').forEach(function(e){
+     var t=(e.type||'').toLowerCase();
+     if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
+     e.style.setProperty('color',col,'important');
+     e.style.setProperty('background',bg,'important');
+     e.style.setProperty('border',bd,'important');
+     e.style.setProperty('caret-color',col,'important');
+   });
+   if(!n){
+     q('nav .cfab.on .lbl').forEach(function(e){ e.style.setProperty('color','#142848','important'); });
+     q('.p26-tile small').forEach(function(e){ e.style.setProperty('color','#142848','important'); });
+   }
+   var s=document.getElementById('b723');
+   var css='html[data-mt="fajr"] #surahSearch::placeholder,html[data-mt="fajr"] #uniSearch::placeholder{color:rgba(20,40,72,.75)!important}';
+   if(!s){ s=document.createElement('style'); s.id='b723'; document.head.appendChild(s); }
+   if(s.textContent!==css) s.textContent=css;
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('visibilitychange',apply);
+ document.addEventListener('click',function(){setTimeout(apply,600);},true);
+ document.addEventListener('change',function(){setTimeout(apply,300);},true);
+ setTimeout(apply,700); setTimeout(apply,1800); setTimeout(apply,3000);
+ try{ var mo=new MutationObserver(function(){ try{mo.disconnect();}catch(e){} try{apply();}catch(e){} try{mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-mt','data-theme']});}catch(e){} }); mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-mt','data-theme']}); }catch(e){}
+})();
