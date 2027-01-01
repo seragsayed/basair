@@ -5392,7 +5392,7 @@ if(!document.getElementById('b927css')){
 var st=document.createElement('style'); st.id='b927css';
 st.textContent='#view-adhkar .adh-sec[data-sec="more"]{display:none!important}'+
 '#view-adhkar .adh-more-grid[hidden]{display:grid!important}'+
-'#view-adhkar .adh-more-grid{grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}';
+'#view-adhkar .adh-more-grid{grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}'+'#view-adhkar.p26-on .adh-more-grid,#view-adhkar.p26-on .adh-more-grid[hidden]{display:none!important}';
 document.head.appendChild(st);
 }
 }
