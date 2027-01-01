@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
   issues: write
+concurrency:
+  group: gemini-review
+  cancel-in-progress: true
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -32,10 +35,15 @@ jobs:
             echo
             while read -r f; do [ -f "$f" ] && echo "=== $f ===" && head -c 12000 "$f"; done < /tmp/changed.txt
           } > /tmp/prompt.txt
-          gemini --skip-trust -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
-          head -c 50000 /tmp/out.md > /tmp/final.md
+          gemini --skip-trust -m gemini-2.5-flash -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
+          grep -viE '256-color|Ripgrep is not available|\[STARTUP\]|terminal with at least' /tmp/out.md > /tmp/clean.md || true
+          head -c 50000 /tmp/clean.md > /tmp/final.md
       - name: Post as issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ ! -s /tmp/final.md ]; then echo "Gemini returned nothing; skipping issue."; exit 0; fi
+          if grep -qiE 'TerminalQuotaError|ApiError|exhausted your daily quota|fetch failed|status 503|UNAVAILABLE|quota' /tmp/final.md; then
+            echo "Gemini API error; skipping issue."; exit 0
+          fi
           gh issue create --title "مراجعة Gemini — ${GITHUB_SHA::7}" --body-file /tmp/final.md || true
