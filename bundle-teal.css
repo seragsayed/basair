@@ -7942,3 +7942,10 @@ html.qlk-on .vf-lock.on{display:none !important}
 .star{color:#54706d!important}
 .star.on{color:var(--gold)!important}
 html body #view-radio .star.star{color:#54706d!important}
+
+/* v913 — شاشة المصحف: حدود صريحة للشيبس وحقل البحث (نهاري/ليلي)، وإطار واحد بس للحقل */
+body:not(.mfx-night) #view-quran .b714nav,body:not(.mfx-night) #view-quran .f-navrow button{border:1.5px solid rgba(20,40,72,.30)!important}
+body.mfx-night #view-quran .b714nav,body.mfx-night #view-quran .f-navrow button{border:1.5px solid rgba(244,240,232,.30)!important}
+body:not(.mfx-night) #view-quran .searchbox.qsearch{border:1.5px solid rgba(20,40,72,.30)!important}
+body.mfx-night #view-quran .searchbox.qsearch{border:1.5px solid rgba(244,240,232,.30)!important}
+#view-quran .searchbox.qsearch input,#view-quran .searchbox.qsearch input:focus{border:0!important;box-shadow:none!important;outline:0!important;background:transparent!important}
