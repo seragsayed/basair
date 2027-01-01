@@ -2,6 +2,9 @@
 <!-- 421b: نشر جديد لإجبار Cloudflare Pages على تقديم HTML محدّث -->
 <html lang="ar" dir="rtl" data-theme="teal">
 <head>
+<style id="critical945">html{background:#F7F2E7}html.mfx-night{background:#142848}html,body{margin:0}</style>
+<script id="earlyTheme945">(function(){try{var n=localStorage.getItem("qrvf_night");var d=(n==="1"||n==="true");var h=document.documentElement;if(d){h.classList.add("mfx-night");h.setAttribute("data-dark","");}}catch(e){}})();</script>
+
 <script>
 (function(){
   var MINE="940";
@@ -177,8 +180,7 @@ html body #view-quran .searchbox.qsearch input,html body #view-quran .searchbox.
 </div>
 <script>(function(){
 var s=document.getElementById('splash');if(!s)return;var done=false,t0=Date.now();
-function hide(){if(done)return;done=true;try{s.classList.add('hide');}catch(e){}
-  setTimeout(function(){try{s.style.display='none';s.setAttribute('aria-hidden','true');}catch(e){}},200);}
+function hide(){if(done)return;done=true;try{s.style.transition='none';s.style.opacity='0';s.style.display='none';s.setAttribute('aria-hidden','true');}catch(e){}}
 function ready(){var h=document.getElementById('view-home');if(!h)return false;var v=h.querySelector('.v3')||h;return v.children.length>2&&h.getBoundingClientRect().height>200;}
 function waitReady(){if(done)return;if(ready()){requestAnimationFrame(function(){requestAnimationFrame(hide);});return;}if(Date.now()-t0>4200){hide();return;}setTimeout(waitReady,60);}
 document.addEventListener('DOMContentLoaded',waitReady);window.addEventListener('load',waitReady);
@@ -1120,7 +1122,6 @@ window.addEventListener("scroll",onScroll,{passive:true});
 <style id="fix943css">
 html body #view-adhkar .adh-sec[data-sec="more"]{display:flex!important}
 html body #view-adhkar.adh-open .adh-more-grid{display:none!important}
-html body #splash.hide{transition:opacity .12s ease!important}
 </style>
 <script id="fix944js">
 (function(){
