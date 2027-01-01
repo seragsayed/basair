@@ -403,6 +403,7 @@
   }
   syncWird();
 
+  var tt=document.getElementById('toTop'); if(tt){ tt.style.setProperty('display','none','important'); }
   var qp=document.getElementById('hmQpct');
   if(qp){
     if(qp.style.getPropertyValue('color')) qp.style.removeProperty('color');
