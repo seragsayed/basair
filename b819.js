@@ -1141,8 +1141,33 @@
   }
   build(); setInterval(build,2000); window.addEventListener('pageshow',build);
 })();
-/* ===== build 794: حارس تباين كروت المواقيت (CSS) ===== */
-(function(){var s=document.createElement('style');s.id='b794guard';s.textContent='html body #view-home .hm-prow .hm-pc .n,html body #view-home .hm-prow .hm-pc .v,html body #view-home .hm-prow .hm-pc.on .n,html body #view-home .hm-prow .hm-pc.on .v{color:#142848!important;-webkit-text-fill-color:#142848!important}'+'html[data-mt="teal"] body #view-home .hm-prow .hm-pc .n,html[data-mt="teal"] body #view-home .hm-prow .hm-pc .v{color:#142848!important;-webkit-text-fill-color:#142848!important}'+'html[data-mt="teal"] body #view-home .hm-prow .hm-pc.on .n,html[data-mt="teal"] body #view-home .hm-prow .hm-pc.on .v{color:#142848!important;-webkit-text-fill-color:#142848!important}';(document.head||document.documentElement).appendChild(s);})();
+/* ===== build 791: تباين كروت المواقيت ===== */
+(function(){
+  function apply(){
+    var day = (document.documentElement.getAttribute('data-mt')==='fajr');
+    var cards = document.querySelectorAll('.hm-pc');
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      var isOn=c.classList.contains('on');
+      var el=c,bgm=null;while(el&&el!==document.documentElement){var ss=getComputedStyle(el).backgroundColor;var mq=ss.match(/[0-9.]+/g);if(mq&&(mq.length<4||parseFloat(mq[3])>0.1)){bgm=mq;break;}el=el.parentElement;}var light=true;if(bgm){light=(0.2126*(+bgm[0])+0.7152*(+bgm[1])+0.0722*(+bgm[2]))/255>0.45;}var ink=light?'#142848':'#F4F0E8';
+      c.style.setProperty('color',ink,'important');c.style.setProperty('-webkit-text-fill-color',ink,'important');
+      var kids=c.querySelectorAll('.n,.v,.ic,span,b,small');
+      for(var j=0;j<kids.length;j++){ kids[j].style.setProperty('color',ink,'important');kids[j].style.setProperty('-webkit-text-fill-color',ink,'important'); }
+      var svgs=c.querySelectorAll('svg');
+      for(var k=0;k<svgs.length;k++){ svgs[k].style.setProperty('stroke',ink,'important'); svgs[k].style.setProperty('fill','none','important'); }
+      var paths=c.querySelectorAll('path');
+      for(var p=0;p<paths.length;p++){ paths[p].style.setProperty('stroke',ink,'important'); }
+    }
+  }
+  apply();
+  setInterval(apply,400);
+  if(window.MutationObserver){ try{ new MutationObserver(apply).observe(document.body,{childList:true,subtree:true}); }catch(e){} }
+  window.addEventListener('pageshow',apply);
+})();
+})();
+/* build 827: tiles contrast both themes + hide scrollbar */
+(function(){var st9=document.createElement("style");st9.id="b827css";st9.textContent="html body #view-home .hm-prow .hm-pc,html body #view-home .hm-prow .hm-pc .n,html body #view-home .hm-prow .hm-pc .v,html body #view-home .hm-prow .hm-pc .ic{color:#F4F0E8!important;-webkit-text-fill-color:#F4F0E8!important}html body #view-home .hm-prow .hm-pc svg{stroke:#F4F0E8!important}html body #view-home .hm-prow .hm-pc.on,html body #view-home .hm-prow .hm-pc.on .n,html body #view-home .hm-prow .hm-pc.on .v,html body #view-home .hm-prow .hm-pc.on .ic{color:#142848!important;-webkit-text-fill-color:#142848!important}html body #view-home .hm-prow .hm-pc.on svg{stroke:#142848!important}html,body{overflow-x:hidden}html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}";(document.head||document.documentElement).appendChild(st9);})();
+
 /* ===== build 795: حدود دائرة رقم الآية في التلاوة ===== */
 (function(){var s=document.createElement('style');s.id='b795tl';s.textContent='html[data-mt="fajr"] .tlNum{color:#6B520F!important;border-color:#6B520F!important;font-weight:700!important;font-size:12px!important}';(document.head||document.documentElement).appendChild(s);})();
 
@@ -1232,18 +1257,4 @@
   setInterval(tick,900);
   document.addEventListener('click',function(){ setTimeout(tick,300); },true);
   window.addEventListener('pageshow',function(){ loadAt(); tick(); });
-})();
-
-/* build 826: تباين كروت المواقيت في الوضعين + إخفاء شريط التمرير */
-(function(){
-  if(!document.getElementById("b826css")){
-    var st2=document.createElement("style"); st2.id="b826css";
-    st2.textContent="html[data-mt=\"teal\"] #view-home .hm-pc{color:#F4F0E8}"
-      +"html[data-mt=\"teal\"] #view-home .hm-pc .n,html[data-mt=\"teal\"] #view-home .hm-pc .v,html[data-mt=\"teal\"] #view-home .hm-pc .ic{color:#F4F0E8}"
-      +"html[data-mt=\"teal\"] #view-home .hm-pc svg{stroke:#F4F0E8}"
-      +"html[data-mt=\"teal\"] #view-home .hm-pc.on,html[data-mt=\"teal\"] #view-home .hm-pc.on .n,html[data-mt=\"teal\"] #view-home .hm-pc.on .v,html[data-mt=\"teal\"] #view-home .hm-pc.on .ic{color:#142848}"
-      +"html[data-mt=\"teal\"] #view-home .hm-pc.on svg{stroke:#142848}"
-      +"html,body{overflow-x:hidden}body::-webkit-scrollbar,html::-webkit-scrollbar{width:0;height:0;display:none}html,body{scrollbar-width:none;-ms-overflow-style:none}";
-    document.head.appendChild(st2);
-  }
 })();
