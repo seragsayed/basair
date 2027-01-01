@@ -1,0 +1,163 @@
+/* build 706 - quran (cards/toTop/borders/rail) + radio live sheet + fajr contrast */
+(function(){
+  var css=[
+   /* ---- quran ---- */
+   'html body .qcard{background:#142848!important;border:1px solid rgba(224,176,36,.28)!important}',
+   'html body .qcard .qt b{color:#F4F0E8!important}',
+   'html body .qcard .qt span{color:rgba(244,240,232,.72)!important}',
+   'html body .qcard .qplay{background:transparent!important;border:0!important}',
+   'html body .qcard .qplay svg{fill:#E0B024!important;stroke:none!important}',
+   'html body .qseg{border:1.5px solid rgba(20,40,72,.30)!important}',
+   'html body .qseg button:not(.on){border:1.5px solid rgba(20,40,72,.30)!important}',
+   'html body .searchbox{border:1.5px solid rgba(20,40,72,.30)!important}',
+   'html body .qrail{border:1.5px solid rgba(20,40,72,.30)!important}',
+   'html body .qrail button{border:1.5px solid rgba(20,40,72,.30)!important}',
+   'html body.mfx-night .qseg{border:1.5px solid rgba(244,240,232,.30)!important}',
+   'html body.mfx-night .qseg button:not(.on){border:1.5px solid rgba(244,240,232,.30)!important}',
+   'html body.mfx-night .searchbox{border:1.5px solid rgba(244,240,232,.30)!important}',
+   'html body.mfx-night .qrail{border:1.5px solid rgba(244,240,232,.30)!important}',
+   'html body.mfx-night .qrail button{border:1.5px solid rgba(244,240,232,.30)!important}',
+   'html body .qrail{background:rgba(244,240,232,.10)!important;border-radius:14px!important;padding:6px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin!important;box-sizing:border-box!important}',
+   'html body:not(.mfx-night) .qrail{background:rgba(20,40,72,.05)!important}',
+   'html body #toTop{background:#F4F0E8!important;border:1.5px solid #E0B024!important;color:#142848!important;border-radius:14px!important;position:fixed!important;top:auto!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:calc(93px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:0!important}',
+   'html body #toTop svg{stroke:#142848!important;fill:none!important;display:block!important;width:18px!important;height:18px!important;margin:0!important;flex:0 0 auto!important}',
+   'html body .seg button:not(.on){border:1.5px solid rgba(20,40,72,.30)!important;background:#F4F0E8!important;color:#142848!important}',
+   'html body.mfx-night .seg button:not(.on){border:1.5px solid rgba(244,240,232,.45)!important;background:transparent!important;color:#F4F0E8!important}',
+   /* ---- radio live sheet ---- */
+   'html body #rxs .r3-card,html body #rxs .r3-card span,html body #rxs .r3-card .r3-ico{color:#F4F0E8!important}',
+   'html body #rxs .r3-card .r3-ico svg{fill:#F4F0E8!important;stroke:#F4F0E8!important}',
+   'html body #rxs .r3-card.is-on span{color:#F4F0E8!important}',
+   'html body #rxs .r3-card .r3-badge{background:#C2352E!important;color:#F4F0E8!important}',
+   'html body #rxs .r3-stage > svg{fill:#142848!important;stroke:#E0B024!important}',
+   'html body #rxs .r3-stage > svg path,html body #rxs .r3-stage > svg rect,html body #rxs .r3-stage > svg polygon{fill:#142848!important;stroke:#E0B024!important}',
+   'html body #rxs .rxs-sheet{display:flex!important;flex-direction:column!important}',
+   'html body #rxs .r3-stage{flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:0!important}',
+   'html body #rxs .r3-stations{margin-top:auto!important}',
+   'html body #rxs .r3-head{display:flex!important;align-items:center!important;gap:10px!important}',
+   'html body #rxs .b706back{width:38px!important;height:38px!important;border-radius:12px!important;border:1.5px solid rgba(224,176,36,.55)!important;background:transparent!important;color:#F4F0E8!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:18px!important;line-height:1!important;flex:0 0 auto!important;margin-inline-start:auto!important}',
+   'html body #rxs input[type=range]{-webkit-appearance:none!important;appearance:none!important;height:6px!important;background:transparent!important}',
+   'html body #rxs input[type=range]::-webkit-slider-runnable-track{height:6px!important;border-radius:3px!important;background:rgba(244,240,232,.28)!important}',
+   'html body #rxs input[type=range]::-webkit-slider-thumb{-webkit-appearance:none!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#F4F0E8!important;border:2px solid #E0B024!important;margin-top:-8px!important;box-shadow:0 1px 4px rgba(0,0,0,.35)!important}',
+   'html body #rxs input[type=range]::-moz-range-track{height:6px!important;border-radius:3px!important;background:rgba(244,240,232,.28)!important}',
+   'html body #rxs input[type=range]::-moz-range-thumb{width:22px!important;height:22px!important;border-radius:50%!important;background:#F4F0E8!important;border:2px solid #E0B024!important}',
+   'html body #rxs .r3-vol svg,html body #rxs .r3-vol i{color:#F4F0E8!important;fill:#F4F0E8!important;stroke:#F4F0E8!important;opacity:1!important}',
+   'html body #rxs .b706mute{width:34px!important;height:34px!important;border-radius:10px!important;border:1.5px solid rgba(224,176,36,.55)!important;background:transparent!important;color:#F4F0E8!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:15px!important;line-height:1!important;flex:0 0 auto!important;margin-inline-start:8px!important}',
+   'html body .adhksrc,html body .adh-src,html body .adhk-src{color:rgba(20,40,72,.62)!important}',
+   'html body.mfx-night .adhksrc,html body.mfx-night .adh-src,html body.mfx-night .adhk-src{color:rgba(244,240,232,.72)!important}',
+   'html body #view-adhkar .adh-sec .adh-sec-go{color:rgba(20,40,72,.72)!important}',
+   'html body.mfx-night #view-adhkar .adh-sec .adh-sec-go{color:rgba(244,240,232,.72)!important}',
+   'html body input,html body textarea,html body select{color:#142848!important;background:#F4F0E8!important;border:1.5px solid rgba(20,40,72,.30)!important;caret-color:#142848!important}',
+   'html body input::placeholder,html body textarea::placeholder{color:rgba(20,40,72,.55)!important;opacity:1!important}',
+   'html[data-theme="navy"] body input,html[data-theme="navy"] body textarea,html[data-theme="navy"] body select,html body.mfx-night input,html body.mfx-night textarea,html body.mfx-night select{color:#F4F0E8!important;background:rgba(244,240,232,.08)!important;border-color:rgba(244,240,232,.30)!important;caret-color:#F4F0E8!important}',
+   'html[data-theme="navy"] body input::placeholder,html body.mfx-night input::placeholder{color:rgba(244,240,232,.55)!important;opacity:1!important}',
+   /* ---- fajr contrast ---- */
+   'html[data-mt="fajr"] .hm-rt > span{color:#142848!important}',
+   'html[data-mt="fajr"] #view-settings .srow2 > label{color:#142848!important}',
+   'html[data-mt="fajr"] nav.nav > button.cfab.on > span.lbl{color:#142848!important}',
+   'html[data-mt="fajr"] i.adh-sec-go{color:rgba(20,40,72,.72)!important}',
+   'html[data-mt="fajr"] #rxVolume > span,html[data-mt="fajr"] #rxStation > span{color:#142848!important}'
+  ].join('\n');
+  function enforceTop(){
+    var t=document.getElementById('toTop');
+    if(!t)return;
+    if(t.parentNode!==document.body)document.body.appendChild(t);
+    t.style.setProperty('position','fixed','important');
+    t.style.setProperty('top','auto','important');
+    t.style.setProperty('left','auto','important');
+    t.style.setProperty('right','calc(12px + env(safe-area-inset-right,0px))','important');
+    t.style.setProperty('bottom','calc(93px + env(safe-area-inset-bottom,0px))','important');
+    t.style.setProperty('background','#F4F0E8','important');
+    t.style.setProperty('border','1.5px solid #E0B024','important');
+    t.style.setProperty('color','#142848','important');
+    var sv=t.querySelector('svg');
+    if(sv){sv.style.setProperty('stroke','#142848','important');sv.style.setProperty('fill','none','important');}
+  }
+  function watchTop(){
+    var t=document.getElementById('toTop');
+    if(!t||t.__b706w)return;
+    t.__b706w=1;
+    try{new MutationObserver(function(){enforceTop();}).observe(t,{attributes:true,attributeFilter:['style','class']});}catch(e){}
+  }
+  function backBtn(){
+    var sh=document.querySelector('#rxs .rxs-sheet'); if(!sh)return;
+    var head=sh.querySelector('.r3-head'); if(!head)return;
+    if(head.querySelector('.b706back'))return;
+    var b=document.createElement('button');
+    b.type='button';b.className='b706back';b.setAttribute('aria-label','رجوع');b.textContent='✕';
+    b.addEventListener('click',function(ev){ev.stopPropagation();var rx=document.getElementById('rxs');if(rx){rx.classList.remove('on');rx.classList.remove('r3');}});
+    head.appendChild(b);
+  }
+  function paintArch(){
+    var sh=document.querySelector('#rxs .rxs-sheet'); if(!sh)return;
+    var svg=sh.querySelector('.r3-stage > svg'); if(!svg)return;
+    svg.style.setProperty('fill','#142848','important');
+    svg.style.setProperty('stroke','#E0B024','important');
+    var kids=svg.querySelectorAll('path,rect,polygon,circle,ellipse,line,polyline');
+    for(var i=0;i<kids.length;i++){
+      var e=kids[i],f=e.getAttribute('fill');
+      if(f&&f!=='none')e.style.setProperty('fill','#142848','important');
+      e.style.setProperty('stroke','#E0B024','important');
+    }
+  }
+  function markNav(){
+    var q=document.querySelectorAll('button');
+    for(var k=0;k<q.length;k++){var tx=(q[k].textContent||'').trim();if(tx==='جزء'||tx==='حزب'||tx==='ربع')q[k].classList.add('b706nav');}
+  }
+  function alignRail(){
+    var rail=document.querySelector('#view-quran .qrail'),cards=document.querySelector('#view-quran .qcards');
+    if(!rail||!cards)return;
+    var r=rail.getBoundingClientRect(),c=cards.getBoundingClientRect(),d=Math.round(r.top-c.top);
+    if(Math.abs(d)>1)rail.style.setProperty('margin-top',d>0?('-'+d+'px'):(''+(-d)+'px'),'important');
+  }
+
+  function muteBtn(){
+    var vol=document.querySelector('#rxs .r3-vol'); if(!vol)return;
+    if(vol.querySelector('.b706mute'))return;
+    var aud=document.querySelector('audio');
+    var b=document.createElement('button');
+    b.type='button';b.className='b706mute';b.setAttribute('aria-label','كتم');
+    b.textContent=(aud&&aud.muted)?'\u{1F507}':'\u{1F50A}';
+    b.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var a=document.querySelector('audio'); if(!a)return;
+      a.muted=!a.muted;
+      b.textContent=a.muted?'\u{1F507}':'\u{1F50A}';
+    });
+    vol.appendChild(b);
+  }
+
+  function fixInputs(){
+    var night=document.body.className.indexOf('mfx-night')>-1||document.documentElement.getAttribute('data-theme')==='navy';
+    var ins=document.querySelectorAll('input,textarea,select');
+    for(var i=0;i<ins.length;i++){
+      var e=ins[i],t=(e.type||'').toLowerCase();
+      if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file')continue;
+      if(night){
+        e.style.setProperty('color','#F4F0E8','important');
+        e.style.setProperty('background','rgba(244,240,232,.08)','important');
+        e.style.setProperty('border','1.5px solid rgba(244,240,232,.30)','important');
+        e.style.setProperty('caret-color','#F4F0E8','important');
+      }else{
+        e.style.setProperty('color','#142848','important');
+        e.style.setProperty('background','#F4F0E8','important');
+        e.style.setProperty('border','1.5px solid rgba(20,40,72,.30)','important');
+        e.style.setProperty('caret-color','#142848','important');
+      }
+    }
+  }
+  function apply(){
+    var s=document.getElementById('b706');
+    if(!s){s=document.createElement('style');s.id='b706';document.head.appendChild(s);}
+    s.textContent=css;
+    enforceTop();watchTop();markNav();backBtn();paintArch();alignRail();muteBtn();fixInputs();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
+  window.addEventListener('pageshow',apply);
+  document.addEventListener('click',function(){setTimeout(apply,700);},true);
+  window.addEventListener('scroll',function(){enforceTop();},{passive:true});
+  try{
+    new MutationObserver(function(){apply();}).observe(document.body,{childList:true,subtree:false});
+  }catch(e){}
+  document.addEventListener('visibilitychange',apply);
+  setTimeout(apply,900); setTimeout(apply,2400);
+})();
