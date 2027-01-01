@@ -63,13 +63,27 @@
     if (ratio(want, bg) < 4.5) { fails.push({ cls: String(el.className || "").slice(0, 30), c: cs.color, bg: rgb(bg), t: (el.textContent || "").slice(0, 20) }); return; }
     el.style.setProperty("color", rgb(want), "important");
   }
+
+  function fixIcon(el) {
+    if (!/^(BUTTON|A)$/.test(el.tagName) && el.getAttribute("role") !== "button") return;
+    if (!el.querySelector || !el.querySelector("svg,i,img")) return;
+    if (ownText(el)) return;
+    if (hidden(el)) return;
+    var cs = getComputedStyle(el);
+    var col = px(cs.color); if (!col || col[3] < 0.2) return;
+    var bg = bgOf(el); if (!bg) return;
+    if (ratio(col, bg) >= 3) return;
+    var want = lum(bg) < 0.18 ? CREAM : NAVY;
+    if (ratio(want, bg) < 3) return;
+    el.style.setProperty("color", rgb(want), "important");
+  }
   var busy = false;
   function run(root) {
     if (busy) return;
     busy = true;
     try {
       var els = (root || document.body).querySelectorAll("*");
-      for (var i = 0; i < els.length; i++) fixOne(els[i]);
+      for (var i = 0; i < els.length; i++) { fixOne(els[i]); fixIcon(els[i]); }
     } catch (e) { }
     busy = false;
   }

@@ -652,7 +652,7 @@ html[data-mt="fajr"] div.card.player>div.rxrow>button#rxVolume{color:#E0B024!imp
 body:has(#iosInstall.on:not(.ios-hide)) #surahList,body:has(#iosInstall.on:not(.ios-hide)) #view-home .v3{padding-bottom:120px!important}
 
 /* ==== build 543: fajr text token v2 (boosted specificity) ==== */
-html[data-mt="fajr"] body *:not(#zx9){color:#F4F0E8!important}
+/* 619: أُزيلت القاعدة العمياء الكريمية */
 html[data-mt="fajr"] div#hmPrayers>div.hm-pc.on>div.n:not(#zx9){color:#E0B024!important}
 html[data-mt="fajr"] div.hm-card>div.hm-ch>button.hm-play:not(#zx9){color:#E0B024!important}
 html[data-mt="fajr"] div.nextprayer>div>div#nextTime:not(#zx9){color:#E0B024!important}
@@ -712,14 +712,14 @@ html body:not(#zz):not(.mfx-night) [style*="#E0B024"] svg,html body:not(#zz):not
 html body:not(#zz):not(.mfx-night) .gold,html body:not(#zz):not(.mfx-night) .gold *{color:#142848!important}
 
 /* ===== 591: «الفجر» نهاري — كل نص كحلي، والذهبي خلفية بس والنص فوقه كحلي ===== */
-html[data-mt="fajr"] body,html[data-mt="fajr"] body *{color:#142848!important}
+/* 619: أُزيلت القاعدة العمياء */
 html[data-mt="fajr"] body svg,html[data-mt="fajr"] body svg *{stroke:#142848!important}
 html[data-mt="fajr"] body [class*="gold"],html[data-mt="fajr"] body .badge,
 html[data-mt="fajr"] body .hm-pc,html[data-mt="fajr"] body .btn-gold{background:#E0B024!important;color:#142848!important}
 html[data-mt="fajr"] body .muted,html[data-mt="fajr"] body small{color:rgba(20,40,72,.72)!important}
 
 /* ===== 593: «الفجر» — قاعدة حاكمة بأولوية id عشان تغلب أي قاعدة كلاس قديمة ===== */
-html[data-mt="fajr"] body *:not(#zz){color:#142848!important}
+/* 619: أُزيلت القاعدة العمياء */
 html[data-mt="fajr"] body *:not(#zz)::placeholder{color:rgba(20,40,72,.55)!important}
 html[data-mt="fajr"] body .muted:not(#zz),html[data-mt="fajr"] body small:not(#zz){color:rgba(20,40,72,.72)!important}
 html[data-mt="fajr"] body [class*="gold"]:not(#zz),html[data-mt="fajr"] body .badge:not(#zz),
@@ -736,11 +736,11 @@ html[data-mt="fajr"] .hm-hero .hm-pc:not(#zz),html[data-mt="fajr"] .hm-hero .bad
 html[data-mt="fajr"] .hm-cta:not(#zz){background:#E0B024!important;color:#142848!important}
 
 /* ===== 595: قاعدة حاكمة نهائية للفجر (أولوية أعلى من أي كلاس أو id قديم) ===== */
-html[data-mt="fajr"] body *:not(#zz):not(#zy){color:#142848!important}
+/* 619: أُزيلت القاعدة العمياء */
 html[data-mt="fajr"] body .hm-hello:not(#zz):not(#zy),html[data-mt="fajr"] body h1:not(#zz):not(#zy){color:#142848!important}
 
 /* ===== 596: أولوية ثلاث ids — تغلب أي قاعدة نهاري قديمة على أي عنصر ===== */
-html[data-mt="fajr"] body *:not(#zz):not(#zy):not(#zx){color:#142848!important}
+/* 619: أُزيلت القاعدة العمياء */
 html[data-mt="fajr"] body .hm-hello span:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] body .hm-hello *:not(#zz):not(#zy):not(#zx){color:#142848!important}
 
@@ -824,3 +824,16 @@ html[data-theme="navy"] body:not(#zz):not(#zy):not(#zx) .r3-card.is-on > span *,
 body.mfx-night:not(#zz):not(#zy):not(#zx) .r3-card.is-on > span,
 body.mfx-night:not(#zz):not(#zy):not(#zx) .r3-card.is-on > span *{color:#F4F0E8!important}
 html body:not(#zz):not(#zy):not(#zx) .r3-badge{background:#C2352E!important;color:#F4F0E8!important}
+
+/* ===== ٦١٩ — أزرار الأيقونات على الأسطح الغامقة: أيقونة كريمي واضحة ===== */
+html body:not(#zz):not(#zy):not(#zx) .wn2-x,
+html body:not(#zz):not(#zy):not(#zx) .wn-x,
+html body:not(#zz):not(#zy):not(#zx) .mp-close,
+html body:not(#zz):not(#zy):not(#zx) .stbtn,
+html body:not(#zz):not(#zy):not(#zx) .qplay{color:#F4F0E8!important}
+html body:not(#zz):not(#zy):not(#zx) .wn2-x,
+html body:not(#zz):not(#zy):not(#zx) .wn-x{background:#142848!important;border-color:rgba(244,240,232,.30)!important}
+html body:not(#zz):not(#zy):not(#zx) .mp-close,
+html body:not(#zz):not(#zy):not(#zx) .stbtn,
+html body:not(#zz):not(#zy):not(#zx) .qplay{background:#142848!important}
+html body:not(#zz):not(#zy):not(#zx) .ax-mb{color:#F4F0E8!important}
