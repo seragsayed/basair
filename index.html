@@ -4,7 +4,7 @@
 <head>
 <script>
 (function(){
-  var MINE="922";
+  var MINE="923";
   try{
     fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){
       if(!v||!v.build) return;
@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بصائر — القرآن والأذكار والمواقيت</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="922";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
+<script>window.QR_BUILD="923";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
 (function(){
   "use strict";
   function toast(){
@@ -80,7 +80,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بصائر">
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest?v=923">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
