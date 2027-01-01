@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بصائر — القرآن والأذكار والمواقيت</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="905";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
+<script>window.QR_BUILD="907";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
 (function(){
   "use strict";
   function toast(){
@@ -1002,41 +1002,58 @@ window.addEventListener("scroll",onScroll,{passive:true});
 <script>setTimeout(function(){try{var s=document.getElementById("splash");if(s){s.classList.add("hide");s.style.display="none";}var v=document.querySelector(".view.active");if(!v){var h=document.getElementById("view-home");if(h)h.classList.add("active");}}catch(e){}},3000);</script>
 <script src="./b717a.js?v=899"></script>
 
-<script src="./b717b.js?v=817"></script>
+<script src="./b717b-core.js?v=907"></script>
 
-<script src="./b717c-core.js?v=905"></script>
+<script src="./b717c-core.js?v=907"></script>
 <script>
 (function(){
-  var V="905";
-  var MAP={radio:"radio",kids:"kids",khatma:"tools",tasbih:"tools",last5:"tools",qibla:"qibla"};
-  var FILES=["radio","kids","tools","qibla"];
+  var V="907";
+  var FILES={
+    "c-radio":"./b717c-radio.js","c-kids":"./b717c-kids.js","c-tools":"./b717c-tools.js",
+    "c-qibla":"./b717c-qibla.js","c-quran":"./b717c-quran.js","c-stories":"./b717c-stories.js",
+    "b-rec":"./b717b-rec.js","b-quran":"./b717b-quran.js","b-khatma":"./b717b-khatma.js",
+    "b-radio":"./b717b-radio.js","b-qibla":"./b717b-qibla.js","b-mushaf":"./b717b-mushaf.js"
+  };
+  var MAP={
+    radio:["c-radio","b-radio"], kids:["c-kids"],
+    khatma:["c-tools","b-khatma"], tasbih:["c-tools","b-khatma"], last5:["c-tools","b-khatma"],
+    qibla:["c-qibla","b-qibla"],
+    quran:["c-quran","b-quran","b-mushaf"],
+    stories:["c-stories"],
+    recitations:["b-rec"], queue:["b-rec"], compare:["b-rec"], reciter:["b-rec"]
+  };
   var loading={},done={};
-  function load(g){
-    if(done[g]) return Promise.resolve();
-    if(loading[g]) return loading[g];
-    loading[g]=new Promise(function(res){
+  function load(k){
+    if(done[k]) return Promise.resolve();
+    if(loading[k]) return loading[k];
+    loading[k]=new Promise(function(res){
       var s=document.createElement("script");
-      s.src="./b717c-"+g+".js?v="+V; s.async=false;
-      s.onload=function(){ done[g]=1; res(); };
+      s.src=FILES[k]+"?v="+V; s.async=false;
+      s.onload=function(){ done[k]=1; res(); };
       s.onerror=function(){ res(); };
       document.head.appendChild(s);
     });
-    return loading[g];
+    return loading[k];
   }
-  function need(v){ var g=MAP[v]; return (g && !done[g]) ? g : null; }
+  function need(v){
+    var a=MAP[v]; if(!a) return null;
+    var todo=a.filter(function(k){ return !done[k]; });
+    return todo.length?todo:null;
+  }
+  function chain(list){ var p=Promise.resolve(); list.forEach(function(k){ p=p.then(function(){ return load(k); }); }); return p; }
   function viewOf(t){ while(t && t.nodeType===1){ var v=t.getAttribute && t.getAttribute("data-view"); if(v) return v; t=t.parentNode; } return null; }
   document.addEventListener("click",function(e){
     if(e.__lz) return;
     var v=viewOf(e.target); var g=v && need(v); if(!g) return;
     e.preventDefault(); e.stopPropagation();
     var t=e.target;
-    load(g).then(function(){ var ev=new MouseEvent("click",{bubbles:true,cancelable:true}); ev.__lz=1; t.dispatchEvent(ev); });
+    chain(g).then(function(){ var ev=new MouseEvent("click",{bubbles:true,cancelable:true}); ev.__lz=1; t.dispatchEvent(ev); });
   },true);
   function wrap(){
     var QR=window.QR;
     if(!QR || typeof QR.showView!=="function" || QR.showView.__lz) return;
     var orig=QR.showView;
-    QR.showView=function(v,k){ var g=need(v); if(g){ load(g).then(function(){ orig.call(QR,v,k); }); return null; } return orig.call(QR,v,k); };
+    QR.showView=function(v,k){ var g=need(v); if(g){ chain(g).then(function(){ orig.call(QR,v,k); }); return null; } return orig.call(QR,v,k); };
     QR.showView.__lz=1;
   }
   wrap(); setTimeout(wrap,700); setTimeout(wrap,2200);
@@ -1044,11 +1061,11 @@ window.addEventListener("scroll",onScroll,{passive:true});
     new MutationObserver(function(){
       var a=document.querySelector(".view.active"); if(!a) return;
       var g=need(String(a.id||"").replace(/^view-/,""));
-      if(g) load(g);
+      if(g) chain(g);
     }).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
   }catch(e){}
   var warmed=false;
-  function go(){ if(warmed) return; warmed=true; var i=0; (function next(){ if(i>=FILES.length) return; load(FILES[i++]).then(function(){ setTimeout(next,80); }); })(); }
+  function go(){ if(warmed) return; warmed=true; chain(Object.keys(FILES)); }
   ["pointerdown","keydown","touchstart","scroll"].forEach(function(ev){ window.addEventListener(ev,go,{once:true,passive:true}); });
 })();
 </script>
