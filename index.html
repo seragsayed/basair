@@ -1117,11 +1117,11 @@ window.addEventListener("scroll",onScroll,{passive:true});
 
 
 
-<style id="fix942css">
+<style id="fix943css">
 html body #view-adhkar .adh-sec[data-sec="more"]{display:flex!important}
-html body #view-adhkar #p26Wrap .p26-tabs{display:none!important}
+html body #view-adhkar.adh-open .adh-more-grid{display:none!important}
 </style>
-<script id="fix942js">
+<script id="fix943js">
 (function(){
   function v3(){var h=document.getElementById("view-home");if(!h)return null;return h.querySelector(".v3");}
   function place(v,el){
