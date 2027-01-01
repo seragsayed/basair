@@ -75,15 +75,16 @@ jobs:
           grep -viE '256-color|Ripgrep is not available|\[STARTUP\]|terminal with at least' /tmp/out.md > /tmp/clean.md || true
           head -c 60000 /tmp/clean.md > /tmp/raw.md
           python3 .github/scripts/verify_notes.py
+          echo "verifier: $(head -1 /tmp/final.md)" >> "$GITHUB_STEP_SUMMARY"
       - name: Post as one issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ ! -s /tmp/final.md ]; then echo "Gemini returned nothing; skipping."; exit 0; fi
+          if [ ! -s /tmp/final.md ]; then echo "SKIP: gemini returned nothing" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           if grep -qiE 'TerminalQuotaError|ApiError|ModelNotFoundError|Error when talking to Gemini API|exhausted your daily quota|fetch failed|status 503|UNAVAILABLE' /tmp/final.md; then
-            echo "Gemini API error; skipping issue."; exit 0
+            echo "SKIP: gemini api error" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi
-          if grep -q 'لا ملاحظات' /tmp/final.md; then echo "No notes; skipping issue."; exit 0; fi
+          if grep -q 'لا ملاحظات' /tmp/final.md; then echo "SKIP: no verified notes" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           {
             echo "الفترة: آخر 75 دقيقة — حتى $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo
@@ -94,4 +95,4 @@ jobs:
             echo
             cat /tmp/final.md
           } > /tmp/body.md
-          gh issue create --title "مراجعة Gemini — $(date -u '+%Y-%m-%d %H:%M UTC')" --body-file /tmp/body.md || true
+          gh issue create --title "مراجعة Gemini — $(date -u '+%Y-%m-%d %H:%M UTC')" --body-file /tmp/body.md >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
