@@ -9409,6 +9409,8 @@ return null;
 function methLabel(){
 var me=$('hmMeth'); if(!me) return;
 var n=methName(); if(!n) return;
+var id=null; try{ if(window.S&&S.settings&&S.settings.method!=null) id=String(S.settings.method); }catch(e){}
+if(!id){ var _ms=$('methodSel'); if(_ms&&_ms.value) id=String(_ms.value); }
 var _c={1:'باكستان',5:'مصر',8:'الإمارات'}[String(id)]||''; var tx='طريقة حساب المواقيت: '+n+(_c?' — '+_c:'');
 if(me.textContent!==tx) me.textContent=tx;
 }
