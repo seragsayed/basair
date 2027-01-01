@@ -5160,7 +5160,7 @@ if(hj&&hj.textContent&&hj.textContent!=='—') s+=' · '+hj.textContent;
 dt.textContent=s;
 }
 var me=$('hmMeth');
-if(me){ var sel=document.getElementById('methodSel'); if(sel&&sel.options[sel.selectedIndex]){ var tx='طريقة حساب المواقيت: '+sel.options[sel.selectedIndex].text; if(me.textContent!==tx) me.textContent=tx; } }
+if(me){ var sel=document.getElementById('methodSel'); if(sel&&sel.options[sel.selectedIndex]){ var _n=sel.options[sel.selectedIndex].text,_c={1:'باكستان',2:'أمريكا الشمالية',4:'السعودية',5:'مصر',8:'الخليج',9:'الكويت',10:'قطر',16:'الإمارات'}[String(sel.value)]||''; var tx='طريقة حساب المواقيت: '+_n+(_c&&_n.indexOf(_c)<0?' — '+_c:''); if(me.textContent!==tx) me.textContent=tx; } }
 var pl=$('hmPlace'); if(pl){ var pp=document.getElementById('prayerPlace'); if(pp&&pp.textContent&&pp.textContent!=='—'&&pl.textContent!==pp.textContent) pl.textContent=pp.textContent; }
 var ad=$('hmAdh'); if(ad){ var hr=now.getHours(); var tt=(hr>=4&&hr<15)?'أذكار الصباح':'أذكار المساء'; if(ad.textContent!==tt) ad.textContent=tt; }
 var st=null; try{ st=JSON.parse(localStorage.getItem('qr_v2')||'null'); }catch(e){}
@@ -5700,7 +5700,7 @@ vol.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L1
 sheet.appendChild(vol);
 
 var tabs=document.createElement('div'); tabs.className='r3-tabs';
-tabs.innerHTML='<button data-t="lib"><svg viewBox="0 0 24 24"><path d="M5.6 8h12.8l1.1 11.4a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L5.6 8z"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8"/></svg><span>المفصلة</span></button>'+
+tabs.innerHTML='<button data-t="lib"><svg viewBox="0 0 24 24"><path d="M5.6 8h12.8l1.1 11.4a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L5.6 8z"/><path d="M9.2 8V6.2a2.8 2.8 0 0 1 5.6 0V8"/></svg><span>المفضلة</span></button>'+
 '<button data-t="live" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="1.7"/><path d="M8.6 9.6a5 5 0 0 0 0 6.8M15.4 9.6a5 5 0 0 1 0 6.8"/><path d="M12 11.3V4"/></svg><span>البث المباشر</span></button>'+
 '<button data-t="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/></svg><span>الأرشيف</span></button>';
 sheet.appendChild(tabs);
@@ -9409,7 +9409,7 @@ return null;
 function methLabel(){
 var me=$('hmMeth'); if(!me) return;
 var n=methName(); if(!n) return;
-var tx='طريقة حساب المواقيت: '+n;
+var _c={1:'باكستان',2:'أمريكا الشمالية',4:'السعودية',5:'مصر',8:'الخليج',9:'الكويت',10:'قطر',16:'الإمارات'}[String(id)]||''; var tx='طريقة حساب المواقيت: '+n+(_c&&n.indexOf(_c)<0?' — '+_c:'');
 if(me.textContent!==tx) me.textContent=tx;
 }
 function adhSub(){ q('.hm-cs').forEach(function(e){ if((e.textContent||'').trim()==='عداد وصوت') e.textContent='عداد'; }); }

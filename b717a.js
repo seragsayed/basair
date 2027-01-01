@@ -1012,7 +1012,9 @@ var METHODS = {
 4: { fajr: 18.5, ishaMin: 90 },
 5: { fajr: 19.5, isha: 17.5 },
 8: { fajr: 19.5, ishaMin: 90 },
-9: { fajr: 18, isha: 17.5 }
+9: { fajr: 18, isha: 17.5 },
+16: { fajr: 18.2, isha: 18.2 },
+10: { fajr: 18, ishaMin: 90 }
 };
 var TZ_BY_CITY = {
 benisuef: "Africa/Cairo", cairo: "Africa/Cairo", giza: "Africa/Cairo", alex: "Africa/Cairo",
@@ -1385,7 +1387,9 @@ var METHODS = [
 {id:2,name:"ISNA — أمريكا الشمالية"},
 {id:1,name:"جامعة كراتشي"},
 {id:8,name:"دبي"},
-{id:9,name:"الكويت"}
+{id:9,name:"الكويت"},
+{id:16,name:"الإمارات (دبي)"},
+{id:10,name:"قطر"}
 ];
 var THEMES = [
 {id:"teal", name:"فيروزي", base:"light", bg:"#F5F0E6", accent:"#142848", meta:"#F5F0E6"},
