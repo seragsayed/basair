@@ -4425,7 +4425,7 @@ function resetGuard() {
 document.addEventListener("click", function (e) {
 var b = e.target && e.target.closest ? e.target.closest("#shSheet .sx-warn, #sxSheet .sx-warn") : null;
 if (!b) return;
-if (!/امسح كل حاجة/.test(b.textContent || "")) return;
+if (!/امسح كل (حاجة|شيء)/.test(b.textContent || "")) return;
 if (navigator.onLine === false) {
 e.preventDefault();
 e.stopPropagation();
