@@ -72,10 +72,9 @@
     var cs = getComputedStyle(el);
     var col = px(cs.color); if (!col || col[3] < 0.2) return;
     var bg = bgOf(el); if (!bg) return;
-    if (ratio(col, bg) >= 3) return;
     var want = lum(bg) < 0.18 ? CREAM : NAVY;
     if (ratio(want, bg) < 3) return;
-    el.style.setProperty("color", rgb(want), "important");
+    if (ratio(col, bg) < 3) el.style.setProperty("color", rgb(want), "important");
     var svg = el.querySelector("svg");
     if (svg) {
       var nodes = [svg].concat([].slice.call(svg.querySelectorAll("*")));
