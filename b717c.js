@@ -10115,3 +10115,22 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){ setTimeout(apply,700); },true);
  window.addEventListener('pageshow',boot);
 })();
+
+/* ===== build 745 ===== */
+(function(){
+ function q(a,r){return [].slice.call((r||document).querySelectorAll(a));}
+ function dedupe(){
+   q('#view-adhkar .dhikr').forEach(function(c){
+     var cnt=c.querySelector('.cnt');
+     var tap=c.querySelector('.tap');
+     if(!cnt) return;
+     var ct=(cnt.textContent||'').trim(), tt=tap?(tap.textContent||'').trim():'';
+     if(/^تم/.test(ct) && /^تم/.test(tt)){ cnt.style.setProperty('display','none','important'); }
+     else { cnt.style.removeProperty('display'); }
+   });
+ }
+ function boot(){ dedupe(); setTimeout(dedupe,700); setTimeout(dedupe,1800); setTimeout(dedupe,3200); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(dedupe,600);},true);
+ window.addEventListener('pageshow',boot);
+})();
