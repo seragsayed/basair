@@ -3232,7 +3232,7 @@ var STORIES = [
   "state": "live",
   "badge": "جديد",
   "audio": "./audio/stories/ishaq-1.mp3",
-  "duration": "4:54",
+  "duration": "4:55",
   "blocks": [
     {
         "t": "h",
