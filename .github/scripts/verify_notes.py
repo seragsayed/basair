@@ -4,6 +4,11 @@ import re
 
 prompt = open('/tmp/prompt.txt', encoding='utf-8').read()
 raw = open('/tmp/raw.md', encoding='utf-8').read()
+# إزالة تحذيرات التشغيل التي تسبق نتيجة النموذج
+raw = '\n'.join(
+    ln for ln in raw.splitlines()
+    if not ln.startswith('(node:') and 'MaxListenersExceededWarning' not in ln
+)
 
 
 def norm(s):
@@ -33,3 +38,5 @@ elif dropped:
 else:
     out.append(raw.strip()[:2000])
 open('/tmp/final.md', 'w', encoding='utf-8').write('\n'.join(out))
+open('/tmp/summary.txt', 'w', encoding='utf-8').write(
+    'verifier: accepted=%d dropped=%d' % (len(kept), dropped))
