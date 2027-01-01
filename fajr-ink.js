@@ -86,6 +86,20 @@
       }
     }
   }
+  function scrub(root) {
+    try {
+      var host = root || document.body; if (!host) return;
+      var w = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null, false);
+      var n;
+      while ((n = w.nextNode())) {
+        var v = n.nodeValue;
+        if (!v) continue;
+        if (v.indexOf("undefined") < 0 && v.indexOf("NaN") < 0) continue;
+        var t = v.replace(/\bundefined\b/g, "").replace(/\bNaN\b/g, "");
+        if (t !== v) n.nodeValue = t;
+      }
+    } catch (e) { }
+  }
   var busy = false;
   function run(root) {
     if (busy) return;
@@ -93,6 +107,7 @@
     try {
       var els = (root || document.body).querySelectorAll("*");
       for (var i = 0; i < els.length; i++) { fixOne(els[i]); fixIcon(els[i]); }
+      scrub(root);
     } catch (e) { }
     busy = false;
   }
