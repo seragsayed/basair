@@ -10523,3 +10523,14 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  setTimeout(apply,800); setTimeout(apply,2200);
  try{ var mo=new MutationObserver(function(){ try{mo.disconnect();}catch(e){} try{apply();}catch(e){} try{mo.observe(document.body,{childList:true,subtree:false});}catch(e){} }); mo.observe(document.body,{childList:true,subtree:false}); }catch(e){}
 })();
+
+/* ===== build 720 ===== */
+(function(){
+ var css='html body #b718hij{display:none!important}';
+ function apply(){ var s=document.getElementById('b720'); if(!s){s=document.createElement('style');s.id='b720';document.head.appendChild(s);} if(s.textContent!==css)s.textContent=css; var h=document.getElementById('b718hij'); if(h&&h.parentNode)h.parentNode.removeChild(h); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('click',function(){setTimeout(apply,600);},true);
+ setTimeout(apply,800); setTimeout(apply,2200);
+ try{ var mo=new MutationObserver(function(){ try{mo.disconnect();}catch(e){} try{apply();}catch(e){} try{mo.observe(document.body,{childList:true,subtree:false});}catch(e){} }); mo.observe(document.body,{childList:true,subtree:false}); }catch(e){}
+})();
