@@ -1145,7 +1145,7 @@
 (function(){
   function apply(){
     var day = (document.documentElement.getAttribute('data-mt')==='fajr');
-    var cards = document.querySelectorAll('#view-home .hm-pc');
+    var cards = document.querySelectorAll('#view-home .hm-pc');var rw=document.querySelector('#view-home .hm-prow');if(rw){rw.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');rw.style.setProperty('grid-auto-flow','row','important');rw.style.setProperty('overflow','visible','important');}
     for(var i=0;i<cards.length;i++){
       var c=cards[i];
       var isOn=c.classList.contains('on');
@@ -1348,7 +1348,7 @@
 })();
 
 /* build 836: strip inline colors inside radio sheet */
-(function(){function strip(){var root=document.getElementById('rxs');if(!root)return;var els=root.querySelectorAll('.r3-card,.r3-card *,.b751grp,.r3-freq,.r3-title,.r3-bc,.r3-nm');for(var i=0;i<els.length;i++){var e=els[i];if(e.style){e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color');}if(e.tagName==='svg'||e.tagName==='SVG'){e.style.removeProperty('stroke');e.style.removeProperty('fill');}var ch=e.children;for(var j=0;j<ch.length;j++){if(ch[j].style){ch[j].style.removeProperty('color');ch[j].style.removeProperty('stroke');ch[j].style.removeProperty('fill');}}}}strip();setInterval(strip,600);window.addEventListener('pageshow',strip);})();
+(function(){function strip(){var root=document.getElementById('rxs');if(!root)return;var fx={'.r3-nm':'#F4F0E8','.r3-cur':'#E0B024','.r3-now':'#F4F0E8'};for(var kk in fx){var ee=root.querySelector(kk);if(ee){if(ee.style.getPropertyValue('color')!==fx[kk])ee.style.setProperty('color',fx[kk],'important');if(ee.style.getPropertyValue('-webkit-text-fill-color')!==fx[kk])ee.style.setProperty('-webkit-text-fill-color',fx[kk],'important');}}var els=root.querySelectorAll('.r3-card,.r3-card *,.b751grp,.r3-freq,.r3-title,.r3-bc,.r3-nm');for(var i=0;i<els.length;i++){var e=els[i];if(e.style){e.style.removeProperty('color');e.style.removeProperty('-webkit-text-fill-color');}if(e.tagName==='svg'||e.tagName==='SVG'){e.style.removeProperty('stroke');e.style.removeProperty('fill');}var ch=e.children;for(var j=0;j<ch.length;j++){if(ch[j].style){ch[j].style.removeProperty('color');ch[j].style.removeProperty('stroke');ch[j].style.removeProperty('fill');}}}}strip();setInterval(strip,250);window.addEventListener('pageshow',strip);})();
 
 /* build 844: radio stations row starts at the first card */
 (function(){function start(){var c=document.querySelector('#rxs .r3-cards');if(!c)return;var max=c.scrollWidth-c.clientWidth;if(max>0&&c.scrollLeft!==max)c.scrollLeft=max;}var r=document.getElementById('rxs');if(!r)return;var was=r.classList.contains('on');try{new MutationObserver(function(){var on=r.classList.contains('on');if(on&&!was){setTimeout(start,350);setTimeout(start,900);}was=on;}).observe(r,{attributes:true,attributeFilter:['class']});}catch(e){}if(r.classList.contains('on')){setTimeout(start,350);}})();
