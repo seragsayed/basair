@@ -2,7 +2,7 @@
 (function(){
   "use strict";
   var CSS=
-  'html body #view-more .m2-card[data-span1]{grid-column:span 1!important}'+
+  'html body #view-more .m2-card[data-span1],html body #view-more .m2-grid > .m2-card[data-span1]:not(#zz){grid-column:span 1!important;justify-self:stretch!important}'+
   'html body #view-more .m2-card[data-kids]>*:not(.m2-ic){display:none!important}'+
   'html body #view-more .m2-card[data-kids]::after{content:"وضع الأطفال\\A مُعطَّل";white-space:pre-line;text-align:right;font-size:14px;font-weight:700;line-height:1.5;color:#142848;flex:1}'+
   'html body.mfx-night #view-more .m2-card[data-kids]::after{color:#F4F0E8}';
@@ -17,6 +17,10 @@
       if(t.indexOf('وضع الأطفال')>-1&&t.indexOf('قفل المحتوى')>-1&&!e.hasAttribute('data-kids'))e.setAttribute('data-kids','1');
     }
   }
+  function killBar(){
+    var bars=document.querySelectorAll('#view-more .m2-bar');
+    for(var i=0;i<bars.length;i++){try{bars[i].remove();}catch(e){bars[i].parentNode&&bars[i].parentNode.removeChild(bars[i]);}}
+  }
   function glyph(){
     var v=document.getElementById('view-more'); if(!v) return;
     var w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT,null);
@@ -25,9 +29,9 @@
     for(var i=0;i<list.length;i++){ list[i].nodeValue=list[i].nodeValue.replace(/\uFDFA/g,'صلى الله عليه وسلم'); }
   }
   function boot(){
-    css();fix();glyph();
-    try{new MutationObserver(function(){css();fix();glyph();}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}
-    setInterval(function(){css();fix();glyph();},600);
+    css();fix();glyph();killBar();
+    try{new MutationObserver(function(){css();fix();glyph();killBar();}).observe(document.body,{childList:true,subtree:true,characterData:true});}catch(e){}
+    setInterval(function(){css();fix();glyph();killBar();},600);
     setTimeout(function(){fix();glyph();},1200);setTimeout(function(){fix();glyph();},3000);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
