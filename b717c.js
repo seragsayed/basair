@@ -10493,3 +10493,33 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  setTimeout(apply,800); setTimeout(apply,2200);
  try{ var mo=new MutationObserver(function(){ try{mo.disconnect();}catch(e){} try{apply();}catch(e){} try{mo.observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class']});}catch(e){} }); mo.observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class']}); }catch(e){}
 })();
+
+/* ===== build 719 ===== */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ var css='html body .hm-bar{background:rgba(244,240,232,.16)!important;border-radius:99px!important;overflow:hidden!important}'
+ +'html body .hm-bar i{background:#E0B024!important;border-radius:99px!important;height:100%!important;display:block!important}'
+ +'html body .hm-more{display:inline-flex!important;align-items:center!important;gap:3px!important;white-space:nowrap!important}'
+ +'html body .hm-more svg{flex:0 0 auto!important}';
+ function apply(){
+   var s=document.getElementById('b719'); if(!s){s=document.createElement('style');s.id='b719';document.head.appendChild(s);} if(s.textContent!==css)s.textContent=css;
+   var h=document.getElementById('b718hij'); if(h&&h.parentNode) h.parentNode.removeChild(h);
+   q('.hm-more').forEach(function(e){
+     if(e.getAttribute('data-b719')) return; e.setAttribute('data-b719','1');
+     var t=(e.textContent||'').replace(/[\u203a\u00bb>]/g,'').trim();
+     e.textContent=t;
+     var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');
+     sv.setAttribute('viewBox','0 0 24 24'); sv.setAttribute('width','13'); sv.setAttribute('height','13');
+     sv.setAttribute('fill','none'); sv.setAttribute('stroke','currentColor'); sv.setAttribute('stroke-width','2');
+     sv.setAttribute('stroke-linecap','round'); sv.setAttribute('stroke-linejoin','round');
+     sv.setAttribute('aria-hidden','true');
+     sv.innerHTML='<path d="M9 6l6 6-6 6"/>';
+     e.appendChild(sv);
+   });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('click',function(){setTimeout(apply,600);},true);
+ setTimeout(apply,800); setTimeout(apply,2200);
+ try{ var mo=new MutationObserver(function(){ try{mo.disconnect();}catch(e){} try{apply();}catch(e){} try{mo.observe(document.body,{childList:true,subtree:false});}catch(e){} }); mo.observe(document.body,{childList:true,subtree:false}); }catch(e){}
+})();
