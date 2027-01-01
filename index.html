@@ -175,15 +175,15 @@ html body #view-quran .searchbox.qsearch input,html body #view-quran .searchbox.
   <div class="spdot"></div>
   <div class="spload">جارٍ التحميل…</div>
 </div>
-<script>(function(){var s=document.getElementById('splash');if(!s)return;var done=false,cssReady=false,dcl=false;
+<script>(function(){
+var s=document.getElementById('splash');if(!s)return;var done=false,t0=Date.now();
 function hide(){if(done)return;done=true;try{s.classList.add('hide');}catch(e){}
-  setTimeout(function(){try{s.style.display='none';s.setAttribute('aria-hidden','true');}catch(e){}},220);}
-function maybe(){if(cssReady&&dcl)hide();}
-var l=document.querySelector('link[href*="bundle.css"]');
-if(l&&l.sheet){cssReady=true;}else if(l){l.addEventListener('load',function(){cssReady=true;maybe();});l.addEventListener('error',function(){cssReady=true;maybe();});}
-document.addEventListener('DOMContentLoaded',function(){dcl=true;maybe();setTimeout(hide,600);});
-window.addEventListener('load',hide);
-setTimeout(hide,2000);})();</script>
+  setTimeout(function(){try{s.style.display='none';s.setAttribute('aria-hidden','true');}catch(e){}},200);}
+function ready(){var h=document.getElementById('view-home');if(!h)return false;var v=h.querySelector('.v3')||h;return v.children.length>2&&h.getBoundingClientRect().height>200;}
+function waitReady(){if(done)return;if(ready()){requestAnimationFrame(function(){requestAnimationFrame(hide);});return;}if(Date.now()-t0>4200){hide();return;}setTimeout(waitReady,60);}
+document.addEventListener('DOMContentLoaded',waitReady);window.addEventListener('load',waitReady);
+setTimeout(waitReady,250);setTimeout(function(){hide();},5200);})();
+</script>
 
 <div class="wrap">
 
@@ -1120,8 +1120,9 @@ window.addEventListener("scroll",onScroll,{passive:true});
 <style id="fix943css">
 html body #view-adhkar .adh-sec[data-sec="more"]{display:flex!important}
 html body #view-adhkar.adh-open .adh-more-grid{display:none!important}
+html body #splash.hide{transition:opacity .12s ease!important}
 </style>
-<script id="fix943js">
+<script id="fix944js">
 (function(){
   function v3(){var h=document.getElementById("view-home");if(!h)return null;return h.querySelector(".v3");}
   function place(v,el){
@@ -1151,7 +1152,7 @@ html body #view-adhkar.adh-open .adh-more-grid{display:none!important}
     [60,200,600,1400,2600,4000].forEach(function(t){setTimeout(scan,t);});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
-  window.__fix942={scan:scan};
+  window.__fix944={scan:scan};
 })();
 </script>
 </body>
