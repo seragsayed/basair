@@ -331,3 +331,7 @@ html body.mfx-night .qrail{border:1.5px solid rgba(244,240,232,.55)!important}
 html body.mfx-night .qrail button{border:1.5px solid rgba(244,240,232,.55)!important}
 html body .seg button:not(.on){border:1.5px solid #7E8798!important;background:#F4F0E8!important;color:#142848!important}
 html body.mfx-night .seg button:not(.on){border:1.5px solid rgba(244,240,232,.45)!important;background:transparent!important;color:#F4F0E8!important}
+
+/* 932 — حجز مساحة الهيدر من أول رسم: .top كان 0px في أول فريم و60px بعدها فكان بيدفع الصفحة 60px */
+html body > .wrap{min-height:60px!important}
+html body .top{min-height:60px!important;display:block!important}
