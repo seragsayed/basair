@@ -10534,3 +10534,16 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  setTimeout(apply,800); setTimeout(apply,2200);
  try{ var mo=new MutationObserver(function(){ try{mo.disconnect();}catch(e){} try{apply();}catch(e){} try{mo.observe(document.body,{childList:true,subtree:false});}catch(e){} }); mo.observe(document.body,{childList:true,subtree:false}); }catch(e){}
 })();
+
+/* ===== build 721 ===== */
+(function(){
+ var OK={prayer:1,qibla:1};
+ function on(e){
+   var t=e.target; while(t&&t!==document&&!(t.getAttribute&&t.getAttribute('data-view'))) t=t.parentNode;
+   if(!t||!t.getAttribute) return;
+   var v=t.getAttribute('data-view'); if(!v||!OK[v]) return;
+   if(!(window.QR&&window.QR.showView)) return;
+   try{ QR.showView(v); }catch(err){}
+ }
+ document.addEventListener('click',on,true);
+})();
