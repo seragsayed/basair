@@ -9773,3 +9773,32 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  window.addEventListener('pageshow',apply);
  setTimeout(apply,900); setTimeout(apply,2500);
 })();
+
+/* ===== build 735 ===== */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ function isDay(){ return document.documentElement.getAttribute('data-mt')==='fajr'; }
+ function apply(){
+   var day=isDay();
+   var col=day?'#142848':'#F4F0E8';
+   var bg=day?'#FFFFFF':'#1D3559';
+   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';
+   q('input,textarea,select').forEach(function(e){
+     var t=(e.type||'').toLowerCase();
+     if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
+     e.style.setProperty('color',col,'important');
+     e.style.setProperty('background',bg,'important');
+     e.style.setProperty('border',bd,'important');
+     e.style.setProperty('caret-color',col,'important');
+   });
+   q('nav .cfab.on .lbl').forEach(function(e){ e.style.setProperty('color',col,'important'); });
+   q('.p26-tile.sel small').forEach(function(e){ e.style.setProperty('color',col,'important'); });
+   q('select option').forEach(function(e){ e.style.setProperty('color',col,'important'); e.style.setProperty('background',bg,'important'); });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('visibilitychange',apply);
+ document.addEventListener('click',function(){setTimeout(apply,700);},true);
+ document.addEventListener('change',function(){setTimeout(apply,400);},true);
+ setTimeout(apply,900); setTimeout(apply,2000); setTimeout(apply,3200); setTimeout(apply,5000);
+})();
