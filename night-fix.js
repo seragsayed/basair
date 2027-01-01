@@ -60,6 +60,7 @@
         var hasText=false;
         for(var n=0;n<el.childNodes.length;n++){ if(el.childNodes[n].nodeType===3 && el.childNodes[n].textContent.trim()){ hasText=true; break; } }
         if(!hasText && !el.children.length && (el.textContent||'').trim()) hasText=true;
+        if(el.closest && el.closest('.r3-card.is-on')) continue;   /* 626: ليبل المحطة المختارة — الـCSS مسؤول عنه */
         if(hasText){ var eb=effBg(el); var darkBg=!!(eb.c && eb.c.a>=0.5 && lum(eb.c)<0.09); var want=(!darkBg && (eb.gold||isGold(eb.c)))?INK:CREAM; if(el.__nf && el.__nf.color===want && el.style.getPropertyValue('color')) continue; mark(el,'color',want); }
         if(el.tagName==='path'||el.tagName==='circle'||el.tagName==='rect'){
           var st=pc(cs.stroke);
