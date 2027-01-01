@@ -292,6 +292,39 @@
 /* ===== build 740 ===== */
 (function(){
  function q(a){return [].slice.call(document.querySelectorAll(a));}
+
+ function wirdText(k){
+   var H=window.ADHKAR_HISN; if(!H||!H[k]||!H[k].length) return '';
+   var cnt={};
+   try{
+     var S2=JSON.parse(localStorage.getItem('qr_v2')||'{}'); var a=S2&&S2.adhkar; var now=new Date();
+     var tk=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+     if(a&&a.date===tk&&a[k]) cnt=a[k];
+   }catch(e){}
+   var done=0,i,it;
+   for(i=0;i<H[k].length;i++){ it=H[k][i]; if((cnt[it.id]||0)>=(it.n||1)) done++; }
+   if(done>=H[k].length) return 'تم ✓';
+   return done+' من '+H[k].length;
+ }
+ function syncWird(){
+   var on=localStorage.getItem('qr_wird_ind')==='1';
+   var wc=document.getElementById('wirdCard');
+   if(wc){
+     var sw=wc.querySelector('.sw'); if(sw){ sw.classList.toggle('on',on); sw.setAttribute('aria-checked',on?'true':'false'); }
+     var chip=wc.querySelector('.sx-chipst'); if(chip) chip.textContent=on?'مُفعَّل':'مُعطَّل';
+   }
+   var secs=document.querySelectorAll('#view-adhkar .adh-sec');
+   for(var i=0;i<secs.length;i++){
+     var b=secs[i], k=b.getAttribute('data-sec'), sp=b.querySelector('span'), old=b.querySelector('.adh-pct');
+     if(!on||!sp||['morning','evening','sleep'].indexOf(k)<0){ if(old) old.parentNode.removeChild(old); continue; }
+     var txt=wirdText(k);
+     if(!txt){ if(old) old.parentNode.removeChild(old); continue; }
+     if(!old){ old=document.createElement('em'); old.className='adh-pct'; sp.appendChild(old); }
+     if(old.textContent!==txt) old.textContent=txt;
+     var dv=(txt.indexOf('تم')===0)?'1':'0';
+     if(old.getAttribute('data-done')!==dv) old.setAttribute('data-done',dv);
+   }
+ }
  function fix(){
   var row=document.querySelector('#rxs .r3-cards');
   if(row){
@@ -319,6 +352,36 @@
   var vt2=document.getElementById('vtagBuild');
   if(vt2){var want=(document.documentElement.getAttribute('data-mt')==='fajr')?'#5C6675':'rgba(244,240,232,.75)';
     if(vt2.style.getPropertyValue('color')!==want){vt2.style.setProperty('color',want,'important');}}
+  var wcss=document.getElementById('b819wird');
+  if(!wcss){ wcss=document.createElement('style'); wcss.id='b819wird'; document.head.appendChild(wcss); }
+  var wtxt='#wirdCard .stitle{color:#142848!important}'
+   +'html:not([data-mt="fajr"]) #wirdCard .stitle{color:#F4F0E8!important}'
+   +'#wirdCard .srow2 label{color:#33445C!important}'
+   +'html:not([data-mt="fajr"]) #wirdCard .srow2 label{color:rgba(244,240,232,.80)!important}'
+   +'#wirdCard .noterow{color:#5B6878!important}'
+   +'html:not([data-mt="fajr"]) #wirdCard .noterow{color:rgba(244,240,232,.62)!important}'
+   +'#view-adhkar .adh-sec span .adh-pct{display:inline-block;margin-inline-start:6px;font-style:normal;font-size:11.5px;color:rgba(244,240,232,.80)!important}'
+   +'#view-adhkar .adh-sec span .adh-pct[data-done="1"]{color:#E0B024!important}'
+   +'#view-adhkar .adh-sec span .adh-pct:before{content:"\\00B7  ";color:rgba(244,240,232,.55)}'
+   +'#view-adhkar .adh-sec span .adh-pct[data-done="1"]:before{content:""}';
+  if(wcss.textContent!==wtxt) wcss.textContent=wtxt;
+  var sgs=document.getElementById('view-settings');
+  if(sgs&&!document.getElementById('wirdCard')){
+    var wc2=document.createElement('div'); wc2.className='card'; wc2.id='wirdCard';
+    wc2.innerHTML='<div class="shead"><div class="stitle">مؤشر إتمام الورد</div></div>'
+     +'<div class="srow2"><label>إظهار المؤشر في شاشة الأذكار<span class="sx-chipst">مُعطَّل</span></label>'
+     +'<button class="sw" type="button" role="switch" aria-checked="false"><i></i></button></div>'
+     +'<div class="noterow b819box">يعرض أسفل كل قسم عدد ما أُتمَّ من أذكاره اليوم، ولا يغيّر شيئًا في الأذكار نفسها.</div>';
+    var rc=null, cc=sgs.querySelectorAll('.card');
+    for(var w=0;w<cc.length;w++){ if((cc[w].textContent||'').indexOf('إعادة تعيين المظهر')>=0){ rc=cc[w]; break; } }
+    if(rc&&rc.parentNode) rc.parentNode.insertBefore(wc2,rc); else sgs.appendChild(wc2);
+    wc2.querySelector('.sw').addEventListener('click',function(){
+      var on=localStorage.getItem('qr_wird_ind')==='1';
+      localStorage.setItem('qr_wird_ind',on?'0':'1');
+      syncWird();
+    });
+  }
+  syncWird();
   var day=document.documentElement.getAttribute('data-mt')==='fajr';
   var onc=row?(row.querySelector('.r3-card.is-on')||row.querySelector('.r3-card.on')):null;
   if(row&&onc&&row.__last!==onc.textContent){row.__last=onc.textContent;try{onc.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}
@@ -1419,7 +1482,7 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
 (function(){function start(){var c=document.querySelector('#rxs .r3-cards');if(!c)return;var max=c.scrollWidth-c.clientWidth;if(max>0&&c.scrollLeft!==max)c.scrollLeft=max;}var r=document.getElementById('rxs');if(!r)return;var was=r.classList.contains('on');try{new MutationObserver(function(){var on=r.classList.contains('on');if(on&&!was){setTimeout(start,350);setTimeout(start,900);}was=on;}).observe(r,{attributes:true,attributeFilter:['class']});}catch(e){}if(r.classList.contains('on')){setTimeout(start,350);}})();
 
 (function(){
- if(window.__mtBuild>=883)return; window.__mtBuild=883;
+ if(window.__mtBuild>=884)return; window.__mtBuild=884;
  function st(){ if(document.getElementById('b863fix'))return; var s=document.createElement('style'); s.id='b863fix';
   s.textContent='html[data-mt="fajr"] #view-khatma input::placeholder{color:#5F6B7A!important;-webkit-text-fill-color:#5F6B7A!important;opacity:1!important;}'+'html #rxs.r3 .r3-cards.r3-cards{display:flex!important;flex-flow:row nowrap!important;overflow:auto hidden!important;grid-template-columns:none!important;grid-auto-rows:auto!important;align-items:stretch!important;gap:10px!important;flex:0 0 auto!important;height:auto!important;justify-content:flex-start!important;}'+'html #rxs.r3 .r3-cards.r3-cards .r3-card{flex:0 0 108px!important;width:108px!important;min-width:0!important;box-sizing:border-box!important;}'+'html[data-mt="fajr"] #rxs.r3 .r3-cards.r3-cards .r3-card,html[data-mt="fajr"] #rxs.r3 .r3-cards.r3-cards .r3-card span,html[data-mt="fajr"] #rxs.r3 .r3-cards.r3-cards .r3-card b{color:#142848!important;}'+'html[data-mt="fajr"] #rxs.r3 .r3-cards.r3-cards .r3-card .r3-badge,html[data-mt="fajr"] #rxs.r3 .r3-cards.r3-cards .r3-card .r3-badge span{color:#F4F0E8!important;}';
   document.head.appendChild(s); }
