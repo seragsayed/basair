@@ -1822,10 +1822,10 @@ function toggleRadio(){
 if(radioState.want && !radioState.playing){ stopRadio(); return; } 
 if(audio.paused) startRadio(); else stopRadio();
 }
-$("playBtn").addEventListener("click", toggleRadio);
-$("miniBtn").addEventListener("click", toggleRadio);
+var _gplayBtn=$("playBtn"); if(_gplayBtn) _gplayBtn.addEventListener("click", toggleRadio);
+var _gminiBtn=$("miniBtn"); if(_gminiBtn) _gminiBtn.addEventListener("click", toggleRadio);
 if($("miniOpen")) $("miniOpen").addEventListener("click", function(){ showView("radio"); });
-$("retryBtn").addEventListener("click", startRadio);
+var _gretryBtn=$("retryBtn"); if(_gretryBtn) _gretryBtn.addEventListener("click", startRadio);
 audio.addEventListener("playing", function(){ clearTimeout(connectTimer); $("retryBtn").classList.remove("show"); setRadioState("playing"); });
 audio.addEventListener("waiting", function(){ if(radioState.want) setRadioState("loading", isReciter() ? "جارٍ تحميل التلاوة…" : "جارٍ التحميل…"); });
 audio.addEventListener("pause", function(){ if(radioState.want && !audio.ended) setRadioState("idle","متوقف"); });
