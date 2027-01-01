@@ -7937,3 +7937,8 @@ html.qlk-on .vf-lock.on{display:none !important}
   .qlk-err{font-size:10.5px;margin-top:10px}
   .qlk-forgot{font-size:10.5px;margin-top:12px}
 }
+
+/* a11y: تباين أعلى لنجمة المفضلة — من ملاحظات مراجعة Gemini */
+.star{color:#54706d!important}
+.star.on{color:var(--gold)!important}
+html body #view-radio .star.star{color:#54706d!important}
