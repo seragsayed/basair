@@ -1676,6 +1676,10 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
         set(e,'box-shadow','none');
         set(e,'border-radius',hr+'px');
         if(sb) set(e,'background','transparent');
+        if(par && par.children && par.children.length<=3){
+          set(par,'border-color',col);
+          set(par,'border-width','1.5px');
+        }
         continue;
       }
       set(e,'border','1.5px solid '+col);
