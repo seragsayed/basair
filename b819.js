@@ -1149,7 +1149,7 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
     var h=q.querySelector('.viewhead'); if(!h) return;
     var b=document.createElement('button'); b.id='b777btn'; b.type='button'; b.textContent='فهرس السور';
     b.setAttribute('aria-label','فهرس السور');
-    b.style.cssText='position:absolute;top:10px;inset-inline-start:14px;font:700 11px/1 inherit;padding:7px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.6);background:transparent;color:inherit;cursor:pointer;z-index:3';
+    b.style.cssText='position:absolute;top:10px;inset-inline-start:14px;font:700 11px/1 inherit;padding:7px 12px;border-radius:999px;border:1px solid rgba(224,176,36,.75);background:#142848;color:#E0B024;cursor:pointer;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.28)';
     b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(); });
     h.appendChild(b);
     var gl=h.querySelector('.vhglyph'); if(gl){ gl.style.left='14px'; gl.style.right='auto'; }
