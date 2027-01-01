@@ -10608,3 +10608,46 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
  document.addEventListener('click',function(){setTimeout(apply,500);},true);
  setTimeout(apply,700); setTimeout(apply,1800);
 })();
+
+/* ===== build 725 ===== */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ var MAP={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+ function timings(){
+   try{ if(window.QRTimes&&QRTimes.today&&QRTimes.today.timings) return QRTimes.today.timings; }catch(e){}
+   try{ var k=Object.keys(localStorage).filter(function(x){return /^qr_prayer_/.test(x);}).sort().pop(); if(k){ var v=JSON.parse(localStorage.getItem(k)); if(v&&v.timings) return v.timings; } }catch(e){}
+   return null;
+ }
+ function want(t){
+   var m=String(t||'').match(/(\d{1,2}):(\d{2})/); if(!m) return null;
+   var h=+m[1], mm=m[2];
+   var is24=true; try{ if(window.QR12&&QR12.is24) is24=QR12.is24(); }catch(e){}
+   if(is24) return (h<10?'0':'')+h+':'+mm;
+   var suf=h>=12?'م':'ص'; var h12=h%12; if(h12===0) h12=12; return h12+':'+mm+' '+suf;
+ }
+ function fix(){
+   var T=timings(); if(!T) return;
+   q('#plist .pitem').forEach(function(row){
+     var nEl=row.querySelector('.n'), tEl=row.querySelector('.t'); if(!nEl||!tEl) return;
+     var name=(nEl.textContent||'').trim(), key=null;
+     for(var k in MAP){ if(MAP[k]===name) key=k; }
+     if(!key||!T[key]) return;
+     var w=want(T[key]); if(!w) return;
+     if((tEl.textContent||'').trim()!==w) tEl.textContent=w;
+   });
+   var big=document.querySelector('#view-prayer .ptime');
+   if(big){
+     var nk=(document.querySelector('#view-prayer .pitem.now .n')||{}).textContent;
+     if(nk){ var nm=nk.trim(), kk=null; for(var k2 in MAP){ if(MAP[k2]===nm) kk=k2; } if(kk&&T[kk]){ var w2=want(T[kk]); if(w2&&(big.textContent||'').trim()!==w2) big.textContent=w2; } }
+   }
+ }
+ function apply(){
+   try{ if(window.QR12&&QR12.set24) QR12.set24(true); }catch(e){}
+   try{ if(window.QR12&&QR12.retime) QR12.retime(); }catch(e){}
+   fix();
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('click',function(){setTimeout(apply,500);},true);
+ setTimeout(apply,700); setTimeout(apply,1600); setTimeout(apply,3000);
+})();
