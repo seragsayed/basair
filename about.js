@@ -101,9 +101,11 @@
   }
 
   function version() {
-    /* ١) رقم الإصدار الرسمي لو التطبيق بيوفّره
-       ٢) رقم البناء المنشور (من sw.js)
+    /* ٠) رقم البناء الحقيقي من الصفحة (QR_BUILD) — بيتغيّر مع كل رفعة
+       ١) رقم الإصدار الرسمي لو التطبيق بيوفّره
+       ٢) رقم البناء المنشور (من version.json أو sw.js)
        ٣) رقم البناء من app.js?v= */
+    try { if (window.QR_BUILD) return String(window.QR_BUILD); } catch (e0) { }
     try {
       var qv = window.QR_VERSION;
       if (qv !== undefined && qv !== null && String(qv) !== "") return String(qv);
@@ -126,12 +128,15 @@
     }
     setTimeout(function () { fin(null); }, 8000);
     try {
-      fetch("./sw.js?t=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.text() : ""; })
-        .then(function (t) {
-          var m = String(t).match(/quran-radio-v(\d+)/);
-          fin(m ? m[1] : null);
-        }).catch(function () { fin(null); });
+      fetch("./version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.build) { fin(String(j.build)); return; } throw new Error("no build"); })
+        .catch(function () {
+          fetch("./sw.js?t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (t) { var m = String(t).match(/quran-radio-v(\d+)/); fin(m ? m[1] : null); })
+            .catch(function () { fin(null); });
+        });
     } catch (e) { fin(null); }
   }
 
