@@ -1424,7 +1424,7 @@ var head = el("div", "wn2-head");
 var idRow = el("div", "wn2-id");
 var idt = el("span", "wn2-idt");
 idt.appendChild(el("i", "wn2-dia"));
-idt.appendChild(document.createTextNode("إذاعة القرآن الكريم"));
+idt.appendChild(document.createTextNode("بَصَائِر"));
 idRow.appendChild(idt);
 idRow.appendChild(el("span", "wn2-vb", "النسخة " + toArD(VERSION)));
 head.appendChild(idRow);
@@ -2203,7 +2203,7 @@ var bg = document.createElement("div"); bg.className = "qlk-bg"; back.appendChil
 var veil = document.createElement("div"); veil.className = "qlk-veil"; back.appendChild(veil);
 var brand = document.createElement("div"); brand.className = "qlk-brand";
 var dia = document.createElement("i"); brand.appendChild(dia);
-brand.appendChild(document.createTextNode("إذاعة القرآن الكريم"));
+brand.appendChild(document.createTextNode("بَصَائِر"));
 back.appendChild(brand);
 var main = document.createElement("div"); main.className = "qlk-main";
 var orb = document.createElement("div"); orb.className = "qlk-orb";
@@ -2246,7 +2246,7 @@ forgot.addEventListener("click", openSheet);
 main.appendChild(forgot);
 back.appendChild(main);
 var foot = document.createElement("div"); foot.className = "qlk-foot";
-foot.textContent = "إذاعة القرآن الكريم · قفل محلي على الجهاز";
+foot.textContent = "بَصَائِر · قفل محلي على الجهاز";
 back.appendChild(foot);
 
 var sh = document.createElement("div"); sh.className = "qlk-sheet"; sh.id = "qlkSheet"; sh.hidden = true;

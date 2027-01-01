@@ -1849,9 +1849,9 @@ host.appendChild(b);
 
 
 var STORE_URL = "";
-var SHARE_TXT = "إذاعة القرآن الكريم — بث مباشر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. يعمل دون حساب.";
+var SHARE_TXT = "بصائر — بث مباشر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. يعمل دون حساب.";
 function shareApp() {
-share({ title: "إذاعة القرآن الكريم", text: SHARE_TXT, url: appUrl() }, "تم نسخ رابط التطبيق");
+share({ title: "بصائر", text: SHARE_TXT, url: appUrl() }, "تم نسخ رابط التطبيق");
 }
 function shareOpen() {
 openSheet("مشاركة التطبيق", function (box) {
@@ -1881,7 +1881,7 @@ box.appendChild(mk("div", "sx-p", "إن كان المتصفح لا يدعم ال
 }
 function rateApp() {
 share({
-title: "إذاعة القرآن الكريم",
+title: "بصائر",
 text: "أستمع إلى القرآن على هذا التطبيق كل يوم: إذاعة مباشرة ومصحف وأذكار ومواقيت. جرّبه وأخبرني برأيك.",
 url: appUrl()
 }, "تم نسخ نص التقييم");
@@ -1933,7 +1933,7 @@ return [
 ].join("\n");
 }
 function reportText(kind, desc) {
-return "إبلاغ عن مشكلة — إذاعة القرآن الكريم\n" +
+return "إبلاغ عن مشكلة — بصائر\n" +
 "النوع: " + (kind || KINDS[0]) + "\n" +
 "الوصف: " + (desc || "—") + "\n\n" + diagBlock();
 }
@@ -1990,10 +1990,10 @@ function buildAboutView() {
 var v = makeView("about", "حول التطبيق", "more");
 var card = mk("div", "card");
 var head = mk("div", "shead");
-head.appendChild(mk("div", "stitle", "إذاعة القرآن الكريم"));
+head.appendChild(mk("div", "stitle", "بَصَائِر"));
 head.appendChild(mk("div", "smeta", "v" + appVersion()));
 card.appendChild(head);
-card.appendChild(mk("div", "sx-p", "بث مباشر لإذاعة القرآن الكريم، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. صوت فقط، بلا موسيقى."));
+card.appendChild(mk("div", "sx-p", "بث مباشر لتطبيق بصائر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. صوت فقط، بلا موسيقى."));
 function arow(label, val) {
 var r = mk("div", "sx-arow");
 r.appendChild(mk("span", null, label));
@@ -3208,8 +3208,8 @@ toast("الإبلاغ غير متاح الآن — جرّبه من «المزي�
 
 function shareApp() {
 var data = {
-title: "إذاعة القرآن الكريم",
-text: "إذاعة القرآن الكريم — بث مباشر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. يعمل دون حساب.",
+title: "بصائر",
+text: "بصائر — بث مباشر، مصحف بالصوت، أذكار، قبلة، ومواقيت الصلاة. يعمل دون حساب.",
 url: appUrl()
 };
 if (window.SX && SX.share) { SX.share(); return; }
@@ -3226,7 +3226,7 @@ close.addEventListener("click", closeSheet);
 var send = mk("button", "btn gold", "أرسل تقييمك");
 send.addEventListener("click", function () {
 var data = {
-title: "إذاعة القرآن الكريم",
+title: "بصائر",
 text: "أستمع إلى القرآن على هذا التطبيق كل يوم: إذاعة مباشرة ومصحف وأذكار ومواقيت. جرّبه وأخبرني برأيك.",
 url: appUrl()
 };
@@ -5216,7 +5216,7 @@ function onCopy() {
 var info = dhikrNow();
 if (!info) return;
 var label = info.period ? ("أذكار " + info.period) : "";
-var t = info.text + (label ? "\n\n— " + label + " · تطبيق إذاعة القرآن الكريم" : "");
+var t = info.text + (label ? "\n\n— " + label + " · تطبيق بصائر" : "");
 var b = $("p25Copy"), lbl = $("p25CopyLbl");
 U.copy(t).then(function (ok) {
 if (!ok) { U.toast("تعذّر النسخ الآن"); return; }
@@ -5257,7 +5257,7 @@ var lines = [
 "السورة: " + name.replace(/^سورة\s+/, "")
 ];
 if (d.streak > 0) lines.push("متواصل: " + d.streak + (d.streak === 1 ? " يوم" : " أيام"));
-lines.push("من تطبيق إذاعة القرآن الكريم");
+lines.push("من تطبيق بصائر");
 cb(lines.join("\n"), d);
 });
 }

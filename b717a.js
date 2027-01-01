@@ -645,8 +645,8 @@ var t = ($("miniName") && $("miniName").textContent) || ($("homeNowName") && $("
 var base = location.href.replace(/[^/]*$/, "");
 try {
 navigator.mediaSession.metadata = new MediaMetadata({
-title: (t || "").trim() || "إذاعة القرآن الكريم",
-artist: "إذاعة القرآن الكريم",
+title: (t || "").trim() || "بصائر",
+artist: "بصائر",
 album: "القرآن الكريم",
 artwork: [{ src: base + "icon-512.png", sizes: "512x512", type: "image/png" },
 { src: base + "icon-192.png", sizes: "192x192", type: "image/png" }]
@@ -2429,7 +2429,7 @@ setTimeout(function(){ if(k.page) renderPage(k.page, 0); }, 900);
 var KEY = "mt_onb_seen", OLD_KEY = "qr_onb_v1", tries = 0, i = 0, waiting = false;
 var SLIDES = [
 { t: "المصحف", d: "اقرأ بالرسم العثماني، مع تظليل الآية وتفسير ميسر.", p: "M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5z" },
-{ t: "اسمع", d: "إذاعة القرآن الكريم، قرّاء، وقصص الأنبياء بصوت واضح.", p: "M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z" },
+{ t: "اسمع", d: "بصائر، قرّاء، وقصص الأنبياء بصوت واضح.", p: "M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z" },
 { t: "وردك", d: "حدّد وردك اليومي، وأكمل سلسلتك يومًا بيوم.", p: "M12 3a9 9 0 1 0 9 9h-9V3z" }
 ];
 function seen(){ try{ return localStorage.getItem(KEY) === "1" || localStorage.getItem(OLD_KEY) === "1"; }catch(e){ return true; } }
@@ -4563,7 +4563,7 @@ S.station = id; save(); renderStations(); startRadio();
 });
 var _sh = $("homeShare");
 if(_sh) _sh.addEventListener("click", function(){
-var data = {title:"إذاعة القرآن الكريم", text:"تطبيق إذاعة القرآن الكريم", url:location.href.split("?")[0]};
+var data = {title:"بصائر", text:"تطبيق بصائر", url:location.href.split("?")[0]};
 if(navigator.share){ navigator.share(data).catch(function(){}); }
 else if(navigator.clipboard){ navigator.clipboard.writeText(data.url).then(function(){ toast("تم نسخ رابط التطبيق"); }).catch(function(){ toast("تعذّرت المشاركة الآن"); }); }
 });
@@ -9251,7 +9251,7 @@ ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2); ctx.fillStyle = "#c9a86a";
 }
 ctx.fillStyle = "#e3d3ae";
 ctx.font = '700 44px Cairo, "Segoe UI", Tahoma, sans-serif';
-ctx.fillText("إذاعة القرآن الكريم", cx, 268);
+ctx.fillText("بصائر", cx, 268);
 ctx.fillStyle = "rgba(242,236,224,.72)";
 ctx.font = '600 26px Cairo, "Segoe UI", Tahoma, sans-serif';
 ctx.fillText("حصيلة الورد", cx, 312);
@@ -9312,7 +9312,7 @@ ctx.font = '600 24px Cairo, "Segoe UI", Tahoma, sans-serif';
 ctx.fillText(d.date + (d.hijri ? "  ·  " + d.hijri : ""), cx, H - 108);
 ctx.fillStyle = "rgba(201,168,106,.85)";
 ctx.font = '700 22px Cairo, "Segoe UI", Tahoma, sans-serif';
-ctx.fillText("إذاعة القرآن الكريم — على شاشتك", cx, H - 72);
+ctx.fillText("بصائر — على شاشتك", cx, H - 72);
 return canvas;
 }
 function fontsReady(cb) {
@@ -9404,7 +9404,7 @@ if (!b) { download(); return; }
 var f = null;
 try { f = new File([b], fileName(), { type: "image/png" }); } catch (e) { f = null; }
 if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
-navigator.share({ files: [f], title: "حصيلة الورد", text: "حصيلة وردي في تطبيق إذاعة القرآن الكريم" })
+navigator.share({ files: [f], title: "حصيلة الورد", text: "حصيلة وردي في تطبيق بصائر" })
 .catch(function () { download(); });
 } else if (navigator.share) {
 download();
@@ -9548,7 +9548,7 @@ navigator.clipboard.writeText(txt).then(function () { toast("تم النسخ"); 
 });
 bShare.addEventListener("click", function () {
 if (!cur) return;
-var txt = cur.text + "\n— " + cur.ref + "\nمن تطبيق إذاعة القرآن الكريم";
+var txt = cur.text + "\n— " + cur.ref + "\nمن تطبيق بصائر";
 if (navigator.share) navigator.share({ text: txt }).catch(function () { });
 else { try { navigator.clipboard.writeText(txt); toast("تم النسخ — الصقها في أي مكان"); } catch (e) { } }
 });
