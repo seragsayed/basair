@@ -1,202 +1,202 @@
 /* ============================================================================
-   v4 — إصلاحات من ملاحظات سراج على الموبايل (٢٥ ديسمبر ٢٠٢٦)
-   ١) المحتوى ميجيش تحت شريط الحالة في iOS.
-   ٢) الذهبي نص على الكريمي بيتحول لتيل غامق؛ الذهبي للتعبئة والحدود بس.
-   ٣) الآية المحددة تبقى تنتة كريمي/ذهبي بدل الرمادي.
-   ٤) كل قواعد اللوحة الجديدة مُقيَّدة بـ html[data-theme="teal"] عشان ثيم «كحلي» يرجع للأصل.
-   ============================================================================ */
+ v4 — إصلاحات من ملاحظات سراج على الموبايل (٢٥ ديسمبر ٢٠٢٦)
+ ١) المحتوى ميجيش تحت شريط الحالة في iOS.
+ ٢) الذهبي نص على الكريمي بيتحول لتيل غامق؛ الذهبي للتعبئة والحدود بس.
+ ٣) الآية المحددة تبقى تنتة كريمي/ذهبي بدل الرمادي.
+ ٤) كل قواعد اللوحة الجديدة مُقيَّدة بـ html[data-theme="teal"] عشان ثيم «كحلي» يرجع للأصل.
+ ============================================================================ */
 /* ---- ١) شريط الحالة (لكل الثيمات) ---- */
 body{padding-top:calc(env(safe-area-inset-top, 0px) + 14px)}
 body::before{content:"";position:fixed;inset-inline:0;top:0;height:env(safe-area-inset-top, 0px);
-  background:var(--bg,#f6f2e8);z-index:60;pointer-events:none}
+ background:var(--bg,#f6f2e8);z-index:60;pointer-events:none}
 .top{padding-top:max(env(safe-area-inset-top, 0px), 4px)}
 @supports (padding-top: max(0px)){
-  .viewhead,.v2-phead,.readerbar,.rhead{scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 8px)}
+ .viewhead,.v2-phead,.readerbar,.rhead{scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 8px)}
 }
 /* ---- ٢) الذهبي نص على أرضية كريمي/بيضا = تيل غامق ---- */
 html[data-theme="teal"]{
-  --gold-soft:#0a5c61
+ --gold-soft:#0a5c61
 }
 html[data-theme="teal"] .btn.gold, html[data-theme="teal"] .qbar button.pri, html[data-theme="teal"] .wbtn.primary, html[data-theme="teal"] .retry, html[data-theme="teal"] .chip.sel, html[data-theme="teal"] .complinks a, html[data-theme="teal"] .stitle, html[data-theme="teal"] .station-mode, html[data-theme="teal"] .countdown, html[data-theme="teal"] .grouphead, html[data-theme="teal"] .sleepnote, html[data-theme="teal"] .wirdfoot b, html[data-theme="teal"] .ring i, html[data-theme="teal"] .snum, html[data-theme="teal"] .readerbar .back, html[data-theme="teal"] .dial .deg, html[data-theme="teal"] .qibla-info b, html[data-theme="teal"] .rphoto span, html[data-theme="teal"] .srow .ic, html[data-theme="teal"] .srow.now .nm, html[data-theme="teal"] .pitem.now .n, html[data-theme="teal"] .pitem.now .t, html[data-theme="teal"] .comprow .ic, html[data-theme="teal"] .comphead, html[data-theme="teal"] .hijri, html[data-theme="teal"] .seg button.on, html[data-theme="teal"] .ayah .num, html[data-theme="teal"] .bismillah{
-  color:#0a5c61
+ color:#0a5c61
 }
 html[data-theme="teal"] .btn.gold, html[data-theme="teal"] .qbar button.pri, html[data-theme="teal"] .wbtn.primary, html[data-theme="teal"] .chip.sel, html[data-theme="teal"] .complinks a, html[data-theme="teal"] .snum, html[data-theme="teal"] .readerbar .back, html[data-theme="teal"] .ayah .num{
-  border-color:rgba(194,173,120,.65)
+ border-color:rgba(194,173,120,.65)
 }
 html[data-theme="teal"] .star.on{
-  color:#c2ad78
+ color:#c2ad78
 }
 html[data-theme="teal"] .ayah .num{
-  background:rgba(194,173,120,.18)
+ background:rgba(194,173,120,.18)
 }
 /* النصوص اللي فوق صور غامقة تفضل ذهبية */
 html[data-theme="teal"] .viewhead .vhglyph, html[data-theme="teal"] .viewhead .vhkicker{
-  color:#e6d3a2
+ color:#e6d3a2
 }
 html[data-theme="teal"] .hero .hlive, html[data-theme="teal"] .hero .hnow, html[data-theme="teal"] .hero .hsub{
-  color:rgba(255,255,255,.80)
+ color:rgba(255,255,255,.80)
 }
 /* ---- ٣) الآية المحددة: تنتة كريمي/ذهبي ---- */
 html[data-theme="teal"] .qtext .ayah.cur{
-  background:linear-gradient(180deg,#fbf1dc,#f4e6c8);
-  box-shadow:inset 0 0 0 1px rgba(194,173,120,.75),0 6px 16px -14px rgba(18,63,66,.5);border-radius:10px
+ background:linear-gradient(180deg,#fbf1dc,#f4e6c8);
+ box-shadow:inset 0 0 0 1px rgba(194,173,120,.75),0 6px 16px -14px rgba(18,63,66,.5);border-radius:10px
 }
 html[data-theme="teal"] .qtext .ayah.cur .num{
-  background:#c2ad78;color:#0b3f42
+ background:#c2ad78;color:#0b3f42
 }
 /* ---- ٤) نفس اللوحة على كل الصفحات الداخلية ---- */
 html[data-theme="teal"] .viewhead{
-  background:#0a5c61;border-color:rgba(194,173,120,.45)
+ background:#0a5c61;border-color:rgba(194,173,120,.45)
 }
 html[data-theme="teal"] .viewhead img{
-  opacity:.30;filter:saturate(.55) contrast(.95)
+ opacity:.30;filter:saturate(.55) contrast(.95)
 }
 html[data-theme="teal"] .viewhead .vhshade{
-  background:linear-gradient(180deg,rgba(10,92,97,.55) 0%,rgba(11,63,66,.94) 100%)
+ background:linear-gradient(180deg,rgba(10,92,97,.55) 0%,rgba(11,63,66,.94) 100%)
 }
 html[data-theme="teal"] .viewhead .vhglyph{
-  background:rgba(255,255,255,.14);border-color:rgba(230,211,162,.55);color:#e6d3a2
+ background:rgba(255,255,255,.14);border-color:rgba(230,211,162,.55);color:#e6d3a2
 }
 html[data-theme="teal"] .viewhead .vhtitle{
-  color:#fff
+ color:#fff
 }
 html[data-theme="teal"] .viewhead .vhkicker, html[data-theme="teal"] .viewhead .vhsub{
-  color:rgba(255,255,255,.80)
+ color:rgba(255,255,255,.80)
 }
 html[data-theme="teal"] .readerbar{
-  background:#fff;border:1px solid rgba(194,173,120,.45);color:#123f42
+ background:#fff;border:1px solid rgba(194,173,120,.45);color:#123f42
 }
 html[data-theme="teal"] .readerbar .ttl b{
-  color:#123f42
+ color:#123f42
 }
 html[data-theme="teal"] .readerbar .ttl span{
-  color:#5d7a78
+ color:#54706d
 }
 html[data-theme="teal"] .mini{
-  background:#fff;border-top:1px solid rgba(194,173,120,.45)
+ background:#fff;border-top:1px solid rgba(194,173,120,.45)
 }
 html[data-theme="teal"] .mini .mm b{
-  color:#123f42
+ color:#123f42
 }
 html[data-theme="teal"] .mini .mm span{
-  color:#5d7a78
+ color:#5d7a78
 }
 html[data-theme="teal"] .toast{
-  background:#0a5c61;color:#f6f2e8;border:1px solid rgba(230,211,162,.5)
+ background:#0a5c61;color:#f6f2e8;border:1px solid rgba(230,211,162,.5)
 }
 html[data-theme="teal"] .compbox{
-  background:#fff;color:#123f42
+ background:#fff;color:#123f42
 }
 html[data-theme="teal"] .comphead{
-  color:#0a5c61
+ color:#0a5c61
 }
 html[data-theme="teal"] .compmodal{
-  background:rgba(11,63,66,.55)
+ background:rgba(11,63,66,.55)
 }
 html[data-theme="teal"] .dial{
-  background:#fff;border-color:rgba(194,173,120,.55)
+ background:#fff;border-color:rgba(194,173,120,.55)
 }
 html[data-theme="teal"] .dial .needle{
-  background:transparent
+ background:transparent
 }
 html[data-theme="teal"] .dial .needle svg path{
-  fill:#0a5c61
+ fill:#0a5c61
 }
 html[data-theme="teal"] .dial .needle svg path:nth-child(2){
-  fill:#c2ad78
+ fill:#c2ad78
 }
 html[data-theme="teal"] .noterow{
-  background:#fff;border:1px solid rgba(194,173,120,.45);color:#5d7a78
+ background:#fff;border:1px solid rgba(194,173,120,.45);color:#5d7a78
 }
 html[data-theme="teal"] .slead{
-  color:#5d7a78
+ color:#5d7a78
 }
 html[data-theme="teal"] .qtext{
-  color:#123f42
+ color:#123f42
 }
 html[data-theme="teal"] .bismillah{
-  color:#0a5c61
+ color:#0a5c61
 }
 html[data-theme="teal"] .nextprayer{
-  background:rgba(14,121,127,.07);border-color:rgba(194,173,120,.45)
+ background:rgba(14,121,127,.07);border-color:rgba(194,173,120,.45)
 }
 html[data-theme="teal"] .plist .pitem{
-  background:#fff;border:1px solid rgba(194,173,120,.32)
+ background:#fff;border:1px solid rgba(194,173,120,.32)
 }
 html[data-theme="teal"] .pitem.now{
-  background:rgba(14,121,127,.09)
+ background:rgba(14,121,127,.09)
 }
 html[data-theme="teal"] .pitem.now .n, html[data-theme="teal"] .pitem.now .t{
-  color:#0a5c61
+ color:#0a5c61
 }
 html[data-theme="teal"] .srow{
-  background:#fff;border:1px solid rgba(194,173,120,.32)
+ background:#fff;border:1px solid rgba(194,173,120,.32)
 }
 html[data-theme="teal"] .srow .nm{
-  color:#123f42
+ color:#123f42
 }
 html[data-theme="teal"] .sura{
-  background:#fff
+ background:#fff
 }
 html[data-theme="teal"] .star{
-  color:#9aa8a4
+ color:#54706d
 }
 html[data-theme="teal"] .themebtn{
-  background:#fff;border:1px solid rgba(194,173,120,.45)
+ background:#fff;border:1px solid rgba(194,173,120,.45)
 }
 html[data-theme="teal"] .sw{
-  border-color:rgba(194,173,120,.5)
+ border-color:rgba(194,173,120,.5)
 }
 html[data-theme="teal"] .wirdnum, html[data-theme="teal"] .ring{
-  border-color:rgba(194,173,120,.5)
+ border-color:rgba(194,173,120,.5)
 }
 html[data-theme="teal"] .wbtn{
-  background:#fff;border:1px solid rgba(194,173,120,.5);color:#0a5c61
+ background:#fff;border:1px solid rgba(194,173,120,.5);color:#0a5c61
 }
 html[data-theme="teal"] .settings .srow2{
-  border-bottom-color:rgba(194,173,120,.28)
+ border-bottom-color:rgba(194,173,120,.28)
 }
 /* مربعات الأقسام: المربع تيل والأيقونة والدايرة الذهبية فوقه */
 html[data-theme="teal"] .v2-t{
-  background:linear-gradient(160deg,#0e797f,#0a5c61);border:1px solid rgba(230,211,162,.42);
-  box-shadow:0 14px 28px -24px rgba(11,63,66,.9)
+ background:linear-gradient(160deg,#0e797f,#0a5c61);border:1px solid rgba(230,211,162,.42);
+ box-shadow:0 14px 28px -24px rgba(11,63,66,.9)
 }
 html[data-theme="teal"] .v2-t .v2-lb{
-  color:#f6f2e8
+ color:#f6f2e8
 }
 html[data-theme="teal"] .v2-t .ic{
-  background:transparent !important;border:1.5px solid #d9c48f;border-radius:50%
+ background:transparent !important;border:1.5px solid #d9c48f;border-radius:50%
 }
 html[data-theme="teal"] .v2-t .ic svg{
-  stroke:#f6f2e8
+ stroke:#f6f2e8
 }
 html[data-theme="teal"] .v2-t .i2 svg{
-  stroke:#f0e2bb
+ stroke:#f0e2bb
 }
 /* ---- ٥) عناصر القراءة: نص غامق على أبيض ---- */
 html[data-theme="teal"] .readerbar select, html[data-theme="teal"] .readerbar .ttl b, html[data-theme="teal"] .qbar button, html[data-theme="teal"] .qbar button:disabled{
-  color:#123f42
+ color:#123f42
 }
 html[data-theme="teal"] .readerbar select{
-  background:#fff;border:1px solid rgba(194,173,120,.5);border-radius:10px
+ background:#fff;border:1px solid rgba(194,173,120,.5);border-radius:10px
 }
 html[data-theme="teal"] .qbar button{
-  background:#fff;border:1px solid rgba(194,173,120,.5);color:#123f42
+ background:#fff;border:1px solid rgba(194,173,120,.5);color:#123f42
 }
 html[data-theme="teal"] .qbar button.pri{
-  background:rgba(194,173,120,.16);border-color:rgba(194,173,120,.7);color:#0a5c61
+ background:rgba(194,173,120,.16);border-color:rgba(194,173,120,.7);color:#0a5c61
 }
 html[data-theme="teal"] .sitem .t b{
-  color:#123f42
+ color:#123f42
 }
 html[data-theme="teal"] .sitem .t span, html[data-theme="teal"] .sitem .c{
-  color:#5d7a78
+ color:#5d7a78
 }
 html[data-theme="teal"] .sitem{
-  border-bottom-color:rgba(194,173,120,.25)
+ border-bottom-color:rgba(194,173,120,.25)
 }
 html[data-theme="teal"] .qtext .ayah .num{
-  background:rgba(194,173,120,.16);color:#0a5c61
+ background:rgba(194,173,120,.16);color:#0a5c61
 }
 /* ---- ٦) متغيرات ناقصة للثيم التيل ---- */
 html[data-theme="teal"]{--gold-soft:#0a5c61;--knob:#ffffff;--btn1:#ffffff;--btn2:#f6f2e8}
