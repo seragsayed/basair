@@ -10432,3 +10432,64 @@ window.addEventListener('resize',function(){ var p=$('hmPrayers'); if(p){ if(p.g
 })();
 
 
+
+/* ===== build 718 ===== */
+(function(){
+ function $(i){return document.getElementById(i);}
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ function night(){return document.body.className.indexOf('mfx-night')>-1;}
+ function methName(){
+   var id=null;
+   try{ if(window.S&&S.settings&&S.settings.method!=null) id=String(S.settings.method); }catch(e){}
+   if(!id){ var s=$('methodSel'); if(s&&s.value) id=String(s.value); }
+   var M=window.METHODS||[];
+   for(var i=0;i<M.length;i++){ if(String(M[i].id)===id) return M[i].name; }
+   return null;
+ }
+ function methLabel(){
+   var me=$('hmMeth'); if(!me) return;
+   var n=methName(); if(!n) return;
+   var tx='طريقة حساب المواقيت: '+n;
+   if(me.textContent!==tx) me.textContent=tx;
+ }
+ function adhSub(){ q('.hm-cs').forEach(function(e){ if((e.textContent||'').trim()==='عداد وصوت') e.textContent='عداد'; }); }
+ function hijri(){
+   var src=$('hijri'); if(!src) return;
+   var tx=(src.textContent||'').trim(); if(!tx) return;
+   var d=$('b718hij');
+   if(d){ if(d.textContent!==tx) d.textContent=tx; return; }
+   var br=document.querySelector('.hm-brand'); if(!br) return;
+   d=document.createElement('div'); d.id='b718hij'; d.className='b718-hij'; d.textContent=tx;
+   br.appendChild(d);
+ }
+ function cards(){
+   q('.hm-card').forEach(function(c){
+     if(night()){
+       if(c.style.getPropertyValue('background-color')) c.style.removeProperty('background-color');
+       if(c.style.getPropertyValue('background')) c.style.removeProperty('background');
+       if(!c.classList.contains('b718c')) c.classList.add('b718c');
+     } else if(c.classList.contains('b718c')) { c.classList.remove('b718c'); }
+   });
+ }
+ var css=''
+ +'html body .hm-more{white-space:nowrap!important;word-break:keep-all!important}'
+ +'body.mfx-night .hm-card.b718c{background:#1D3559!important;border:1px solid rgba(224,176,36,.30)!important}'
+ +'.b718-hij{font-size:10.5px;line-height:1.5;margin-top:1px;color:inherit;direction:rtl;text-align:right}'
+ +'html[data-mt="fajr"] select{color:#142848!important;background:#FFF!important;border-color:rgba(20,40,72,.25)!important}'
+ +'html[data-mt="fajr"] #surahSearch,html[data-mt="fajr"] #uniSearch{color:#142848!important;background:#FAF6EC!important}'
+ +'html[data-mt="fajr"] #surahSearch::placeholder,html[data-mt="fajr"] #uniSearch::placeholder{color:rgba(20,40,72,.75)!important}'
+ +'html[data-mt="fajr"] nav.nav>button.cfab.on>span.lbl{color:#142848!important}'
+ +'html[data-mt="fajr"] .p26-tile.sel small{color:#142848!important}'
+ +'html[data-mt="fajr"] #view-adhkar .adh-sec span{color:#5B6878!important}';
+ function apply(){
+   var s=$('b718'); if(!s){ s=document.createElement('style'); s.id='b718'; document.head.appendChild(s); }
+   if(s.textContent!==css) s.textContent=css;
+   methLabel(); adhSub(); hijri(); cards();
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('visibilitychange',apply);
+ document.addEventListener('click',function(){setTimeout(apply,600);},true);
+ setTimeout(apply,800); setTimeout(apply,2200);
+ try{ var mo=new MutationObserver(function(){ try{mo.disconnect();}catch(e){} try{apply();}catch(e){} try{mo.observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class']});}catch(e){} }); mo.observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class']}); }catch(e){}
+})();
