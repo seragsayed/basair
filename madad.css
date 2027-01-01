@@ -885,21 +885,30 @@ html body:not(#zz) #view-more{padding-bottom:162px!important}
 html body:not(#zz) #toTop{background:#142848!important;border:1.5px solid rgba(224,176,36,.55)!important;color:#E0B024!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06) inset!important}
 html body:not(#zz) #toTop svg{stroke:#E0B024!important;fill:none!important;stroke-width:2.2!important}
 
-/* 647: «٠٪ من هدف اليوم» و«سلسلة الورد» — اللون شرطي بالثيم، مش ثابت.
-   نهاري: كحلي غامق. ليلي (data-theme=navy / body.mfx-night): كريمي. */
-html body:not(#zz) #hmPct,
-html body:not(#zz) #hmPct *,
-html body:not(#zz) #hmStreak,
-html body:not(#zz) #hmStreak *{color:#142848!important;-webkit-text-fill-color:#142848!important}
-html[data-theme="navy"] body:not(#zz) #hmPct,
-html[data-theme="navy"] body:not(#zz) #hmPct *,
-html[data-theme="navy"] body:not(#zz) #hmStreak,
-html[data-theme="navy"] body:not(#zz) #hmStreak *,
-html body.mfx-night:not(#zz) #hmPct,
-html body.mfx-night:not(#zz) #hmPct *,
-html body.mfx-night:not(#zz) #hmStreak,
-html body.mfx-night:not(#zz) #hmStreak *{color:#F4F0E8!important;-webkit-text-fill-color:#F4F0E8!important}
-
+/* 649: «٠٪ من هدف اليوم» و«سلسلة الورد» — قاعدة الكابتن حرفيًا */
+#hmPct, #hmStreak {
+  color: #142848 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #142848 !important;
+}
+html[data-theme="navy"] #hmPct,
+html[data-theme="navy"] #hmStreak,
+body.mfx-night #hmPct,
+body.mfx-night #hmStreak,
+html[data-theme="navy"] #hmPct *,
+html[data-theme="navy"] #hmStreak *,
+body.mfx-night #hmPct *,
+body.mfx-night #hmStreak * {
+  color: #F4F0E8 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #F4F0E8 !important;
+}
+/* أي أب شفاف في الوضع الليلي بيتشال */
+body.mfx-night .hm-card,
+body.mfx-night .hm-cf,
+body.mfx-night .hm-cards,
+html[data-theme="navy"] .hm-card,
+html[data-theme="navy"] .hm-cf{opacity:1!important}
 /* 648: «المزيد» — خمس ملاحظات الكابتن */
 /* ١) المربع الكحلي الفاضي آخر الصفحة */
 html body:not(#zz) .m2-bar:empty{display:none!important}
