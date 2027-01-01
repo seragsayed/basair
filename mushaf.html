@@ -107,6 +107,10 @@ body.reading #page{flex:1 1 auto!important;margin:0!important;border:0!important
 /* 935 — مؤشر التقدم المدمج: الجزء + النسبة */
 #prog{font-variant-numeric:tabular-nums;white-space:nowrap}
 #prog #pct{color:var(--teal)}
+#rmhint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);
+ background:var(--teal);color:var(--bg);font-family:'Noto Naskh Arabic',serif;font-size:12.5px;padding:9px 16px;border-radius:999px;
+ opacity:0;transition:opacity .35s ease;pointer-events:none;z-index:60;max-width:86vw;text-align:center}
+#rmhint.on{opacity:1}
 </style>
 </head>
 <body>
@@ -605,11 +609,21 @@ try{
 (function(){
  var btn=document.getElementById('rmode'), pg=document.getElementById('page');
  function isOn(){ return document.body.classList.contains('reading'); }
+ function rmHint(){
+  try{ if(sessionStorage.getItem('rm_hint_seen')==='1') return; }catch(e){}
+  var h=document.getElementById('rmhint');
+  if(!h){ h=document.createElement('div'); h.id='rmhint'; h.textContent='وضع القراءة — اضغط على الصفحة أو اسحب لتحت للخروج'; document.body.appendChild(h); }
+  h.classList.add('on');
+  try{ sessionStorage.setItem('rm_hint_seen','1'); }catch(e){}
+  clearTimeout(h._t);
+  h._t=setTimeout(function(){ try{ h.classList.remove('on'); setTimeout(function(){ try{ h.remove(); }catch(e){} }, 400); }catch(e){} }, 2000);
+ }
  function setRM(on){
   document.body.classList.toggle('reading', !!on);
   if(btn) btn.textContent = on ? 'إظهار' : 'قراءة';
   try{ window.dispatchEvent(new Event('resize')); }catch(e){}
-  try{ if(on && typeof toast==='function') toast('وضع القراءة — اضغط على الصفحة أو اسحب لتحت للخروج'); }catch(e){}
+  try{ var _tz=document.getElementById('toast'); if(_tz) _tz.classList.remove('on'); }catch(e){}
+  try{ if(on) rmHint(); }catch(e){}
  }
  window.__setReading=setRM;
  if(btn) btn.addEventListener('click', function(e){ e.stopPropagation(); setRM(!isOn()); });
