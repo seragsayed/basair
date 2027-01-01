@@ -1117,6 +1117,43 @@ window.addEventListener("scroll",onScroll,{passive:true});
 
 
 
+<style id="fix942css">
+html body #view-adhkar .adh-sec[data-sec="more"]{display:flex!important}
+html body #view-adhkar #p26Wrap .p26-tabs{display:none!important}
+</style>
+<script id="fix942js">
+(function(){
+  function v3(){var h=document.getElementById("view-home");if(!h)return null;return h.querySelector(".v3");}
+  function place(v,el){
+    var anchor=v.querySelector(".hm-cards")||v.querySelector(".hm-hero");
+    if(!anchor){v.appendChild(el);return;}
+    if(el.parentNode===v&&el.previousElementSibling===anchor)return;
+    v.insertBefore(el,anchor.nextSibling);
+  }
+  function scan(){
+    var h=document.getElementById("view-home");if(!h)return;
+    var v=h.querySelector(".v3");if(!v)return;
+    var kids=[].slice.call(h.children);
+    for(var i=0;i<kids.length;i++){
+      var c=kids[i];
+      if(c===v)continue;
+      if(c.id==="b785orn")continue;
+      var cs=window.getComputedStyle(c);
+      if(cs.position==="absolute"||cs.position==="fixed")continue;
+      if(cs.display==="none")continue;
+      place(v,c);
+    }
+  }
+  function boot(){
+    scan();
+    var h=document.getElementById("view-home");
+    if(h&&window.MutationObserver){new MutationObserver(scan).observe(h,{childList:true});}
+    [60,200,600,1400,2600,4000].forEach(function(t){setTimeout(scan,t);});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+  window.__fix942={scan:scan};
+})();
+</script>
 </body>
 </html>
 
