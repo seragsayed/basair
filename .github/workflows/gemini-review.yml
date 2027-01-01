@@ -51,7 +51,7 @@ jobs:
             echo
             echo "الديف (git log -p) لآخر ٧٥ دقيقة — قد ينتهي في منتصف سطر، لا تعتبر ذلك خطأ:"
             git log --since="$SINCE" -p --unified=3 --no-color -- \
-              '*.html' '*.css' '*.js' '*.json' '*.yml' '*.yaml' | head -c 180000
+              '*.html' '*.css' '*.js' '*.json' '*.yml' '*.yaml' | head -c 60000
           } > /tmp/prompt.txt
           gemini --skip-trust -m gemini-3.5-flash-lite -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
           grep -viE '256-color|Ripgrep is not available|\[STARTUP\]|terminal with at least' /tmp/out.md > /tmp/clean.md || true
@@ -63,7 +63,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ ! -s /tmp/final.md ]; then echo "SKIP: gemini returned nothing" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          if grep -qiE 'TerminalQuotaError|ApiError|ModelNotFoundError|Error when talking to Gemini API|exhausted your daily quota|fetch failed|status 503|UNAVAILABLE' /tmp/final.md; then
+          if grep -qiE 'TerminalQuotaError|ApiError|ModelNotFoundError|Error when talking to Gemini API|exhausted your daily quota|fetch failed|status 503|UNAVAILABLE|Argument list too long|command not found' /tmp/final.md; then
             echo "SKIP: gemini api error" >> "$GITHUB_STEP_SUMMARY"; exit 0
           fi
           if grep -q 'لا ملاحظات' /tmp/final.md; then echo "SKIP: no verified notes" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
