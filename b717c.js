@@ -10134,3 +10134,38 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  document.addEventListener('click',function(){setTimeout(dedupe,600);},true);
  window.addEventListener('pageshow',boot);
 })();
+
+/* ===== build 746 ===== */
+(function(){
+ var KEY='qr_adh_star_v1';
+ function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+ function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+ function css(){ var s=document.getElementById('b746'); var t='.b744star svg{fill:none;stroke:currentColor;stroke-width:1.8}.b744star[data-on="1"] svg{fill:#E0B024;stroke:#E0B024}'; if(!s){ s=document.createElement('style'); s.id='b746'; document.head.appendChild(s);} if(s.textContent!==t) s.textContent=t; }
+ function paint(){
+   var st=load();
+   [].slice.call(document.querySelectorAll('#view-adhkar .dhikr')).forEach(function(c){
+     var b=c.querySelector('.b744star'); if(!b) return;
+     var id=c.getAttribute('data-dh')||'';
+     var on=!!st[id];
+     if(b.getAttribute('data-on')!==(on?'1':'0')){
+       b.setAttribute('data-on',on?'1':'0');
+       b.setAttribute('aria-pressed',on?'true':'false');
+       b.setAttribute('aria-label',on?'إزالة من المختارة':'إضافة إلى المختارة');
+       if(!b.__b746){
+         b.__b746=1;
+         b.addEventListener('click',function(ev){
+           ev.stopPropagation();
+           var cid=c.getAttribute('data-dh')||''; if(!cid) return;
+           var o=load(); if(o[cid]) delete o[cid]; else o[cid]=1; save(o);
+           b.setAttribute('data-on',o[cid]?'1':'0');
+           var stt=document.getElementById('b744stats');
+           if(stt){ var cs=[].slice.call(document.querySelectorAll('#view-adhkar .dhikr')); var done=cs.filter(function(x){var t=x.querySelector('.tap');return t&&/تم/.test(t.textContent||'');}).length; var starred=cs.filter(function(x){return !!load()[x.getAttribute('data-dh')];}).length; stt.textContent='أُنجز '+done+' من '+cs.length+' · مختارة: '+starred; }
+         },true);
+       }
+     }
+   });
+ }
+ function boot(){ css(); paint(); setTimeout(paint,800); setTimeout(paint,2000); setTimeout(paint,3500); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){setTimeout(paint,700);},true);
+})();
