@@ -1261,6 +1261,7 @@
 /* build 829: hide scrollbar */
 (function(){var e=document.createElement('style');e.id='b829css';e.textContent='html,body{overflow-x:hidden}html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}';var hd=document.head||document.documentElement;hd.appendChild(e);})();
 
+
 /* build 830: pickers instead of select */
 (function(){
   var IDS=['citySel','methodSel','asrSel','minBefore'];
@@ -1321,12 +1322,15 @@
     document.body.appendChild(ov);
   }
   function make(sel){
-    if(!sel||sel.__pk)return; sel.__pk=1;
+    if(!sel)return;
+    if(sel.__pkRow&&sel.__pkRow.isConnected){ label(sel.__pkRow,sel); return; }
     var row=document.createElement('button');
     row.type='button'; row.className='pkRow';
     row.innerHTML='<span class="pkVal">—</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     sel.style.display='none'; sel.setAttribute('aria-hidden','true'); sel.tabIndex=-1;
+    if(!sel.parentNode)return;
     sel.parentNode.insertBefore(row, sel.nextSibling);
+    sel.__pkRow=row;
     label(row,sel);
     row.addEventListener('click',function(){ openSheet(sel,row); });
     sel.addEventListener('change',function(){ label(row,sel); });
