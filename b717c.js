@@ -10331,3 +10331,50 @@ setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
  window.addEventListener('pageshow',boot);
 })();
 
+
+/* ===== build 759 ===== */
+(function(){
+ var G=[['مصر',['القاهرة']],['الخليج',['الشارقة','الكويت','السعودية','دبي','أبوظبي']],['اليمن',['صنعاء']],['الشام',['الأردن','حياة']],['لبنان',['لبنان']],['تلاوات',['تلاوات']]];
+ function q(a,r){return [].slice.call((r||document).querySelectorAll(a));}
+ function build(){
+   var st=document.querySelector('#rxs .r3-stations'); if(!st) return;
+   var old=st.querySelector('.r3-cards'); if(!old) return;
+   var cards=q('.r3-card',old); if(!cards.length) return;
+   var groups=q('.r3-group',st);
+   if(groups.length && !cards.length) return;
+   var host=st;
+   var used=[];
+   G.forEach(function(g){
+     var mine=cards.filter(function(c){ if(used.indexOf(c)>-1) return false; var t=String(c.textContent); for(var i=0;i<g[1].length;i++){ if(t.indexOf(g[1][i])>-1){ used.push(c); return true; } } return false; });
+     if(!mine.length) return;
+     var box=null;
+     for(var i=0;i<groups.length;i++){ if(groups[i].getAttribute('data-g')===g[0]){ box=groups[i]; break; } }
+     if(!box){ box=document.createElement('div'); box.className='r3-group'; box.setAttribute('data-g',g[0]); var h=document.createElement('h4'); h.textContent=g[0]; var grid=document.createElement('div'); grid.className='r3-grid'; box.appendChild(h); box.appendChild(grid); host.appendChild(box); groups.push(box); }
+     var grid=box.querySelector('.r3-grid');
+     mine.forEach(function(c){ grid.appendChild(c); });
+   });
+   var rest=cards.filter(function(c){ return used.indexOf(c)<0; });
+   if(rest.length){
+     var box=null;
+     for(var i=0;i<groups.length;i++){ if(groups[i].getAttribute('data-g')==='أخرى'){ box=groups[i]; break; } }
+     if(!box){ box=document.createElement('div'); box.className='r3-group'; box.setAttribute('data-g','أخرى'); var h=document.createElement('h4'); h.textContent='أخرى'; var grid=document.createElement('div'); grid.className='r3-grid'; box.appendChild(h); box.appendChild(grid); host.appendChild(box); }
+     var grid2=box.querySelector('.r3-grid');
+     rest.forEach(function(c){ grid2.appendChild(c); });
+   }
+   old.style.display='none';
+ }
+ function boot(){
+   build();
+   [200,600,1200,2400,4000].forEach(function(t){ setTimeout(build,t); });
+   var rxs=document.getElementById('rxs');
+   if(rxs && window.MutationObserver){
+     try{
+       var mo=new MutationObserver(function(){ if(mo._t) return; mo._t=setTimeout(function(){ mo._t=null; build(); },180); });
+       mo.observe(rxs,{childList:true,subtree:true});
+     }catch(e){}
+   }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){ setTimeout(build,500); },true);
+ window.addEventListener('pageshow',boot);
+})();
