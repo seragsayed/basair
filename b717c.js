@@ -5168,7 +5168,7 @@ var page=st&&st.quran&&Number(st.quran.page)||0;
 var qs=$('hmQsub'), qb=$('hmQbar'), qp=$('hmQpct');
 if(qs&&page){ var qq='صفحة '+ar(page)+' من المصحف'; if(qs.textContent!==qq) qs.textContent=qq; }
 if(qb&&page){ qb.style.width=Math.max(1,Math.round(page/604*100))+'%'; }
-if(qp&&page){ qp.textContent=ar(Math.max(1,Math.round(page/604*100)))+'%'; }
+if(qp&&page){ qp.textContent=ar(Math.round(page/604*100))+'%'; }
 var w=st&&st.wird||{}, days=w.days||{};
 var k2=function(d){var z=new Date(d); return z.getFullYear()+'-'+('0'+(z.getMonth()+1)).slice(-2)+'-'+('0'+z.getDate()).slice(-2);};
 var streak=0, cur=new Date();
@@ -9075,9 +9075,9 @@ var CSS='html body #view-home .hm-bar{height:15px!important;border-radius:8px!im
 'html body #view-home .hm-bar #hmQpct{position:absolute!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;height:15px!important;line-height:15px!important;padding:0 7px!important;margin:0!important;font-size:10px!important;font-weight:700!important;z-index:4!important;pointer-events:none!important;display:block!important}'+
 'html body #view-home .hm-cf{gap:8px!important}';
 function inject(){ if(document.getElementById('p658css'))return; var s=document.createElement('style'); s.id='p658css'; s.textContent=CSS; document.head.appendChild(s); }
-function col(){ return document.body.classList.contains('mfx-night')?'#F4F0E8':'#142848'; }
+function col(){ return document.documentElement.getAttribute('data-mt')==='teal'?'#F4F0E8':'#142848'; }
 function move(){
-var bar=document.querySelector('#view-home .hm-bar');
+var qb0=document.getElementById('hmQbar');var bar=qb0?qb0.parentElement:null;
 var pct=document.getElementById('hmQpct');
 if(!bar||!pct)return;
 if(pct.parentElement!==bar)bar.appendChild(pct);
