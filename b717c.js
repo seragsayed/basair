@@ -9165,11 +9165,11 @@ var css=[
 'html body .searchbox{border:1.5px solid #7E8798!important}',
 'html body .qrail{border:1.5px solid #7E8798!important}',
 'html body .qrail button{border:1.5px solid #7E8798!important}',
-'html body.mfx-night .qseg{border:1.5px solid rgba(244,240,232,.30)!important}',
-'html body.mfx-night .qseg button:not(.on){border:1.5px solid rgba(244,240,232,.30)!important}',
-'html body.mfx-night .searchbox{border:1.5px solid rgba(244,240,232,.30)!important}',
-'html body.mfx-night .qrail{border:1.5px solid rgba(244,240,232,.30)!important}',
-'html body.mfx-night .qrail button{border:1.5px solid rgba(244,240,232,.30)!important}',
+'html body.mfx-night .qseg{border:1.5px solid rgba(244,240,232,.55)!important}',
+'html body.mfx-night .qseg button:not(.on){border:1.5px solid rgba(244,240,232,.55)!important}',
+'html body.mfx-night .searchbox{border:1.5px solid rgba(244,240,232,.55)!important}',
+'html body.mfx-night .qrail{border:1.5px solid rgba(244,240,232,.55)!important}',
+'html body.mfx-night .qrail button{border:1.5px solid rgba(244,240,232,.55)!important}',
 'html body .qrail{background:rgba(244,240,232,.10)!important;border-radius:14px!important;padding:6px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin!important;box-sizing:border-box!important}',
 'html body:not(.mfx-night) .qrail{background:rgba(20,40,72,.05)!important}',
 'html body #toTop{background:#F4F0E8!important;border:1.5px solid #E0B024!important;color:#142848!important;border-radius:14px!important;position:fixed!important;top:auto!important;left:auto!important;right:calc(12px + env(safe-area-inset-right,0px))!important;bottom:calc(93px + env(safe-area-inset-bottom,0px))!important;z-index:60!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;line-height:0!important}',
@@ -9201,7 +9201,7 @@ var css=[
 'html body.mfx-night #view-adhkar .adh-sec .adh-sec-go{color:rgba(244,240,232,.72)!important}',
 'html body input,html body textarea,html body select{color:#142848!important;background:#F4F0E8!important;border:1.5px solid #7E8798!important;caret-color:#142848!important}',
 'html body input::placeholder,html body textarea::placeholder{color:rgba(20,40,72,.75)!important;opacity:1!important}',
-'html[data-theme="navy"] body input,html[data-theme="navy"] body textarea,html[data-theme="navy"] body select,html body.mfx-night input,html body.mfx-night textarea,html body.mfx-night select{color:#F4F0E8!important;background:rgba(244,240,232,.08)!important;border-color:rgba(244,240,232,.30)!important;caret-color:#F4F0E8!important}',
+'html[data-theme="navy"] body input,html[data-theme="navy"] body textarea,html[data-theme="navy"] body select,html body.mfx-night input,html body.mfx-night textarea,html body.mfx-night select{color:#F4F0E8!important;background:rgba(244,240,232,.08)!important;border-color:rgba(244,240,232,.55)!important;caret-color:#F4F0E8!important}',
 'html[data-theme="navy"] body input::placeholder,html body.mfx-night input::placeholder{color:rgba(244,240,232,.75)!important;opacity:1!important}',
 'html body #view-settings select,html body select{pointer-events:auto!important;min-height:32px!important;position:relative!important;z-index:2!important}',
 'html body #view-settings .srow,html body #view-settings .srow2{pointer-events:auto!important}',
@@ -9301,7 +9301,7 @@ if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file')continue;
 if(night){
 e.style.setProperty('color','#F4F0E8','important');
 e.style.setProperty('background','rgba(244,240,232,.08)','important');
-e.style.setProperty('border','1.5px solid rgba(244,240,232,.30)','important');
+e.style.setProperty('border','1.5px solid rgba(244,240,232,.55)','important');
 e.style.setProperty('caret-color','#F4F0E8','important');
 }else{
 e.style.setProperty('color','#142848','important');
@@ -9526,7 +9526,7 @@ function apply(){
 var n=isNight();
 var col=n?'#F4F0E8':'#142848';
 var bg=n?'rgba(244,240,232,.08)':'#F4F0E8';
-var bd=n?'1.5px solid rgba(244,240,232,.30)':'1.5px solid #7E8798';
+var bd=n?'1.5px solid rgba(244,240,232,.55)':'1.5px solid #7E8798';
 q('input,textarea,select').forEach(function(e){
 var t=(e.type||'').toLowerCase();
 if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
