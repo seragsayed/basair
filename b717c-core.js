@@ -5369,7 +5369,7 @@ var v=document.getElementById('view-adhkar'); if(!v)return;
 if(v.querySelector('.adh-more-grid'))return;
 var host=v.querySelector('#adhSecs')||v.querySelector('.adh-secs');
 if(!host)return;
-var data=[['حج وعمرة','أذكار المناسك'],['طعام ونوم','آداب اليوم'],['سفر','دعاء الطريق'],['ختم القرآن','بعد الختم']];
+var data=[['حج وعمرة','أذكار المناسك','hajj'],['طعام ونوم','آداب اليوم','food'],['سفر','دعاء الطريق','travel'],['ختم القرآن','بعد الختم','khatm']];
 var grid=document.createElement('div'); grid.className='adh-more-grid';
 data.forEach(function(d){
 var b=document.createElement('button');
@@ -5380,10 +5380,21 @@ b.appendChild(t); b.appendChild(sp);
 b.addEventListener('click',function(){
 var sec=document.querySelector('.adh-sec[data-sec="more"]');
 if(sec)sec.click();
+setTimeout(function(){
+  var tb=document.querySelector('#p26Wrap .p26-tab[data-tab="'+d[2]+'"]');
+  if(tb) tb.click();
+},60);
 });
 grid.appendChild(b);
 });
 host.parentNode.insertBefore(grid, host.nextSibling);
+if(!document.getElementById('b927css')){
+var st=document.createElement('style'); st.id='b927css';
+st.textContent='#view-adhkar .adh-sec[data-sec="more"]{display:none!important}'+
+'#view-adhkar .adh-more-grid[hidden]{display:grid!important}'+
+'#view-adhkar .adh-more-grid{grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}';
+document.head.appendChild(st);
+}
 }
 function rxVol(){
 ['rxVolume','rxStation'].forEach(function(id){
