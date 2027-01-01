@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بصائر — القرآن والأذكار والمواقيت</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD = "715";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
+<script>window.QR_BUILD = "716";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
 (function(){
   "use strict";
   function toast(){
@@ -30,8 +30,8 @@
           if(!j || !j.build) return;
           var live = String(j.build), mine = String(window.QR_BUILD || "");
           if(!mine || live === mine) return;
-          if(sessionStorage.getItem("qr_reloaded_for") === live) return;
-          sessionStorage.setItem("qr_reloaded_for", live);
+          if(sessionStorage.getItem("qr_selfupd_once") === "1") return;
+          sessionStorage.setItem("qr_selfupd_once", "1");
           try{ localStorage.setItem("qr_updated_to", live); }catch(e){}
           location.reload();
         }).catch(function(){});
@@ -42,7 +42,7 @@
   setInterval(check, 60000);
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) check(); });
 })();</script>
-<script>(function(){if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(reg){reg.update().catch(function(){});setInterval(function(){reg.update().catch(function(){});},1800000);}).catch(function(){});}catch(e){}}})();</script>
+<script>(function(){if(!("serviceWorker" in navigator))return;try{navigator.serviceWorker.getRegistrations().then(function(rs){for(var i=0;i<rs.length;i++){try{rs[i].unregister();}catch(e){}}}).catch(function(){});}catch(e){}})();</script>
 <meta name="description" content="بصائر — تطبيق القرآن والأذكار والمواقيت: المصحف، التلاوات، الأذكار، مواقيت الصلاة، القبلة، والبث المباشر.">
 <!-- معاينة اللينك (og/twitter) — المسارات نسبية لحد ما الدومين النهائي يتأكد -->
 <meta property="og:type" content="website">
@@ -972,7 +972,7 @@ setTimeout(hide,2000);})();</script>
 
 <script src="./layout.js?v=616" defer></script>
 <script>window.addEventListener("load",function(){setTimeout(function(){var L=["stories.js?v=616", "tawashih-data.js?v=616", "tawashih.js?v=616", "hadith-data.js?v=616", "wudu-data.js?v=616", "wudu.js?v=616", "virtues-data.js?v=616", "virtues.js?v=616", "quiz.js?v=616", "kids.js?v=616", "sira.js?v=616", "tajweed-data.js?v=616", "tajweed.js?v=616"];var i=0;function n(){if(i>=L.length)return;var s=document.createElement("script");s.src="./"+L[i++];s.onload=n;s.onerror=n;document.head.appendChild(s);}setTimeout(n,300);},200);});</script>
-<script src="./home3.js?v=616"></script>
+<script src="./home3.js?v=616" defer></script>
 <link rel="stylesheet" href="./madad.css?v=695">
 <script src="./radio-sheet.js?v=616" defer></script>
 <script src="./radio-stations.js?v=616" defer></script>
@@ -987,22 +987,22 @@ function onScroll(){var y=window.pageYOffset||document.documentElement.scrollTop
 window.addEventListener("scroll",onScroll,{passive:true});
 })();
 </script>
-<script src="./radio545.js?v=616"></script>
+<script src="./radio545.js?v=616" defer></script>
 <script src="./kids-plus.js?v=616" defer></script>
 <script src="./tools-plus.js?v=616" defer></script>
 <script src="./qibla-plus.js?v=616" defer></script>
 <script src="./stories-sync.js?v=616" defer></script>
 <script src="./fajr-ink.js?v=623" defer></script>
-<script src="toTop643.js?v=643"></script>
+<script src="./toTop643.js?v=643" defer></script>
 <script src="radio-err644.js?v=644" defer></script>
-<script src="hls.min.js?v=646" defer></script>
+</script>
 <script src="hls-radio.js?v=646" defer></script>
 <script src="more653.js?v=653" defer></script>
 <script src="m656.js?v=656" defer></script>
 <script src="p658.js?v=658" defer></script>
 <script src="v664.js?v=667" defer></script>
 <script src="v670.js?v=670" defer></script>
-<script src="./v715.js?v=715"></script>
+<script src="./v715.js?v=715" defer></script>
 </body>
 </html>
 
