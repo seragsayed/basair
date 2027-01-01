@@ -2,11 +2,26 @@
 <!-- 421b: نشر جديد لإجبار Cloudflare Pages على تقديم HTML محدّث -->
 <html lang="ar" dir="rtl" data-theme="teal">
 <head>
+<script>
+(function(){
+  var MINE="910";
+  try{
+    fetch("./version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(v){
+      if(!v||!v.build) return;
+      if(String(v.build)===MINE) return;
+      var k="qrsync_"+v.build;
+      try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(e){}
+      location.replace("./?b="+v.build+"&t="+Date.now());
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بصائر — القرآن والأذكار والمواقيت</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="909";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
+<script>window.QR_BUILD="910";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
 (function(){
   "use strict";
   function toast(){
@@ -1009,7 +1024,7 @@ window.addEventListener("scroll",onScroll,{passive:true});
 <script src="./b717c-tools.js?v=907"></script>
 <script>
 (function(){
-  var V="907";
+  var V="910";
   var FILES={
     "c-radio":"./b717c-radio.js","c-kids":"./b717c-kids.js","c-tools":"./b717c-tools.js",
     "c-qibla":"./b717c-qibla.js","c-quran":"./b717c-quran.js","c-stories":"./b717c-stories.js",
