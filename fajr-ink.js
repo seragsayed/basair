@@ -76,6 +76,16 @@
     var want = lum(bg) < 0.18 ? CREAM : NAVY;
     if (ratio(want, bg) < 3) return;
     el.style.setProperty("color", rgb(want), "important");
+    var svg = el.querySelector("svg");
+    if (svg) {
+      var nodes = [svg].concat([].slice.call(svg.querySelectorAll("*")));
+      for (var k = 0; k < nodes.length; k++) {
+        var nd = nodes[k], ns = getComputedStyle(nd);
+        var st = px(ns.stroke), fl = px(ns.fill);
+        if (st && st[3] > 0.2 && ratio(st, bg) < 3) nd.style.setProperty("stroke", rgb(want), "important");
+        if (fl && fl[3] > 0.2 && ratio(fl, bg) < 3) nd.style.setProperty("fill", rgb(want), "important");
+      }
+    }
   }
   var busy = false;
   function run(root) {
