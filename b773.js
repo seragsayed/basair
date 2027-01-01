@@ -749,4 +749,98 @@
  window.addEventListener('pageshow',boot);
 })();
 
+
+/* ===== build 775: عرض الكل ===== */
+(function(){
+ var GROUPS=[['مصر',['cairo']],['الخليج',['sharjah','kuwait','saudia','dubai','abudhabi']],['اليمن',['sanaa']],['الشام',['jordan','hayat']],['لبنان',['lebanon']],['تلاوات',['tarateel']]];
+ var ST=null;
+ function $(i){return document.getElementById(i);}
+ function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x)e.style.cssText=x; return e;}
+ function stations(){
+   if(ST) return ST;
+   try{ if(window.__STL) { ST=window.__STL; return ST; } }catch(e){}
+   return null;
+ }
+ function parseStations(){
+   return new Promise(function(res){
+     fetch('/app.js?x='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){
+       try{
+         var i=t.indexOf('var STATIONS = ['); var j=t.indexOf('];',i);
+         var arr=(new Function('return '+t.slice(i+15,j+1)))();
+         ST=arr.filter(function(s){ return s.type==='live'; });
+         res(ST);
+       }catch(e){ res(null); }
+     }).catch(function(){ res(null); });
+   });
+ }
+ function play(s){
+   try{
+     var a=(window.QRA&&QRA.audio)||window.audio; if(!a) return false;
+     var u=(s.urls&&s.urls[0])||'';
+     if(!u) return false;
+     a.src=u; a.load();
+     var p=a.play(); if(p&&p.catch) p.catch(function(){});
+     return true;
+   }catch(e){ return false; }
+ }
+ function row(s){
+   var b=el('button',null,'display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid rgba(224,176,36,.18);padding:12px 2px;color:#F4F0E8;font:600 13px/1.4 inherit;cursor:pointer');
+   var nm=el('span',null,'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'); nm.textContent=s.name+(s.country?(' — '+s.country):'');
+   var tg=el('span',null,'font:600 10px/1 inherit;opacity:.7;white-space:nowrap'); tg.textContent=s.tag||'';
+   b.appendChild(nm); b.appendChild(tg);
+   b.addEventListener('click',function(ev){ ev.stopPropagation(); if(play(s)){ b.style.background='rgba(224,176,36,.14)'; setTimeout(function(){ b.style.background='transparent'; },900); } });
+   return b;
+ }
+ function build(list){
+   var host=$('b773allb'); if(!host) return;
+   host.innerHTML='';
+   if(!list||!list.length){ var e=el('div',null,'padding:20px 0;opacity:.8'); e.textContent='تعذّر تحميل قائمة المحطات'; host.appendChild(e); return; }
+   GROUPS.forEach(function(g){
+     var items=list.filter(function(s){ return g[1].indexOf(s.id)>-1; });
+     if(!items.length) return;
+     var h=el('div',null,'font:600 11px/1.4 inherit;color:#E0B024;opacity:.9;margin:16px 0 4px'); h.textContent=g[0];
+     host.appendChild(h);
+     items.forEach(function(s){ host.appendChild(row(s)); });
+   });
+   var rest=list.filter(function(s){ var f=false; GROUPS.forEach(function(g){ if(g[1].indexOf(s.id)>-1) f=true; }); return !f; });
+   if(rest.length){ var h2=el('div',null,'font:600 11px/1.4 inherit;color:#E0B024;opacity:.9;margin:16px 0 4px'); h2.textContent='أخرى'; host.appendChild(h2); rest.forEach(function(s){ host.appendChild(row(s)); }); }
+ }
+ function openAll(){
+   var o=$('b773all');
+   if(!o){
+     o=el('div',null,'position:fixed;inset:0;z-index:2147483640;background:#0F1F35;overflow-y:auto;direction:rtl;display:none');
+     o.id='b773all';
+     var hd=el('div',null,'position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#0F1F35;border-bottom:1px solid rgba(224,176,36,.25)');
+     var tt=el('div',null,'font:700 15px/1.2 inherit;color:#F4F0E8'); tt.textContent='كل المحطات';
+     var x=el('button',null,'width:34px;height:34px;border-radius:999px;border:1px solid rgba(224,176,36,.5);background:transparent;color:#F4F0E8;font:700 15px/1 inherit;cursor:pointer'); x.id='b773allx'; x.textContent='✕';
+     x.addEventListener('click',function(ev){ ev.stopPropagation(); o.style.display='none'; });
+     hd.appendChild(tt); hd.appendChild(x);
+     var body=el('div',null,'padding:8px 16px 40px'); body.id='b773allb';
+     o.appendChild(hd); o.appendChild(body);
+     document.body.appendChild(o);
+   }
+   o.style.display='block';
+   var list=stations();
+   if(list){ build(list); }
+   else { parseStations().then(function(l){ build(l); }); }
+ }
+ function addAllBtn(){
+   var rowEl=$('b773row'); if(!rowEl || $('b773allbtn')) return;
+   var b=el('button',null,'font:600 11px/1 inherit;padding:5px 10px;border-radius:999px;border:1px solid rgba(224,176,36,.5);background:transparent;color:inherit;white-space:nowrap;cursor:pointer;margin-right:8px');
+   b.id='b773allbtn'; b.textContent='عرض الكل';
+   b.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); openAll(); });
+   rowEl.insertBefore(b,rowEl.firstChild);
+ }
+ function tick(){ addAllBtn(); }
+ function boot(){
+   tick();
+   [300,900,1800,3000].forEach(function(t){ setTimeout(tick,t); });
+   var rxs=$('rxs');
+   if(rxs && window.MutationObserver){ try{ var mo=new MutationObserver(function(){ if(mo._t) return; mo._t=setTimeout(function(){ mo._t=null; tick(); },220); }); mo.observe(rxs,{childList:true,subtree:true}); }catch(e){} }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+ document.addEventListener('click',function(){ setTimeout(tick,500); },true);
+ window.addEventListener('pageshow',boot);
+})();
+
 })();
