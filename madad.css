@@ -652,7 +652,7 @@ html[data-mt="fajr"] div.card.player>div.rxrow>button#rxVolume{color:#E0B024!imp
 body:has(#iosInstall.on:not(.ios-hide)) #surahList,body:has(#iosInstall.on:not(.ios-hide)) #view-home .v3{padding-bottom:120px!important}
 
 /* ==== build 543: fajr text token v2 (boosted specificity) ==== */
-/* 619: أُزيلت القاعدة العمياء الكريمية */
+html[data-mt="fajr"] body *:not(#zx9){color:#F4F0E8!important}
 html[data-mt="fajr"] div#hmPrayers>div.hm-pc.on>div.n:not(#zx9){color:#E0B024!important}
 html[data-mt="fajr"] div.hm-card>div.hm-ch>button.hm-play:not(#zx9){color:#E0B024!important}
 html[data-mt="fajr"] div.nextprayer>div>div#nextTime:not(#zx9){color:#E0B024!important}
@@ -712,14 +712,14 @@ html body:not(#zz):not(.mfx-night) [style*="#E0B024"] svg,html body:not(#zz):not
 html body:not(#zz):not(.mfx-night) .gold,html body:not(#zz):not(.mfx-night) .gold *{color:#142848!important}
 
 /* ===== 591: «الفجر» نهاري — كل نص كحلي، والذهبي خلفية بس والنص فوقه كحلي ===== */
-/* 619: أُزيلت القاعدة العمياء */
+html[data-mt="fajr"] body,html[data-mt="fajr"] body *{color:#142848!important}
 html[data-mt="fajr"] body svg,html[data-mt="fajr"] body svg *{stroke:#142848!important}
 html[data-mt="fajr"] body [class*="gold"],html[data-mt="fajr"] body .badge,
 html[data-mt="fajr"] body .hm-pc,html[data-mt="fajr"] body .btn-gold{background:#E0B024!important;color:#142848!important}
 html[data-mt="fajr"] body .muted,html[data-mt="fajr"] body small{color:rgba(20,40,72,.72)!important}
 
 /* ===== 593: «الفجر» — قاعدة حاكمة بأولوية id عشان تغلب أي قاعدة كلاس قديمة ===== */
-/* 619: أُزيلت القاعدة العمياء */
+html[data-mt="fajr"] body *:not(#zz){color:#142848!important}
 html[data-mt="fajr"] body *:not(#zz)::placeholder{color:rgba(20,40,72,.55)!important}
 html[data-mt="fajr"] body .muted:not(#zz),html[data-mt="fajr"] body small:not(#zz){color:rgba(20,40,72,.72)!important}
 html[data-mt="fajr"] body [class*="gold"]:not(#zz),html[data-mt="fajr"] body .badge:not(#zz),
@@ -736,11 +736,11 @@ html[data-mt="fajr"] .hm-hero .hm-pc:not(#zz),html[data-mt="fajr"] .hm-hero .bad
 html[data-mt="fajr"] .hm-cta:not(#zz){background:#E0B024!important;color:#142848!important}
 
 /* ===== 595: قاعدة حاكمة نهائية للفجر (أولوية أعلى من أي كلاس أو id قديم) ===== */
-/* 619: أُزيلت القاعدة العمياء */
+html[data-mt="fajr"] body *:not(#zz):not(#zy){color:#142848!important}
 html[data-mt="fajr"] body .hm-hello:not(#zz):not(#zy),html[data-mt="fajr"] body h1:not(#zz):not(#zy){color:#142848!important}
 
 /* ===== 596: أولوية ثلاث ids — تغلب أي قاعدة نهاري قديمة على أي عنصر ===== */
-/* 619: أُزيلت القاعدة العمياء */
+html[data-mt="fajr"] body *:not(#zz):not(#zy):not(#zx){color:#142848!important}
 html[data-mt="fajr"] body .hm-hello span:not(#zz):not(#zy):not(#zx),
 html[data-mt="fajr"] body .hm-hello *:not(#zz):not(#zy):not(#zx){color:#142848!important}
 
@@ -817,145 +817,5 @@ html body:not(#zz) #hmPrayers + *{margin-top:10px!important}
   html[data-mt="teal"] #hmPrayers .hm-pc.on *{color:#142848!important}
 }
 
-/* ===== ٦١٨ — ليبلز الكروت الغامقة + شارة «مباشر» ===== */
-html body:not(#zz):not(#zy):not(#zx) section.feat > .in > .t > .k > span{color:#F4F0E8!important}
-html[data-theme="navy"] body:not(#zz):not(#zy):not(#zx) .r3-card.is-on > span,
-html[data-theme="navy"] body:not(#zz):not(#zy):not(#zx) .r3-card.is-on > span *,
-body.mfx-night:not(#zz):not(#zy):not(#zx) .r3-card.is-on > span,
-body.mfx-night:not(#zz):not(#zy):not(#zx) .r3-card.is-on > span *{color:#F4F0E8!important}
-html body:not(#zz):not(#zy):not(#zx) .r3-badge{background:#C2352E!important;color:#F4F0E8!important}
-
-/* ===== ٦١٩ — أزرار الأيقونات على الأسطح الغامقة: أيقونة كريمي واضحة ===== */
-html body:not(#zz):not(#zy):not(#zx) .wn2-x,
-html body:not(#zz):not(#zy):not(#zx) .wn-x,
-html body:not(#zz):not(#zy):not(#zx) .mp-close,
-html body:not(#zz):not(#zy):not(#zx) .stbtn,
-html body:not(#zz):not(#zy):not(#zx) .qplay{color:#F4F0E8!important}
-html body:not(#zz):not(#zy):not(#zx) .wn2-x,
-html body:not(#zz):not(#zy):not(#zx) .wn-x{background:#142848!important;border-color:rgba(244,240,232,.30)!important}
-html body:not(#zz):not(#zy):not(#zx) .mp-close,
-html body:not(#zz):not(#zy):not(#zx) .stbtn,
-html body:not(#zz):not(#zy):not(#zx) .qplay{background:#142848!important}
-html body:not(#zz):not(#zy):not(#zx) .ax-mb{color:#F4F0E8!important}
-
-/* ===== ٦٢٧ — الوضع الليلي: حبر الكارت في الرئيسية ===== */
-body.mfx-night:not(#zz):not(#zy):not(#zx) #hmPct,
-body.mfx-night:not(#zz):not(#zy):not(#zx) #hmStreak,
-body.mfx-night:not(#zz):not(#zy):not(#zx) #hmPct *,
-body.mfx-night:not(#zz):not(#zy):not(#zx) #hmStreak *{color:#F4F0E8!important}
-
-/* ===== ٦٢٨ — قائمة المحطات: اسم كامل مش مقصوص + الصف المختار باين ===== */
-html body:not(#zz):not(#zy):not(#zx) #view-radio .srow .meta .nm{
-  white-space:normal!important;
-  text-overflow:clip!important;
-  overflow:visible!important;
-  display:-webkit-box!important;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  line-height:1.3!important;
-}
-html body:not(#zz):not(#zy):not(#zx) #view-radio .srow.now{
-  background:rgba(224,176,36,.14)!important;
-  box-shadow:inset 0 0 0 1.5px #E0B024!important;
-  border-radius:12px!important;
-}
-html body:not(#zz):not(#zy):not(#zx) #view-radio .srow.now .meta .nm{font-weight:700!important}
-html body:not(#zz):not(#zy):not(#zx) #view-radio .srow.now .meta .nm::after{
-  content:"  ▶";
-  color:#E0B024!important;
-  font-size:11px;
-  vertical-align:1px;
-}
-
-/* 632: شاشة التعريف — زر ذهبي، نقط ذهبية، تخطي واضح، أيقونة مصحف */
-html body:not(#zz) .onbov .onbcard{position:relative!important;padding:24px 18px 18px!important}
-html body:not(#zz) .onbov .onbskip{position:absolute!important;top:10px!important;left:12px!important;right:auto!important;background:rgba(244,240,232,.10)!important;color:#F4F0E8!important;border:1px solid rgba(244,240,232,.22)!important;border-radius:10px!important;padding:7px 13px!important;font-size:13px!important;font-weight:600!important;line-height:1!important;width:auto!important;min-height:0!important;height:auto!important;opacity:1!important}
-html body:not(#zz) .onbov .onbico{display:flex!important;justify-content:center!important;align-items:center!important;margin:4px 0 12px!important}
-html body:not(#zz) .onbov .onbico svg{width:46px!important;height:46px!important;fill:#E0B024!important}
-html body:not(#zz) .onbov .onbdots{display:flex!important;justify-content:center!important;gap:8px!important;margin:16px 0 18px!important}
-html body:not(#zz) .onbov .onbdots i{display:block!important;width:9px!important;height:9px!important;border-radius:50%!important;background:transparent!important;border:1.5px solid #E0B024!important}
-html body:not(#zz) .onbov .onbdots i.on{width:22px!important;border-radius:99px!important;background:#E0B024!important;border-color:#E0B024!important}
-html body:not(#zz) .onbov .onbnext{width:100%!important;min-height:50px!important;background:#E0B024!important;color:#142848!important;border:0!important;border-radius:14px!important;font-size:16.5px!important;font-weight:800!important;margin-top:4px!important;box-shadow:0 6px 18px rgba(224,176,36,.28)!important}
-
-html body:not(#zz) .onbov .onbico{width:100%!important;margin-left:auto!important;margin-right:auto!important}
-
-html body:not(#zz) #view-more{padding-bottom:162px!important}
-
-/* 638: زرار «فوق» — السهم كان كحلي على كحلي فالزرار كان بيبان دايرة فاضية */
-html body:not(#zz) #toTop{background:#142848!important;border:1.5px solid rgba(224,176,36,.55)!important;color:#E0B024!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06) inset!important}
-html body:not(#zz) #toTop svg{stroke:#E0B024!important;fill:none!important;stroke-width:2.2!important}
-
-/* 649: «٠٪ من هدف اليوم» و«سلسلة الورد» — قاعدة الكابتن حرفيًا */
-#hmPct, #hmStreak {
-  color: #142848 !important;
-  opacity: 1 !important;
-  -webkit-text-fill-color: #142848 !important;
-}
-html[data-theme="navy"] #hmPct,
-html[data-theme="navy"] #hmStreak,
-body.mfx-night #hmPct,
-body.mfx-night #hmStreak,
-html[data-theme="navy"] #hmPct *,
-html[data-theme="navy"] #hmStreak *,
-body.mfx-night #hmPct *,
-body.mfx-night #hmStreak * {
-  color: #F4F0E8 !important;
-  opacity: 1 !important;
-  -webkit-text-fill-color: #F4F0E8 !important;
-}
-/* أي أب شفاف في الوضع الليلي بيتشال */
-body.mfx-night .hm-card,
-body.mfx-night .hm-cf,
-body.mfx-night .hm-cards,
-html[data-theme="navy"] .hm-card,
-html[data-theme="navy"] .hm-cf{opacity:1!important}
-/* 648: «المزيد» — خمس ملاحظات الكابتن */
-/* ١) المربع الكحلي الفاضي آخر الصفحة */
-html body:not(#zz) .m2-bar:empty{display:none!important}
-/* ٤) الكارت اللي لوحده في صف: بعرض كامل بدل نص */
-html body:not(#zz) .m2-grid > .m2-card:nth-child(odd):last-child{grid-column:1/-1!important}
-html body:not(#zz) .m2-grid > .m2-card:nth-child(odd):last-child .nm{flex:1 1 auto!important}
-/* ٦) سهم الرجوع في دايرة زي باقي الشاشات */
-html body:not(#zz) .vhback{background:#F4F0E8!important;border:1px solid rgba(20,40,72,.18)!important;border-radius:50%!important;
-  width:40px!important;height:40px!important;min-width:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
-html body:not(#zz) .vhback svg{stroke:#142848!important;width:20px!important;height:20px!important}
-html body.mfx-night:not(#zz) .vhback{background:#1B2F4F!important;border-color:rgba(224,176,36,.45)!important}
-html body.mfx-night:not(#zz) .vhback svg{stroke:#E0B024!important}
-/* ٣) كارت «وضع الأطفال» زي باقي الكروت */
-html body:not(#zz) .m2-card .m2-desc{font-size:11px!important;opacity:.72!important;margin-top:2px!important}
-
-/* 650: النهاري بيكسر قاعدة الليلي — لأن data-theme="navy" موجود كمان في النهاري.
-   الفيصل الحقيقي هو body.mfx-night. القاعدة دي بعد الليلية وبأولوية أعلى. */
-html body:not(.mfx-night) #hmPct,
-html body:not(.mfx-night) #hmStreak,
-html body:not(.mfx-night) #hmPct *,
-html body:not(.mfx-night) #hmStreak *{color:#142848!important;-webkit-text-fill-color:#142848!important;opacity:1!important}
-html body:not(.mfx-night) .hm-cf{color:#142848!important;-webkit-text-fill-color:#142848!important}
-
-/* 651: طبقة النص الباهت في الوضع الليلي — --mt-muted كان كحلي على كارت كحلي */
-html body.mfx-night,
-html body.mfx-night #view-home,
-html body.mfx-night .card,
-html body.mfx-night .cp-card,
-html body.mfx-night .wn2-card{
-  --mt-muted: rgba(244,240,232,.82);
-}
-html body.mfx-night .hm-cf,
-html body.mfx-night .hm-cf span,
-html body.mfx-night #hmPct{
-  color: rgba(244,240,232,.82) !important;
-  opacity: 1 !important;
-  -webkit-text-fill-color: rgba(244,240,232,.82) !important;
-}
-
-/* 653: في الليلي، الصلاة الحالية تفضل ذهبي بنص كحلي زي النهاري */
-html body.mfx-night .hm-pc.on,
-html body.mfx-night .hm-prow .hm-pc.on{background:#E0B024!important;border-color:#E0B024!important;box-shadow:inset 0 0 0 1px #E0B024!important}
-html body.mfx-night .hm-pc.on *,
-html body.mfx-night .hm-prow .hm-pc.on *{color:#142848!important;-webkit-text-fill-color:#142848!important;opacity:1!important}
-
-/* 654: قاعدة 653 خسرت قدام #view-home — الأولوية بالـid */
-html body.mfx-night #view-home .hm-prow .hm-pc.on,
-html body.mfx-night #view-home .hm-pc.on{background:#E0B024!important;border-color:#E0B024!important;box-shadow:inset 0 0 0 1px #E0B024!important}
-html body.mfx-night #view-home .hm-prow .hm-pc.on *,
-html body.mfx-night #view-home .hm-pc.on *{color:#142848!important;-webkit-text-fill-color:#142848!important;opacity:1!important}
+/* v655 — منع التمرير الأفقي: صور الهيدر ١٠٨٠px والـneedle ٥٣٥px كانوا بيوسّعوا الصفحة لـ١٠٨٨ على عرض ٣٩٠ */
+html body .view{overflow:clip !important}
