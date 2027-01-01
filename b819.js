@@ -1145,7 +1145,7 @@
 (function(){
   function apply(){
     var day = (document.documentElement.getAttribute('data-mt')==='fajr');
-    var cards = document.querySelectorAll('.hm-pc');
+    var cards = document.querySelectorAll('#view-home .hm-pc');
     for(var i=0;i<cards.length;i++){
       var c=cards[i];
       var isOn=c.classList.contains('on');
