@@ -662,7 +662,7 @@
     logAdhkar();
     var rows = csvData();
     openSheet("تصدير الإحصائيات", function (box) {
-      box.appendChild(mk("div", "p27-p", "ملف CSV فيه سطر لكل يوم: صفحات المصحف، الآيات، ورد اليوم، أذكار الصباح والمساء، ومرات التشغيل ودقايق الاستماع. بيفتح في Excel أو Google Sheets."));
+      box.appendChild(mk("div", "p27-p", "ملف CSV فيه سطر لكل يوم: صفحات المصحف، الآيات، ورد اليوم، أذكار الصباح والمساء، ومرات التشغيل ودقائق الاستماع. يُفتح في Excel أو Google Sheets."));
       var tot = { pages: 0, ayahs: 0, wird: 0, adhM: 0, adhE: 0, plays: 0, mins: 0 };
       rows.forEach(function (r) { for (var k in tot) tot[k] += r[k]; });
       var big = mk("div", "p27-big", rows.length ? num(tot.pages) : "—");
@@ -695,7 +695,7 @@
         box.appendChild(mk("div", "p27-empty", "لا توجد بيانات بعد. بمجرد أن تفتح صفحة من المصحف أو تسمع شيئًا، يبدأ العدّاد."));
       }
 
-      box.appendChild(mk("div", "p27-note", "الأرقام كلها من جهازك — مفيش أي حاجة بتطلع لأي سيرفر. عدّاد الاستماع والأذكار بيتسجّل من يوم ما النسخة دي اشتغلت؛ القراءة والورد عندهم تاريخ من الأول."));
+      box.appendChild(mk("div", "p27-note", "الأرقام كلها من جهازك — لا يخرج شيء إلى أي خادم. عدّاد الاستماع والأذكار يُسجَّل من يوم تشغيل هذه النسخة؛ القراءة والورد عندهم تاريخ من الأول."));
       var dl = btn("تنزيل CSV", "pri", function () { downloadCsv(); });
       var cp = btn("نسخ", "", function () {
         copyText(csvText(), "الجدول اتنسخ", "تعذّر النسخ — جرّب التنزيل");
@@ -906,7 +906,7 @@
       var cp = btn("نسخ JSON", "", function () {
         var ids = Object.keys(picked).filter(function (k) { return picked[k]; });
         if (!ids.length) { toast("اختار مجموعة على الأقل"); return; }
-        copyText(bundleText(ids), "الملف اتنسخ", "تعذّر النسخ — جرّب التنزيل");
+        copyText(bundleText(ids), "تم نسخ الملف", "تعذّر النسخ — جرّب التنزيل");
       });
       var dl = btn("تنزيل الملف", "pri", function () {
         var ids = Object.keys(picked).filter(function (k) { return picked[k]; });
@@ -1072,7 +1072,7 @@
   }
   function offlineSheet() {
     openSheet("عدم الاتصال الكامل", function (box) {
-      box.appendChild(mk("div", "p27-p", "بينزّل كل ملفات التطبيق (الشاشات، المصحف، التفسير، الأذكار، الأصوات القصيرة) على جهازك. بعدها التطبيق بيفتح ويشتغل من غير نت — إلا البث المباشر وتلاوة الآيات من النت."));
+      box.appendChild(mk("div", "p27-p", "يُنزِّل كل ملفات التطبيق (الشاشات، المصحف، التفسير، الأذكار، الأصوات القصيرة) على جهازك. بعدها التطبيق يفتح ويعمل دون إنترنت — إلا البث المباشر وتلاوة الآيات من النت."));
 
       var big = mk("div", "p27-big", "…");
       var barWrap = mk("div", "p27-bar");
@@ -1116,7 +1116,7 @@
           big.appendChild(document.createTextNode(num(r.have)));
           big.appendChild(mk("small", null, "من " + filesWord(r.total) + " محفوظ"));
           bar.style.width = (r.total ? (r.have / r.total) * 100 : 0).toFixed(1) + "%";
-          a1.textContent = r.have === r.total ? "جاهز يفتح من غير نت" : "ناقص " + filesWord(r.total - r.have);
+          a1.textContent = r.have === r.total ? "جاهز يفتح من غير نت" : "ينقص " + filesWord(r.total - r.have);
           a2.textContent = r.bytes ? fmtB(r.bytes) : "";
           miss.textContent = r.missing && r.missing.length
             ? "ناقص: " + r.missing.map(function (u) { return u.replace("./", ""); }).join(" · ") + (r.total - r.have > 6 ? " …" : "")
@@ -1213,7 +1213,7 @@
             }).catch(function () { });
           }
         }).then(function () {
-          lsSet(K_FLASH, "اتحدّث المحتوى — إعداداتك زي ما هي");
+          lsSet(K_FLASH, "تم تحديث المحتوى — إعداداتك كما هي");
           st.textContent = "خلص — بيعيد التحميل…";
           setTimeout(function () { location.reload(); }, 600);
         }).catch(function () {

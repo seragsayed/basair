@@ -5340,7 +5340,7 @@ return;
 }
 pre.textContent = "الملف: " + picked.name +
 "\nالمفاتيح: " + (info.count || "—") +
-"\nاتصدّر: " + (info.at ? String(info.at).slice(0, 10) : "—") +
+"\nتاريخ التصدير: " + (info.at ? String(info.at).slice(0, 10) : "—") +
 "\nالنسخة: " + (info.build || "—") +
 "\nإحصائيات: " + info.days + " يوم · " + info.pages + " صفحة" +
 "\nالمفضلة: " + info.favs +

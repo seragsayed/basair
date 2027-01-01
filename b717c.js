@@ -2778,7 +2778,7 @@ $("bgFoot").textContent = on === m.length
 ? "كل الشارات مفتوحة. والقادم أرقام أكبر، لا شارات أكثر."
 : (on === 0
 ? "لا توجد شارة بعد. أول صفحة في المصحف تفتح أول شارة."
-: "فاضل " + n2(m.length - on) + (m.length - on >= 3 && m.length - on <= 10 ? " شارات" : " شارة") + ". كل واحدة مكتوب بجانبها المتبقي كم.");
+: "المتبقي " + n2(m.length - on) + (m.length - on >= 3 && m.length - on <= 10 ? " شارات" : " شارة") + ". كل واحدة مكتوب بجانبها المتبقي كم.");
 }
 GROUPS.forEach(function (t, gi) {
 var host = v.querySelector('[data-bg-g="' + gi + '"]');
