@@ -880,3 +880,7 @@ html body:not(#zz) .onbov .onbnext{width:100%!important;min-height:50px!importan
 html body:not(#zz) .onbov .onbico{width:100%!important;margin-left:auto!important;margin-right:auto!important}
 
 html body:not(#zz) #view-more{padding-bottom:152px!important}
+
+/* 638: زرار «فوق» — السهم كان كحلي على كحلي فالزرار كان بيبان دايرة فاضية */
+html body:not(#zz) #toTop{background:#142848!important;border:1.5px solid rgba(224,176,36,.55)!important;color:#E0B024!important;box-shadow:0 6px 18px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.06) inset!important}
+html body:not(#zz) #toTop svg{stroke:#E0B024!important;fill:none!important;stroke-width:2.2!important}
