@@ -9662,3 +9662,42 @@ window.addEventListener('pageshow',sync);
 document.addEventListener('click',function(){setTimeout(sync,600);},true);
 setTimeout(sync,900); setTimeout(sync,2200); setTimeout(sync,4000);
 })();
+
+/* ===== build 730 ===== */
+(function(){
+ function q(a){return [].slice.call(document.querySelectorAll(a));}
+ function isDay(){
+   var mt=(document.documentElement.getAttribute('data-mt')||'').toLowerCase();
+   if(mt==='fajr'||mt==='teal'||mt==='sand') return true;
+   if(mt==='navy'||mt==='green'||mt==='amber'||mt==='dark') return false;
+   return document.body.className.indexOf('mfx-night')<0;
+ }
+ function apply(){
+   var day=isDay();
+   var col=day?'#142848':'#F4F0E8';
+   var bg=day?'#FFFFFF':'rgba(244,240,232,.10)';
+   var bd=day?'1.5px solid rgba(20,40,72,.25)':'1.5px solid rgba(244,240,232,.30)';
+   q('input,textarea,select').forEach(function(e){
+     var t=(e.type||'').toLowerCase();
+     if(t==='range'||t==='checkbox'||t==='radio'||t==='color'||t==='file') return;
+     e.style.setProperty('color',col,'important');
+     e.style.setProperty('background',bg,'important');
+     e.style.setProperty('border',bd,'important');
+     e.style.setProperty('caret-color',col,'important');
+   });
+   q('nav .cfab.on .lbl').forEach(function(e){ e.style.setProperty('color',col,'important'); });
+   q('.p26-tile.sel small').forEach(function(e){ e.style.setProperty('color',col,'important'); });
+   var s=document.getElementById('b730');
+   var css='body.mfx-night .nextprayer{background:#1D3559!important;border:1px solid rgba(224,176,36,.30)!important}'
+   +'body.mfx-night .nextprayer .ptime,body.mfx-night .nextprayer .n{color:#F4F0E8!important}'
+   +'html[data-mt="fajr"] .nextprayer{background:#FFFFFF!important}';
+   if(!s){ s=document.createElement('style'); s.id='b730'; document.head.appendChild(s); }
+   if(s.textContent!==css) s.textContent=css;
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+ window.addEventListener('pageshow',apply);
+ document.addEventListener('visibilitychange',apply);
+ document.addEventListener('click',function(){setTimeout(apply,700);},true);
+ document.addEventListener('change',function(){setTimeout(apply,400);},true);
+ setTimeout(apply,900); setTimeout(apply,2000); setTimeout(apply,3200); setTimeout(apply,5000);
+})();
