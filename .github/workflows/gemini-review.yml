@@ -20,6 +20,7 @@ jobs:
       - name: Review changed files
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
         run: |
           git diff --name-only HEAD^ HEAD > /tmp/changed.txt || true
           {
@@ -31,7 +32,7 @@ jobs:
             echo
             while read -r f; do [ -f "$f" ] && echo "=== $f ===" && head -c 12000 "$f"; done < /tmp/changed.txt
           } > /tmp/prompt.txt
-          gemini -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
+          gemini --skip-trust -p "$(cat /tmp/prompt.txt)" > /tmp/out.md 2>&1 || true
           head -c 50000 /tmp/out.md > /tmp/final.md
       - name: Post as issue
         env:
