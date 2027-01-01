@@ -931,3 +931,19 @@ html body:not(.mfx-night) #hmStreak,
 html body:not(.mfx-night) #hmPct *,
 html body:not(.mfx-night) #hmStreak *{color:#142848!important;-webkit-text-fill-color:#142848!important;opacity:1!important}
 html body:not(.mfx-night) .hm-cf{color:#142848!important;-webkit-text-fill-color:#142848!important}
+
+/* 651: طبقة النص الباهت في الوضع الليلي — --mt-muted كان كحلي على كارت كحلي */
+html body.mfx-night,
+html body.mfx-night #view-home,
+html body.mfx-night .card,
+html body.mfx-night .cp-card,
+html body.mfx-night .wn2-card{
+  --mt-muted: rgba(244,240,232,.82);
+}
+html body.mfx-night .hm-cf,
+html body.mfx-night .hm-cf span,
+html body.mfx-night #hmPct{
+  color: rgba(244,240,232,.82) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: rgba(244,240,232,.82) !important;
+}
