@@ -1550,3 +1550,49 @@ function boot(){ fix(); setTimeout(fix,700); setTimeout(fix,1800); setTimeout(fi
  }
  paint(); setInterval(paint,300); window.addEventListener('pageshow',paint);
 })();
+
+/* build 897: story audio served from GitHub Pages so Range/206 works */
+(function(){
+ if(window.__b897)return; window.__b897=1;
+ var BASE='https://seragsayed.github.io/basair/';
+ function map(u){
+  try{
+   if(typeof u!=='string') return u;
+   var i=u.indexOf('audio/stories/');
+   if(i===0) return BASE+u;
+   if(i===2&&u.charAt(0)==='.'&&u.charAt(1)==='/') return BASE+u.slice(2);
+  }catch(e){}
+  return u;
+ }
+ window.__audMap897=map;
+ try{
+  var P=HTMLMediaElement.prototype, d=Object.getOwnPropertyDescriptor(P,'src');
+  if(d&&d.set&&!d.set.__b897){
+   var raw=d.set;
+   var wrapped=function(v){ return raw.call(this,map(v)); };
+   wrapped.__b897=1;
+   Object.defineProperty(P,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:wrapped});
+  }
+ }catch(e){}
+ try{
+  var sa=Element.prototype.setAttribute;
+  if(sa&&!sa.__b897){
+   var f=function(n,v){
+    try{ if(String(n).toLowerCase()==='src'&&this&&this.tagName&&/^(AUDIO|VIDEO|SOURCE)$/.test(this.tagName)) v=map(v); }catch(e){}
+    return sa.call(this,n,v);
+   };
+   f.__b897=1;
+   Element.prototype.setAttribute=f;
+  }
+ }catch(e){}
+ function fix(){
+  var els=document.querySelectorAll('audio[src*="audio/stories/"],source[src*="audio/stories/"]');
+  for(var i=0;i<els.length;i++){
+   var el=els[i], v=el.getAttribute('src');
+   var nv=map(v);
+   if(nv&&nv!==v){ el.setAttribute('src',nv); try{ if(el.tagName==='AUDIO'&&el.load) el.load(); }catch(e){} }
+  }
+ }
+ fix(); setInterval(fix,800);
+ document.addEventListener('click',function(){ setTimeout(fix,700); },true);
+})();
