@@ -1385,7 +1385,12 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
   }
   function run(){
     if(seen()) return;
-    if(wnOpen() && tries < 30){ tries++; setTimeout(run, 1200); return; }
+    /* 629: ممنوع تظهر متأخرة فوق الرئيسية. لو فيه شيت مفتوح، بنستنى ٦ ثواني بس،
+       وبعدها بنسيبها للجلسة الجاية بدل ما تنطّ فوق الشاشة. */
+    if(wnOpen()){
+      if(tries < 5){ tries++; setTimeout(run, 1200); return; }
+      return;
+    }
     if(!document.body) return;
     build();
   }
