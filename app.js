@@ -1321,13 +1321,13 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
 
 /* ===== v216: onboarding — ٣ شاشات أول مرة بس ===== */
 (function onboarding(){
-  var KEY = "qr_onb_v1", tries = 0, i = 0;
+  var KEY = "mt_onb_seen", OLD_KEY = "qr_onb_v1", tries = 0, i = 0;
   var SLIDES = [
     { t: "المصحف", d: "اقرأ بالرسم العثماني، مع تظليل الآية وتفسير ميسر.", p: "M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5z" },
     { t: "اسمع", d: "إذاعة القرآن الكريم، قرّاء، وقصص الأنبياء بصوت واضح.", p: "M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14z" },
     { t: "وردك", d: "حدّد وردك اليومي، وأكمل سلسلتك يومًا بيوم.", p: "M12 3a9 9 0 1 0 9 9h-9V3z" }
   ];
-  function seen(){ try{ return localStorage.getItem(KEY) === "1"; }catch(e){ return true; } }
+  function seen(){ try{ return localStorage.getItem(KEY) === "1" || localStorage.getItem(OLD_KEY) === "1"; }catch(e){ return true; } }
   function wnOpen(){
     var els = document.querySelectorAll('[id^="wn"],[class^="wn"],[class*=" wn"]');
     for(var k=0;k<els.length;k++){
@@ -1369,7 +1369,7 @@ function stChips(list){ var id = "stFilterChips", box = document.getElementById(
       dots.innerHTML = h;
     }
     function done(){
-      try{ localStorage.setItem(KEY, "1"); }catch(e){}
+      try{ localStorage.setItem(KEY, "1"); localStorage.setItem(OLD_KEY, "1"); }catch(e){}
       ov.classList.add("out");
       setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }, 220);
     }
