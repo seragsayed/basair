@@ -837,3 +837,9 @@ html body:not(#zz):not(#zy):not(#zx) .mp-close,
 html body:not(#zz):not(#zy):not(#zx) .stbtn,
 html body:not(#zz):not(#zy):not(#zx) .qplay{background:#142848!important}
 html body:not(#zz):not(#zy):not(#zx) .ax-mb{color:#F4F0E8!important}
+
+/* ===== ٦٢٧ — الوضع الليلي: حبر الكارت في الرئيسية ===== */
+body.mfx-night:not(#zz):not(#zy):not(#zx) #hmPct,
+body.mfx-night:not(#zz):not(#zy):not(#zx) #hmStreak,
+body.mfx-night:not(#zz):not(#zy):not(#zx) #hmPct *,
+body.mfx-night:not(#zz):not(#zy):not(#zx) #hmStreak *{color:#F4F0E8!important}
