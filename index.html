@@ -180,7 +180,8 @@ html body #view-quran .searchbox.qsearch input,html body #view-quran .searchbox.
 </div>
 <script>(function(){
 var s=document.getElementById('splash');if(!s)return;var done=false,t0=Date.now();
-function hide(){if(done)return;done=true;try{s.style.transition='none';s.style.opacity='0';s.style.display='none';s.setAttribute('aria-hidden','true');}catch(e){}}
+function hide(){if(done)return;done=true;try{s.style.transition='none';s.style.opacity='0';s.style.display='none';s.setAttribute('aria-hidden','true');}catch(e){}
+try{var cr=document.getElementById('critical949');if(cr){cr.disabled=true;cr.parentNode&&cr.parentNode.removeChild(cr);}document.documentElement.style.background='';}catch(e){}}
 function ready(){var h=document.getElementById('view-home');if(!h)return false;var v=h.querySelector('.v3')||h;return v.children.length>2&&h.getBoundingClientRect().height>200;}
 function waitReady(){if(done)return;if(ready()){requestAnimationFrame(function(){requestAnimationFrame(hide);});return;}if(Date.now()-t0>4200){hide();return;}setTimeout(waitReady,60);}
 document.addEventListener('DOMContentLoaded',waitReady);window.addEventListener('load',waitReady);
