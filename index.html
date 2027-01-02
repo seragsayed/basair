@@ -24,7 +24,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بصائر — القرآن والأذكار والمواقيت</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="940";</script><script id="ver952js">(function(){
+<!-- 954: الرقم المدمج (fallback) = رقم آخر بيلد اتكتب فيه السطر ده. بيتعرض بس لو version.json فشل أو رجع غير صالح؛ الرقم الحقيقي بييجي من version.json. -->
+<script>window.QR_BUILD="953";</script><!-- ver952js: بيقرا الرقم من version.json ويحدّث لافتات النسخة؛ ولو الفetch فشل بيسيب window.QR_BUILD المدمج (fallback) زي ما هو. -->
+<script id="ver952js">(function(){
   var EMB=String(window.QR_BUILD||"");
   var LIVE=null;
   var AR="٠١٢٣٤٥٦٧٨٩";
@@ -210,6 +212,25 @@ html body #view-quran .searchbox.qsearch{border-width:1.5px!important;border-sty
 html body:not(.mfx-night) #view-quran .searchbox.qsearch{border-color:rgba(20,40,72,.30)!important}
 html body.mfx-night #view-quran .searchbox.qsearch{border-color:rgba(244,240,232,.30)!important}
 html body #view-quran .searchbox.qsearch input,html body #view-quran .searchbox.qsearch input:focus{border:0!important;box-shadow:none!important;outline:0!important;background:transparent!important}
+</style>
+<style id="fix954css">
+/* 954 — هوامش ومحاذاة فقط (بنود الكابتن 1,3,5,7). مفيش أي لون أو سلوك اتغيّر. */
+
+/* (1) فهرس السور: آخر كارت مايلزقش في الشريط السفلي (كان -60px تحت الشريط) */
+#b777dr > div:nth-child(2){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+
+/* (3) شريط الجزء/النسبة: حشو وهوامش موحّدة مع بقية صفوف المصحف */
+#pxJuzBar{padding:5px 10px!important}
+#fNavRow{margin-inline:0!important;width:auto!important}
+
+/* (5) الأذكار: كروت «أكثر» على نفس حافة كروت الأقسام (كانت أوسع 2px من كل ناحية) */
+#view-adhkar .adh-more-card{margin-inline:2px!important}
+/* (5) الرئيسية: كارت «ورد اليوم» على نفس حافة بقية الكروت (كان بعرض الشاشة) */
+#view-home .v3 > .card{margin-inline:16px!important}
+
+/* (7) المواقيت: حقل «مدينة جديدة» بنفس ارتفاع وحشو بقية الحقول (40px/8px ← 36px/6px) */
+#p26CityPick{height:36px!important;padding:6px 10px!important}
+
 </style>
 </head>
 <body>
