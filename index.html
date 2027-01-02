@@ -1156,6 +1156,78 @@ html body #view-adhkar.adh-open .adh-more-grid{display:none!important}
   window.__fix944={scan:scan};
 })();
 </script>
+<script id="an950js">
+(function(){
+var AKEY='qrvf_autonight', MKEY='qrvf_night_manual', AUTO=false;
+function readAuto(){try{var v=localStorage.getItem(AKEY);return v===null?true:(v==='1');}catch(e){return true;}}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function timings(){
+  try{var pre='qr_prayer_'+todayKey()+'_';
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+      if(k&&k.indexOf(pre)===0){var o=JSON.parse(localStorage.getItem(k));if(o&&o.timings&&o.timings.Maghrib)return o.timings;}}
+  }catch(e){}
+  return null;
+}
+function toMin(s){var p=String(s||'').split(':');var h=parseInt(p[0],10);var m=parseInt(p[1],10);if(isNaN(h)||isNaN(m))return null;return h*60+m;}
+function isNight(){return document.body.classList.contains('mfx-night');}
+function setNight(on){
+  if(isNight()===on)return true;
+  var b=document.getElementById('vfNightBtn');
+  if(!b)return false;
+  AUTO=true;try{b.click();}catch(e){}AUTO=false;
+  return isNight()===on;
+}
+function apply(){
+  if(!readAuto())return 'off';
+  if(localStorage.getItem(MKEY)===todayKey())return 'manual';
+  var t=timings();if(!t)return 'notimings';
+  var mag=toMin(t.Maghrib), fajr=toMin(t.Fajr);
+  if(mag===null||fajr===null)return 'badtimes';
+  var d=new Date(),m=d.getHours()*60+d.getMinutes();
+  var want=(m>=mag)||(m<fajr);
+  setNight(want);
+  return want?'night':'day';
+}
+function css(){
+  if(document.getElementById('an950css'))return;
+  var s=document.createElement('style');s.id='an950css';
+  s.textContent='#anRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 2px 2px;font-size:13.5px;direction:rtl}#anRow .an-lbl{opacity:.92}#anSwitch{flex:0 0 auto;width:46px;height:26px;border-radius:99px;border:0;padding:0;position:relative;background:rgba(128,128,128,.35);cursor:pointer}#anSwitch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}#anSwitch.on{background:#E0B024}#anSwitch.on i{transform:translateX(20px)}';
+  (document.head||document.documentElement).appendChild(s);
+}
+function inject(){
+  var box=document.getElementById('mtSwitchBox');
+  if(!box||document.getElementById('anRow'))return;
+  css();
+  var row=document.createElement('div');row.id='anRow';
+  row.innerHTML='<span class="an-lbl">الوضع الليلي تلقائيًا بعد المغرب</span><button id="anSwitch" type="button" role="switch"><i></i></button>';
+  box.parentNode.insertBefore(row,box.nextSibling);
+  var sw=document.getElementById('anSwitch');
+  function paint(){var on=readAuto();sw.classList.toggle('on',on);sw.setAttribute('aria-checked',on?'true':'false');}
+  paint();
+  sw.addEventListener('click',function(){
+    var on=!readAuto();
+    try{localStorage.setItem(AKEY,on?'1':'0');}catch(e){}
+    if(on){try{localStorage.removeItem(MKEY);}catch(e){}}
+    paint();
+    if(on)apply();
+  });
+}
+function hookManual(){
+  var b=document.getElementById('vfNightBtn');
+  if(!b||b.__an950)return;
+  b.__an950=1;
+  b.addEventListener('click',function(){if(AUTO)return;try{localStorage.setItem(MKEY,todayKey());}catch(e){}},true);
+}
+function boot(){
+  hookManual();inject();apply();
+  setInterval(function(){hookManual();apply();},60000);
+  [400,1200,3000].forEach(function(t){setTimeout(function(){hookManual();inject();},t);});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+window.__an950={apply:apply,timings:timings,setNight:setNight,readAuto:readAuto,inject:inject};
+})();
+
+</script>
 </body>
 </html>
 
