@@ -427,7 +427,7 @@ function doSearch(q){
   for(var i=0;i<NORM.length && res.length<lim;i++){
     if(NORM[i].indexOf(nq)>=0) res.push(i);
   }
-  if(!res.length){ out.innerHTML='<p style="padding:14px 12px;font-size:13px;color:var(--dim)">مفيش نتائج</p>'; return; }
+  if(!res.length){ out.innerHTML='<p style="padding:14px 12px;font-size:13px;color:var(--dim)">لا توجد نتائج</p>'; return; }
   var h='';
   res.forEach(function(i){
     var x=FLAT[i], p=pageOfFlat(i);
@@ -662,7 +662,7 @@ try{
     var nm=String(m[1]).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim().replace(/^\u0633\u0648\u0631[\u0647\u0629]\s+/,'').replace(/^\u0627\u0644/,'');
     var found=0;
     for(var i=1;i<=114;i++){ var n2=String(sname(Q[i-1].name)).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0629/g,'\u0647').trim().replace(/^\u0627\u0644/,''); if(n2===nm){ found=i; break; } }
-    if(!found) return 'مفيش سورة بالاسم ده — جرّب «البقرة ٢٥٥» أو «٢:٢٥٥»';
+    if(!found) return 'لا توجد سورة بهذا الاسم — جرّب «البقرة ٢٥٥» أو «٢:٢٥٥»';
     return 'رقم الآية مش موجود في السورة — راجع الرقم';
   }
   return 'رقم غير صالح — مثال: البقرة ٢٥٥ أو ٢:٢٥٥';
