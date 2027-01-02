@@ -24,7 +24,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>بصائر — القرآن والأذكار والمواقيت</title>
 <script>window.__berr=[];window.addEventListener("error",function(e){try{var NL=String.fromCharCode(10);var r={m:e.message,s:(e.error&&e.error.stack||"").split(NL).slice(0,8).join(" | "),f:(e.filename||"").split("/").pop(),l:e.lineno,c:e.colno};window.__berr.push(r);localStorage.setItem("basair_err",JSON.stringify(window.__berr.slice(-8)));}catch(x){}});</script>
-<script>window.QR_BUILD="940";</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
+<script>window.QR_BUILD="940";</script><script id="ver952js">(function(){
+  var EMB=String(window.QR_BUILD||"");
+  var LIVE=null;
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function toEn(s){return String(s).replace(/[\u0660-\u0669]/g,function(c){return AR.indexOf(c);});}
+  function toAr(s){return String(s).replace(/[0-9]/g,function(c){return AR.charAt(+c);});}
+  function roots(){
+    var r=[];
+    ["vtagBuild","wnCard","view-more","view-settings","view-about"].forEach(function(id){var e=document.getElementById(id);if(e)r.push(e);});
+    var q=document.querySelectorAll(".wn2-vb,#shSecD-about,[data-sh-sec=\"about\"]");
+    for(var i=0;i<q.length;i++) r.push(q[i]);
+    return r;
+  }
+  function fix(){
+    var v=LIVE||EMB; if(!v) return;
+    if(LIVE){ try{window.QR_BUILD=v;}catch(e){} try{window.QR_VERSION=v;}catch(e){} }
+    var rs=roots();
+    for(var k=0;k<rs.length;k++){
+      var w=document.createTreeWalker(rs[k],NodeFilter.SHOW_TEXT,null,false),n;
+      while((n=w.nextNode())){
+        var raw=n.nodeValue||"", t=raw.trim();
+        if(!t||t.length>26) continue;
+        var t2=toEn(t);
+        var m1=/^v([0-9]{1,6})$/.exec(t2), m2=/^النسخة ([0-9]{1,6})$/.exec(t2);
+        if(!m1&&!m2) continue;
+        if((m1?m1[1]:m2[1])===String(v)) continue;
+        var rep=(m1?"v"+v:"النسخة "+v);
+        if(/[\u0660-\u0669]/.test(t)) rep=toAr(rep);
+        n.nodeValue=raw.replace(t,rep);
+      }
+    }
+  }
+  function ok(b){ return /^[0-9]{1,6}$/.test(String(b)); }
+  try{
+    fetch("./version.json?t="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ var b=j&&(j.build||j.version||j.v); if(!ok(b)) throw 0; LIVE=String(b); fix(); })
+      .catch(function(){ LIVE=null; fix(); });
+  }catch(e){ LIVE=null; fix(); }
+  [200,700,1600,3000].forEach(function(ms){ setTimeout(fix,ms); });
+  try{ document.addEventListener("click",function(){ setTimeout(fix,120); setTimeout(fix,450); },true); }catch(e){}
+})();</script><script>/* 624: تحديث ذاتي — لو فيه بيلد أحدث من نسخة الصفحة، نعمل reload مرة واحدة ونقول للمستخدم */
 (function(){
   "use strict";
   function toast(){
