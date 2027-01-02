@@ -701,7 +701,7 @@ try{
  }, true);
  document.addEventListener('keydown', function(e){
   if(e.key!=='Enter') return; var t=e.target; if(!t||t.id!=='jq') return; e.preventDefault();
-  var ok=jumpTo(t.value); if(!ok && typeof toast==='function') toast(jumpErr(inp?inp.value:(t?t.value:'')));
+  var ok=jumpTo(t.value); if(!ok && typeof toast==='function') toast(jumpErr(t.value));
  }, true);
 })();
 </script>
