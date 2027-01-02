@@ -1269,6 +1269,59 @@ window.__an950={apply:apply,timings:timings,setNight:setNight,readAuto:readAuto,
 })();
 
 </script>
+<script id="wr953js">
+(function(){
+var RKEY='qrvf_wird_remind';
+function on(){try{var v=localStorage.getItem(RKEY);return v===null?true:(v==='1');}catch(e){return true;}}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function state(){
+  try{var s=JSON.parse(localStorage.getItem('qr_v2')||'{}');var w=s.wird||{};var days=w.days||{};
+    return {n:(days[today()]||0),t:(w.target||20)};}catch(e){return {n:0,t:20};}
+}
+function css(){
+  if(document.getElementById('wr953css'))return;
+  var s=document.createElement('style');s.id='wr953css';
+  s.textContent='#wirdRemind{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 2px;padding:12px 14px;border-radius:16px;border:1px solid rgba(224,176,36,.45);background:rgba(224,176,36,.10);color:inherit;font:inherit;font-size:13.5px;cursor:pointer;text-align:start}#wirdRemind .wr-go{color:#C79A1C;font-weight:700;white-space:nowrap}html body.mfx-night #wirdRemind{border-color:rgba(224,176,36,.55);background:rgba(224,176,36,.12)}html body.mfx-night #wirdRemind .wr-go{color:#E0B024}';
+  (document.head||document.documentElement).appendChild(s);
+}
+function render(){
+  var host=document.querySelector('#view-home .v3');
+  if(!host)return 'nohost';
+  var st=state(),need=st.t-st.n;
+  var el=document.getElementById('wirdRemind');
+  if(!on()||need<=0){if(el)el.remove();return 'hidden';}
+  css();
+  if(!el){
+    el=document.createElement('button');el.id='wirdRemind';el.type='button';
+    el.innerHTML='<span class="wr-t"></span><b class="wr-go">افتح الورد ›</b>';
+    el.addEventListener('click',function(){
+      var c=document.getElementById('wirdStreakBox')||document.getElementById('wirdCount');
+      if(c){try{c.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){c.scrollIntoView();}}
+    });
+    var a=host.querySelector('.hm-cards')||host.querySelector('.hm-hero');
+    if(a&&a.parentNode===host)host.insertBefore(el,a.nextSibling);else host.appendChild(el);
+  }
+  el.querySelector('.wr-t').textContent='ورد النهارده: '+st.n+' من '+st.t+' صفحة';
+  return 'shown';
+}
+function injectSwitch(){
+  var box=document.getElementById('mtSwitchBox');
+  if(!box||document.getElementById('wrRow'))return;
+  var row=document.createElement('div');row.id='wrRow';
+  row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 2px 2px;font-size:13.5px;direction:rtl';
+  row.innerHTML='<span style="opacity:.92">تذكير الورد اليومي</span><button id="wrSwitch" type="button" role="switch" style="flex:0 0 auto;width:46px;height:26px;border-radius:99px;border:0;padding:0;position:relative;background:rgba(128,128,128,.35);cursor:pointer"><i style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s"></i></button>';
+  box.parentNode.insertBefore(row,box.nextSibling);
+  var sw=document.getElementById('wrSwitch');
+  function paint(){var v=on();sw.style.background=v?'#E0B024':'rgba(128,128,128,.35)';sw.firstChild.style.transform=v?'translateX(20px)':'none';sw.setAttribute('aria-checked',v?'true':'false');}
+  paint();
+  sw.addEventListener('click',function(){try{localStorage.setItem(RKEY,on()?'0':'1');}catch(e){}paint();render();});
+}
+function boot(){render();injectSwitch();setInterval(function(){render();injectSwitch();},4000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+window.__wr953={render:render,on:on,state:state,injectSwitch:injectSwitch};
+})();
+
+</script>
 </body>
 </html>
 
